@@ -7,7 +7,6 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/common"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
@@ -36,17 +35,17 @@ type PCStateSnapshot struct {
 
 // SocialService encapsulates PC access/storage, Pokédex, Trainer Profile, chat, feed, starter choice, avatar updates, and overworld item/shop management.
 type SocialService struct {
-	repo Service
-	cat  *gamedata.Catalog
-	hub  *realtime.Hub
+	repo    Service
+	cat     *gamedata.Catalog
+	battles BattleRegistry
 }
 
-func NewSocialService(repo Service, cat *gamedata.Catalog, hub *realtime.Hub) *SocialService {
-	return &SocialService{repo: repo, cat: cat, hub: hub}
+func NewSocialService(repo Service, cat *gamedata.Catalog, battles BattleRegistry) *SocialService {
+	return &SocialService{repo: repo, cat: cat, battles: battles}
 }
 
 func (s *SocialService) CanUsePC(ch *model.Character) bool {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return false
 	}
 	return world.CanUsePCAt(s.cat, ch.MapID, ch.X, ch.Y)
@@ -80,7 +79,7 @@ func (s *SocialService) WithdrawPokemon(ctx context.Context, ch *model.Character
 }
 
 func (s *SocialService) ReleasePokemon(ctx context.Context, ch *model.Character, pokemonID string) *ServiceError {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes liberar Pokémon en combate."}
 	}
 	if err := s.repo.ReleasePokemon(ctx, ch.ID, pokemonID); err != nil {

@@ -7,18 +7,17 @@ import (
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 	"github.com/F4nk1/pokemno/backend/internal/model"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
-func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	playerFainted := b.PlayerMon.HP == 0
 	if playerFainted {
 		bs.persistCombatantState(ctx, b.PlayerMon)
 		if room.Rules.Permadeath && !b.IsPvP {
 			_ = bs.repo.SendToGraveyard(ctx, ch.ID, b.PlayerMon.ID)
 			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: fmt.Sprintf("¡%s ha caído para siempre (Permadeath)!", b.PlayerMon.EffectiveName())})
-			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "death", Message: fmt.Sprintf("El %s de %s cayó en combate (Permadeath).", b.PlayerMon.EffectiveName(), c.Username)})
+			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "death", Message: fmt.Sprintf("El %s de %s cayó en combate (Permadeath).", b.PlayerMon.EffectiveName(), sess.SessionUsername())})
 		} else {
 			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: fmt.Sprintf("¡%s se debilitó!", b.PlayerMon.EffectiveName())})
 		}
@@ -27,7 +26,7 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, c *realtime.
 	if b.WildMon.HP == 0 {
 		res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "opponent", Text: fmt.Sprintf("¡%s se debilitó!", b.WildMon.EffectiveName())})
 		if !b.IsPvP {
-			bs.awardBattleExpAndEvolve(ctx, c, room, ch, b, b.WildMon, res)
+			bs.awardBattleExpAndEvolve(ctx, sess, room, ch, b, b.WildMon, res)
 		}
 		if b.IsTrainer && b.TrainerIdx+1 < len(b.TrainerParty) {
 			b.TrainerIdx++
@@ -43,7 +42,7 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, c *realtime.
 			}
 		} else {
 			res.Outcome = OutcomeWon
-			bs.grantBattleVictoryRewards(ctx, c, room, ch, b, res)
+			bs.grantBattleVictoryRewards(ctx, sess, room, ch, b, res)
 		}
 	}
 
@@ -58,7 +57,7 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, c *realtime.
 	}
 }
 
-func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	if b.IsTrainer && !b.IsPvP {
 		_ = bs.repo.SetFlag(ctx, ch.ID, "trainer:"+b.TrainerID, 1)
 		if b.RewardMoney > 0 {
@@ -68,7 +67,7 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, c *realt
 		if b.BadgeID != "" {
 			if newly, _ := bs.repo.AwardBadge(ctx, ch.ID, b.BadgeID); newly {
 				res.Events = append(res.Events, battle.Event{Kind: "badge", Text: fmt.Sprintf("¡Obtuviste la %s!", b.BadgeName)})
-				res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "badge", Message: fmt.Sprintf("¡%s obtuvo la %s!", c.Username, b.BadgeName)})
+				res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "badge", Message: fmt.Sprintf("¡%s obtuvo la %s!", sess.SessionUsername(), b.BadgeName)})
 				if stoneID := battle.PickMegaStoneReward(bs.cat, b.PlayerParty); stoneID != "" {
 					if err := bs.repo.GrantItem(ctx, ch.ID, stoneID, 1); err == nil {
 						stoneName := stoneID
@@ -85,7 +84,7 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, c *realt
 	}
 }
 
-func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, opp *battle.Combatant, res *BattleTurnResult) {
+func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, opp *battle.Combatant, res *BattleTurnResult) {
 	levelCap := 100
 	if room.Rules.LevelCapByBadge {
 		badges, _ := bs.repo.ListBadges(ctx, ch.ID)
@@ -130,7 +129,7 @@ func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, c *realtim
 			}
 			oldMaxHP = winner.MaxHP
 			leveled = true
-			bs.offerLevelUpMoves(ctx, c, winner, level, res)
+			bs.offerLevelUpMoves(ctx, sess, winner, level, res)
 		}
 		winner.Exp, winner.Level = exp, level
 		winner.RecalculateStats(bs.cat)
@@ -139,11 +138,11 @@ func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, c *realtim
 			res.Events = append(res.Events, battle.Event{Kind: "level_up", Side: "player", Text: fmt.Sprintf("¡%s subió al nivel %d!", winner.EffectiveName(), level)})
 		}
 		_ = bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs)
-		bs.checkPostExpEvolution(ctx, c, room, ch, b, winner, level, leveled, res)
+		bs.checkPostExpEvolution(ctx, sess, room, ch, b, winner, level, leveled, res)
 	}
 }
 
-func (bs *BattleService) checkPostExpEvolution(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, winner *battle.Combatant, level int, leveled bool, res *BattleTurnResult) {
+func (bs *BattleService) checkPostExpEvolution(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, winner *battle.Combatant, level int, leveled bool, res *BattleTurnResult) {
 	knownMoveIDs := make([]string, 0, len(winner.Moves))
 	for _, mv := range winner.Moves {
 		knownMoveIDs = append(knownMoveIDs, mv.MoveID)
@@ -175,8 +174,8 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, c *realtime.
 	winner.HP = min(winner.MaxHP, max(1, winner.HP+(winner.MaxHP-prevMaxHP)))
 	_ = bs.repo.EvolvePokemon(ctx, ch.ID, winner.ID, oldSp.Name, evolved.SpeciesID, evolved.Name, newAbility, winner.IsShiny, winner.MaxHP, winner.HP)
 	res.Events = append(res.Events, battle.Event{Kind: "evolve", Side: "player", Text: fmt.Sprintf("¡%s evolucionó en %s!", oldName, evolved.Name)})
-	res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: fmt.Sprintf("¡El %s de %s evolucionó en %s!", oldName, c.Username, evolved.Name)})
-	bs.offerLevelUpMoves(ctx, c, winner, level, res)
+	res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: fmt.Sprintf("¡El %s de %s evolucionó en %s!", oldName, sess.SessionUsername(), evolved.Name)})
+	bs.offerLevelUpMoves(ctx, sess, winner, level, res)
 
 	if oldSp.SpeciesID == 290 && evolved.SpeciesID == 291 {
 		if shedSp := bs.cat.SpeciesByID[292]; shedSp != nil {
@@ -202,7 +201,7 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, c *realtime.
 	}
 }
 
-func (bs *BattleService) offerLevelUpMoves(ctx context.Context, c *realtime.Client, winner *battle.Combatant, level int, res *BattleTurnResult) {
+func (bs *BattleService) offerLevelUpMoves(ctx context.Context, sess PlayerSession, winner *battle.Combatant, level int, res *BattleTurnResult) {
 	for _, mvID := range battle.MovesLearnedAtLevel(bs.cat, winner.Species, level) {
 		mv := bs.cat.Moves[mvID]
 		alreadyKnows := false
@@ -219,7 +218,7 @@ func (bs *BattleService) offerLevelUpMoves(ctx context.Context, c *realtime.Clie
 			res.Events = append(res.Events, battle.Event{Kind: "learn_move", Side: "player", Text: fmt.Sprintf("¡%s aprendió %s!", winner.EffectiveName(), mv.Name)})
 			winner.Moves = append(winner.Moves, battle.MoveSlot{Slot: len(winner.Moves), MoveID: mvID, PP: mv.PP, MaxPP: mv.PP})
 		} else if len(winner.Moves) >= 4 {
-			c.PendingMoves = append(c.PendingMoves, realtime.PendingMoveLearn{PokemonID: winner.ID, MoveID: mvID})
+			sess.AppendPendingMove(winner.ID, mvID)
 			curMoves := make([]model.PokemonMove, 0, len(winner.Moves))
 			for _, cm := range winner.Moves {
 				curMoves = append(curMoves, model.PokemonMove{Slot: cm.Slot, MoveID: cm.MoveID, PP: cm.PP, MaxPP: cm.MaxPP})

@@ -1,0 +1,48 @@
+package battle
+
+// ActiveBattle tracks one live wild or trainer encounter with the player's full party in memory.
+type ActiveBattle struct {
+	ID                   string
+	RoomID               string
+	CharacterID          string
+	MapID                string
+	IsTrainer            bool
+	IsGymLeader          bool
+	TrainerID            string
+	TrainerName          string
+	RewardMoney          int
+	BadgeID              string
+	BadgeName            string
+	TrainerParty         []*Combatant
+	TrainerIdx           int
+	TrainerItems         []string
+	TrainerItemsUsed     int
+	Field                *BattleField
+	RouteLocked          bool
+	ShinyClauseActive    bool
+	Turn                 int
+	PlayerParty          []*Combatant
+	ActiveIdx            int
+	Participants         map[string]bool
+	PlayerMegaUsed       bool
+	OpponentMegaUsed     bool
+	AwaitingForcedSwitch bool
+	PlayerMon            *Combatant
+	WildMon              *Combatant
+	IntroFX              string
+	IntroX               int
+	IntroY               int
+	// Legacy PvP flags
+	IsPvP      bool
+	PeerUserID string
+	PeerCharID string
+}
+
+func (b *ActiveBattle) NextAlivePlayerIndex(skip int) int {
+	for i, c := range b.PlayerParty {
+		if i != skip && c != nil && c.HP > 0 {
+			return i
+		}
+	}
+	return -1
+}

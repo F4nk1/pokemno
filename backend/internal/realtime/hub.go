@@ -10,52 +10,8 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/model"
 )
 
-// ActiveBattle tracks one live wild or trainer encounter with the player's full party in RAM.
-type ActiveBattle struct {
-	ID                   string
-	RoomID               string
-	CharacterID          string
-	MapID                string
-	IsTrainer            bool
-	IsGymLeader          bool
-	TrainerID            string
-	TrainerName          string
-	RewardMoney          int
-	BadgeID              string
-	BadgeName            string
-	TrainerParty         []*battle.Combatant
-	TrainerIdx           int
-	TrainerItems         []string
-	TrainerItemsUsed     int
-	Field                *battle.BattleField
-	RouteLocked          bool
-	ShinyClauseActive    bool
-	Turn                 int
-	PlayerParty          []*battle.Combatant
-	ActiveIdx            int
-	Participants         map[string]bool
-	PlayerMegaUsed       bool
-	OpponentMegaUsed     bool
-	AwaitingForcedSwitch bool
-	PlayerMon            *battle.Combatant
-	WildMon              *battle.Combatant
-	IntroFX              string
-	IntroX               int
-	IntroY               int
-	// Legacy PvP flags
-	IsPvP      bool
-	PeerUserID string
-	PeerCharID string
-}
-
-func (b *ActiveBattle) NextAlivePlayerIndex(skip int) int {
-	for i, c := range b.PlayerParty {
-		if i != skip && c != nil && c.HP > 0 {
-			return i
-		}
-	}
-	return -1
-}
+// ActiveBattle aliases battle.ActiveBattle for realtime Hub storage and server transport callers.
+type ActiveBattle = battle.ActiveBattle
 
 type PendingChallenge struct {
 	ID           string

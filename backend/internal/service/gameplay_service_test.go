@@ -1,0 +1,238 @@
+package service
+
+import (
+	"context"
+	"math/rand"
+	"testing"
+	"time"
+
+	"github.com/F4nk1/pokemno/backend/internal/battle"
+	"github.com/F4nk1/pokemno/backend/internal/gamedata"
+	"github.com/F4nk1/pokemno/backend/internal/model"
+)
+
+// stubSession implements PlayerSession purely in memory without WebSockets or realtime.Client.
+type stubSession struct {
+	userID       string
+	username     string
+	charID       string
+	mapID        string
+	x, y         int
+	facing       string
+	surfing      bool
+	biking       bool
+	running      bool
+	lastStepAt   time.Time
+	stepNonce    uint64
+	pendingMoves [][2]string
+}
+
+func (s *stubSession) SessionUserID() string                      { return s.userID }
+func (s *stubSession) SessionUsername() string                    { return s.username }
+func (s *stubSession) SessionCharacterID() string                 { return s.charID }
+func (s *stubSession) Position() (string, int, int, string)       { return s.mapID, s.x, s.y, s.facing }
+func (s *stubSession) SetPosition(m string, x, y int, f string)   { s.mapID, s.x, s.y, s.facing = m, x, y, f }
+func (s *stubSession) MovementFlags() (bool, bool, bool)          { return s.surfing, s.biking, s.running }
+func (s *stubSession) SetMovementFlags(su, bi, ru bool)           { s.surfing, s.biking, s.running = su, bi, ru }
+func (s *stubSession) StepTiming() (time.Time, uint64)            { return s.lastStepAt, s.stepNonce }
+func (s *stubSession) RecordStep(at time.Time) uint64             { s.lastStepAt = at; s.stepNonce++; return s.stepNonce }
+func (s *stubSession) AppendPendingMove(pokemonID, moveID string) { s.pendingMoves = append(s.pendingMoves, [2]string{pokemonID, moveID}) }
+func (s *stubSession) ConsumePendingMove(pokemonID, moveID string) bool {
+	for i, pm := range s.pendingMoves {
+		if pm[0] == pokemonID && pm[1] == moveID {
+			s.pendingMoves = append(s.pendingMoves[:i], s.pendingMoves[i+1:]...)
+			return true
+		}
+	}
+	return false
+}
+
+// stubBattleRegistry implements BattleRegistry purely in memory without realtime.Hub.
+type stubBattleRegistry struct {
+	battles map[string]*battle.ActiveBattle
+}
+
+func newStubBattleRegistry() *stubBattleRegistry {
+	return &stubBattleRegistry{battles: make(map[string]*battle.ActiveBattle)}
+}
+
+func (r *stubBattleRegistry) InAnyBattle(charID string) bool            { return r.battles[charID] != nil }
+func (r *stubBattleRegistry) GetBattle(charID string) *battle.ActiveBattle { return r.battles[charID] }
+func (r *stubBattleRegistry) SetBattle(b *battle.ActiveBattle)          { r.battles[b.CharacterID] = b }
+func (r *stubBattleRegistry) ClearBattle(charID string)                 { delete(r.battles, charID) }
+
+// stubRepo implements the Service methods exercised by WorldService and BattleService tests.
+type stubRepo struct {
+	Service
+	party       []model.PokemonInstance
+	flags       map[string]int
+	routeLocked map[string]bool
+	seenSpecies map[int]bool
+	savedPos    int
+	savedStates int
+}
+
+func newStubRepo(party []model.PokemonInstance) *stubRepo {
+	return &stubRepo{
+		party:       party,
+		flags:       map[string]int{},
+		routeLocked: map[string]bool{},
+		seenSpecies: map[int]bool{},
+	}
+}
+
+func (r *stubRepo) ListFlags(ctx context.Context, charID string) (map[string]int, error) {
+	out := make(map[string]int, len(r.flags))
+	for k, v := range r.flags {
+		out[k] = v
+	}
+	return out, nil
+}
+func (r *stubRepo) SetFlag(ctx context.Context, charID, key string, val int) error {
+	r.flags[key] = val
+	return nil
+}
+func (r *stubRepo) IsRouteLocked(ctx context.Context, charID, mapID string) (bool, error) {
+	return r.routeLocked[mapID], nil
+}
+func (r *stubRepo) LockRouteEncounter(ctx context.Context, charID, mapID string, speciesID int, outcome string) error {
+	r.routeLocked[mapID] = true
+	return nil
+}
+func (r *stubRepo) SaveCharacterPosition(ctx context.Context, ch *model.Character) error {
+	r.savedPos++
+	return nil
+}
+func (r *stubRepo) ListOwnedFamilyRoots(ctx context.Context, charID string) (map[int]bool, error) {
+	return map[int]bool{}, nil
+}
+func (r *stubRepo) ListParty(ctx context.Context, charID string) ([]model.PokemonInstance, error) {
+	return append([]model.PokemonInstance(nil), r.party...), nil
+}
+func (r *stubRepo) MarkPokedexSeen(ctx context.Context, charID string, speciesID int) error {
+	r.seenSpecies[speciesID] = true
+	return nil
+}
+func (r *stubRepo) SavePokemonBattleState(ctx context.Context, pokemonID string, hp int, status string, moves []model.PokemonMove) error {
+	r.savedStates++
+	return nil
+}
+func (r *stubRepo) SavePokemonExpLevelAndEVs(ctx context.Context, pokemonID string, exp, level, maxHP, hp int, evs gamedata.BaseStats) error {
+	return nil
+}
+func (r *stubRepo) ListBadges(ctx context.Context, charID string) ([]string, error) {
+	return nil, nil
+}
+func (r *stubRepo) HealParty(ctx context.Context, charID string) error { return nil }
+
+func TestWorldServiceProcessMoveStepWithStubSession(t *testing.T) {
+	cat, err := gamedata.Load("../../data")
+	if err != nil {
+		t.Fatalf("load catalog: %v", err)
+	}
+	repo := newStubRepo(nil)
+	reg := newStubBattleRegistry()
+	ws := NewWorldService(repo, cat, reg)
+
+	ch := &model.Character{
+		ID: "char-1", UserID: "user-1", RoomID: "room-1",
+		MapID: "MAP_LITTLEROOT_TOWN", X: 10, Y: 9, Facing: "down",
+		RespawnMapID: "MAP_LITTLEROOT_TOWN", RespawnX: 10, RespawnY: 9,
+	}
+	sess := &stubSession{userID: "user-1", username: "Bruno", charID: "char-1", mapID: ch.MapID, x: ch.X, y: ch.Y, facing: ch.Facing}
+	rng := rand.New(rand.NewSource(42))
+	t0 := time.Date(2026, 12, 22, 12, 0, 0, 0, time.UTC)
+
+	res := ws.ProcessMoveStep(context.Background(), sess, ch, 0, 1, "down", false, t0, rng)
+	if !res.Accepted {
+		t.Fatalf("expected valid step down from (10,9) in Littleroot Town to be accepted")
+	}
+	if ch.X != 10 || ch.Y != 10 {
+		t.Fatalf("expected character at (10,10), got (%d,%d)", ch.X, ch.Y)
+	}
+	_, sx, sy, sf := sess.Position()
+	if sx != 10 || sy != 10 || sf != "down" {
+		t.Fatalf("expected session synced to (10,10,down), got (%d,%d,%s)", sx, sy, sf)
+	}
+	if _, nonce := sess.StepTiming(); nonce != 1 {
+		t.Fatalf("expected StepNonce=1 after 1 accepted step, got %d", nonce)
+	}
+	if repo.savedPos != 1 {
+		t.Fatalf("expected SaveCharacterPosition called once, got %d", repo.savedPos)
+	}
+
+	// Rapid step within MinWalkStep must be rejected by server rate-limit.
+	tooFast := ws.ProcessMoveStep(context.Background(), sess, ch, 0, 1, "down", false, t0.Add(20*time.Millisecond), rng)
+	if tooFast.Accepted {
+		t.Fatalf("expected step within MinWalkStep to be rejected")
+	}
+}
+
+func TestBattleServiceStartWildAndExecuteActionWithStubSession(t *testing.T) {
+	cat, err := gamedata.Load("../../data")
+	if err != nil {
+		t.Fatalf("load catalog: %v", err)
+	}
+	sp := cat.SpeciesByID[252] // Treecko
+	if sp == nil {
+		t.Fatalf("expected Treecko (#252) in catalog")
+	}
+	st := battle.ComputeStats(sp.BaseStats, 12)
+	party := []model.PokemonInstance{{
+		ID: "mon-1", CharacterID: "char-1", SpeciesID: sp.SpeciesID, Nickname: sp.Name,
+		Level: 12, HP: st.MaxHP, MaxHP: st.MaxHP, AbilityID: battle.FirstAbility(sp.Abilities),
+		Nature: "Seria", Gender: "male", Status: "none", Location: "party", SlotIndex: 0,
+		Moves: []model.PokemonMove{{Slot: 0, MoveID: "MOVE_POUND", PP: 35, MaxPP: 35}},
+	}}
+	repo := newStubRepo(party)
+	reg := newStubBattleRegistry()
+	bs := NewBattleService(repo, cat, reg)
+
+	room := &model.Room{ID: "room-1", Seed: "UNITSEED", Rules: model.DefaultRoomRules()}
+	ch := &model.Character{
+		ID: "char-1", UserID: "user-1", RoomID: room.ID,
+		MapID: "MAP_ROUTE101", X: 10, Y: 10, Facing: "up", HasStarter: true,
+		RespawnMapID: "MAP_LITTLEROOT_TOWN", RespawnX: 10, RespawnY: 9,
+	}
+	sess := &stubSession{userID: "user-1", username: "Bruno", charID: "char-1", mapID: ch.MapID, x: ch.X, y: ch.Y, facing: ch.Facing}
+	rng := rand.New(rand.NewSource(7))
+
+	started := bs.StartWildBattle(context.Background(), sess, room, ch, "land", rng)
+	if started == nil || started.Battle == nil {
+		t.Fatalf("expected wild battle to start on MAP_ROUTE101")
+	}
+	if !reg.InAnyBattle(ch.ID) {
+		t.Fatalf("expected battle registered in BattleRegistry")
+	}
+	if !repo.seenSpecies[started.Battle.WildMon.Species.SpeciesID] {
+		t.Fatalf("expected wild species marked seen in Pokedex")
+	}
+
+	turnRes := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+		BattleID: started.Battle.ID,
+		Kind:     "move",
+		MoveSlot: 0,
+	}, rng)
+	if turnRes.Err != nil {
+		t.Fatalf("unexpected error executing move: %v", turnRes.Err)
+	}
+	if len(turnRes.Events) == 0 {
+		t.Fatalf("expected non-empty battle events after executing a move")
+	}
+
+	if turnRes.Outcome == OutcomeOngoing {
+		fleeRes := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+			BattleID: started.Battle.ID,
+			Kind:     "run",
+		}, rng)
+		if fleeRes.Err != nil || fleeRes.Outcome != OutcomeFled {
+			t.Fatalf("expected clean flee outcome, got outcome=%q err=%v", fleeRes.Outcome, fleeRes.Err)
+		}
+		if reg.InAnyBattle(ch.ID) {
+			t.Fatalf("expected battle cleared from BattleRegistry after fleeing")
+		}
+		if repo.savedStates == 0 {
+			t.Fatalf("expected combatant state persisted after battle end")
+		}
+	}
+}

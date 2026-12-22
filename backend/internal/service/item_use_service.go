@@ -9,7 +9,6 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/common"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 )
 
 // MoveLearnOffer carries data for prompting the player to replace a 4th move.
@@ -31,8 +30,8 @@ type ItemActionResult struct {
 	Err                 *ServiceError
 }
 
-func (s *SocialService) UseOverworldItem(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, itemID, pokemonID string) ItemActionResult {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+func (s *SocialService) UseOverworldItem(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, itemID, pokemonID string) ItemActionResult {
+	if s.battles.InAnyBattle(ch.ID) {
 		return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes usar objetos de mochila fuera de combate ahora."}}
 	}
 	it, exists := s.cat.Items[itemID]
@@ -61,10 +60,10 @@ func (s *SocialService) UseOverworldItem(ctx context.Context, c *realtime.Client
 		return ItemActionResult{Err: &ServiceError{Code: common.NOT_FOUND_ERROR, Message: "Pokémon no encontrado"}}
 	}
 	if it.Category == "tm" {
-		return s.useTMItem(ctx, c, ch, target, itemID, it)
+		return s.useTMItem(ctx, sess, ch, target, itemID, it)
 	}
 	if it.IsEvoStone {
-		return s.useEvolutionStone(ctx, c, room, ch, target, itemID)
+		return s.useEvolutionStone(ctx, sess, room, ch, target, itemID)
 	}
 
 	newHP, newStatus, msgVerb, canApply := battle.ApplyMedicineEffect(it, target.HP, target.MaxHP, target.Status)
@@ -82,7 +81,7 @@ func (s *SocialService) UseOverworldItem(ctx context.Context, c *realtime.Client
 	}
 }
 
-func (s *SocialService) useTMItem(ctx context.Context, c *realtime.Client, ch *model.Character, target *model.PokemonInstance, itemID string, it gamedata.Item) ItemActionResult {
+func (s *SocialService) useTMItem(ctx context.Context, sess PlayerSession, ch *model.Character, target *model.PokemonInstance, itemID string, it gamedata.Item) ItemActionResult {
 	mvID, canLearn := s.cat.CanLearnTM(target.SpeciesID, itemID)
 	if mvID == "" {
 		return ItemActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "MT/MO no reconocida."}}
@@ -109,7 +108,7 @@ func (s *SocialService) useTMItem(ctx context.Context, c *realtime.Client, ch *m
 			Dialog:           &DialogNotice{Speaker: "MT/MO", Text: fmt.Sprintf("¡%s aprendió %s!", target.Nickname, mvDef.Name)},
 		}
 	}
-	c.PendingMoves = append(c.PendingMoves, realtime.PendingMoveLearn{PokemonID: target.ID, MoveID: mvID})
+	sess.AppendPendingMove(target.ID, mvID)
 	return ItemActionResult{
 		MovePrompt: &MoveLearnOffer{
 			PokemonID: target.ID, PokemonName: target.Nickname, MoveID: mvID, CurrentMoves: target.Moves,
@@ -117,7 +116,7 @@ func (s *SocialService) useTMItem(ctx context.Context, c *realtime.Client, ch *m
 	}
 }
 
-func (s *SocialService) useEvolutionStone(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, target *model.PokemonInstance, itemID string) ItemActionResult {
+func (s *SocialService) useEvolutionStone(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, target *model.PokemonInstance, itemID string) ItemActionResult {
 	sp := s.cat.SpeciesByID[target.SpeciesID]
 	if sp != nil {
 		for _, ev := range sp.Evolutions {
@@ -139,7 +138,7 @@ func (s *SocialService) useEvolutionStone(ctx context.Context, c *realtime.Clien
 			_ = s.repo.EvolvePokemon(ctx, ch.ID, target.ID, sp.Name, evolved.SpeciesID, evolved.Name, newAbility, target.IsShiny, st.MaxHP, newHP)
 			return ItemActionResult{
 				InventoryUpdated: true,
-				Feed:             &FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: "¡El " + oldName + " de " + c.Username + " evolucionó en " + evolved.Name + "!"},
+				Feed:             &FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: "¡El " + oldName + " de " + sess.SessionUsername() + " evolucionó en " + evolved.Name + "!"},
 				Dialog:           &DialogNotice{Speaker: "Evolución", Text: "¡" + oldName + " ha evolucionado en " + evolved.Name + "!"},
 			}
 		}
@@ -148,7 +147,7 @@ func (s *SocialService) useEvolutionStone(ctx context.Context, c *realtime.Clien
 }
 
 func (s *SocialService) EquipItem(ctx context.Context, ch *model.Character, pokemonID, itemID string) ItemActionResult {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes cambiar objetos equipados en combate."}}
 	}
 	if itemID != "" {
@@ -174,18 +173,10 @@ func (s *SocialService) EquipItem(ctx context.Context, ch *model.Character, poke
 	}
 }
 
-func (s *SocialService) LearnMoveChoice(ctx context.Context, c *realtime.Client, ch *model.Character, pokemonID, moveID string, replaceSlot int) ItemActionResult {
-	matchIdx := -1
-	for i, pm := range c.PendingMoves {
-		if pm.PokemonID == pokemonID && pm.MoveID == moveID {
-			matchIdx = i
-			break
-		}
-	}
-	if matchIdx < 0 {
+func (s *SocialService) LearnMoveChoice(ctx context.Context, sess PlayerSession, ch *model.Character, pokemonID, moveID string, replaceSlot int) ItemActionResult {
+	if !sess.ConsumePendingMove(pokemonID, moveID) {
 		return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No hay ninguna solicitud pendiente para aprender ese movimiento."}}
 	}
-	c.PendingMoves = append(c.PendingMoves[:matchIdx], c.PendingMoves[matchIdx+1:]...)
 
 	if replaceSlot < 0 || replaceSlot > 3 {
 		return ItemActionResult{Dialog: &DialogNotice{Speaker: "Movimiento", Text: "Se conservó el repertorio actual."}}
@@ -197,7 +188,7 @@ func (s *SocialService) LearnMoveChoice(ctx context.Context, c *realtime.Client,
 	if err := s.repo.ReplaceMove(ctx, ch.ID, pokemonID, replaceSlot, moveID, def.PP); err != nil {
 		return ItemActionResult{Err: &ServiceError{Code: common.DATABASE_ERROR, Message: "No se pudo aprender el movimiento."}}
 	}
-	if b := s.hub.GetBattle(ch.ID); b != nil {
+	if b := s.battles.GetBattle(ch.ID); b != nil {
 		for _, cm := range b.PlayerParty {
 			if cm != nil && cm.ID == pokemonID && replaceSlot < len(cm.Moves) {
 				cm.Moves[replaceSlot].MoveID = moveID
@@ -213,7 +204,7 @@ func (s *SocialService) LearnMoveChoice(ctx context.Context, c *realtime.Client,
 }
 
 func (s *SocialService) ReorderParty(ctx context.Context, ch *model.Character, fromSlot, toSlot int) *ServiceError {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes reordenar el equipo durante un combate."}
 	}
 	if err := s.repo.SwapPartySlots(ctx, ch.ID, fromSlot, toSlot); err != nil {
@@ -223,7 +214,7 @@ func (s *SocialService) ReorderParty(ctx context.Context, ch *model.Character, f
 }
 
 func (s *SocialService) BuyItem(ctx context.Context, ch *model.Character, itemID string, qty int) ItemActionResult {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes comprar durante un combate."}}
 	}
 	shopNPC := s.cat.NearbyShopNPC(ch.MapID, ch.X, ch.Y)
@@ -252,7 +243,7 @@ func (s *SocialService) BuyItem(ctx context.Context, ch *model.Character, itemID
 }
 
 func (s *SocialService) SellItem(ctx context.Context, ch *model.Character, itemID string, qty int) ItemActionResult {
-	if s.hub.GetBattle(ch.ID) != nil || s.hub.GetPvpMatch(ch.ID) != nil {
+	if s.battles.InAnyBattle(ch.ID) {
 		return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes vender durante un combate."}}
 	}
 	shopNPC := s.cat.NearbyShopNPC(ch.MapID, ch.X, ch.Y)

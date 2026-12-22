@@ -12,7 +12,6 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
 	"github.com/F4nk1/pokemno/backend/internal/randomizer"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 )
 
 const (
@@ -35,13 +34,13 @@ type BattleActionInput struct {
 
 // BattleStartResult holds the initialized ActiveBattle and intro events.
 type BattleStartResult struct {
-	Battle *realtime.ActiveBattle
+	Battle *battle.ActiveBattle
 	Events []battle.Event
 }
 
 // BattleTurnResult holds all side-effects and snapshots produced by one PvE battle action.
 type BattleTurnResult struct {
-	Battle      *realtime.ActiveBattle
+	Battle      *battle.ActiveBattle
 	Outcome     string
 	Events      []battle.Event
 	Respawned   bool
@@ -53,27 +52,28 @@ type BattleTurnResult struct {
 
 // BattleService orchestrates wild/trainer battle lifecycle, turns, capture, and post-turn progression.
 type BattleService struct {
-	repo Service
-	cat  *gamedata.Catalog
-	hub  *realtime.Hub
+	repo    Service
+	cat     *gamedata.Catalog
+	battles BattleRegistry
 }
 
-func NewBattleService(repo Service, cat *gamedata.Catalog, hub *realtime.Hub) *BattleService {
-	return &BattleService{repo: repo, cat: cat, hub: hub}
+func NewBattleService(repo Service, cat *gamedata.Catalog, battles BattleRegistry) *BattleService {
+	return &BattleService{repo: repo, cat: cat, battles: battles}
 }
 
-func (bs *BattleService) StartWildBattle(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, kind string, rng *rand.Rand) *BattleStartResult {
+func (bs *BattleService) StartWildBattle(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, kind string, rng *rand.Rand) *BattleStartResult {
 	wm := bs.cat.World.Maps[ch.MapID]
 	locked, _ := bs.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 	ownedRoots, _ := bs.repo.ListOwnedFamilyRoots(ctx, ch.ID)
 	enforceDupes := room.Rules.DupesClause && !locked
+	_, stepNonce := sess.StepTiming()
 
 	var roll *randomizer.WildRoll
 	if kind == "land" || kind == "" {
 		kind = "land"
-		roll = randomizer.RollWildEncounter(bs.cat, room.Seed, ch.ID, wm, c.StepNonce, ownedRoots, room.Rules, enforceDupes)
+		roll = randomizer.RollWildEncounter(bs.cat, room.Seed, ch.ID, wm, stepNonce, ownedRoots, room.Rules, enforceDupes)
 	} else {
-		roll = randomizer.RollSpecialEncounter(bs.cat, room.Seed, ch.ID, wm, kind, c.StepNonce+uint64(rng.Intn(999)), ownedRoots, room.Rules, enforceDupes)
+		roll = randomizer.RollSpecialEncounter(bs.cat, room.Seed, ch.ID, wm, kind, stepNonce+uint64(rng.Intn(999)), ownedRoots, room.Rules, enforceDupes)
 	}
 	if roll == nil {
 		return nil
@@ -95,7 +95,7 @@ func (bs *BattleService) StartWildBattle(ctx context.Context, c *realtime.Client
 	if kind == "fish" {
 		introFX = "fishing"
 	}
-	b := &realtime.ActiveBattle{
+	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
 		RouteLocked: locked, ShinyClauseActive: room.Rules.ShinyClause && roll.IsShiny, Turn: 1,
 		Field: battle.NewBattleField(), PlayerParty: playerParty, ActiveIdx: leadIdx,
@@ -103,7 +103,7 @@ func (bs *BattleService) StartWildBattle(ctx context.Context, c *realtime.Client
 		PlayerMon:    playerC, WildMon: wildC,
 		IntroFX: introFX, IntroX: ch.X, IntroY: ch.Y,
 	}
-	bs.hub.SetBattle(b)
+	bs.battles.SetBattle(b)
 
 	introMsg := "¡Un " + wildC.EffectiveName() + " salvaje apareció!"
 	if kind == "fish" {
@@ -150,7 +150,7 @@ func (bs *BattleService) StartTrainerBattle(ctx context.Context, room *model.Roo
 	}
 	_ = bs.repo.MarkPokedexSeen(ctx, ch.ID, oppMons[0].Species.SpeciesID)
 
-	b := &realtime.ActiveBattle{
+	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
 		IsTrainer: true, IsGymLeader: tr.IsGymLeader, TrainerID: trainerID,
 		TrainerName: tr.ClassName + " " + tr.Name,
@@ -162,7 +162,7 @@ func (bs *BattleService) StartTrainerBattle(ctx context.Context, room *model.Roo
 		PlayerMon:    playerC, WildMon: oppMons[0],
 		IntroFX: "trainer", IntroX: trainerX, IntroY: trainerY,
 	}
-	bs.hub.SetBattle(b)
+	bs.battles.SetBattle(b)
 
 	introEvs := []battle.Event{{Kind: "intro", Text: "¡" + b.TrainerName + " te desafía! Sacó a " + oppMons[0].EffectiveName() + "."}}
 	introEvs = append(introEvs, battle.ApplySwitchInHazardsAndAbilities(bs.cat, b.Field, playerC, oppMons[0], "player", "opponent")...)
@@ -170,8 +170,8 @@ func (bs *BattleService) StartTrainerBattle(ctx context.Context, room *model.Roo
 	return &BattleStartResult{Battle: b, Events: introEvs}
 }
 
-func (bs *BattleService) ExecuteAction(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, in BattleActionInput, rng *rand.Rand) BattleTurnResult {
-	b := bs.hub.GetBattle(ch.ID)
+func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, in BattleActionInput, rng *rand.Rand) BattleTurnResult {
+	b := bs.battles.GetBattle(ch.ID)
 	if b == nil || b.ID != in.BattleID {
 		return BattleTurnResult{Err: &ServiceError{Code: common.NOT_FOUND_ERROR, Message: "Combate no encontrado"}}
 	}
@@ -193,13 +193,13 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, c *realtime.Client, 
 	case "run":
 		bs.actionRun(ctx, room, ch, b, &res)
 	case "switch":
-		bs.actionSwitch(ctx, c, room, ch, b, in.SwitchPokemonID, rng, &res)
+		bs.actionSwitch(ctx, sess, room, ch, b, in.SwitchPokemonID, rng, &res)
 	case "item":
-		bs.actionUseItem(ctx, c, room, ch, b, in.ItemID, rng, &res)
+		bs.actionUseItem(ctx, sess, room, ch, b, in.ItemID, rng, &res)
 	case "ball":
-		bs.actionThrowBall(ctx, c, room, ch, b, in.ItemID, rng, &res)
+		bs.actionThrowBall(ctx, sess, room, ch, b, in.ItemID, rng, &res)
 	case "move":
-		bs.actionMove(ctx, c, room, ch, b, in.MoveSlot, in.MegaEvolve, rng, &res)
+		bs.actionMove(ctx, sess, room, ch, b, in.MoveSlot, in.MegaEvolve, rng, &res)
 	default:
 		res.Err = &ServiceError{Code: common.INVALID_REQUEST_ERROR, Message: "Acción de combate desconocida"}
 	}
@@ -214,7 +214,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, c *realtime.Client, 
 				_ = bs.repo.HealParty(ctx, ch.ID)
 			}
 			ch.MapID, ch.X, ch.Y, ch.Facing = ch.RespawnMapID, ch.RespawnX, ch.RespawnY, "down"
-			c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+			sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 			_ = bs.repo.SaveCharacterPosition(ctx, ch)
 			res.Respawned = true
 		} else if !b.IsPvP {
@@ -224,12 +224,12 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, c *realtime.Client, 
 				}
 			}
 		}
-		bs.hub.ClearBattle(ch.ID)
+		bs.battles.ClearBattle(ch.ID)
 	}
 	return res
 }
 
-func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	if b.IsTrainer && !b.IsPvP {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes huir de un combate contra un entrenador."}
 		return
@@ -241,7 +241,7 @@ func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *mo
 	res.Events = []battle.Event{{Kind: "flee", Text: "¡Escapaste sin problemas!"}}
 }
 
-func (bs *BattleService) actionSwitch(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, pokemonID string, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) actionSwitch(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, pokemonID string, rng *rand.Rand, res *BattleTurnResult) {
 	nextIdx := -1
 	for i, cm := range b.PlayerParty {
 		if cm.ID == pokemonID {
@@ -271,15 +271,15 @@ func (bs *BattleService) actionSwitch(ctx context.Context, c *realtime.Client, r
 	res.Events = append(res.Events, battle.Event{Kind: "switch", Side: "player", Text: "¡Adelante, " + next.EffectiveName() + "!"})
 	res.Events = append(res.Events, battle.ApplySwitchInHazardsAndAbilities(bs.cat, b.Field, next, b.WildMon, "player", "opponent")...)
 	if next.HP <= 0 {
-		bs.resolvePostTurnFaints(ctx, c, room, ch, b, res)
+		bs.resolvePostTurnFaints(ctx, sess, room, ch, b, res)
 		return
 	}
 	if !wasForced {
-		bs.performOpponentTurn(ctx, c, room, ch, b, rng, res)
+		bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
 	}
 }
 
-func (bs *BattleService) actionUseItem(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) actionUseItem(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
 	it, exists := bs.cat.Items[itemID]
 	if !exists || !it.UsableInBattle || it.IsBall {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Objeto no válido en combate"}
@@ -300,10 +300,10 @@ func (bs *BattleService) actionUseItem(ctx context.Context, c *realtime.Client, 
 		Kind: "heal", Side: "player", HPAfter: b.PlayerMon.HP,
 		Text: fmt.Sprintf("¡Usaste %s! %s %s.", it.Name, b.PlayerMon.EffectiveName(), msgVerb),
 	})
-	bs.performOpponentTurn(ctx, c, room, ch, b, rng, res)
+	bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
 }
 
-func (bs *BattleService) actionThrowBall(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
 	if b.IsTrainer {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes lanzar Poké Balls en un combate de entrenador."}
 		return
@@ -341,17 +341,17 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, c *realtime.Client
 		}
 		wm := bs.cat.World.Maps[b.MapID]
 		if b.WildMon.IsShiny {
-			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "shiny", Message: fmt.Sprintf("¡%s capturó un %s variocolor en %s!", c.Username, b.WildMon.EffectiveName(), wm.Name)})
+			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "shiny", Message: fmt.Sprintf("¡%s capturó un %s variocolor en %s!", sess.SessionUsername(), b.WildMon.EffectiveName(), wm.Name)})
 		} else {
-			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "catch", Message: fmt.Sprintf("%s capturó a %s en %s.", c.Username, b.WildMon.EffectiveName(), wm.Name)})
+			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "catch", Message: fmt.Sprintf("%s capturó a %s en %s.", sess.SessionUsername(), b.WildMon.EffectiveName(), wm.Name)})
 		}
 		res.Outcome = OutcomeCaught
 		return
 	}
-	bs.performOpponentTurn(ctx, c, room, ch, b, rng, res)
+	bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
 }
 
-func (bs *BattleService) actionMove(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, mvSlot int, megaEvolve bool, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) actionMove(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, mvSlot int, megaEvolve bool, rng *rand.Rand, res *BattleTurnResult) {
 	if megaEvolve && room.Rules.MegaEnabled && !b.PlayerMegaUsed {
 		if mega := b.PlayerMon.CanMegaEvolve(); mega != nil {
 			b.PlayerMon.ApplyMega(mega, bs.cat)
@@ -380,7 +380,7 @@ func (bs *BattleService) actionMove(ctx context.Context, c *realtime.Client, roo
 			b.TrainerItemsUsed++
 			res.Events = append(res.Events, healEv)
 			res.Events = append(res.Events, battle.ExecuteMoveTurnWithField(bs.cat, b.Field, b.PlayerMon, b.WildMon, "player", "opponent", pMv, rng)...)
-			bs.finishBattleTurn(ctx, c, room, ch, b, res)
+			bs.finishBattleTurn(ctx, sess, room, ch, b, res)
 			b.Turn++
 			return
 		}
@@ -408,11 +408,11 @@ func (bs *BattleService) actionMove(ctx context.Context, c *realtime.Client, roo
 			res.Events = append(res.Events, battle.ExecuteMoveTurnWithField(bs.cat, b.Field, b.PlayerMon, b.WildMon, "player", "opponent", pMv, rng)...)
 		}
 	}
-	bs.finishBattleTurn(ctx, c, room, ch, b, res)
+	bs.finishBattleTurn(ctx, sess, room, ch, b, res)
 	b.Turn++
 }
 
-func (bs *BattleService) performOpponentTurn(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) performOpponentTurn(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, rng *rand.Rand, res *BattleTurnResult) {
 	wSlot := battle.ChooseAIMove(bs.cat, b.WildMon, b.PlayerMon, b.IsTrainer, rng)
 	var wMv gamedata.Move
 	if wSlot < 0 {
@@ -424,10 +424,10 @@ func (bs *BattleService) performOpponentTurn(ctx context.Context, c *realtime.Cl
 		wMv = bs.cat.Moves[b.WildMon.Moves[wSlot].MoveID]
 	}
 	res.Events = append(res.Events, battle.ExecuteMoveTurnWithField(bs.cat, b.Field, b.WildMon, b.PlayerMon, "opponent", "player", wMv, rng)...)
-	bs.finishBattleTurn(ctx, c, room, ch, b, res)
+	bs.finishBattleTurn(ctx, sess, room, ch, b, res)
 }
 
-func (bs *BattleService) finishBattleTurn(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) finishBattleTurn(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	if b.PlayerMon.HP > 0 && b.WildMon.HP > 0 {
 		res.Events = append(res.Events, battle.ApplyEndOfTurnEffects(bs.cat, b.PlayerMon, b.WildMon, "player", "opponent")...)
 	}
@@ -435,7 +435,7 @@ func (bs *BattleService) finishBattleTurn(ctx context.Context, c *realtime.Clien
 		res.Events = append(res.Events, battle.ApplyEndOfTurnEffects(bs.cat, b.WildMon, b.PlayerMon, "opponent", "player")...)
 	}
 	res.Events = append(res.Events, battle.TickFieldEndOfTurn(b.Field, b.PlayerMon, b.WildMon)...)
-	bs.resolvePostTurnFaints(ctx, c, room, ch, b, res)
+	bs.resolvePostTurnFaints(ctx, sess, room, ch, b, res)
 }
 
 func (bs *BattleService) persistCombatantState(ctx context.Context, c *battle.Combatant) {

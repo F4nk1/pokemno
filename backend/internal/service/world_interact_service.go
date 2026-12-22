@@ -10,7 +10,6 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
 	"github.com/F4nk1/pokemno/backend/internal/randomizer"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 )
 
 // InteractResult captures all possible outcomes of pressing Interact facing a tile or NPC.
@@ -75,8 +74,8 @@ func (w *WorldService) HasFieldHM(ctx context.Context, charID, hm string) bool {
 	return false
 }
 
-func (w *WorldService) Interact(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, facing string, rng *rand.Rand) InteractResult {
-	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+func (w *WorldService) Interact(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, facing string, rng *rand.Rand) InteractResult {
+	if w.battles.InAnyBattle(ch.ID) {
 		return InteractResult{}
 	}
 	if facing != "" {
@@ -114,8 +113,9 @@ func (w *WorldService) Interact(ctx context.Context, c *realtime.Client, room *m
 		return w.interactWithNPC(ctx, room, ch, npc, flags, rng)
 	}
 
-	if !c.Surfing && w.cat.IsSurfWater(ch.MapID, fx, fy) {
-		return w.startSurfInteract(ctx, c, ch, fx, fy)
+	surfing, _, _ := sess.MovementFlags()
+	if !surfing && w.cat.IsSurfWater(ch.MapID, fx, fy) {
+		return w.startSurfInteract(ctx, sess, ch, fx, fy)
 	}
 	return InteractResult{}
 }
@@ -247,21 +247,24 @@ func (w *WorldService) interactWithObstacle(ctx context.Context, ch *model.Chara
 	return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: reqTxt, NpcID: npc.ID}}
 }
 
-func (w *WorldService) startSurfInteract(ctx context.Context, c *realtime.Client, ch *model.Character, fx, fy int) InteractResult {
+func (w *WorldService) startSurfInteract(ctx context.Context, sess PlayerSession, ch *model.Character, fx, fy int) InteractResult {
 	if !w.HasFieldHM(ctx, ch.ID, "surf") {
 		return InteractResult{Dialog: &DialogNotice{Speaker: "Agua", Text: "El agua es profunda. Necesitas la MO03 (Surf) para navegar."}}
 	}
-	c.Surfing, c.Biking = true, false
-	ch.X, ch.Y, c.X, c.Y = fx, fy, fx, fy
+	_, _, running := sess.MovementFlags()
+	sess.SetMovementFlags(true, false, running)
+	ch.X, ch.Y = fx, fy
+	sess.SetPosition(ch.MapID, fx, fy, ch.Facing)
 	_ = w.repo.SaveCharacterPosition(ctx, ch)
 	locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 	return InteractResult{SurfMoved: true, RouteLocked: locked}
 }
 
-func (w *WorldService) ExecuteFieldAction(ctx context.Context, c *realtime.Client, ch *model.Character, action string, rng *rand.Rand) FieldActionResult {
-	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSession, ch *model.Character, action string, rng *rand.Rand) FieldActionResult {
+	if w.battles.InAnyBattle(ch.ID) {
 		return FieldActionResult{}
 	}
+	surfing, biking, running := sess.MovementFlags()
 	dx, dy := facingDelta(ch.Facing)
 	fx, fy := ch.X+dx, ch.Y+dy
 	switch action {
@@ -269,7 +272,7 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, c *realtime.Clien
 		if md, ok := w.cat.Maps[ch.MapID]; ok && md.IsInterior {
 			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes usar la Bicicleta en interiores."}}
 		}
-		if c.Surfing {
+		if surfing {
 			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes usar la Bicicleta sobre el agua."}}
 		}
 		hasMach, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_MACH_BIKE")
@@ -277,14 +280,14 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, c *realtime.Clien
 		if !hasMach && !hasAcro {
 			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas una Bicicleta en tu mochila."}}
 		}
-		c.Biking = !c.Biking
+		sess.SetMovementFlags(surfing, !biking, running)
 		locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 		return FieldActionResult{SendMoveAck: true, RouteLocked: locked}
 	case "fish":
 		if !ch.HasStarter {
 			return FieldActionResult{}
 		}
-		if !w.cat.IsSurfWater(ch.MapID, fx, fy) && !c.Surfing {
+		if !w.cat.IsSurfWater(ch.MapID, fx, fy) && !surfing {
 			return FieldActionResult{Dialog: &DialogNotice{Speaker: "Pesca", Text: "Acércate al borde del agua y mira hacia ella para pescar."}}
 		}
 		hasOld, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_OLD_ROD")
@@ -298,12 +301,13 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, c *realtime.Clien
 		}
 		return FieldActionResult{Dialog: &DialogNotice{Speaker: "Pesca", Text: "Ni un solo mordisco... ¡Inténtalo de nuevo!", FxKind: "fish_fail", FxX: fx, FxY: fy}}
 	case "surf":
-		if !c.Surfing && w.cat.IsSurfWater(ch.MapID, fx, fy) {
+		if !surfing && w.cat.IsSurfWater(ch.MapID, fx, fy) {
 			if !w.HasFieldHM(ctx, ch.ID, "surf") {
 				return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas Surf o la MO03."}}
 			}
-			c.Surfing, c.Biking = true, false
-			ch.X, ch.Y, c.X, c.Y = fx, fy, fx, fy
+			sess.SetMovementFlags(true, false, running)
+			ch.X, ch.Y = fx, fy
+			sess.SetPosition(ch.MapID, fx, fy, ch.Facing)
 			_ = w.repo.SaveCharacterPosition(ctx, ch)
 			locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 			return FieldActionResult{SendMoveAck: true, Jumped: true, RouteLocked: locked}
@@ -314,9 +318,9 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, c *realtime.Clien
 			destMap, destX, destY = "MAP_LITTLEROOT_TOWN", 10, 9
 		}
 		oldMap := ch.MapID
-		c.Surfing, c.Biking = false, false
+		sess.SetMovementFlags(false, false, running)
 		ch.MapID, ch.X, ch.Y, ch.Facing = destMap, destX, destY, "down"
-		c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+		sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 		_ = w.repo.SaveCharacterPosition(ctx, ch)
 		locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 		return FieldActionResult{

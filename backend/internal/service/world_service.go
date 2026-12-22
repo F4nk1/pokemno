@@ -11,7 +11,6 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/common"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
-	"github.com/F4nk1/pokemno/backend/internal/realtime"
 	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
@@ -92,13 +91,13 @@ type FieldActionResult struct {
 
 // WorldService encapsulates overworld movement, collision/warp validation, ferry, Fly, field actions, and NPC interaction.
 type WorldService struct {
-	repo Service
-	cat  *gamedata.Catalog
-	hub  *realtime.Hub
+	repo    Service
+	cat     *gamedata.Catalog
+	battles BattleRegistry
 }
 
-func NewWorldService(repo Service, cat *gamedata.Catalog, hub *realtime.Hub) *WorldService {
-	return &WorldService{repo: repo, cat: cat, hub: hub}
+func NewWorldService(repo Service, cat *gamedata.Catalog, battles BattleRegistry) *WorldService {
+	return &WorldService{repo: repo, cat: cat, battles: battles}
 }
 
 func (w *WorldService) CollectedFlags(ctx context.Context, charID string) map[string]bool {
@@ -141,7 +140,7 @@ func (w *WorldService) VisitedMaps(ctx context.Context, charID string) []string 
 
 func (w *WorldService) ProcessMoveStep(
 	ctx context.Context,
-	c *realtime.Client,
+	sess PlayerSession,
 	ch *model.Character,
 	dx, dy int,
 	facing string,
@@ -150,17 +149,19 @@ func (w *WorldService) ProcessMoveStep(
 	rng *rand.Rand,
 ) MoveStepResult {
 	locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
-	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+	if w.battles.InAnyBattle(ch.ID) {
 		return MoveStepResult{RouteLocked: locked}
 	}
 
+	surfing, biking, _ := sess.MovementFlags()
 	minDelay := MinWalkStep
-	if c.Biking {
+	if biking {
 		minDelay = MinBikeStep
-	} else if running || c.Surfing {
+	} else if running || surfing {
 		minDelay = MinRunStep
 	}
-	if !c.LastStepAt.IsZero() && now.Sub(c.LastStepAt) < minDelay {
+	lastStepAt, _ := sess.StepTiming()
+	if !lastStepAt.IsZero() && now.Sub(lastStepAt) < minDelay {
 		return MoveStepResult{RouteLocked: locked}
 	}
 
@@ -176,7 +177,7 @@ func (w *WorldService) ProcessMoveStep(
 
 	res := world.ResolveStep(w.cat, world.StepInput{
 		MapID: ch.MapID, X: ch.X, Y: ch.Y, DX: dx, DY: dy, Facing: facing,
-		Surfing: c.Surfing, Biking: c.Biking, BadgeCount: badgeCount, CollectedFlags: collectedFlags,
+		Surfing: surfing, Biking: biking, BadgeCount: badgeCount, CollectedFlags: collectedFlags,
 	})
 	if res.RequiredBadges > 0 {
 		return MoveStepResult{
@@ -189,13 +190,12 @@ func (w *WorldService) ProcessMoveStep(
 	}
 
 	ch.MapID, ch.X, ch.Y, ch.Facing = res.MapID, res.X, res.Y, res.Facing
-	c.MapID, c.X, c.Y, c.Facing = res.MapID, res.X, res.Y, res.Facing
-	c.Surfing, c.Biking = res.Surfing, res.Biking
-	c.Running = running && res.Accepted && !c.Surfing && !c.Biking
+	sess.SetPosition(res.MapID, res.X, res.Y, res.Facing)
+	nextRunning := running && res.Accepted && !res.Surfing && !res.Biking
+	sess.SetMovementFlags(res.Surfing, res.Biking, nextRunning)
 
 	if res.Accepted {
-		c.LastStepAt = now
-		c.StepNonce++
+		sess.RecordStep(now)
 		_ = w.repo.SaveCharacterPosition(ctx, ch)
 		if res.MapChanged {
 			if md, ok := w.cat.Maps[ch.MapID]; ok && md.FlySpot != nil {
@@ -222,7 +222,7 @@ func (w *WorldService) ProcessMoveStep(
 		return out
 	}
 
-	if c.Surfing && w.cat.IsSurfWater(ch.MapID, ch.X, ch.Y) {
+	if res.Surfing && w.cat.IsSurfWater(ch.MapID, ch.X, ch.Y) {
 		if rng.Intn(100) < 8 {
 			out.WildKind = "water"
 		}
@@ -242,8 +242,8 @@ func (w *WorldService) ProcessMoveStep(
 	return out
 }
 
-func (w *WorldService) ConfirmFerry(ctx context.Context, c *realtime.Client, ch *model.Character, npcID string) MapTransferResult {
-	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+func (w *WorldService) ConfirmFerry(ctx context.Context, sess PlayerSession, ch *model.Character, npcID string) MapTransferResult {
+	if w.battles.InAnyBattle(ch.ID) {
 		return MapTransferResult{}
 	}
 	md, ok := w.cat.Maps[ch.MapID]
@@ -286,12 +286,13 @@ func (w *WorldService) ConfirmFerry(ctx context.Context, c *realtime.Client, ch 
 		destName = parts[4]
 	}
 	oldMap := ch.MapID
-	c.Surfing, c.Biking = false, false
+	_, _, running := sess.MovementFlags()
+	sess.SetMovementFlags(false, false, running)
 	ch.MapID = destID
 	ch.X = max(0, min(dest.Width-1, tx))
 	ch.Y = max(0, min(dest.Height-1, ty))
 	ch.Facing = "down"
-	c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 	_ = w.repo.SaveCharacterPosition(ctx, ch)
 	if destMD, exists := w.cat.Maps[destID]; exists && destMD.FlySpot != nil {
 		_ = w.repo.SetFlag(ctx, ch.ID, "visited:"+destID, 1)
@@ -306,8 +307,8 @@ func (w *WorldService) ConfirmFerry(ctx context.Context, c *realtime.Client, ch 
 	}
 }
 
-func (w *WorldService) FlyToMap(ctx context.Context, c *realtime.Client, ch *model.Character, destMapID string) MapTransferResult {
-	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+func (w *WorldService) FlyToMap(ctx context.Context, sess PlayerSession, ch *model.Character, destMapID string) MapTransferResult {
+	if w.battles.InAnyBattle(ch.ID) {
 		return MapTransferResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes usar Vuelo durante un combate."}}
 	}
 	if src, ok := w.cat.Maps[ch.MapID]; ok && src.IsInterior {
@@ -327,9 +328,10 @@ func (w *WorldService) FlyToMap(ctx context.Context, c *realtime.Client, ch *mod
 		}
 	}
 	oldMap := ch.MapID
-	c.Surfing, c.Biking = false, false
+	_, _, running := sess.MovementFlags()
+	sess.SetMovementFlags(false, false, running)
 	ch.MapID, ch.X, ch.Y, ch.Facing = destMD.MapID, destMD.FlySpot.X, destMD.FlySpot.Y, "down"
-	c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 	_ = w.repo.SaveCharacterPosition(ctx, ch)
 	return MapTransferResult{OldMapID: oldMap, Transferred: true}
 }
