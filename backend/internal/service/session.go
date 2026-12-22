@@ -20,6 +20,17 @@ type PlayerSession interface {
 	RecordStep(at time.Time) uint64
 	AppendPendingMove(pokemonID, moveID string)
 	ConsumePendingMove(pokemonID, moveID string) bool
+
+	// Session-level read caches & throttled position persistence state.
+	CachedFlags() (flags map[string]bool, ok bool)
+	SetCachedFlags(flags map[string]bool)
+	InvalidateFlagsCache()
+	CachedRouteLock(zone string) (locked bool, ok bool)
+	SetCachedRouteLock(zone string, locked bool)
+	InvalidateRouteLockCache()
+	PositionDirty() (dirty bool, lastSavedAt time.Time)
+	MarkPositionDirty()
+	MarkPositionSaved(at time.Time)
 }
 
 // BattleRegistry abstracts active battle state storage without coupling domain

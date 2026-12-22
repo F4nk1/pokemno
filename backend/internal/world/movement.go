@@ -157,8 +157,11 @@ func ResolveStep(cat *gamedata.Catalog, in StepInput) StepResult {
 			tx, ty = 0, in.Y-conn.Offset
 		}
 		if tx >= 0 && ty >= 0 && tx < dest.Width && ty < dest.Height {
-			if !cat.IsWalkableWithFlags(dest.MapID, tx, ty, in.CollectedFlags) {
+			if !cat.IsWalkableOrSurfWithFlags(dest.MapID, tx, ty, in.Surfing, in.CollectedFlags) {
 				continue
+			}
+			if in.Surfing && !cat.IsSurfWater(dest.MapID, tx, ty) {
+				res.Surfing = false
 			}
 			res.MapID = dest.MapID
 			res.X, res.Y = tx, ty

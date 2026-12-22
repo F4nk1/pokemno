@@ -2,6 +2,7 @@ package realtime
 
 import (
 	"testing"
+	"time"
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 )
@@ -65,5 +66,32 @@ func TestActiveBattlePartyHelpers(t *testing.T) {
 	ab.PlayerParty[1].HP = 0
 	if idx := ab.NextAlivePlayerIndex(-1); idx != -1 {
 		t.Fatalf("expected no alive Pokemon (-1), got %d", idx)
+	}
+}
+
+func TestHubExpiresStaleBattles(t *testing.T) {
+	hub := NewHub()
+	fresh := &ActiveBattle{ID: "b-fresh", CharacterID: "char-fresh", LastActivityAt: time.Now()}
+	stale := &ActiveBattle{ID: "b-stale", CharacterID: "char-stale", LastActivityAt: time.Now().Add(-StaleBattleTTL - time.Minute)}
+	hub.SetBattle(fresh)
+	hub.SetBattle(stale)
+
+	if got := hub.GetBattle("char-fresh"); got == nil {
+		t.Fatalf("expected fresh battle to remain active")
+	}
+	if got := hub.GetBattle("char-stale"); got != nil {
+		t.Fatalf("expected stale battle older than StaleBattleTTL to be expired, got %v", got)
+	}
+	if hub.InAnyBattle("char-stale") {
+		t.Fatalf("expected InAnyBattle to return false for expired battle")
+	}
+
+	// Verify explicit batch sweep via CleanupStaleBattles.
+	hub.SetBattle(&ActiveBattle{ID: "b-old", CharacterID: "char-old", LastActivityAt: time.Now().Add(-30 * time.Minute)})
+	if removed := hub.CleanupStaleBattles(StaleBattleTTL); removed != 1 {
+		t.Fatalf("expected CleanupStaleBattles to remove 1 battle, removed %d", removed)
+	}
+	if hub.GetBattle("char-fresh") == nil {
+		t.Fatalf("expected fresh battle to survive CleanupStaleBattles")
 	}
 }

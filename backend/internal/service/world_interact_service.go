@@ -93,9 +93,11 @@ func (w *WorldService) Interact(ctx context.Context, sess PlayerSession, room *m
 		return InteractResult{Dialog: &DialogNotice{Speaker: "Cartel", Text: sign.Text}}
 	}
 
-	collectedFlags := w.CollectedFlags(ctx, ch.ID)
+	collectedFlags := w.collectedFlagsFor(ctx, sess, ch.ID)
 	if hid := w.cat.HiddenItemAt(ch.MapID, fx, fy, collectedFlags); hid != nil {
-		return w.collectHiddenItem(ctx, room, ch, hid, fx, fy)
+		res := w.collectHiddenItem(ctx, room, ch, hid, fx, fy)
+		sess.InvalidateFlagsCache()
+		return res
 	}
 
 	flags, _ := w.repo.ListFlags(ctx, ch.ID)
@@ -110,7 +112,11 @@ func (w *WorldService) Interact(ctx context.Context, sess PlayerSession, room *m
 		if (npc.Action == "item_ball" || npc.Action == "obstacle") && npc.FlagKey != "" && flags[npc.FlagKey] > 0 {
 			continue
 		}
-		return w.interactWithNPC(ctx, room, ch, npc, flags, rng)
+		res := w.interactWithNPC(ctx, room, ch, npc, flags, rng)
+		if npc.Action == "item_ball" || npc.Action == "obstacle" {
+			sess.InvalidateFlagsCache()
+		}
+		return res
 	}
 
 	surfing, _, _ := sess.MovementFlags()

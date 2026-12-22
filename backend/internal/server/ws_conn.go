@@ -77,6 +77,10 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 	defer func() {
 		if !client.Replaced.Load() {
+			discCtx, discCancel := context.WithTimeout(context.Background(), 3*time.Second)
+			s.World.FlushPosition(discCtx, client, ch)
+			s.Battle.PersistActiveBattleOnDisconnect(discCtx, ch.ID)
+			discCancel()
 			s.forfeitPvpOnDisconnect(client)
 			s.Hub.Unregister(client)
 			if b, err := proto.Marshal(&pb.ServerEnvelope{
@@ -149,6 +153,11 @@ func (s *Server) sendWelcomeSnapshot(ctx context.Context, client *realtime.Clien
 			},
 		},
 	})
+
+	// Re-sync any active PvE battle immediately upon reconnect so the player resumes cleanly.
+	if active := s.Hub.GetBattle(ch.ID); active != nil {
+		s.pushBattleState(ctx, client, ch, active, pb.BattleOutcome_BATTLE_OUTCOME_ONGOING, nil)
+	}
 }
 
 func (s *Server) wsWriter(ctx context.Context, cancel context.CancelFunc, conn *websocket.Conn, c *realtime.Client) {

@@ -22,6 +22,7 @@ func (s *Server) startWildBattle(ctx context.Context, c *realtime.Client, room *
 }
 
 func (s *Server) startTrainerBattle(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, trainerID string, trainerX, trainerY int) {
+	s.World.FlushPosition(ctx, c, ch)
 	started := s.Battle.StartTrainerBattle(ctx, room, ch, trainerID, trainerX, trainerY)
 	if started == nil {
 		return

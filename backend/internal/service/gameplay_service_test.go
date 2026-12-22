@@ -25,9 +25,14 @@ type stubSession struct {
 	surfing      bool
 	biking       bool
 	running      bool
-	lastStepAt   time.Time
-	stepNonce    uint64
-	pendingMoves [][2]string
+	lastStepAt     time.Time
+	stepNonce      uint64
+	pendingMoves   [][2]string
+	cachedFlags    map[string]bool
+	flagsCached    bool
+	routeLocks     map[string]bool
+	posDirty       bool
+	lastPosSavedAt time.Time
 }
 
 func (s *stubSession) SessionUserID() string                      { return s.userID }
@@ -49,6 +54,37 @@ func (s *stubSession) ConsumePendingMove(pokemonID, moveID string) bool {
 	}
 	return false
 }
+func (s *stubSession) CachedFlags() (map[string]bool, bool) {
+	if !s.flagsCached {
+		return nil, false
+	}
+	return s.cachedFlags, true
+}
+func (s *stubSession) SetCachedFlags(flags map[string]bool) {
+	s.cachedFlags = flags
+	s.flagsCached = true
+}
+func (s *stubSession) InvalidateFlagsCache() {
+	s.flagsCached = false
+	s.cachedFlags = nil
+}
+func (s *stubSession) CachedRouteLock(zone string) (bool, bool) {
+	if s.routeLocks == nil {
+		return false, false
+	}
+	v, ok := s.routeLocks[zone]
+	return v, ok
+}
+func (s *stubSession) SetCachedRouteLock(zone string, locked bool) {
+	if s.routeLocks == nil {
+		s.routeLocks = make(map[string]bool)
+	}
+	s.routeLocks[zone] = locked
+}
+func (s *stubSession) InvalidateRouteLockCache()        { s.routeLocks = nil }
+func (s *stubSession) PositionDirty() (bool, time.Time) { return s.posDirty, s.lastPosSavedAt }
+func (s *stubSession) MarkPositionDirty()               { s.posDirty = true }
+func (s *stubSession) MarkPositionSaved(at time.Time)   { s.posDirty = false; s.lastPosSavedAt = at }
 
 // stubBattleRegistry implements BattleRegistry purely in memory without realtime.Hub.
 type stubBattleRegistry struct {
@@ -71,8 +107,10 @@ type stubRepo struct {
 	flags       map[string]int
 	routeLocked map[string]bool
 	seenSpecies map[int]bool
-	savedPos    int
-	savedStates int
+	savedPos           int
+	savedStates        int
+	listFlagsCalls     int
+	isRouteLockedCalls int
 }
 
 func newStubRepo(party []model.PokemonInstance) *stubRepo {
@@ -85,6 +123,7 @@ func newStubRepo(party []model.PokemonInstance) *stubRepo {
 }
 
 func (r *stubRepo) ListFlags(ctx context.Context, charID string) (map[string]int, error) {
+	r.listFlagsCalls++
 	out := make(map[string]int, len(r.flags))
 	for k, v := range r.flags {
 		out[k] = v
@@ -96,6 +135,7 @@ func (r *stubRepo) SetFlag(ctx context.Context, charID, key string, val int) err
 	return nil
 }
 func (r *stubRepo) IsRouteLocked(ctx context.Context, charID, mapID string) (bool, error) {
+	r.isRouteLockedCalls++
 	return r.routeLocked[mapID], nil
 }
 func (r *stubRepo) LockRouteEncounter(ctx context.Context, charID, mapID string, speciesID int, outcome string) error {
@@ -164,10 +204,39 @@ func TestWorldServiceProcessMoveStepWithStubSession(t *testing.T) {
 		t.Fatalf("expected SaveCharacterPosition called once, got %d", repo.savedPos)
 	}
 
-	// Rapid step within MinWalkStep must be rejected by server rate-limit.
+	// Rapid step within MinWalkStep must be rejected by server rate-limit without touching DB.
+	flagsBefore := repo.listFlagsCalls
+	locksBefore := repo.isRouteLockedCalls
 	tooFast := ws.ProcessMoveStep(context.Background(), sess, ch, 0, 1, "down", false, t0.Add(20*time.Millisecond), rng)
 	if tooFast.Accepted {
 		t.Fatalf("expected step within MinWalkStep to be rejected")
+	}
+	if repo.listFlagsCalls != flagsBefore || repo.isRouteLockedCalls != locksBefore {
+		t.Fatalf("expected 0 DB calls on rate-limited step, got flags=%d locks=%d", repo.listFlagsCalls-flagsBefore, repo.isRouteLockedCalls-locksBefore)
+	}
+
+	// Next valid step within PositionFlushInterval must reuse session caches and throttle SaveCharacterPosition.
+	step2 := ws.ProcessMoveStep(context.Background(), sess, ch, 0, -1, "up", false, t0.Add(200*time.Millisecond), rng)
+	if !step2.Accepted {
+		t.Fatalf("expected step back up to (10,9) to be accepted")
+	}
+	if repo.listFlagsCalls != 1 || repo.isRouteLockedCalls != 1 {
+		t.Fatalf("expected session caches to prevent repeat ListFlags/IsRouteLocked calls, got flags=%d locks=%d", repo.listFlagsCalls, repo.isRouteLockedCalls)
+	}
+	if repo.savedPos != 1 {
+		t.Fatalf("expected SaveCharacterPosition throttled (still 1), got %d", repo.savedPos)
+	}
+	if dirty, _ := sess.PositionDirty(); !dirty {
+		t.Fatalf("expected session position marked dirty after throttled step")
+	}
+
+	// FlushPosition persists the dirty coordinate and clears the dirty flag.
+	ws.FlushPosition(context.Background(), sess, ch)
+	if repo.savedPos != 2 {
+		t.Fatalf("expected FlushPosition to persist dirty position (savedPos=2), got %d", repo.savedPos)
+	}
+	if dirty, _ := sess.PositionDirty(); dirty {
+		t.Fatalf("expected dirty flag cleared after FlushPosition")
 	}
 }
 
@@ -224,6 +293,13 @@ func TestBattleServiceStartWildAndExecuteActionWithStubSession(t *testing.T) {
 	}
 
 	if turnRes.Outcome == OutcomeOngoing {
+		// Verify disconnect persistence saves active PvE battle HP/status/PP before leaving.
+		beforeSave := repo.savedStates
+		bs.PersistActiveBattleOnDisconnect(context.Background(), ch.ID)
+		if repo.savedStates <= beforeSave {
+			t.Fatalf("expected PersistActiveBattleOnDisconnect to persist party battle state")
+		}
+
 		fleeRes := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
 			BattleID: started.Battle.ID,
 			Kind:     "run",

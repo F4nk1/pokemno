@@ -6,6 +6,7 @@ import pokemno.v1.Pokemno
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
 class GameState(var serverUrl: String) {
@@ -53,15 +54,12 @@ class GameState(var serverUrl: String) {
     val chatLog = CopyOnWriteArrayList<Pokemno.ChatBroadcast>()
     val feedLog = CopyOnWriteArrayList<Pokemno.FeedBroadcast>()
 
-    @Volatile var moveSeq: Int = 0
+    private val moveSeqCounter = AtomicInteger(0)
 
     val remotePlayers = ConcurrentHashMap<String, RemotePlayer>()
     val pendingEvents = ConcurrentLinkedQueue<GameEvent>()
 
-    fun nextMoveSeq(): Int {
-        moveSeq += 1
-        return moveSeq
-    }
+    fun nextMoveSeq(): Int = moveSeqCounter.incrementAndGet()
 
     /** Determina dinámicamente si el mapa tiene hierba salvaje a partir de `maps_meta.json`. */
     fun isWildMap(maps: MapPack? = null, id: String = mapId): Boolean =
@@ -97,6 +95,7 @@ class GameState(var serverUrl: String) {
         lastDialog = null
         wsConnected = false
         lastError = null
+        moveSeqCounter.set(0)
         remotePlayers.clear()
         pendingEvents.clear()
     }

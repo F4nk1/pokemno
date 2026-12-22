@@ -16,9 +16,10 @@ import (
 )
 
 const (
-	MinWalkStep = 155 * time.Millisecond
-	MinRunStep  = 80 * time.Millisecond
-	MinBikeStep = 48 * time.Millisecond
+	MinWalkStep           = 155 * time.Millisecond
+	MinRunStep            = 80 * time.Millisecond
+	MinBikeStep           = 48 * time.Millisecond
+	PositionFlushInterval = 2500 * time.Millisecond
 )
 
 // ServiceError carries an application error code and user-facing Spanish message.
@@ -139,6 +140,45 @@ func (w *WorldService) VisitedMaps(ctx context.Context, charID string) []string 
 	return out
 }
 
+func (w *WorldService) collectedFlagsFor(ctx context.Context, sess PlayerSession, charID string) map[string]bool {
+	if cached, ok := sess.CachedFlags(); ok {
+		return cached
+	}
+	flags := w.CollectedFlags(ctx, charID)
+	sess.SetCachedFlags(flags)
+	return flags
+}
+
+func (w *WorldService) routeLockedFor(ctx context.Context, sess PlayerSession, charID, mapID string) bool {
+	zone := w.cat.EncounterZone(mapID)
+	if locked, ok := sess.CachedRouteLock(zone); ok {
+		return locked
+	}
+	locked, err := w.repo.IsRouteLocked(ctx, charID, mapID)
+	if err != nil {
+		tracer.Errorf(ctx, "IsRouteLocked failed (char=%s map=%s): %v", charID, mapID, err)
+		return false
+	}
+	sess.SetCachedRouteLock(zone, locked)
+	return locked
+}
+
+// FlushPosition persists pending in-memory character coordinates when dirty (e.g. disconnect or battle start).
+func (w *WorldService) FlushPosition(ctx context.Context, sess PlayerSession, ch *model.Character) {
+	if sess == nil || ch == nil {
+		return
+	}
+	dirty, _ := sess.PositionDirty()
+	if !dirty {
+		return
+	}
+	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
+		tracer.Errorf(ctx, "FlushPosition failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+		return
+	}
+	sess.MarkPositionSaved(time.Now())
+}
+
 func (w *WorldService) ProcessMoveStep(
 	ctx context.Context,
 	sess PlayerSession,
@@ -149,11 +189,7 @@ func (w *WorldService) ProcessMoveStep(
 	now time.Time,
 	rng *rand.Rand,
 ) MoveStepResult {
-	locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
-	if w.battles.InAnyBattle(ch.ID) {
-		return MoveStepResult{RouteLocked: locked}
-	}
-
+	// 1. Evaluate rate-limit & battle lock BEFORE touching PostgreSQL.
 	surfing, biking, _ := sess.MovementFlags()
 	minDelay := MinWalkStep
 	if biking {
@@ -163,12 +199,18 @@ func (w *WorldService) ProcessMoveStep(
 	}
 	lastStepAt, _ := sess.StepTiming()
 	if !lastStepAt.IsZero() && now.Sub(lastStepAt) < minDelay {
+		locked, _ := sess.CachedRouteLock(w.cat.EncounterZone(ch.MapID))
+		return MoveStepResult{RouteLocked: locked}
+	}
+	if w.battles.InAnyBattle(ch.ID) {
+		locked, _ := sess.CachedRouteLock(w.cat.EncounterZone(ch.MapID))
 		return MoveStepResult{RouteLocked: locked}
 	}
 
+	locked := w.routeLockedFor(ctx, sess, ch.ID, ch.MapID)
 	ch.Facing = facing
 	oldMap := ch.MapID
-	collectedFlags := w.CollectedFlags(ctx, ch.ID)
+	collectedFlags := w.collectedFlagsFor(ctx, sess, ch.ID)
 
 	badgeCount := 0
 	if warp := w.cat.WarpAt(ch.MapID, ch.X+dx, ch.Y+dy); warp != nil && w.cat.RequiredBadgesForMap(warp.DestMap) > 0 {
@@ -198,16 +240,26 @@ func (w *WorldService) ProcessMoveStep(
 
 	if res.Accepted {
 		sess.RecordStep(now)
-		if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
-			tracer.Errorf(ctx, "SaveCharacterPosition failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+		sess.MarkPositionDirty()
+		_, lastSavedAt := sess.PositionDirty()
+		if res.MapChanged || lastSavedAt.IsZero() || now.Sub(lastSavedAt) >= PositionFlushInterval {
+			if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
+				tracer.Errorf(ctx, "SaveCharacterPosition failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+			} else {
+				sess.MarkPositionSaved(now)
+			}
 		}
 		if res.MapChanged {
 			if md, ok := w.cat.Maps[ch.MapID]; ok && md.FlySpot != nil {
-				if err := w.repo.SetFlag(ctx, ch.ID, "visited:"+ch.MapID, 1); err != nil {
-					tracer.Errorf(ctx, "SetFlag(visited:%s) failed (char=%s): %v", ch.MapID, ch.ID, err)
+				if !collectedFlags["visited:"+ch.MapID] {
+					if err := w.repo.SetFlag(ctx, ch.ID, "visited:"+ch.MapID, 1); err != nil {
+						tracer.Errorf(ctx, "SetFlag(visited:%s) failed (char=%s): %v", ch.MapID, ch.ID, err)
+					} else {
+						sess.InvalidateFlagsCache()
+					}
 				}
 			}
-			locked, _ = w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
+			locked = w.routeLockedFor(ctx, sess, ch.ID, ch.MapID)
 		}
 	}
 
@@ -302,10 +354,14 @@ func (w *WorldService) ConfirmFerry(ctx context.Context, sess PlayerSession, ch 
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
 		tracer.Errorf(ctx, "SaveCharacterPosition(ferry) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+	} else {
+		sess.MarkPositionSaved(time.Now())
 	}
 	if destMD, exists := w.cat.Maps[destID]; exists && destMD.FlySpot != nil {
 		if err := w.repo.SetFlag(ctx, ch.ID, "visited:"+destID, 1); err != nil {
 			tracer.Errorf(ctx, "SetFlag(visited:%s) failed (char=%s): %v", destID, ch.ID, err)
+		} else {
+			sess.InvalidateFlagsCache()
 		}
 	}
 	return MapTransferResult{
@@ -346,6 +402,8 @@ func (w *WorldService) FlyToMap(ctx context.Context, sess PlayerSession, ch *mod
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
 		tracer.Errorf(ctx, "SaveCharacterPosition(fly) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+	} else {
+		sess.MarkPositionSaved(time.Now())
 	}
 	return MapTransferResult{OldMapID: oldMap, Transferred: true}
 }

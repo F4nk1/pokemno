@@ -46,10 +46,15 @@ type Client struct {
 	LeadSpeciesID int
 	LeadIsShiny   bool
 	Avatar        model.AvatarStyle
-	StepNonce     uint64
-	LastStepAt    time.Time
-	PendingMoves  []PendingMoveLearn
-	Cancel        context.CancelFunc
+	StepNonce      uint64
+	LastStepAt     time.Time
+	PendingMoves   []PendingMoveLearn
+	cachedFlags    map[string]bool
+	flagsCached    bool
+	routeLocks     map[string]bool
+	posDirty       bool
+	lastPosSavedAt time.Time
+	Cancel         context.CancelFunc
 	Replaced      atomic.Bool
 	Send          chan []byte
 }
@@ -88,13 +93,22 @@ func (h *Hub) Register(c *Client) (evicted *Client) {
 	return evicted
 }
 
+// StaleBattleTTL is the inactivity window after which an orphaned PvE battle is automatically purged.
+const StaleBattleTTL = 15 * time.Minute
+
 func (h *Hub) Unregister(c *Client) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	// Clean up any stale challenges initiated by or sent to this user
+	// Clean up stale challenges and orphaned PvE battles that exceeded StaleBattleTTL.
 	for id, ch := range h.challenges {
 		if ch.FromUserID == c.UserID || ch.ToUserID == c.UserID || time.Since(ch.CreatedAt) > 2*time.Minute {
 			delete(h.challenges, id)
+		}
+	}
+	now := time.Now()
+	for cid, b := range h.battles {
+		if !b.LastActivityAt.IsZero() && now.Sub(b.LastActivityAt) > StaleBattleTTL {
+			delete(h.battles, cid)
 		}
 	}
 	roomClients, ok := h.rooms[c.RoomID]
@@ -238,13 +252,40 @@ func (h *Hub) ClearPvpMatch(m *PvpMatch) {
 func (h *Hub) SetBattle(b *ActiveBattle) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if b.LastActivityAt.IsZero() {
+		b.LastActivityAt = time.Now()
+	}
 	h.battles[b.CharacterID] = b
 }
 
 func (h *Hub) GetBattle(characterID string) *ActiveBattle {
 	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return h.battles[characterID]
+	b := h.battles[characterID]
+	h.mu.RUnlock()
+	if b != nil && !b.LastActivityAt.IsZero() && time.Since(b.LastActivityAt) > StaleBattleTTL {
+		h.mu.Lock()
+		if cur := h.battles[characterID]; cur == b && time.Since(cur.LastActivityAt) > StaleBattleTTL {
+			delete(h.battles, characterID)
+		}
+		h.mu.Unlock()
+		return nil
+	}
+	return b
+}
+
+// CleanupStaleBattles removes all orphaned battles inactive for longer than ttl.
+func (h *Hub) CleanupStaleBattles(ttl time.Duration) int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	now := time.Now()
+	removed := 0
+	for cid, b := range h.battles {
+		if !b.LastActivityAt.IsZero() && now.Sub(b.LastActivityAt) > ttl {
+			delete(h.battles, cid)
+			removed++
+		}
+	}
+	return removed
 }
 
 func (h *Hub) ClearBattle(characterID string) {

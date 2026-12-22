@@ -73,6 +73,7 @@ class PokemnoGame(
     }
 
     fun showAuthRoomScreen() {
+        services.assets.flushPendingDisposals()
         val pendingAutoLaunch = if (!autoLaunchConsumed) autoLaunch else null
         setScreen(
             AuthRoomScreen(
@@ -86,6 +87,7 @@ class PokemnoGame(
     }
 
     fun showWorldScreen() {
+        services.assets.flushPendingDisposals()
         setScreen(
             WorldScreen(
                 services = services,
@@ -99,6 +101,7 @@ class PokemnoGame(
     }
 
     fun showBattleScreen() {
+        services.assets.flushPendingDisposals()
         setScreen(
             BattleScreen(
                 services = services,

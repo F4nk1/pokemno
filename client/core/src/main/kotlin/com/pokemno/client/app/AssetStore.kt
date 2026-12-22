@@ -8,14 +8,16 @@ import pokemno.v1.Pokemno
 
 /**
  * Manages GPU texture caches for Pokémon sprites, follower sheets, and battle backgrounds.
- * Keeps follower textures outside the LRU sprite cache so active overworld TextureRegions are never disposed mid-use.
+ * Keeps follower textures outside the LRU sprite cache and defers OpenGL texture disposal of
+ * evicted sprites until safe screen transitions so active Scene2D Images never draw freed textures.
  */
 class AssetStore(private val maps: MapPack) {
-    private val spriteCache = LinkedHashMap<String, Texture>(96, 0.75f, true)
+    private val spriteCache = LinkedHashMap<String, Texture>(256, 0.75f, true)
+    private val pendingDispose = ArrayList<Texture>()
     private val followerTextures = HashMap<String, Texture>()
     private val followerCache = HashMap<String, Array<TextureRegion>>()
     private val missingSprites = HashSet<String>()
-    private val maxCachedSprites = 128
+    private val maxCachedSprites = 256
 
     fun loadPokemonSprite(
         speciesId: Int,
@@ -123,12 +125,21 @@ class AssetStore(private val maps: MapPack) {
         while (spriteCache.size > maxCachedSprites) {
             val eldest = spriteCache.entries.iterator()
             if (!eldest.hasNext()) break
-            eldest.next().value.dispose()
+            // Defer GPU disposal until screen change so active UI actors never reference a disposed Texture.
+            pendingDispose.add(eldest.next().value)
             eldest.remove()
         }
     }
 
+    /** Safely frees deferred textures on screen transitions when previous Scene2D actors have been disposed. */
+    fun flushPendingDisposals() {
+        if (pendingDispose.isEmpty()) return
+        pendingDispose.forEach { it.dispose() }
+        pendingDispose.clear()
+    }
+
     fun dispose() {
+        flushPendingDisposals()
         followerCache.clear()
         followerTextures.values.forEach { it.dispose() }
         followerTextures.clear()

@@ -1,11 +1,14 @@
 package battle
 
+import "time"
+
 // ActiveBattle tracks one live wild or trainer encounter with the player's full party in memory.
 type ActiveBattle struct {
 	ID                   string
 	RoomID               string
 	CharacterID          string
 	MapID                string
+	LastActivityAt       time.Time
 	IsTrainer            bool
 	IsGymLeader          bool
 	TrainerID            string

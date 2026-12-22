@@ -51,6 +51,55 @@ func (c *Client) ConsumePendingMove(pokemonID, moveID string) bool {
 	return false
 }
 
+func (c *Client) CachedFlags() (map[string]bool, bool) {
+	if !c.flagsCached {
+		return nil, false
+	}
+	return c.cachedFlags, true
+}
+
+func (c *Client) SetCachedFlags(flags map[string]bool) {
+	c.cachedFlags = flags
+	c.flagsCached = true
+}
+
+func (c *Client) InvalidateFlagsCache() {
+	c.flagsCached = false
+	c.cachedFlags = nil
+}
+
+func (c *Client) CachedRouteLock(zone string) (bool, bool) {
+	if c.routeLocks == nil {
+		return false, false
+	}
+	v, ok := c.routeLocks[zone]
+	return v, ok
+}
+
+func (c *Client) SetCachedRouteLock(zone string, locked bool) {
+	if c.routeLocks == nil {
+		c.routeLocks = make(map[string]bool)
+	}
+	c.routeLocks[zone] = locked
+}
+
+func (c *Client) InvalidateRouteLockCache() {
+	c.routeLocks = nil
+}
+
+func (c *Client) PositionDirty() (bool, time.Time) {
+	return c.posDirty, c.lastPosSavedAt
+}
+
+func (c *Client) MarkPositionDirty() {
+	c.posDirty = true
+}
+
+func (c *Client) MarkPositionSaved(at time.Time) {
+	c.posDirty = false
+	c.lastPosSavedAt = at
+}
+
 // InAnyBattle reports whether the character is currently in a PvE or PvP battle.
 func (h *Hub) InAnyBattle(characterID string) bool {
 	return h.GetBattle(characterID) != nil || h.GetPvpMatch(characterID) != nil

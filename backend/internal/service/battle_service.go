@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -94,13 +95,23 @@ func (bs *BattleService) StartWildBattle(ctx context.Context, sess PlayerSession
 		tracer.Errorf(ctx, "MarkPokedexSeen failed (char=%s species=%d): %v", ch.ID, roll.Species.SpeciesID, err)
 	}
 
+	// Flush any pending in-memory character coordinates before locking into battle.
+	if dirty, _ := sess.PositionDirty(); dirty {
+		if err := bs.repo.SaveCharacterPosition(ctx, ch); err != nil {
+			tracer.Errorf(ctx, "SaveCharacterPosition(wild_start) failed (char=%s): %v", ch.ID, err)
+		} else {
+			sess.MarkPositionSaved(time.Now())
+		}
+	}
+
 	introFX := "wild"
 	if kind == "fish" {
 		introFX = "fishing"
 	}
 	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
-		RouteLocked: locked, ShinyClauseActive: room.Rules.ShinyClause && roll.IsShiny, Turn: 1,
+		LastActivityAt: time.Now(),
+		RouteLocked:    locked, ShinyClauseActive: room.Rules.ShinyClause && roll.IsShiny, Turn: 1,
 		Field: battle.NewBattleField(), PlayerParty: playerParty, ActiveIdx: leadIdx,
 		Participants: map[string]bool{playerC.ID: true},
 		PlayerMon:    playerC, WildMon: wildC,
@@ -157,7 +168,8 @@ func (bs *BattleService) StartTrainerBattle(ctx context.Context, room *model.Roo
 
 	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
-		IsTrainer: true, IsGymLeader: tr.IsGymLeader, TrainerID: trainerID,
+		LastActivityAt: time.Now(),
+		IsTrainer:      true, IsGymLeader: tr.IsGymLeader, TrainerID: trainerID,
 		TrainerName: tr.ClassName + " " + tr.Name,
 		RewardMoney: tr.RewardMoney, BadgeID: tr.BadgeID, BadgeName: tr.BadgeName,
 		TrainerParty: oppMons, TrainerIdx: 0, TrainerItems: tr.Items,
@@ -180,6 +192,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	if b == nil || b.ID != in.BattleID {
 		return BattleTurnResult{Err: &ServiceError{Code: common.NOT_FOUND_ERROR, Message: "Combate no encontrado"}}
 	}
+	b.LastActivityAt = time.Now()
 
 	if b.AwaitingForcedSwitch {
 		if in.Kind == "run" && b.IsTrainer {
@@ -196,7 +209,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	res := BattleTurnResult{Battle: b, Outcome: OutcomeOngoing}
 	switch in.Kind {
 	case "run":
-		bs.actionRun(ctx, room, ch, b, &res)
+		bs.actionRun(ctx, sess, room, ch, b, &res)
 	case "switch":
 		bs.actionSwitch(ctx, sess, room, ch, b, in.SwitchPokemonID, rng, &res)
 	case "item":
@@ -240,7 +253,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	return res
 }
 
-func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) actionRun(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	if b.IsTrainer && !b.IsPvP {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes huir de un combate contra un entrenador."}
 		return
@@ -248,6 +261,8 @@ func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *mo
 	if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
 		if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "fled"); err != nil {
 			tracer.Errorf(ctx, "LockRouteEncounter(fled) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+		} else {
+			sess.InvalidateRouteLockCache()
 		}
 	}
 	res.Outcome = OutcomeFled
@@ -357,6 +372,8 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession
 		if room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
 			if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "caught"); err != nil {
 				tracer.Errorf(ctx, "LockRouteEncounter(caught) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+			} else {
+				sess.InvalidateRouteLockCache()
 			}
 		}
 		wm := bs.cat.World.Maps[b.MapID]
@@ -456,14 +473,4 @@ func (bs *BattleService) finishBattleTurn(ctx context.Context, sess PlayerSessio
 	}
 	res.Events = append(res.Events, battle.TickFieldEndOfTurn(b.Field, b.PlayerMon, b.WildMon)...)
 	bs.resolvePostTurnFaints(ctx, sess, room, ch, b, res)
-}
-
-func (bs *BattleService) persistCombatantState(ctx context.Context, c *battle.Combatant) {
-	mvModels := make([]model.PokemonMove, 0, len(c.Moves))
-	for _, mv := range c.Moves {
-		mvModels = append(mvModels, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
-	}
-	if err := bs.repo.SavePokemonBattleState(ctx, c.ID, c.HP, c.Status, mvModels); err != nil {
-		tracer.Errorf(ctx, "SavePokemonBattleState failed (pokemon=%s): %v", c.ID, err)
-	}
 }

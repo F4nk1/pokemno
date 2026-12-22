@@ -66,6 +66,8 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess Pla
 	if b.IsTrainer && !b.IsPvP {
 		if err := bs.repo.SetFlag(ctx, ch.ID, "trainer:"+b.TrainerID, 1); err != nil {
 			tracer.Errorf(ctx, "SetFlag(trainer:%s) failed (char=%s): %v", b.TrainerID, ch.ID, err)
+		} else {
+			sess.InvalidateFlagsCache()
 		}
 		if b.RewardMoney > 0 {
 			if err := bs.repo.AddMoney(ctx, ch, b.RewardMoney); err != nil {
@@ -97,6 +99,8 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess Pla
 	} else if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
 		if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "defeated"); err != nil {
 			tracer.Errorf(ctx, "LockRouteEncounter(defeated) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+		} else {
+			sess.InvalidateRouteLockCache()
 		}
 	}
 }
@@ -254,5 +258,29 @@ func (bs *BattleService) offerLevelUpMoves(ctx context.Context, sess PlayerSessi
 				PokemonID: winner.ID, PokemonName: winner.EffectiveName(), MoveID: mvID, CurrentMoves: curMoves,
 			})
 		}
+	}
+}
+
+// PersistActiveBattleOnDisconnect saves HP/status/PP for all party members in an active PvE battle
+// so disconnecting mid-battle cannot be exploited to reset damage or PP.
+func (bs *BattleService) PersistActiveBattleOnDisconnect(ctx context.Context, characterID string) {
+	b := bs.battles.GetBattle(characterID)
+	if b == nil || b.IsPvP {
+		return
+	}
+	for _, pm := range b.PlayerParty {
+		if pm != nil {
+			bs.persistCombatantState(ctx, pm)
+		}
+	}
+}
+
+func (bs *BattleService) persistCombatantState(ctx context.Context, c *battle.Combatant) {
+	mvModels := make([]model.PokemonMove, 0, len(c.Moves))
+	for _, mv := range c.Moves {
+		mvModels = append(mvModels, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
+	}
+	if err := bs.repo.SavePokemonBattleState(ctx, c.ID, c.HP, c.Status, mvModels); err != nil {
+		tracer.Errorf(ctx, "SavePokemonBattleState failed (pokemon=%s): %v", c.ID, err)
 	}
 }
