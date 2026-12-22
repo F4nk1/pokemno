@@ -1,8 +1,6 @@
 plugins {
-    id("com.android.application")
+    alias(libs.plugins.android.application)
 }
-
-val gdxVersion: String by project
 
 val natives by configurations.creating
 
@@ -33,13 +31,13 @@ android {
 
 dependencies {
     implementation(project(":core"))
-    implementation("com.badlogicgames.gdx:gdx-backend-android:$gdxVersion")
-    natives("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a")
-    natives("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a")
-    natives("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64")
-    natives("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-armeabi-v7a")
-    natives("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-arm64-v8a")
-    natives("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-x86_64")
+    implementation(libs.gdx.backend.android)
+    natives(variantOf(libs.gdx.platform) { classifier("natives-armeabi-v7a") })
+    natives(variantOf(libs.gdx.platform) { classifier("natives-arm64-v8a") })
+    natives(variantOf(libs.gdx.platform) { classifier("natives-x86_64") })
+    natives(variantOf(libs.gdx.freetype.platform) { classifier("natives-armeabi-v7a") })
+    natives(variantOf(libs.gdx.freetype.platform) { classifier("natives-arm64-v8a") })
+    natives(variantOf(libs.gdx.freetype.platform) { classifier("natives-x86_64") })
 }
 
 tasks.register("copyAndroidNatives") {

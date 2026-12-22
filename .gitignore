@@ -4,6 +4,8 @@ backend/bin/
 backend/main
 vendor/
 client/assets/pack/
+client/android/libs/
+client/core/src/main/java/pokemno/v1/Pokemno.java
 client/.gradle/
 client/.kotlin/
 client/build/

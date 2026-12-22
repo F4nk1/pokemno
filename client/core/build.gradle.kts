@@ -1,13 +1,9 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("org.jetbrains.kotlin.jvm")
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.protobuf)
 }
-
-val gdxVersion: String by project
-val protobufVersion: String by project
-val okhttpVersion: String by project
-val orgJsonVersion: String by project
 
 kotlin {
     jvmToolchain(21)
@@ -21,12 +17,26 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-dependencies {
-    api("com.badlogicgames.gdx:gdx:$gdxVersion")
-    api("com.badlogicgames.gdx:gdx-freetype:$gdxVersion")
-    api("com.google.protobuf:protobuf-java:$protobufVersion")
-    api("com.squareup.okhttp3:okhttp:$okhttpVersion")
-    api("org.json:json:$orgJsonVersion")
+sourceSets {
+    main {
+        proto {
+            srcDir(rootProject.file("../proto"))
+        }
+    }
+}
 
-    testImplementation("junit:junit:4.13.2")
+protobuf {
+    protoc {
+        artifact = libs.protobuf.protoc.get().toString()
+    }
+}
+
+dependencies {
+    api(libs.gdx.core)
+    api(libs.gdx.freetype)
+    api(libs.protobuf.java)
+    api(libs.okhttp)
+    api(libs.org.json)
+
+    testImplementation(libs.junit)
 }
