@@ -35,8 +35,9 @@ object PcModal {
         tooltips: FloatingTooltipOverlay? = null,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         var searchQuery = ""
-        val searchField = TextField("", skin).apply { messageText = "Buscar en PC..." }
+        val searchField = TextField("", uiSkin).apply { messageText = "Buscar en PC..." }
         val (overlay, body) = ModalChrome.slateWindow(
             skin,
             "PC de Almacenamiento",
@@ -103,9 +104,9 @@ object PcModal {
             fun kv(label: String, value: Actor) {
                 val r = Table()
                 val k = Table().apply {
-                    background = skin.getDrawable("steel-header")
+                    background = uiSkin.getDrawable("steel-header")
                     pad(2f, 6f, 2f, 6f)
-                    add(Label(label, skin, "tiny").apply { color = Color.WHITE }).left()
+                    add(Label(label, uiSkin, "tiny").apply { color = Color.WHITE }).left()
                 }
                 r.add(k).width(64f).padRight(6f)
                 r.add(value).expandX().left()
@@ -162,7 +163,7 @@ object PcModal {
 
         fun makeMonTile(mon: Pokemno.PokemonView, loc: String): Table {
             val tile = Table().apply {
-                background = skin.getDrawable(if (inspected?.id == mon.id) "slate-slot-hover" else if (loc == "graveyard") "card-crimson" else "slate-slot")
+                background = uiSkin.getDrawable(if (inspected?.id == mon.id) "slate-slot-hover" else if (loc == "graveyard") "card-crimson" else "slate-slot")
                 pad(4f)
                 touchable = Touchable.enabled
             }

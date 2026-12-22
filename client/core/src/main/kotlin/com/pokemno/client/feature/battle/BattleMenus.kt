@@ -25,7 +25,7 @@ import pokemno.v1.Pokemno
 
 /** Builds interactive battle command menus (root, moves + tooltips, unified bag, party switch, post-battle). */
 internal class BattleMenus(
-    private val skin: Skin,
+    skin: Skin,
     private val state: GameState,
     private val assets: AssetStore,
     private val audio: AudioManager,
@@ -36,6 +36,7 @@ internal class BattleMenus(
     private val onRefreshMenu: () -> Unit,
     private val onSendAction: () -> Unit,
 ) {
+    private val uiSkin = skin
     var subMenu = "root"
     var megaSelected = false
     var actionPending = false
@@ -45,7 +46,7 @@ internal class BattleMenus(
         tooltips.hide()
         container.clear()
         if (lockedByAnim) {
-            container.add(Label("Resolviendo turno...", skin, "muted")).center()
+            container.add(Label("Resolviendo turno...", uiSkin, "muted")).center()
             return
         }
         val ended = battleState.outcome != Pokemno.BattleOutcome.BATTLE_OUTCOME_ONGOING
@@ -57,8 +58,8 @@ internal class BattleMenus(
                 Pokemno.BattleOutcome.BATTLE_OUTCOME_LOST -> "Equipo debilitado"
                 else -> "Fin del combate"
             }
-            container.add(Label(title, skin, "subtitle")).padBottom(10f).row()
-            val backBtn = TextButton("Volver al mapa", skin, "primary")
+            container.add(Label(title, uiSkin, "subtitle")).padBottom(10f).row()
+            val backBtn = TextButton("Volver al mapa", uiSkin, "primary")
             backBtn.addListener(click { tooltips.hide(); onExitBattle() })
             container.add(backBtn).width(210f).height(38f)
             return
@@ -85,27 +86,27 @@ internal class BattleMenus(
 
         fun rootCmd(title: String, iconName: String, tint: Color, subtitle: String = "", disabled: Boolean = false, onTap: () -> Unit): Table {
             val cell = Table().apply {
-                background = skin.getDrawable("battle-btn")
+                background = uiSkin.getDrawable("battle-btn")
                 pad(8f, 14f, 8f, 14f)
                 touchable = if (disabled) Touchable.disabled else Touchable.enabled
             }
             UiTheme.iconImage(iconName, if (disabled) UiTheme.textMuted else tint)?.let { cell.add(it).size(22f).padRight(10f) }
             val textCol = Table()
-            textCol.add(Label(title, skin, "medium").apply {
+            textCol.add(Label(title, uiSkin, "medium").apply {
                 color = if (disabled) UiTheme.textMuted else Color.WHITE
             }).left().row()
             if (subtitle.isNotBlank()) {
-                textCol.add(Label(subtitle, skin, "tiny").apply { color = if (disabled) UiTheme.textMuted else tint }).left()
+                textCol.add(Label(subtitle, uiSkin, "tiny").apply { color = if (disabled) UiTheme.textMuted else tint }).left()
             }
             cell.add(textCol).expandX().left()
             if (!disabled) {
                 cell.addListener(object : ClickListener() {
                     override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
-                        if (pointer == -1) cell.background = skin.getDrawable("battle-btn-hover")
+                        if (pointer == -1) cell.background = uiSkin.getDrawable("battle-btn-hover")
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = skin.getDrawable("battle-btn")
+                            cell.background = uiSkin.getDrawable("battle-btn")
                         }
                     }
                     override fun clicked(event: InputEvent?, x: Float, y: Float) {
@@ -151,7 +152,7 @@ internal class BattleMenus(
         if (battleState.playerMon.canMegaEvolve && !battleState.playerMon.isMega && !battleState.megaAlreadyUsed) {
             val wrap = Table()
             wrap.add(grid).expand().fill().padRight(8f)
-            val megaBtn = TextButton(if (megaSelected) "MEGA\nLISTA" else "MEGA\nEVOL.", skin, if (megaSelected) "warning" else "mega")
+            val megaBtn = TextButton(if (megaSelected) "MEGA\nLISTA" else "MEGA\nEVOL.", uiSkin, if (megaSelected) "warning" else "mega")
             megaBtn.addListener(click { megaSelected = !megaSelected; onRefreshMenu() })
             wrap.add(megaBtn).width(84f).expandY().fillY().pad(3f)
             container.add(wrap).expand().fill()
@@ -161,9 +162,9 @@ internal class BattleMenus(
     }
 
     private fun buildMoveTooltip(mv: Pokemno.MoveView, user: Pokemno.PokemonView): Table =
-        FloatingTooltipOverlay.buildPaperCard(skin, 265f) { inner ->
+        FloatingTooltipOverlay.buildPaperCard(uiSkin, 265f) { inner ->
             val top = Table()
-            top.add(Label(mv.name, skin, "paper-bold")).expandX().left()
+            top.add(Label(mv.name, uiSkin, "paper-bold")).expandX().left()
             val catEs = when (mv.category.lowercase()) {
                 "physical" -> "Físico"
                 "special" -> "Especial"
@@ -177,46 +178,46 @@ internal class BattleMenus(
             top.add(Table().apply {
                 background = UiTheme.pillDrawable(UiTheme.typeColor(mv.moveType))
                 pad(1f, 6f, 1f, 6f)
-                add(Label(mv.moveType, skin, "tiny").apply { color = Color.WHITE })
+                add(Label(mv.moveType, uiSkin, "tiny").apply { color = Color.WHITE })
             }).padRight(4f)
             top.add(Table().apply {
                 background = UiTheme.pillDrawable(catCol)
                 pad(1f, 6f, 1f, 6f)
-                add(Label(catEs, skin, "tiny").apply { color = Color.WHITE })
+                add(Label(catEs, uiSkin, "tiny").apply { color = Color.WHITE })
             })
             inner.add(top).width(252f).padBottom(5f).row()
-            inner.add(FloatingTooltipOverlay.paperSeparator(skin, 252f)).padBottom(5f).row()
+            inner.add(FloatingTooltipOverlay.paperSeparator(uiSkin, 252f)).padBottom(5f).row()
 
             val statsRow = Table()
             val powTxt = if (mv.power > 0) "${mv.power}" else "—"
             val accTxt = if (mv.accuracy > 0) "${mv.accuracy}%" else "—"
-            statsRow.add(Label("Potencia: $powTxt", skin, "paper-bold")).padRight(14f)
-            statsRow.add(Label("Precisión: $accTxt", skin, "paper")).padRight(14f)
-            statsRow.add(Label("PP: ${mv.pp}/${mv.maxPp}", skin, "paper"))
+            statsRow.add(Label("Potencia: $powTxt", uiSkin, "paper-bold")).padRight(14f)
+            statsRow.add(Label("Precisión: $accTxt", uiSkin, "paper")).padRight(14f)
+            statsRow.add(Label("PP: ${mv.pp}/${mv.maxPp}", uiSkin, "paper"))
             inner.add(statsRow).left().padBottom(4f).row()
 
             val hasStab = !mv.category.equals("status", true) && user.typesList.any { it.equals(mv.moveType, ignoreCase = true) }
             if (hasStab) {
-                inner.add(Label("▸ Bonificación STAB (×1.5 de daño)", skin, "paper-bold").apply {
+                inner.add(Label("▸ Bonificación STAB (×1.5 de daño)", uiSkin, "paper-bold").apply {
                     color = Color.valueOf("15803D")
                 }).left().padBottom(3f).row()
             }
             if (mv.description.isNotBlank()) {
-                inner.add(FloatingTooltipOverlay.paperSeparator(skin, 252f)).padBottom(4f).row()
-                inner.add(Label(mv.description, skin, "paper").apply { setWrap(true) }).width(252f).left()
+                inner.add(FloatingTooltipOverlay.paperSeparator(uiSkin, 252f)).padBottom(4f).row()
+                inner.add(Label(mv.description, uiSkin, "paper").apply { setWrap(true) }).width(252f).left()
             }
         }
 
     private fun buildMovesMenu(battleState: Pokemno.BattleState) {
         val header = Table()
-        val back = TextButton("◂ Volver", skin, "ghost")
+        val back = TextButton("◂ Volver", uiSkin, "ghost")
         back.addListener(click { tooltips.hide(); subMenu = "root"; onRefreshMenu() })
         header.add(back).width(78f).height(24f).padRight(8f)
-        header.add(Label("Selecciona un movimiento (pasa el cursor para detalles)", skin, "tiny").apply {
+        header.add(Label("Selecciona un movimiento (pasa el cursor para detalles)", uiSkin, "tiny").apply {
             color = UiTheme.textMuted
         }).expandX().left()
         if (battleState.playerMon.canMegaEvolve && !battleState.playerMon.isMega && !battleState.megaAlreadyUsed) {
-            val megaBtn = TextButton(if (megaSelected) "Mega: ON" else "Mega", skin, if (megaSelected) "warning" else "mega")
+            val megaBtn = TextButton(if (megaSelected) "Mega: ON" else "Mega", uiSkin, if (megaSelected) "warning" else "mega")
             megaBtn.addListener(click { megaSelected = !megaSelected; onRefreshMenu() })
             header.add(megaBtn).width(84f).height(24f)
         }
@@ -224,7 +225,7 @@ internal class BattleMenus(
 
         val moves = battleState.playerMon.movesList
         if (moves.none { it.pp > 0 }) {
-            val struggleBtn = TextButton("Combate (Sin PP)", skin, "danger").apply { isDisabled = actionPending }
+            val struggleBtn = TextButton("Combate (Sin PP)", uiSkin, "danger").apply { isDisabled = actionPending }
             struggleBtn.addListener(click {
                 if (actionPending) return@click
                 tooltips.hide()
@@ -245,24 +246,24 @@ internal class BattleMenus(
                 val disabled = actionPending || mv.pp <= 0
                 val eff = EffBadge.forMove(mv.category, mv.moveType, battleState.opponentMon.typesList)
                 val cell = Table().apply {
-                    background = skin.getDrawable("battle-btn")
+                    background = uiSkin.getDrawable("battle-btn")
                     pad(5f, 10f, 5f, 10f)
                     touchable = Touchable.enabled
                 }
                 val topRow = Table()
-                topRow.add(Label(mv.name, skin, "small").apply {
+                topRow.add(Label(mv.name, uiSkin, "small").apply {
                     color = if (disabled) UiTheme.textMuted else Color.WHITE
                 }).expandX().left()
                 topRow.add(Table().apply {
                     background = UiTheme.pillDrawable(UiTheme.typeColor(mv.moveType))
                     pad(1f, 6f, 1f, 6f)
-                    add(Label(mv.moveType, skin, "tiny").apply { color = Color.WHITE })
+                    add(Label(mv.moveType, uiSkin, "tiny").apply { color = Color.WHITE })
                 }).right()
                 cell.add(topRow).expandX().fillX().row()
 
                 val botRow = Table().apply { padTop(2f) }
-                botRow.add(Label(eff.label, skin, "tiny").apply { color = eff.color }).expandX().left()
-                botRow.add(Label("PP ${mv.pp}/${mv.maxPp}", skin, "tiny").apply {
+                botRow.add(Label(eff.label, uiSkin, "tiny").apply { color = eff.color }).expandX().left()
+                botRow.add(Label("PP ${mv.pp}/${mv.maxPp}", uiSkin, "tiny").apply {
                     color = if (mv.pp <= 0) UiTheme.crimson else UiTheme.textSecondary
                 }).right()
                 cell.add(botRow).expandX().fillX()
@@ -270,13 +271,13 @@ internal class BattleMenus(
                 cell.addListener(object : ClickListener() {
                     override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                         if (pointer == -1) {
-                            if (!disabled) cell.background = skin.getDrawable("battle-btn-hover")
+                            if (!disabled) cell.background = uiSkin.getDrawable("battle-btn-hover")
                             tooltips.showAbove(cell, buildMoveTooltip(mv, battleState.playerMon))
                         }
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = skin.getDrawable("battle-btn")
+                            cell.background = uiSkin.getDrawable("battle-btn")
                             tooltips.hideIfAnchor(cell)
                         }
                     }
@@ -303,18 +304,18 @@ internal class BattleMenus(
     private fun buildUnifiedBattleBag(battleState: Pokemno.BattleState) {
         val isWild = battleState.kind == Pokemno.BattleKind.BATTLE_KIND_WILD
         val header = Table()
-        val back = TextButton("◂ Volver", skin, "ghost")
+        val back = TextButton("◂ Volver", uiSkin, "ghost")
         back.addListener(click { tooltips.hide(); subMenu = "root"; onRefreshMenu() })
         header.add(back).width(78f).height(24f).padRight(8f)
 
-        val medsBtn = TextButton("Medicina", skin, if (battleBagTab == "medicine") "primary" else "ghost")
+        val medsBtn = TextButton("Medicina", uiSkin, if (battleBagTab == "medicine") "primary" else "ghost")
         medsBtn.addListener(click { battleBagTab = "medicine"; onRefreshMenu() })
         header.add(medsBtn).height(24f).padRight(6f)
 
         if (isWild) {
             val ballsBtn = TextButton(
                 if (battleState.canCatch) "Poké Balls" else "Poké Balls (Bloq.)",
-                skin,
+                uiSkin,
                 if (battleBagTab == "balls") "accent" else "ghost",
             )
             ballsBtn.addListener(click { battleBagTab = "balls"; onRefreshMenu() })
@@ -330,30 +331,30 @@ internal class BattleMenus(
         }
         val grid = Table().apply { top().left() }
         if (items.isEmpty()) {
-            grid.add(Label("No tienes objetos disponibles en esta pestaña.", skin, "muted")).pad(12f)
+            grid.add(Label("No tienes objetos disponibles en esta pestaña.", uiSkin, "muted")).pad(12f)
         } else {
             items.forEachIndexed { idx, it ->
                 val cell = Table().apply {
-                    background = skin.getDrawable("battle-btn")
+                    background = uiSkin.getDrawable("battle-btn")
                     pad(4f, 8f, 4f, 8f)
                     touchable = Touchable.enabled
                 }
                 UiTheme.itemIcon(it.itemId)?.let { tex ->
                     cell.add(Image(tex).apply { setScaling(Scaling.fit) }).size(22f).padRight(6f)
                 }
-                cell.add(Label(it.name, skin, "tiny")).expandX().left()
-                cell.add(Label("x${it.quantity}", skin, "tiny").apply { color = UiTheme.gold }).right()
+                cell.add(Label(it.name, uiSkin, "tiny")).expandX().left()
+                cell.add(Label("x${it.quantity}", uiSkin, "tiny").apply { color = UiTheme.gold }).right()
                 cell.addListener(object : ClickListener() {
                     override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                         if (pointer == -1) {
-                            cell.background = skin.getDrawable("battle-btn-hover")
-                            val tip = FloatingTooltipOverlay.buildPaperCard(skin, 235f) { inner ->
-                                inner.add(Label(it.name, skin, "paper-bold")).row()
+                            cell.background = uiSkin.getDrawable("battle-btn-hover")
+                            val tip = FloatingTooltipOverlay.buildPaperCard(uiSkin, 235f) { inner ->
+                                inner.add(Label(it.name, uiSkin, "paper-bold")).row()
                                 if (it.isBall && it.catchMult > 0f) {
-                                    inner.add(Label("Ratio de captura: ${it.catchMult}×", skin, "paper-bold")).row()
+                                    inner.add(Label("Ratio de captura: ${it.catchMult}×", uiSkin, "paper-bold")).row()
                                 }
                                 if (it.description.isNotBlank()) {
-                                    inner.add(Label(it.description, skin, "paper").apply { setWrap(true) }).width(222f)
+                                    inner.add(Label(it.description, uiSkin, "paper").apply { setWrap(true) }).width(222f)
                                 }
                             }
                             tooltips.showAbove(cell, tip)
@@ -361,7 +362,7 @@ internal class BattleMenus(
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = skin.getDrawable("battle-btn")
+                            cell.background = uiSkin.getDrawable("battle-btn")
                             tooltips.hideIfAnchor(cell)
                         }
                     }
@@ -379,18 +380,18 @@ internal class BattleMenus(
                 if (idx % 3 == 2) grid.row()
             }
         }
-        container.add(ScrollPane(grid, skin).apply { setScrollingDisabled(true, false) }).expand().fill()
+        container.add(ScrollPane(grid, uiSkin).apply { setScrollingDisabled(true, false) }).expand().fill()
     }
 
     private fun buildPartySwitchMenu(battleState: Pokemno.BattleState, forced: Boolean) {
         val header = Table()
         if (!forced) {
-            val back = TextButton("◂ Volver", skin, "ghost")
+            val back = TextButton("◂ Volver", uiSkin, "ghost")
             back.addListener(click { tooltips.hide(); subMenu = "root"; onRefreshMenu() })
             header.add(back).width(78f).height(24f).padRight(8f)
         }
         val title = if (forced) "Tu Pokémon se debilitó · Elige relevo" else "Cambiar Pokémon"
-        header.add(Label(title, skin, "tiny").apply { if (forced) color = UiTheme.amber }).expandX().left()
+        header.add(Label(title, uiSkin, "tiny").apply { if (forced) color = UiTheme.amber }).expandX().left()
         container.add(header).expandX().fillX().padBottom(4f).row()
 
         val grid = Table().apply { top().left() }
@@ -398,7 +399,7 @@ internal class BattleMenus(
             val isCurrent = mon.id == battleState.playerMon.id
             val disabled = isCurrent || mon.hp <= 0 || actionPending
             val cell = Table().apply {
-                background = skin.getDrawable(if (isCurrent) "slate-slot-hover" else "battle-btn")
+                background = uiSkin.getDrawable(if (isCurrent) "slate-slot-hover" else "battle-btn")
                 pad(4f, 8f, 4f, 8f)
                 touchable = if (disabled) Touchable.disabled else Touchable.enabled
             }
@@ -410,24 +411,24 @@ internal class BattleMenus(
             }
             val info = Table()
             val statusTxt = UiTheme.statusBadge(mon.status)?.first?.let { " [$it]" } ?: ""
-            info.add(Label("${mon.nickname.ifBlank { mon.name }} Nv.${mon.level}$statusTxt", skin, "tiny").apply {
+            info.add(Label("${mon.nickname.ifBlank { mon.name }} Nv.${mon.level}$statusTxt", uiSkin, "tiny").apply {
                 color = if (mon.hp <= 0) UiTheme.textMuted else Color.WHITE
             }).left().row()
             val hpRatio = if (mon.maxHp > 0) mon.hp.toFloat() / mon.maxHp.toFloat() else 0f
             val barRow = Table()
             barRow.add(ModalChrome.statBar(hpRatio, UiTheme.hpColor(hpRatio), 88f, 4f)).padRight(5f)
-            barRow.add(Label("${mon.hp}/${mon.maxHp}", skin, "tiny").apply { color = UiTheme.textMuted })
+            barRow.add(Label("${mon.hp}/${mon.maxHp}", uiSkin, "tiny").apply { color = UiTheme.textMuted })
             info.add(barRow).left()
             cell.add(info).expandX().left()
 
             if (!disabled) {
                 cell.addListener(object : ClickListener() {
                     override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
-                        if (pointer == -1) cell.background = skin.getDrawable("battle-btn-hover")
+                        if (pointer == -1) cell.background = uiSkin.getDrawable("battle-btn-hover")
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = skin.getDrawable("battle-btn")
+                            cell.background = uiSkin.getDrawable("battle-btn")
                         }
                     }
                     override fun clicked(event: InputEvent?, x: Float, y: Float) {

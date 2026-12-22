@@ -22,7 +22,8 @@ object ShopModal {
         onSell: (String, Int) -> Unit = { _, _ -> },
         onClose: () -> Unit,
     ): Table {
-        val (root, win) = ModalChrome.overlayWindow(skin, "${shop.shopName}  ·  $${shop.money}", "bag", onClose)
+        val uiSkin = skin
+        val (root, win) = ModalChrome.overlayWindow(uiSkin, "${shop.shopName}  ·  $${shop.money}", "bag", onClose)
         var mode = "buy"
         val contentHolder = Table()
         val tabs = Table().apply { left() }
@@ -33,19 +34,19 @@ object ShopModal {
             if (mode == "buy") {
                 shop.itemsList.forEach { item ->
                     val row = Table().apply {
-                        background = skin.getDrawable("card")
+                        background = uiSkin.getDrawable("card")
                         pad(10f, 14f, 10f, 14f)
                     }
                     UiTheme.itemIcon(item.itemId)?.let { tex ->
                         row.add(Image(tex).apply { setScaling(Scaling.fit) }).size(32f).padRight(12f)
                     }
                     val info = Table()
-                    info.add(Label(item.name, skin, "medium")).left().row()
-                    info.add(Label("$${item.price} c/u", skin, "tiny")).left()
+                    info.add(Label(item.name, uiSkin, "medium")).left().row()
+                    info.add(Label("$${item.price} c/u", uiSkin, "tiny")).left()
                     row.add(info).expandX().left()
 
-                    val buy1 = TextButton("x1", skin, "primary").apply { isDisabled = shop.money < item.price }
-                    val buy5 = TextButton("x5", skin, "ghost").apply { isDisabled = shop.money < item.price * 5 }
+                    val buy1 = TextButton("x1", uiSkin, "primary").apply { isDisabled = shop.money < item.price }
+                    val buy5 = TextButton("x5", uiSkin, "ghost").apply { isDisabled = shop.money < item.price * 5 }
                     buy1.addListener(ModalChrome.click { onBuy(item.itemId, 1) })
                     buy5.addListener(ModalChrome.click { onBuy(item.itemId, 5) })
                     row.add(buy1).width(56f).height(30f).padRight(6f)
@@ -55,43 +56,43 @@ object ShopModal {
             } else {
                 val sellable = state.bag.filter { it.sellPrice > 0 && it.category != "key" && it.quantity > 0 }
                 if (sellable.isEmpty()) {
-                    list.add(Label("No tienes objetos vendibles en la mochila.", skin, "muted")).pad(16f)
+                    list.add(Label("No tienes objetos vendibles en la mochila.", uiSkin, "muted")).pad(16f)
                 } else {
                     sellable.forEach { it ->
                         val row = Table().apply {
-                            background = skin.getDrawable("card")
+                            background = uiSkin.getDrawable("card")
                             pad(10f, 14f, 10f, 14f)
                         }
                         UiTheme.itemIcon(it.itemId)?.let { tex ->
                             row.add(Image(tex).apply { setScaling(Scaling.fit) }).size(32f).padRight(12f)
                         }
                         val info = Table()
-                        info.add(Label("${it.name} (x${it.quantity})", skin, "medium")).left().row()
-                        info.add(Label("Venta: $${it.sellPrice} c/u", skin, "tiny").apply { color = UiTheme.gold }).left()
+                        info.add(Label("${it.name} (x${it.quantity})", uiSkin, "medium")).left().row()
+                        info.add(Label("Venta: $${it.sellPrice} c/u", uiSkin, "tiny").apply { color = UiTheme.gold }).left()
                         row.add(info).expandX().left()
 
-                        val s1 = TextButton("Vender x1", skin, "warning")
+                        val s1 = TextButton("Vender x1", uiSkin, "warning")
                         s1.addListener(ModalChrome.click { onSell(it.itemId, 1) })
                         row.add(s1).width(96f).height(30f)
                         list.add(row).expandX().fillX().padBottom(8f).row()
                     }
                 }
             }
-            contentHolder.add(ScrollPane(list, skin).apply { setScrollingDisabled(true, false) }).size(520f, 320f)
+            contentHolder.add(ScrollPane(list, uiSkin).apply { setScrollingDisabled(true, false) }).size(520f, 320f)
         }
 
-        val buyTab = TextButton("Comprar", skin, "primary")
-        val sellTab = TextButton("Vender", skin, "ghost")
+        val buyTab = TextButton("Comprar", uiSkin, "primary")
+        val sellTab = TextButton("Vender", uiSkin, "ghost")
         buyTab.addListener(ModalChrome.click {
             mode = "buy"
-            buyTab.style = skin.get("primary", TextButton.TextButtonStyle::class.java)
-            sellTab.style = skin.get("ghost", TextButton.TextButtonStyle::class.java)
+            buyTab.style = uiSkin.get("primary", TextButton.TextButtonStyle::class.java)
+            sellTab.style = uiSkin.get("ghost", TextButton.TextButtonStyle::class.java)
             renderList()
         })
         sellTab.addListener(ModalChrome.click {
             mode = "sell"
-            sellTab.style = skin.get("primary", TextButton.TextButtonStyle::class.java)
-            buyTab.style = skin.get("ghost", TextButton.TextButtonStyle::class.java)
+            sellTab.style = uiSkin.get("primary", TextButton.TextButtonStyle::class.java)
+            buyTab.style = uiSkin.get("ghost", TextButton.TextButtonStyle::class.java)
             renderList()
         })
         tabs.add(buyTab).width(105f).height(30f).padRight(8f)

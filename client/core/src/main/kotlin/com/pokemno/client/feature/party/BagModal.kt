@@ -31,12 +31,13 @@ object BagModal {
         onEquipItem: (Pokemno.ItemView) -> Unit,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         var selectedTab = "items"
         var selectedItem: Pokemno.ItemView? = null
         var searchQuery = ""
 
-        val searchField = TextField("", skin).apply { messageText = "Buscar objeto..." }
-        val (root, win) = ModalChrome.slateWindow(skin, "Mochila  ·  $${state.money}", "bag", {
+        val searchField = TextField("", uiSkin).apply { messageText = "Buscar objeto..." }
+        val (root, win) = ModalChrome.slateWindow(uiSkin, "Mochila  ·  $${state.money}", "bag", {
             tooltips.hide()
             onClose()
         }, headerRight = Table().apply { add(searchField).width(190f).height(26f) })
@@ -44,7 +45,7 @@ object BagModal {
         val tabsRow = Table().apply { left() }
         val gridHolder = Table()
         val actionBar = Table().apply {
-            background = skin.getDrawable("slate-slot")
+            background = uiSkin.getDrawable("slate-slot")
             pad(8f, 12f, 8f, 12f)
         }
 
@@ -134,7 +135,7 @@ object BagModal {
                     content.add(Label(title, skin, "small").apply { color = UiTheme.textSecondary }).left().colspan(2).padTop(4f).padBottom(6f).row()
                     items.forEachIndexed { idx, it ->
                         val cell = Table().apply {
-                            background = skin.getDrawable(if (selectedItem?.itemId == it.itemId) "slate-slot-hover" else "slate-slot")
+                            background = uiSkin.getDrawable(if (selectedItem?.itemId == it.itemId) "slate-slot-hover" else "slate-slot")
                             pad(6f, 10f, 6f, 10f)
                             touchable = Touchable.enabled
                         }
@@ -190,7 +191,7 @@ object BagModal {
                     val grid = Table().apply { left() }
                     list.forEachIndexed { idx, it ->
                         val tile = Table().apply {
-                            background = skin.getDrawable(if (selectedItem?.itemId == it.itemId) "slate-slot-hover" else "slate-slot")
+                            background = uiSkin.getDrawable(if (selectedItem?.itemId == it.itemId) "slate-slot-hover" else "slate-slot")
                             pad(6f, 4f, 4f, 4f)
                             touchable = Touchable.enabled
                         }

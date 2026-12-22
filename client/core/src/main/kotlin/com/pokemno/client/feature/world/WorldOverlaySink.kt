@@ -6,10 +6,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 
 /** Shared toast banner and popover host breaking the initialization cycle between [WorldModalRouter] and [WorldHud]. */
-internal class WorldOverlaySink(skin: Skin) {
-    private val toastLabel = Label("", skin, "small")
+internal class WorldOverlaySink(uiSkin: Skin) {
+    private val toastLabel = Label("", uiSkin, "small")
     val toastBox: Table = Table().apply {
-        background = skin.getDrawable("popover-bg")
+        background = uiSkin.getDrawable("popover-bg")
         pad(7f, 16f, 7f, 16f)
         isVisible = false
         add(toastLabel)

@@ -20,24 +20,25 @@ internal object ModalChrome {
         onClose: () -> Unit,
         headerRight: Actor? = null,
     ): Pair<Table, Table> {
+        val uiSkin = skin
         val overlay = Table().apply {
             setFillParent(true)
             background = UiTheme.solidDrawable(Color(0.02f, 0.03f, 0.05f, 0.65f))
         }
         val win = Table().apply {
-            background = skin.getDrawable("slate-window")
+            background = uiSkin.getDrawable("slate-window")
             pad(0f)
         }
         val header = Table().apply {
-            background = skin.getDrawable("steel-header")
+            background = uiSkin.getDrawable("steel-header")
             pad(8f, 14f, 8f, 10f)
         }
         UiTheme.iconImage(iconName, Color.WHITE)?.let { header.add(it).size(18f).padRight(8f) }
-        header.add(Label(title, skin, "medium").apply { color = Color.WHITE }).expandX().left()
+        header.add(Label(title, uiSkin, "medium").apply { color = Color.WHITE }).expandX().left()
         if (headerRight != null) {
             header.add(headerRight).padRight(10f)
         }
-        val closeBtn = UiTheme.transparentIconButton(skin, "close", Color.WHITE)
+        val closeBtn = UiTheme.transparentIconButton(uiSkin, "close", Color.WHITE)
         closeBtn.addListener(click(onClose))
         header.add(closeBtn).size(26f)
         win.add(header).expandX().fillX().row()

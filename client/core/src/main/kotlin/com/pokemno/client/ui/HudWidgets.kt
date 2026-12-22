@@ -144,30 +144,32 @@ class FloatingTooltipOverlay(private val stage: Stage) {
 
     companion object {
         fun buildDarkKeybindPill(skin: Skin, title: String, keycap: String = "", subtitle: String = ""): Table {
+            val uiSkin = skin
             val box = Table().apply {
-                background = skin.getDrawable("dark-tooltip")
+                background = uiSkin.getDrawable("dark-tooltip")
                 pad(7f, 12f, 7f, 12f)
             }
             val row = Table()
-            row.add(Label(title, skin, "medium")).left()
+            row.add(Label(title, uiSkin, "medium")).left()
             if (keycap.isNotBlank()) {
                 val cap = Table().apply {
-                    background = skin.getDrawable("keycap")
+                    background = uiSkin.getDrawable("keycap")
                     pad(1f, 6f, 1f, 6f)
-                    add(Label(keycap, skin, "tiny").apply { color = Color.WHITE })
+                    add(Label(keycap, uiSkin, "tiny").apply { color = Color.WHITE })
                 }
                 row.add(cap).padLeft(8f)
             }
             box.add(row).left().row()
             if (subtitle.isNotBlank()) {
-                box.add(Label(subtitle, skin, "tiny").apply { color = UiTheme.textMuted }).left().padTop(2f)
+                box.add(Label(subtitle, uiSkin, "tiny").apply { color = UiTheme.textMuted }).left().padTop(2f)
             }
             return box
         }
 
         fun buildPaperCard(skin: Skin, width: Float = 260f, fill: (Table) -> Unit): Table {
+            val uiSkin = skin
             val box = Table().apply {
-                background = skin.getDrawable("paper-tooltip")
+                background = uiSkin.getDrawable("paper-tooltip")
                 pad(10f, 12f, 10f, 12f)
             }
             val inner = Table().apply { defaults().left() }

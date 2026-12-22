@@ -36,12 +36,13 @@ object SettingsModal {
         onLogout: () -> Unit,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         val overlay = Table().apply {
             setFillParent(true)
             background = UiTheme.solidDrawable(Color(0.02f, 0.03f, 0.05f, 0.60f))
         }
         val hub = Table().apply {
-            background = skin.getDrawable("popover-bg")
+            background = uiSkin.getDrawable("popover-bg")
             pad(20f, 24f, 20f, 24f)
         }
         val top = Table()
@@ -61,29 +62,29 @@ object SettingsModal {
         retBtn.addListener(ModalChrome.click(onClose))
         top.add(retBtn).width(120f).height(34f)
         hub.add(top).expandX().fillX().padBottom(14f).row()
-        hub.add(Table().apply { background = skin.getDrawable("divider") }).expandX().fillX().height(1f).padBottom(14f).row()
+        hub.add(Table().apply { background = uiSkin.getDrawable("divider") }).expandX().fillX().height(1f).padBottom(14f).row()
 
         fun menuBtn(label: String, keycap: String, onTap: () -> Unit): Table {
             val row = Table().apply {
-                background = skin.getDrawable("hud-slot")
+                background = uiSkin.getDrawable("hud-slot")
                 pad(8f, 12f, 8f, 12f)
                 touchable = Touchable.enabled
             }
-            row.add(Label(label, skin, "small")).expandX().left()
+            row.add(Label(label, uiSkin, "small")).expandX().left()
             if (keycap.isNotBlank()) {
                 val cap = Table().apply {
-                    background = skin.getDrawable("keycap")
+                    background = uiSkin.getDrawable("keycap")
                     pad(1f, 6f, 1f, 6f)
-                    add(Label(keycap, skin, "tiny").apply { color = Color.WHITE })
+                    add(Label(keycap, uiSkin, "tiny").apply { color = Color.WHITE })
                 }
                 row.add(cap).right()
             }
             row.addListener(object : ClickListener() {
                 override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
-                    row.background = skin.getDrawable("hud-slot-hover")
+                    row.background = uiSkin.getDrawable("hud-slot-hover")
                 }
                 override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
-                    row.background = skin.getDrawable("hud-slot")
+                    row.background = uiSkin.getDrawable("hud-slot")
                 }
                 override fun clicked(event: InputEvent?, x: Float, y: Float) {
                     audio.playSfx("blip", 0.7f)
@@ -131,7 +132,8 @@ object SettingsModal {
         onUnstuck: () -> Unit = {},
         onClose: () -> Unit,
     ): Table {
-        val (root, win) = ModalChrome.slateWindow(skin, "Ajustes", "settings", onClose)
+        val uiSkin = skin
+        val (root, win) = ModalChrome.slateWindow(uiSkin, "Ajustes", "settings", onClose)
         var activeTab = "interface"
         val rail = Table().apply { top().left() }
         val contentHolder = Table().apply { top().left() }
@@ -141,9 +143,9 @@ object SettingsModal {
         fun settingRow(title: String, control: Actor): Table {
             val r = Table()
             val lblBox = Table().apply {
-                background = skin.getDrawable("steel-header")
+                background = uiSkin.getDrawable("steel-header")
                 pad(6f, 12f, 6f, 12f)
-                add(Label(title, skin, "small").apply { color = Color.WHITE }).left().expandX()
+                add(Label(title, uiSkin, "small").apply { color = Color.WHITE }).left().expandX()
             }
             r.add(lblBox).width(210f).height(34f).padRight(10f)
             r.add(control).width(275f).height(34f).left()
@@ -288,7 +290,7 @@ object SettingsModal {
 
         val body = Table()
         body.add(rail).width(132f).top().padRight(14f)
-        body.add(Table().apply { background = skin.getDrawable("divider") }).width(1f).height(270f).padRight(14f)
+        body.add(Table().apply { background = uiSkin.getDrawable("divider") }).width(1f).height(270f).padRight(14f)
         body.add(contentHolder).size(505f, 270f).top().left()
         win.add(body)
 

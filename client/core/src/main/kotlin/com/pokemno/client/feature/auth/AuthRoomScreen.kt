@@ -29,24 +29,24 @@ class AuthRoomScreen(
     private val onEnterWorld: () -> Unit,
 ) : ScreenAdapter() {
     private val batch = services.batch
-    private val skin = services.skin
+    private val uiSkin = services.skin
     private val state = services.state
     private val maps = services.maps
     private val stage = Stage(FitViewport(1280f, 720f), batch)
     private val shapeRenderer = ShapeRenderer()
     private val root = Table()
 
-    private val serverField = TextField(state.serverUrl, skin)
-    private val userField = TextField("", skin).apply { messageText = "Usuario (3-24 caracteres)" }
-    private val passField = TextField("", skin).apply {
+    private val serverField = TextField(state.serverUrl, uiSkin)
+    private val userField = TextField("", uiSkin).apply { messageText = "Usuario (3-24 caracteres)" }
+    private val passField = TextField("", uiSkin).apply {
         messageText = "Contraseña (mínimo 6 caracteres)"
         isPasswordMode = true
         setPasswordCharacter('*')
     }
 
-    private val roomNameField = TextField("Hoenn Randomlocke", skin)
-    private val roomSeedField = TextField("", skin).apply { messageText = "Semilla (opcional)" }
-    private val joinCodeField = TextField("", skin).apply { messageText = "Código sala" }
+    private val roomNameField = TextField("Hoenn Randomlocke", uiSkin)
+    private val roomSeedField = TextField("", uiSkin).apply { messageText = "Semilla (opcional)" }
+    private val joinCodeField = TextField("", uiSkin).apply { messageText = "Código sala" }
 
     private var ruleRandomize = true
     private var rulePermadeath = false
@@ -54,8 +54,8 @@ class AuthRoomScreen(
     private var ruleMega = true
     private var ruleMaxGen = 9
 
-    private val statusLabel = Label("Listo para conectar.", skin, "muted")
-    private val sessionLabel = Label("Sin sesión activa", skin, "tiny")
+    private val statusLabel = Label("Listo para conectar.", uiSkin, "muted")
+    private val sessionLabel = Label("Sin sesión activa", uiSkin, "tiny")
     private val roomsListTable = Table().apply { top().left() }
 
     private var rooms: List<RoomInfo> = emptyList()
@@ -98,9 +98,9 @@ class AuthRoomScreen(
         val header = Table().apply { left() }
         val brandRow = Table()
         UiTheme.iconImage("pokeball", UiTheme.accentHover)?.let { brandRow.add(it).size(28f).padRight(10f) }
-        brandRow.add(Label("POKEMNO", skin, "title"))
+        brandRow.add(Label("POKEMNO", uiSkin, "title"))
         header.add(brandRow).left().row()
-        header.add(Label("Hoenn  ·  Gen 1–9  ·  Megaevolución  ·  Randomlocke & Canónico", skin, "muted")).left().padTop(2f)
+        header.add(Label("Hoenn  ·  Gen 1–9  ·  Megaevolución  ·  Randomlocke & Canónico", uiSkin, "muted")).left().padTop(2f)
 
         val content = Table()
         content.add(buildAuthCard()).width(380f).top().fillY().padRight(20f)
@@ -109,7 +109,7 @@ class AuthRoomScreen(
         val statusBar = Table().apply {
             pad(6f, 2f, 0f, 2f)
             add(statusLabel).expandX().fillX().left()
-            add(Label("Villa Raíz  ·  Petalia  ·  Azuliza  ·  Portual  ·  Malvalona  ·  Seguidores", skin, "tiny")).right()
+            add(Label("Villa Raíz  ·  Petalia  ·  Azuliza  ·  Portual  ·  Malvalona  ·  Seguidores", uiSkin, "tiny")).right()
         }
 
         root.add(header).expandX().fillX().padBottom(18f).row()
@@ -120,16 +120,16 @@ class AuthRoomScreen(
 
     private fun buildAuthCard(): Table {
         val authCard = Table().apply {
-            background = skin.getDrawable("slate-window")
+            background = uiSkin.getDrawable("slate-window")
             top().left()
         }
         val authHead = Table().apply {
-            background = skin.getDrawable("steel-header")
+            background = uiSkin.getDrawable("steel-header")
             pad(9f, 16f, 9f, 12f)
         }
         UiTheme.iconImage("avatar", Color.WHITE)?.let { authHead.add(it).size(17f).padRight(8f) }
-        authHead.add(Label("Entrenador", skin, "medium").apply { color = Color.WHITE }).expandX().left()
-        val healthBtn = UiTheme.transparentIconButton(skin, "refresh", Color.WHITE)
+        authHead.add(Label("Entrenador", uiSkin, "medium").apply { color = Color.WHITE }).expandX().left()
+        val healthBtn = UiTheme.transparentIconButton(uiSkin, "refresh", Color.WHITE)
         healthBtn.addListener(click { controller.checkHealth(serverField.text.trim()) })
         authHead.add(healthBtn).size(26f)
         authCard.add(authHead).expandX().fillX().row()
@@ -139,23 +139,23 @@ class AuthRoomScreen(
             top().left()
             defaults().left().fillX().padBottom(8f)
         }
-        authBody.add(Label("SERVIDOR", skin, "tiny")).padBottom(2f).row()
+        authBody.add(Label("SERVIDOR", uiSkin, "tiny")).padBottom(2f).row()
         authBody.add(serverField).height(38f).padBottom(10f).row()
-        authBody.add(Label("USUARIO", skin, "tiny")).padBottom(2f).row()
+        authBody.add(Label("USUARIO", uiSkin, "tiny")).padBottom(2f).row()
         authBody.add(userField).height(38f).padBottom(10f).row()
-        authBody.add(Label("CONTRASEÑA", skin, "tiny")).padBottom(2f).row()
+        authBody.add(Label("CONTRASEÑA", uiSkin, "tiny")).padBottom(2f).row()
         authBody.add(passField).height(38f).padBottom(16f).row()
 
         val authBtns = Table()
-        val loginBtn = TextButton("Entrar", skin, "primary")
-        val registerBtn = TextButton("Crear cuenta", skin, "ghost")
+        val loginBtn = TextButton("Entrar", uiSkin, "primary")
+        val registerBtn = TextButton("Crear cuenta", uiSkin, "ghost")
         loginBtn.addListener(click { controller.submitAuth(serverField.text.trim(), userField.text.trim(), passField.text, false) })
         registerBtn.addListener(click { controller.submitAuth(serverField.text.trim(), userField.text.trim(), passField.text, true) })
         authBtns.add(loginBtn).expandX().fillX().height(40f).padRight(8f)
         authBtns.add(registerBtn).expandX().fillX().height(40f)
         authBody.add(authBtns).padBottom(12f).row()
 
-        authBody.add(Table().apply { background = skin.getDrawable("divider") }).height(1f).padBottom(8f).row()
+        authBody.add(Table().apply { background = uiSkin.getDrawable("divider") }).height(1f).padBottom(8f).row()
         authBody.add(sessionLabel).left()
         authCard.add(authBody).expand().fill()
         return authCard
@@ -163,20 +163,20 @@ class AuthRoomScreen(
 
     private fun buildRoomsCard(): Table {
         val roomsCard = Table().apply {
-            background = skin.getDrawable("slate-window")
+            background = uiSkin.getDrawable("slate-window")
             defaults().left().fillX()
         }
         val roomsHead = Table().apply {
-            background = skin.getDrawable("steel-header")
+            background = uiSkin.getDrawable("steel-header")
             pad(8f, 16f, 8f, 12f)
         }
         UiTheme.iconImage("users", Color.WHITE)?.let { roomsHead.add(it).size(17f).padRight(8f) }
-        roomsHead.add(Label("Salas Multijugador", skin, "medium").apply { color = Color.WHITE }).expandX().left()
+        roomsHead.add(Label("Salas Multijugador", uiSkin, "medium").apply { color = Color.WHITE }).expandX().left()
         roomsHead.add(joinCodeField).width(116f).height(28f).padRight(6f)
-        val joinCodeBtn = TextButton("Código", skin, "accent")
+        val joinCodeBtn = TextButton("Código", uiSkin, "accent")
         joinCodeBtn.addListener(click { controller.joinRoomByCode(serverField.text.trim(), joinCodeField.text.trim()) })
         roomsHead.add(joinCodeBtn).width(74f).height(28f).padRight(8f)
-        val refreshBtn = UiTheme.transparentIconButton(skin, "refresh", Color.WHITE)
+        val refreshBtn = UiTheme.transparentIconButton(uiSkin, "refresh", Color.WHITE)
         refreshBtn.addListener(click { controller.refreshRooms(serverField.text.trim()) })
         roomsHead.add(refreshBtn).size(26f)
         roomsCard.add(roomsHead).expandX().fillX().row()
@@ -188,7 +188,7 @@ class AuthRoomScreen(
         val createRow = Table()
         createRow.add(roomNameField).expandX().fillX().height(36f).padRight(8f)
         createRow.add(roomSeedField).width(155f).height(36f).padRight(8f)
-        val createBtn = TextButton("Crear", skin, "primary")
+        val createBtn = TextButton("Crear", uiSkin, "primary")
         createBtn.addListener(click {
             controller.createRoom(serverField.text.trim(), roomNameField.text.trim(), roomSeedField.text.trim(), currentRules())
         })
@@ -198,11 +198,11 @@ class AuthRoomScreen(
         val rulesRow = Table().apply { left() }
         fun makeRuleToggle(label: () -> String, active: () -> Boolean, onToggle: () -> Unit): TextButton {
             lateinit var btn: TextButton
-            btn = TextButton(label(), skin, if (active()) "primary" else "ghost")
+            btn = TextButton(label(), uiSkin, if (active()) "primary" else "ghost")
             btn.addListener(click {
                 onToggle()
                 btn.setText(label())
-                btn.style = skin.get(if (active()) "primary" else "ghost", TextButton.TextButtonStyle::class.java)
+                btn.style = uiSkin.get(if (active()) "primary" else "ghost", TextButton.TextButtonStyle::class.java)
             })
             return btn
         }
@@ -213,7 +213,7 @@ class AuthRoomScreen(
         rulesRow.add(makeRuleToggle({ "Gen 1–$ruleMaxGen" }, { ruleMaxGen == 9 }) { ruleMaxGen = if (ruleMaxGen == 9) 3 else 9 }).height(26f)
         roomsBody.add(rulesRow).padBottom(12f).row()
 
-        val scroll = ScrollPane(roomsListTable, skin).apply {
+        val scroll = ScrollPane(roomsListTable, uiSkin).apply {
             setFadeScrollBars(false)
             setScrollingDisabled(true, false)
         }
@@ -233,17 +233,17 @@ class AuthRoomScreen(
         roomsListTable.clear()
         if (rooms.isEmpty()) {
             val msg = if (state.session == null) "Inicia sesión para ver las salas abiertas." else "No hay salas activas. Crea una arriba."
-            roomsListTable.add(Label(msg, skin, "muted")).pad(20f).left().row()
+            roomsListTable.add(Label(msg, uiSkin, "muted")).pad(20f).left().row()
             return
         }
         rooms.forEach { room ->
             val card = Table().apply {
-                background = skin.getDrawable("slate-slot")
+                background = uiSkin.getDrawable("slate-slot")
                 pad(12f, 16f, 12f, 14f)
             }
             val info = Table()
             val titleTxt = if (room.code.isNotBlank()) "${room.name}  [${room.code}]" else room.name
-            info.add(Label(titleTxt, skin, "medium")).left().row()
+            info.add(Label(titleTxt, uiSkin, "medium")).left().row()
             val details = buildString {
                 append(if (room.randomizeWild) "Randomlocke" else "Hoenn Clásico")
                 append("  ·  Semilla ${room.seed.ifBlank { "-" }}  ·  Gen 1–${room.maxGeneration}")
@@ -251,9 +251,9 @@ class AuthRoomScreen(
                 if (room.permadeath) append("  ·  Muerte Perm.")
                 if (room.levelCapByBadge) append("  ·  Tope Nv.")
             }
-            info.add(Label(details, skin, "tiny")).left().padTop(2f)
+            info.add(Label(details, uiSkin, "tiny")).left().padTop(2f)
 
-            val joinBtn = TextButton("Entrar", skin, "primary")
+            val joinBtn = TextButton("Entrar", uiSkin, "primary")
             joinBtn.addListener(click { controller.joinRoom(serverField.text.trim(), room) })
             card.add(info).expandX().fillX().left().padRight(12f)
             card.add(joinBtn).width(88f).height(34f).right()

@@ -38,8 +38,9 @@ object PokemonSummaryModal {
         fun renderTab() {
             bodyHolder.clear()
             val cols = Table()
+            val uiSkin = skin
             val leftCol = Table().apply {
-                background = skin.getDrawable(if (mon.isShiny) "card-gold" else "slate-slot")
+                background = uiSkin.getDrawable(if (mon.isShiny) "card-gold" else "slate-slot")
                 pad(14f)
             }
             assets.loadPokemonSprite(mon.speciesId, "front", mon.isShiny, mon.formId)?.let {
@@ -172,9 +173,10 @@ object PokemonSummaryModal {
     }
 
     private fun renderMovesTab(skin: Skin, mon: Pokemno.PokemonView, rightCol: Table) {
+        val uiSkin = skin
         mon.movesList.forEach { mv ->
             val card = Table().apply {
-                background = skin.getDrawable("slate-slot")
+                background = uiSkin.getDrawable("slate-slot")
                 pad(8f, 10f, 8f, 10f)
             }
             val top = Table()

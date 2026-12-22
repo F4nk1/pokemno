@@ -23,7 +23,7 @@ internal class WorldPopovers(
     private val modals: WorldModalRouter,
     private val onRefreshPartyStrip: () -> Unit,
 ) {
-    private val skin = services.skin
+    private val uiSkin = services.skin
     private val state = services.state
     private val audio = services.audio
     private val ws = services.ws
@@ -37,11 +37,11 @@ internal class WorldPopovers(
 
     fun openPartySlot(anchor: Actor, idx: Int, mon: Pokemno.PokemonView) {
         val pop = Table().apply {
-            background = skin.getDrawable("popover-bg")
+            background = uiSkin.getDrawable("popover-bg")
             pad(8f)
             defaults().width(172f).height(30f).padBottom(3f)
         }
-        pop.add(Label("${mon.nickname.ifBlank { mon.name }}  Nv.${mon.level}", skin, "tiny").apply { color = UiTheme.gold }).left().height(20f).padLeft(6f).row()
+        pop.add(Label("${mon.nickname.ifBlank { mon.name }}  Nv.${mon.level}", uiSkin, "tiny").apply { color = UiTheme.gold }).left().height(20f).padLeft(6f).row()
         pop.add(popoverItem("Ver ficha") { close(); modals.openPokemonSummary(mon) }).row()
         if (idx > 0) pop.add(popoverItem("Poner de líder") { close(); ws.sendReorderParty(idx, 0) }).row()
         pop.add(popoverItem(if (state.followerSlotIndex == idx && state.showFollower) "Seguidor activo ✓" else "Elegir como seguidor") {
@@ -59,7 +59,7 @@ internal class WorldPopovers(
 
     fun toggleSocial(anchor: Actor) {
         var pickingFollower = false
-        val pop = Table().apply { background = skin.getDrawable("popover-bg"); pad(8f) }
+        val pop = Table().apply { background = uiSkin.getDrawable("popover-bg"); pad(8f) }
         fun rebuild() {
             pop.clear(); pop.defaults().width(205f).height(30f).padBottom(3f)
             if (!pickingFollower) {
@@ -88,7 +88,7 @@ internal class WorldPopovers(
     }
 
     fun toggleMenu(anchor: Actor) {
-        val pop = Table().apply { background = skin.getDrawable("popover-bg"); pad(8f); defaults().width(196f).height(30f).padBottom(3f) }
+        val pop = Table().apply { background = uiSkin.getDrawable("popover-bg"); pad(8f); defaults().width(196f).height(30f).padBottom(3f) }
         pop.add(popoverItem("Equipo [P]") { close(); modals.togglePartyModal() }).row()
         pop.add(popoverItem("Mapa / Vuelo [M]") { close(); modals.togglePokenavModal() }).row()
         pop.add(popoverItem("Personalizar Avatar") { close(); modals.toggleAvatarModal() }).row()
@@ -120,7 +120,7 @@ internal class WorldPopovers(
     }
 
     private fun popoverItem(label: String, action: () -> Unit): TextButton =
-        TextButton(label, skin, "popover-row").apply {
+        TextButton(label, uiSkin, "popover-row").apply {
             this.label.setAlignment(Align.left)
             addListener(object : ChangeListener() {
                 override fun changed(event: ChangeEvent?, actor: Actor?) {

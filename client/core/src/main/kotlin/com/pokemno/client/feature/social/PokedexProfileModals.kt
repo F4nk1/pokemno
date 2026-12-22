@@ -30,9 +30,10 @@ object PokedexProfileModals {
         tooltips: FloatingTooltipOverlay? = null,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         var searchQuery = ""
         var filterMode = "all"
-        val searchField = TextField("", skin).apply { messageText = "Buscar Pokémon..." }
+        val searchField = TextField("", uiSkin).apply { messageText = "Buscar Pokémon..." }
         val (overlay, body) = ModalChrome.slateWindow(
             skin,
             "Pokédex Nacional",
@@ -68,7 +69,7 @@ object PokedexProfileModals {
                         else -> "dex-seen"
                     }
                     val tile = Table().apply {
-                        background = skin.getDrawable(styleBg)
+                        background = uiSkin.getDrawable(styleBg)
                         pad(4f)
                         touchable = Touchable.enabled
                     }
@@ -155,17 +156,18 @@ object PokedexProfileModals {
         profile: Pokemno.TrainerProfile,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         val (overlay, body) = ModalChrome.slateWindow(
-            skin,
+            uiSkin,
             profile.username,
             "avatar",
             onClose,
-            headerRight = Label("TARJETA DE ENTRENADOR · HOENN", skin, "tiny").apply { color = UiTheme.gold },
+            headerRight = Label("TARJETA DE ENTRENADOR · HOENN", uiSkin, "tiny").apply { color = UiTheme.gold },
         )
 
         body.pad(18f, 20f, 14f, 20f)
         val avFrame = Table().apply {
-            background = skin.getDrawable("slate-slot")
+            background = uiSkin.getDrawable("slate-slot")
             pad(16f, 20f, 16f, 20f)
         }
         avatars.getFrame(profile.avatar, Pokemno.Direction.DIRECTION_DOWN, 0)?.let { frame ->
@@ -186,13 +188,13 @@ object PokedexProfileModals {
         body.add(topContent).padBottom(14f).row()
 
         val badgeCase = Table().apply {
-            background = skin.getDrawable("steel-header")
+            background = uiSkin.getDrawable("steel-header")
             pad(8f, 10f, 8f, 10f)
         }
         for (i in 0 until 8) {
             val badge = profile.badgesList.getOrNull(i)
             val slot = Table().apply {
-                background = skin.getDrawable(if (badge != null) "dex-caught" else "slate-slot")
+                background = uiSkin.getDrawable(if (badge != null) "dex-caught" else "slate-slot")
                 pad(4f)
             }
             if (badge != null) {

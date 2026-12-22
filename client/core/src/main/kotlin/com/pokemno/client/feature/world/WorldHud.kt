@@ -34,18 +34,18 @@ internal class WorldHud(
     private val overlay: WorldOverlaySink,
     private val modals: WorldModalRouter,
 ) {
-    private val skin = services.skin
+    private val uiSkin = services.skin
     private val state = services.state
     private val maps = services.maps
     private val assets = services.assets
     private val audio = services.audio
     private val ws = services.ws
 
-    private val mapNameLabel = Label("", skin, "outlined")
-    private val subInfoLabel = Label("", skin, "outlined-small")
-    private val moneyLabel = Label("", skin, "outlined-small").apply { color = UiTheme.gold }
+    private val mapNameLabel = Label("", uiSkin, "outlined")
+    private val subInfoLabel = Label("", uiSkin, "outlined-small")
+    private val moneyLabel = Label("", uiSkin, "outlined-small").apply { color = UiTheme.gold }
     private val routeIconImg = Image()
-    private val routeTooltipLabel = Label("", skin, "outlined-small")
+    private val routeTooltipLabel = Label("", uiSkin, "outlined-small")
 
     private val hotbarContent = Table()
     private val partyStripContent = Table()
@@ -91,7 +91,7 @@ internal class WorldHud(
             restOpacityProvider = { state.hudRestOpacity },
             forceActive = { popovers.activePopoverKind.startsWith("hotbar") },
         ).apply {
-            background = skin.getDrawable("hud-pill")
+            background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
             add(hotbarContent)
         }
@@ -105,7 +105,7 @@ internal class WorldHud(
             restOpacityProvider = { state.hudRestOpacity },
             forceActive = { popovers.activePopoverKind.startsWith("party_") },
         ).apply {
-            background = skin.getDrawable("hud-pill")
+            background = uiSkin.getDrawable("hud-pill")
             pad(6f, 5f, 6f, 5f)
             add(partyStripContent)
         }
@@ -129,11 +129,11 @@ internal class WorldHud(
             restOpacityProvider = { state.hudRestOpacity },
             forceActive = { chatOpen },
         ).apply {
-            background = skin.getDrawable("hud-pill")
+            background = uiSkin.getDrawable("hud-pill")
             pad(4f, 10f, 4f, 10f)
             touchable = Touchable.enabled
             UiTheme.iconImage("chat", UiTheme.textPrimary)?.let { add(it).size(16f).padRight(6f) }
-            add(Label("Chat [T]", skin, "tiny").apply { color = Color.WHITE })
+            add(Label("Chat [T]", uiSkin, "tiny").apply { color = Color.WHITE })
         }
         chatFade.addListener(object : ClickListener() {
             override fun clicked(event: InputEvent?, x: Float, y: Float) {
@@ -147,7 +147,7 @@ internal class WorldHud(
             restOpacityProvider = { state.hudRestOpacity },
             forceActive = { popovers.activePopoverKind == "social" || popovers.activePopoverKind == "menu" },
         ).apply {
-            background = skin.getDrawable("hud-pill")
+            background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
         }
         dockFade.add(dockIcon("bag", Color.WHITE, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
@@ -161,7 +161,7 @@ internal class WorldHud(
 
     private fun dockIcon(iconName: String, tint: Color, tipTitle: String, keycap: String, onTap: (Actor) -> Unit): Table {
         val cell = Table().apply {
-            background = skin.getDrawable("transparent")
+            background = uiSkin.getDrawable("transparent")
             pad(6f)
             touchable = Touchable.enabled
         }
@@ -169,13 +169,13 @@ internal class WorldHud(
         cell.addListener(object : ClickListener() {
             override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                 if (pointer == -1) {
-                    cell.background = skin.getDrawable("hud-slot-hover")
-                    tooltips.showAbove(cell, FloatingTooltipOverlay.buildDarkKeybindPill(skin, tipTitle, keycap))
+                    cell.background = uiSkin.getDrawable("hud-slot-hover")
+                    tooltips.showAbove(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, tipTitle, keycap))
                 }
             }
             override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                 if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                    cell.background = skin.getDrawable("transparent")
+                    cell.background = uiSkin.getDrawable("transparent")
                     tooltips.hideIfAnchor(cell)
                 }
             }
@@ -191,15 +191,15 @@ internal class WorldHud(
 
     private fun buildChatBox() {
         chatFeedBox.apply {
-            background = skin.getDrawable("popover-bg")
+            background = uiSkin.getDrawable("popover-bg")
             pad(10f)
             isVisible = false
             setSize(380f, 190f)
             setPosition(16f, 54f)
         }
-        val inputField = TextField("", skin).apply { messageText = "Escribe un mensaje..." }
+        val inputField = TextField("", uiSkin).apply { messageText = "Escribe un mensaje..." }
         chatInputField = inputField
-        val sendBtn = TextButton("Enviar", skin, "primary")
+        val sendBtn = TextButton("Enviar", uiSkin, "primary")
         sendBtn.addListener(click {
             val t = inputField.text.trim()
             if (t.isNotEmpty()) {
@@ -207,7 +207,7 @@ internal class WorldHud(
                 inputField.text = ""
             }
         })
-        chatFeedBox.add(ScrollPane(chatLinesTable, skin).apply { setScrollingDisabled(true, false) }).colspan(2).size(356f, 126f).padBottom(6f).row()
+        chatFeedBox.add(ScrollPane(chatLinesTable, uiSkin).apply { setScrollingDisabled(true, false) }).colspan(2).size(356f, 126f).padBottom(6f).row()
         chatFeedBox.add(inputField).expandX().fillX().height(32f).padRight(6f)
         chatFeedBox.add(sendBtn).width(72f).height(32f)
         hudStage.addActor(chatFeedBox)
@@ -234,11 +234,11 @@ internal class WorldHud(
         state.feedLog.takeLast(4).forEach { combined.add("[Feed] ${it.message}" to UiTheme.gold) }
         state.chatLog.takeLast(8).forEach { combined.add("${it.username}: ${it.text}" to UiTheme.textPrimary) }
         if (combined.isEmpty()) {
-            chatLinesTable.add(Label("Sin mensajes todavía.", skin, "tiny")).left()
+            chatLinesTable.add(Label("Sin mensajes todavía.", uiSkin, "tiny")).left()
             return
         }
         combined.forEach { (line, col) ->
-            chatLinesTable.add(Label(line, skin, "tiny").apply { color = col; setWrap(true) }).width(340f).left().padBottom(3f).row()
+            chatLinesTable.add(Label(line, uiSkin, "tiny").apply { color = col; setWrap(true) }).width(340f).left().padBottom(3f).row()
         }
     }
 
@@ -285,25 +285,25 @@ internal class WorldHud(
         )
         slots.forEach { spec ->
             val cell = Table().apply {
-                background = skin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
+                background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
                 pad(3f)
                 touchable = Touchable.enabled
             }
-            cell.add(Label("${spec.num}", skin, "tiny").apply { color = UiTheme.textMuted }).left().expandX().row()
+            cell.add(Label("${spec.num}", uiSkin, "tiny").apply { color = UiTheme.textMuted }).left().expandX().row()
             val itemTex = spec.itemId?.let { UiTheme.itemIcon(it) }
             if (itemTex != null) cell.add(Image(itemTex).apply { setScaling(Scaling.fit) }).size(22f).center().row()
             else UiTheme.iconImage(spec.icon, spec.tint)?.let { cell.add(it).size(20f).center().row() }
-            if (spec.count > 0) cell.add(Label("x${spec.count}", skin, "tiny").apply { color = Color.WHITE }).right()
+            if (spec.count > 0) cell.add(Label("x${spec.count}", uiSkin, "tiny").apply { color = Color.WHITE }).right()
             cell.addListener(object : ClickListener() {
                 override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                     if (pointer == -1) {
-                        cell.background = skin.getDrawable("hud-slot-hover")
-                        tooltips.showBelow(cell, FloatingTooltipOverlay.buildDarkKeybindPill(skin, spec.title, "${spec.num}", spec.sub))
+                        cell.background = uiSkin.getDrawable("hud-slot-hover")
+                        tooltips.showBelow(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, spec.title, "${spec.num}", spec.sub))
                     }
                 }
                 override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                     if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                        cell.background = skin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
+                        cell.background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
                         tooltips.hideIfAnchor(cell)
                     }
                 }
@@ -347,7 +347,7 @@ internal class WorldHud(
             val mon = party.getOrNull(idx)
             val isFollower = mon != null && state.showFollower && idx == state.followerSlotIndex
             val cell = Table().apply {
-                background = skin.getDrawable(if (isFollower) "hud-slot-hover" else "hud-slot")
+                background = uiSkin.getDrawable(if (isFollower) "hud-slot-hover" else "hud-slot")
                 pad(3f)
                 touchable = Touchable.enabled
             }
@@ -355,19 +355,19 @@ internal class WorldHud(
                 val icon = assets.loadPokemonSprite(mon.speciesId, "icon", mon.isShiny, mon.formId)
                     ?: assets.loadPokemonSprite(mon.speciesId, "front", mon.isShiny, mon.formId)
                 if (icon != null) cell.add(Image(icon).apply { setScaling(Scaling.fit) }).size(34f, 30f).row()
-                else cell.add(Label("#${mon.speciesId}", skin, "tiny")).height(30f).row()
+                else cell.add(Label("#${mon.speciesId}", uiSkin, "tiny")).height(30f).row()
                 val hpRatio = if (mon.maxHp > 0) mon.hp.toFloat() / mon.maxHp.toFloat() else 0f
                 cell.add(ModalChrome.statBar(hpRatio, UiTheme.hpColor(hpRatio), 36f, 4f)).padTop(2f)
                 cell.addListener(object : ClickListener(-1) {
                     override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                         if (pointer == -1 && popovers.activePopover == null) {
-                            cell.background = skin.getDrawable("hud-slot-hover")
-                            tooltips.showLeftOf(cell, PartyModal.buildHoverCard(skin, assets, mon))
+                            cell.background = uiSkin.getDrawable("hud-slot-hover")
+                            tooltips.showLeftOf(cell, PartyModal.buildHoverCard(uiSkin, assets, mon))
                         }
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = skin.getDrawable(if (isFollower) "hud-slot-hover" else "hud-slot")
+                            cell.background = uiSkin.getDrawable(if (isFollower) "hud-slot-hover" else "hud-slot")
                             tooltips.hideIfAnchor(cell)
                         }
                     }
@@ -380,7 +380,7 @@ internal class WorldHud(
                     }
                 })
             } else {
-                cell.add(Label("·", skin, "tiny").apply { color = UiTheme.textMuted })
+                cell.add(Label("·", uiSkin, "tiny").apply { color = UiTheme.textMuted })
                 cell.addListener(object : ClickListener() {
                     override fun clicked(event: InputEvent?, x: Float, y: Float) { modals.togglePartyModal() }
                 })

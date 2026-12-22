@@ -28,7 +28,7 @@ class BattleScreen(
     services: AppServices,
     private val onExitToWorld: () -> Unit,
 ) : ScreenAdapter() {
-    private val skin = services.skin
+    private val uiSkin = services.skin
     private val state = services.state
     private val assets = services.assets
     private val audio = services.audio
@@ -44,11 +44,11 @@ class BattleScreen(
     private var opponentSpriteImg: Image? = null
     private var playerSpriteImg: Image? = null
     private val routeBadgeHolder = Table()
-    private val logLabel = Label("", skin, "secondary").apply {
+    private val logLabel = Label("", uiSkin, "secondary").apply {
         setWrap(true)
         setAlignment(Align.topLeft)
     }
-    private val logHintLabel = Label("", skin, "tiny").apply {
+    private val logHintLabel = Label("", uiSkin, "tiny").apply {
         color = Color(0.75f, 0.82f, 0.90f, 0.72f)
     }
     private val actionsContainer = Table()
@@ -62,7 +62,7 @@ class BattleScreen(
     private val deferredMovePrompts = ArrayDeque<GameEvent.MoveLearnPrompted>()
 
     private val menus: BattleMenus = BattleMenus(
-        skin = skin,
+        skin = uiSkin,
         state = state,
         assets = assets,
         audio = audio,
@@ -103,14 +103,14 @@ class BattleScreen(
         override fun onHpVisualUpdate(side: String, hpInt: Int, maxHp: Int) {
             val st = timeline.displayedState ?: timeline.pendingFinalState ?: return
             if (side == "opponent") {
-                BattleCards.rebuildPokemonCard(skin, state, assets, opponentCardHolder, st.opponentMon, false, st, hpInt, maxHp)
+                BattleCards.rebuildPokemonCard(uiSkin, state, assets, opponentCardHolder, st.opponentMon, false, st, hpInt, maxHp)
             } else {
-                BattleCards.rebuildPokemonCard(skin, state, assets, playerCardHolder, st.playerMon, true, st, hpInt, maxHp, timeline.visPlayerExp.roundToInt(), timeline.visPlayerExpMax)
+                BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, st.playerMon, true, st, hpInt, maxHp, timeline.visPlayerExp.roundToInt(), timeline.visPlayerExpMax)
             }
         }
         override fun onExpVisualUpdate(expInt: Int, expMax: Int) {
             val st = timeline.pendingFinalState ?: timeline.displayedState ?: return
-            BattleCards.rebuildPokemonCard(skin, state, assets, playerCardHolder, st.playerMon, true, st, timeline.visPlayerHp.roundToInt(), timeline.visPlayerMaxHp, expInt, expMax)
+            BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, st.playerMon, true, st, timeline.visPlayerHp.roundToInt(), timeline.visPlayerMaxHp, expInt, expMax)
         }
         override fun onCatchAbsorb() {
             fx.oppHiddenInBall = true
@@ -134,16 +134,16 @@ class BattleScreen(
                 audio = audio,
                 speedScale = timeline.speedScale(),
                 onMegaRefresh = { fs ->
-                    playerSpriteImg = BattleCards.rebuildSprite(skin, assets, playerSpriteHolder, fs.playerMon, "back", 215f)
-                    opponentSpriteImg = BattleCards.rebuildSprite(skin, assets, opponentSpriteHolder, fs.opponentMon, "front", 190f)
+                    playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, fs.playerMon, "back", 215f)
+                    opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, fs.opponentMon, "front", 190f)
                 },
                 onSwitchRefresh = { side, fs ->
                     if (side == "opponent") {
-                        opponentSpriteImg = BattleCards.rebuildSprite(skin, assets, opponentSpriteHolder, fs.opponentMon, "front", 190f)
-                        BattleCards.rebuildPokemonCard(skin, state, assets, opponentCardHolder, fs.opponentMon, false, fs, timeline.visOppHp.roundToInt(), timeline.visOppMaxHp)
+                        opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, fs.opponentMon, "front", 190f)
+                        BattleCards.rebuildPokemonCard(uiSkin, state, assets, opponentCardHolder, fs.opponentMon, false, fs, timeline.visOppHp.roundToInt(), timeline.visOppMaxHp)
                     } else {
-                        playerSpriteImg = BattleCards.rebuildSprite(skin, assets, playerSpriteHolder, fs.playerMon, "back", 215f)
-                        BattleCards.rebuildPokemonCard(skin, state, assets, playerCardHolder, fs.playerMon, true, fs, timeline.visPlayerHp.roundToInt(), timeline.visPlayerMaxHp, timeline.visPlayerExp.roundToInt(), timeline.visPlayerExpMax)
+                        playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, fs.playerMon, "back", 215f)
+                        BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, fs.playerMon, true, fs, timeline.visPlayerHp.roundToInt(), timeline.visPlayerMaxHp, timeline.visPlayerExp.roundToInt(), timeline.visPlayerExpMax)
                     }
                 },
             )
@@ -183,7 +183,7 @@ class BattleScreen(
         playerInfoRow.add(playerCardHolder).width(385f).right().bottom().padBottom(8f)
         root.add(playerInfoRow).expandX().fillX().row()
 
-        val bottomBar = Table().apply { background = skin.getDrawable("hud-pill"); pad(10f, 16f, 10f, 16f) }
+        val bottomBar = Table().apply { background = uiSkin.getDrawable("hud-pill"); pad(10f, 16f, 10f, 16f) }
         val logBox = Table().apply {
             top().left()
             touchable = Touchable.enabled
@@ -194,7 +194,7 @@ class BattleScreen(
             })
         }
         bottomBar.add(logBox).width(390f).height(118f).padRight(14f)
-        bottomBar.add(Table().apply { background = skin.getDrawable("divider") }).width(1f).height(106f).padRight(14f)
+        bottomBar.add(Table().apply { background = uiSkin.getDrawable("divider") }).width(1f).height(106f).padRight(14f)
         bottomBar.add(actionsContainer).expand().fill().height(118f)
         root.add(bottomBar).expandX().fillX()
     }
@@ -205,11 +205,11 @@ class BattleScreen(
         playBattleMusic(bs)
         lastOppSpeciesId = bs.opponentMon.speciesId; lastPlayerSpeciesId = bs.playerMon.speciesId
         lastOppFormId = bs.opponentMon.formId; lastPlayerFormId = bs.playerMon.formId
-        BattleCards.updateRouteBadge(skin, routeBadgeHolder, bs)
-        BattleCards.rebuildPokemonCard(skin, state, assets, opponentCardHolder, bs.opponentMon, false, bs, bs.opponentMon.hp, timeline.visOppMaxHp)
-        BattleCards.rebuildPokemonCard(skin, state, assets, playerCardHolder, bs.playerMon, true, bs, bs.playerMon.hp, timeline.visPlayerMaxHp, bs.playerMon.exp, timeline.visPlayerExpMax)
-        opponentSpriteImg = BattleCards.rebuildSprite(skin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
-        playerSpriteImg = BattleCards.rebuildSprite(skin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
+        BattleCards.updateRouteBadge(uiSkin, routeBadgeHolder, bs)
+        BattleCards.rebuildPokemonCard(uiSkin, state, assets, opponentCardHolder, bs.opponentMon, false, bs, bs.opponentMon.hp, timeline.visOppMaxHp)
+        BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, bs.playerMon, true, bs, bs.playerMon.hp, timeline.visPlayerMaxHp, bs.playerMon.exp, timeline.visPlayerExpMax)
+        opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
+        playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
         fx.introSlideProgress = 0f
         timeline.enqueueIntro(bs)
         menus.rebuild(bs, lockedByAnim = true)
@@ -238,16 +238,16 @@ class BattleScreen(
 
         if (bs.opponentMon.speciesId != lastOppSpeciesId || bs.opponentMon.formId != lastOppFormId) {
             lastOppSpeciesId = bs.opponentMon.speciesId; lastOppFormId = bs.opponentMon.formId
-            opponentSpriteImg = BattleCards.rebuildSprite(skin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
+            opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
         }
         if (bs.playerMon.speciesId != lastPlayerSpeciesId || bs.playerMon.formId != lastPlayerFormId) {
             lastPlayerSpeciesId = bs.playerMon.speciesId; lastPlayerFormId = bs.playerMon.formId
-            playerSpriteImg = BattleCards.rebuildSprite(skin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
+            playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
         }
 
-        BattleCards.updateRouteBadge(skin, routeBadgeHolder, bs)
-        BattleCards.rebuildPokemonCard(skin, state, assets, opponentCardHolder, bs.opponentMon, false, bs, bs.opponentMon.hp, timeline.visOppMaxHp)
-        BattleCards.rebuildPokemonCard(skin, state, assets, playerCardHolder, bs.playerMon, true, bs, bs.playerMon.hp, timeline.visPlayerMaxHp, bs.playerMon.exp, timeline.visPlayerExpMax)
+        BattleCards.updateRouteBadge(uiSkin, routeBadgeHolder, bs)
+        BattleCards.rebuildPokemonCard(uiSkin, state, assets, opponentCardHolder, bs.opponentMon, false, bs, bs.opponentMon.hp, timeline.visOppMaxHp)
+        BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, bs.playerMon, true, bs, bs.playerMon.hp, timeline.visPlayerMaxHp, bs.playerMon.exp, timeline.visPlayerExpMax)
         menus.rebuild(bs, lockedByAnim = false)
         logHintLabel.setText("")
     }

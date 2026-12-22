@@ -30,12 +30,13 @@ object PartyModal {
         onUseItem: (String, String) -> Unit,
         onClose: () -> Unit,
     ): Table {
+        val uiSkin = skin
         val overlay = Table().apply {
             setFillParent(true)
             background = UiTheme.solidDrawable(Color(0.02f, 0.03f, 0.05f, 0.76f))
         }
         val window = Table().apply {
-            background = skin.getDrawable("panel")
+            background = uiSkin.getDrawable("panel")
             pad(20f)
         }
         val header = Table()
@@ -67,7 +68,7 @@ object PartyModal {
             val reviveItem = state.bag.firstOrNull { it.isRevive && it.quantity > 0 }
             state.party.forEachIndexed { idx, mon ->
                 val card = Table().apply {
-                    background = skin.getDrawable(if (mon.isShiny) "card-gold" else "card")
+                    background = uiSkin.getDrawable(if (mon.isShiny) "card-gold" else "card")
                     pad(10f, 14f, 10f, 14f)
                 }
                 (assets.loadPokemonSprite(mon.speciesId, "icon") ?: assets.loadPokemonSprite(mon.speciesId, "front"))?.let { icon ->
@@ -75,13 +76,13 @@ object PartyModal {
                 }
                 val info = Table()
                 val titleRow = Table()
-                titleRow.add(Label(mon.nickname.ifBlank { mon.name }, skin, "medium")).left()
+                titleRow.add(Label(mon.nickname.ifBlank { mon.name }, uiSkin, "medium")).left()
                 if (mon.isShiny) UiTheme.iconImage("sparkle", UiTheme.gold)?.let { titleRow.add(it).size(13f).padLeft(5f) }
                 UiTheme.statusBadge(mon.status)?.let { (code, col) ->
                     titleRow.add(Table().apply {
                         background = UiTheme.pillDrawable(col)
                         pad(1f, 5f, 1f, 5f)
-                        add(Label(code, skin, "tiny").apply { color = Color.WHITE })
+                        add(Label(code, uiSkin, "tiny").apply { color = Color.WHITE })
                     }).padLeft(6f)
                 }
                 titleRow.add(Label("Nv. ${mon.level}", skin, "tiny")).padLeft(10f).left()
@@ -139,15 +140,16 @@ object PartyModal {
     }
 
     fun buildHoverCard(skin: Skin, assets: AssetStore, mon: Pokemno.PokemonView): Table {
+        val uiSkin = skin
         val card = Table().apply {
-            background = skin.getDrawable("popover-bg")
+            background = uiSkin.getDrawable("popover-bg")
             pad(12f, 14f, 10f, 14f)
             defaults().left()
         }
         val top = Table()
         assets.loadPokemonSprite(mon.speciesId, "icon", mon.isShiny, mon.formId)?.let {
             val iconBg = Table().apply {
-                background = skin.getDrawable("hud-slot")
+                background = uiSkin.getDrawable("hud-slot")
                 pad(3f)
                 add(Image(it).apply { setScaling(Scaling.fit) }).size(34f)
             }
@@ -178,7 +180,7 @@ object PartyModal {
         expRow.add(Label("${(expRatio * 100).toInt()}%", skin, "tiny").apply { color = UiTheme.textSecondary }).right().expandX()
         card.add(expRow).width(248f).padBottom(8f).row()
 
-        card.add(Table().apply { background = skin.getDrawable("divider") }).width(248f).height(1f).padBottom(6f).row()
+        card.add(Table().apply { background = uiSkin.getDrawable("divider") }).width(248f).height(1f).padBottom(6f).row()
 
         val mvHdr = Table()
         mvHdr.add(Label("MOVIMIENTOS", skin, "tiny").apply { color = UiTheme.textMuted }).left().expandX()
@@ -197,7 +199,7 @@ object PartyModal {
             card.add(mr).width(248f).padBottom(3f).row()
         }
 
-        card.add(Table().apply { background = skin.getDrawable("divider") }).width(248f).height(1f).padTop(4f).padBottom(6f).row()
+        card.add(Table().apply { background = uiSkin.getDrawable("divider") }).width(248f).height(1f).padTop(4f).padBottom(6f).row()
 
         val natInfo = NatureTable.lookup(mon.nature)
         val natRow = Table()

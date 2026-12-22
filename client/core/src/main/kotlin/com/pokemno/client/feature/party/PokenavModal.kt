@@ -19,14 +19,15 @@ object PokenavModal {
         onFly: (String) -> Unit,
         onClose: () -> Unit,
     ): Table {
-        val (root, win) = ModalChrome.slateWindow(skin, "PokéNav · Mapa de Hoenn (${state.badges.size}/8 Medallas)", "map", onClose)
+        val uiSkin = skin
+        val (root, win) = ModalChrome.slateWindow(uiSkin, "PokéNav · Mapa de Hoenn (${state.badges.size}/8 Medallas)", "map", onClose)
 
         val phase = when (state.dayPhase) {
             "night" -> "Noche"
             "dusk" -> "Atardecer"
             else -> "Día"
         }
-        win.add(Label("Ubicación actual: ${state.mapName}  ·  Hora: $phase", skin, "muted")).left().padBottom(10f).row()
+        win.add(Label("Ubicación actual: ${state.mapName}  ·  Hora: $phase", uiSkin, "muted")).left().padBottom(10f).row()
 
         val flyCities = maps.metas.values.filter { it.flySpot != null }.sortedBy { it.name }
         val list = Table().apply { top().left() }
@@ -34,22 +35,22 @@ object PokenavModal {
             val visited = meta.mapId == "MAP_LITTLEROOT_TOWN" || state.visitedMaps.contains(meta.mapId)
             val isHere = meta.mapId == state.mapId
             val row = Table().apply {
-                background = skin.getDrawable(if (isHere) "card-accent" else "slate-slot")
+                background = uiSkin.getDrawable(if (isHere) "card-accent" else "slate-slot")
                 pad(8f, 14f, 8f, 14f)
             }
             val info = Table()
-            info.add(Label(meta.name, skin, "medium")).left().row()
+            info.add(Label(meta.name, uiSkin, "medium")).left().row()
             val sub = when {
                 isHere -> "Estás aquí"
                 visited -> "Visitada · Disponible para Vuelo"
                 else -> "Sin visitar"
             }
-            info.add(Label(sub, skin, "tiny").apply {
+            info.add(Label(sub, uiSkin, "tiny").apply {
                 color = if (isHere) UiTheme.accentHover else if (visited) UiTheme.blue else UiTheme.textMuted
             }).left()
             row.add(info).expandX().left()
 
-            val flyBtn = TextButton("Volar", skin, if (visited && !isHere) "primary" else "ghost").apply {
+            val flyBtn = TextButton("Volar", uiSkin, if (visited && !isHere) "primary" else "ghost").apply {
                 isDisabled = !visited || isHere
             }
             flyBtn.addListener(ModalChrome.click {
@@ -59,7 +60,7 @@ object PokenavModal {
             row.add(flyBtn).width(84f).height(30f)
             list.add(row).expandX().fillX().padBottom(6f).row()
         }
-        win.add(ScrollPane(list, skin).apply { setScrollingDisabled(true, false) }).size(520f, 350f)
+        win.add(ScrollPane(list, uiSkin).apply { setScrollingDisabled(true, false) }).size(520f, 350f)
         return root
     }
 }
