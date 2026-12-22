@@ -1,0 +1,1242 @@
+{
+  "ABILITY_STENCH": {
+    "name": "Hedor",
+    "description": "Aleja a Pokémon salvajes."
+  },
+  "ABILITY_DRIZZLE": {
+    "name": "Llovizna",
+    "description": "Hace que llueva en combate."
+  },
+  "ABILITY_SPEED_BOOST": {
+    "name": "Impulso",
+    "description": "Va subiendo la velocidad."
+  },
+  "ABILITY_BATTLE_ARMOR": {
+    "name": "Armadura batalla",
+    "description": "Bloquea golpes críticos."
+  },
+  "ABILITY_STURDY": {
+    "name": "Robustez",
+    "description": "Anula golpes fulminantes."
+  },
+  "ABILITY_DAMP": {
+    "name": "Humedad",
+    "description": "Evita la autodestrucción."
+  },
+  "ABILITY_LIMBER": {
+    "name": "Flexibilidad",
+    "description": "Evita la parálisis."
+  },
+  "ABILITY_SAND_VEIL": {
+    "name": "Velo arena",
+    "description": "Más evasión en Arena."
+  },
+  "ABILITY_STATIC": {
+    "name": "Electr. estática",
+    "description": "Paraliza al contacto."
+  },
+  "ABILITY_VOLT_ABSORB": {
+    "name": "Absorbe electr.",
+    "description": "Cambia electricidad por PS."
+  },
+  "ABILITY_WATER_ABSORB": {
+    "name": "Absorbe agua",
+    "description": "Convierte agua en PS."
+  },
+  "ABILITY_OBLIVIOUS": {
+    "name": "Despiste",
+    "description": "Evita la atracción."
+  },
+  "ABILITY_CLOUD_NINE": {
+    "name": "Aclimatación",
+    "description": "Anula los efectos del clima."
+  },
+  "ABILITY_COMPOUND_EYES": {
+    "name": "Ojo compuesto",
+    "description": "Aumenta la precisión."
+  },
+  "ABILITY_INSOMNIA": {
+    "name": "Insomnio",
+    "description": "Evita el quedarse dormido."
+  },
+  "ABILITY_COLOR_CHANGE": {
+    "name": "Cambio color",
+    "description": "Cambia tipo al ataque rival."
+  },
+  "ABILITY_IMMUNITY": {
+    "name": "Inmunidad",
+    "description": "Evita el envenenamiento."
+  },
+  "ABILITY_FLASH_FIRE": {
+    "name": "Absorbe fuego",
+    "description": "Se carga si recibe Fuego."
+  },
+  "ABILITY_SHIELD_DUST": {
+    "name": "Polvo escudo",
+    "description": "Evita efectos secundarios."
+  },
+  "ABILITY_OWN_TEMPO": {
+    "name": "Ritmo propio",
+    "description": "Evita la confusión."
+  },
+  "ABILITY_SUCTION_CUPS": {
+    "name": "Ventosas",
+    "description": "Fija el cuerpo con firmeza."
+  },
+  "ABILITY_INTIMIDATE": {
+    "name": "Intimidación",
+    "description": "Baja el ataque del rival."
+  },
+  "ABILITY_SHADOW_TAG": {
+    "name": "Sombra trampa",
+    "description": "Evita que el enemigo huya."
+  },
+  "ABILITY_ROUGH_SKIN": {
+    "name": "Piel tosca",
+    "description": "Hiere al tacto."
+  },
+  "ABILITY_WONDER_GUARD": {
+    "name": "Superguarda",
+    "description": "Solo “super efectivo” le daña."
+  },
+  "ABILITY_LEVITATE": {
+    "name": "Levitación",
+    "description": "Inmune a Tierra."
+  },
+  "ABILITY_EFFECT_SPORE": {
+    "name": "Efecto espora",
+    "description": "Deja esporas al contacto."
+  },
+  "ABILITY_SYNCHRONIZE": {
+    "name": "Sincronía",
+    "description": "Transmite cambios de estado."
+  },
+  "ABILITY_CLEAR_BODY": {
+    "name": "Cuerpo puro",
+    "description": "Evita bajón de estadísticas."
+  },
+  "ABILITY_NATURAL_CURE": {
+    "name": "Cura natural",
+    "description": "Se cura al salir."
+  },
+  "ABILITY_LIGHTNING_ROD": {
+    "name": "Pararrayos",
+    "description": "Frena ataques eléctricos."
+  },
+  "ABILITY_SERENE_GRACE": {
+    "name": "Dicha",
+    "description": "Añade efectos secundarios."
+  },
+  "ABILITY_SWIFT_SWIM": {
+    "name": "Nado rápido",
+    "description": "Con lluvia, sube velocidad."
+  },
+  "ABILITY_CHLOROPHYLL": {
+    "name": "Clorofila",
+    "description": "Con Sol, sube la velocidad."
+  },
+  "ABILITY_ILLUMINATE": {
+    "name": "Iluminación",
+    "description": "Facilita el encuentro."
+  },
+  "ABILITY_TRACE": {
+    "name": "Rastro",
+    "description": "Copia habilidad especial."
+  },
+  "ABILITY_HUGE_POWER": {
+    "name": "Potencia",
+    "description": "Aumenta el ataque."
+  },
+  "ABILITY_POISON_POINT": {
+    "name": "Punto tóxico",
+    "description": "Envenena al contacto."
+  },
+  "ABILITY_INNER_FOCUS": {
+    "name": "Foco interno",
+    "description": "Evita el retroceso."
+  },
+  "ABILITY_MAGMA_ARMOR": {
+    "name": "Escudo magma",
+    "description": "Evita el congelamiento."
+  },
+  "ABILITY_WATER_VEIL": {
+    "name": "Velo agua",
+    "description": "Evita las quemaduras."
+  },
+  "ABILITY_MAGNET_PULL": {
+    "name": "Imán",
+    "description": "Atrapa Pokémon de Acero."
+  },
+  "ABILITY_SOUNDPROOF": {
+    "name": "Insonorizar",
+    "description": "Evita ataques de sonido."
+  },
+  "ABILITY_RAIN_DISH": {
+    "name": "Cura lluvia",
+    "description": "Sube PS cuando llueve."
+  },
+  "ABILITY_SAND_STREAM": {
+    "name": "Chorro arena",
+    "description": "Crea Tormenta de Arena."
+  },
+  "ABILITY_PRESSURE": {
+    "name": "Presión",
+    "description": "Baja los PP del enemigo."
+  },
+  "ABILITY_THICK_FAT": {
+    "name": "Sebo",
+    "description": "Protege del frío y calor."
+  },
+  "ABILITY_EARLY_BIRD": {
+    "name": "Madrugar",
+    "description": "Despierta rápido."
+  },
+  "ABILITY_FLAME_BODY": {
+    "name": "Cuerpo llama",
+    "description": "Quema al contacto."
+  },
+  "ABILITY_RUN_AWAY": {
+    "name": "Fuga",
+    "description": "Facilita la huida."
+  },
+  "ABILITY_KEEN_EYE": {
+    "name": "Vista lince",
+    "description": "Evita que baje precisión."
+  },
+  "ABILITY_HYPER_CUTTER": {
+    "name": "Corte fuerte",
+    "description": "Evita que baje el ataque."
+  },
+  "ABILITY_PICKUP": {
+    "name": "Recogida",
+    "description": "Puede tomar objetos."
+  },
+  "ABILITY_TRUANT": {
+    "name": "Ausente",
+    "description": "Interviene cada 2 turnos."
+  },
+  "ABILITY_HUSTLE": {
+    "name": "Entusiasmo",
+    "description": "Cambia precisión por ataque."
+  },
+  "ABILITY_CUTE_CHARM": {
+    "name": "Gran encanto",
+    "description": "Emboba al mínimo contacto."
+  },
+  "ABILITY_PLUS": {
+    "name": "Más",
+    "description": "Mejora con habilidad Menos."
+  },
+  "ABILITY_MINUS": {
+    "name": "Menos",
+    "description": "Mejora con habilidad Más."
+  },
+  "ABILITY_FORECAST": {
+    "name": "Predicción",
+    "description": "Cambia con el clima."
+  },
+  "ABILITY_STICKY_HOLD": {
+    "name": "Viscosidad",
+    "description": "Evita el robo de objetos."
+  },
+  "ABILITY_SHED_SKIN": {
+    "name": "Mudar",
+    "description": "Se cura mudando la piel."
+  },
+  "ABILITY_GUTS": {
+    "name": "Agallas",
+    "description": "Sube el ataque si sufre."
+  },
+  "ABILITY_MARVEL_SCALE": {
+    "name": "Escama especial",
+    "description": "Sube la defensa si sufre."
+  },
+  "ABILITY_LIQUID_OOZE": {
+    "name": "Lodo líquido",
+    "description": "En vez de ser drenado, daña."
+  },
+  "ABILITY_OVERGROW": {
+    "name": "Espesura",
+    "description": "Sube ataques tipo Planta."
+  },
+  "ABILITY_BLAZE": {
+    "name": "Mar llamas",
+    "description": "Sube ataques tipo Fuego."
+  },
+  "ABILITY_TORRENT": {
+    "name": "Torrente",
+    "description": "Sube ataques tipo Agua."
+  },
+  "ABILITY_SWARM": {
+    "name": "Enjambre",
+    "description": "Sube ataques tipo Bicho."
+  },
+  "ABILITY_ROCK_HEAD": {
+    "name": "Cabeza roca",
+    "description": "Evita volver a ser golpeado."
+  },
+  "ABILITY_DROUGHT": {
+    "name": "Sequía",
+    "description": "Toma luz solar en batalla."
+  },
+  "ABILITY_ARENA_TRAP": {
+    "name": "Trampa arena",
+    "description": "Evita la huida."
+  },
+  "ABILITY_VITAL_SPIRIT": {
+    "name": "Espíritu vital",
+    "description": "Evita quedarse dormido."
+  },
+  "ABILITY_WHITE_SMOKE": {
+    "name": "Humo blanco",
+    "description": "Evita que baje la habilidad."
+  },
+  "ABILITY_PURE_POWER": {
+    "name": "Energía pura",
+    "description": "Aumenta el ataque."
+  },
+  "ABILITY_SHELL_ARMOR": {
+    "name": "Caparazón",
+    "description": "Bloquea golpes críticos."
+  },
+  "ABILITY_AIR_LOCK": {
+    "name": "Bucle aire",
+    "description": "Anula los efectos del clima."
+  },
+  "ABILITY_TANGLED_FEET": {
+    "name": "Tumbos",
+    "description": "Sube evasión si está confundido."
+  },
+  "ABILITY_MOTOR_DRIVE": {
+    "name": "Electromotor",
+    "description": "Sube velocidad si recibe Electricidad."
+  },
+  "ABILITY_RIVALRY": {
+    "name": "Rivalidad",
+    "description": "Sube ataque de mismo sexo."
+  },
+  "ABILITY_STEADFAST": {
+    "name": "Impasible",
+    "description": "Retroceder sube velocidad."
+  },
+  "ABILITY_SNOW_CLOAK": {
+    "name": "Manto níveo",
+    "description": "Sube evasión en Granizo."
+  },
+  "ABILITY_GLUTTONY": {
+    "name": "Gula",
+    "description": "Come bayas antes."
+  },
+  "ABILITY_ANGER_POINT": {
+    "name": "Irascible",
+    "description": "Golpe crítico sube ataque."
+  },
+  "ABILITY_UNBURDEN": {
+    "name": "Liviano",
+    "description": "Sube velocidad si usa objeto."
+  },
+  "ABILITY_HEATPROOF": {
+    "name": "Ignífugo",
+    "description": "Resiste calor y quemaduras."
+  },
+  "ABILITY_SIMPLE": {
+    "name": "Simple",
+    "description": "Duplica cambios de estadísticas."
+  },
+  "ABILITY_DRY_SKIN": {
+    "name": "Piel seca",
+    "description": "Pierde PS si hace calor."
+  },
+  "ABILITY_DOWNLOAD": {
+    "name": "Descarga",
+    "description": "Ajusta ataque favorablemente."
+  },
+  "ABILITY_IRON_FIST": {
+    "name": "Puño férreo",
+    "description": "Potencia puñetazos."
+  },
+  "ABILITY_POISON_HEAL": {
+    "name": "Antídoto",
+    "description": "Recupera PS con veneno."
+  },
+  "ABILITY_ADAPTABILITY": {
+    "name": "Adaptable",
+    "description": "Potencia ataques de mismo tipo."
+  },
+  "ABILITY_SKILL_LINK": {
+    "name": "Encadenado",
+    "description": "Múltiples golpes aciertan todos."
+  },
+  "ABILITY_HYDRATION": {
+    "name": "Hidratación",
+    "description": "Cura estado si llueve."
+  },
+  "ABILITY_SOLAR_POWER": {
+    "name": "Poder solar",
+    "description": "Sube el ataque con Sol."
+  },
+  "ABILITY_QUICK_FEET": {
+    "name": "Pies rápidos",
+    "description": "Sube velocidad con estado."
+  },
+  "ABILITY_NORMALIZE": {
+    "name": "Normalidad",
+    "description": "Ataques son tipo Normal."
+  },
+  "ABILITY_SNIPER": {
+    "name": "Francotirador",
+    "description": "Potencia críticos."
+  },
+  "ABILITY_MAGIC_GUARD": {
+    "name": "Muro mágico",
+    "description": "Solo se daña por ataques."
+  },
+  "ABILITY_NO_GUARD": {
+    "name": "Indefenso",
+    "description": "Todos los ataques aciertan."
+  },
+  "ABILITY_STALL": {
+    "name": "Rezagado",
+    "description": "Ejecuta ataques el último."
+  },
+  "ABILITY_TECHNICIAN": {
+    "name": "Experto",
+    "description": "Potencia ataques débiles."
+  },
+  "ABILITY_LEAF_GUARD": {
+    "name": "Defensa hoja",
+    "description": "Evita estados con Sol."
+  },
+  "ABILITY_KLUTZ": {
+    "name": "Zoquete",
+    "description": "No puede usar objetos."
+  },
+  "ABILITY_MOLD_BREAKER": {
+    "name": "Rompemoldes",
+    "description": "Suprime habilidad rival."
+  },
+  "ABILITY_SUPER_LUCK": {
+    "name": "Afortunado",
+    "description": "Los críticos aciertan más."
+  },
+  "ABILITY_AFTERMATH": {
+    "name": "Detonación",
+    "description": "Ser vencido daña al rival."
+  },
+  "ABILITY_ANTICIPATION": {
+    "name": "Anticipación",
+    "description": "Prevé ataques peligrosos."
+  },
+  "ABILITY_FOREWARN": {
+    "name": "Alerta",
+    "description": "Dice ataque rival fuerte."
+  },
+  "ABILITY_UNAWARE": {
+    "name": "Ignorante",
+    "description": "Ignora cambios de estado."
+  },
+  "ABILITY_TINTED_LENS": {
+    "name": "Cromolente",
+    "description": "Potencia ataques no eficaces."
+  },
+  "ABILITY_FILTER": {
+    "name": "Filtro",
+    "description": "Reduce supereficaces."
+  },
+  "ABILITY_SLOW_START": {
+    "name": "Inicio lento",
+    "description": "Tarda poco en prepararse."
+  },
+  "ABILITY_SCRAPPY": {
+    "name": "Intrépido",
+    "description": "Golpea a Fantasmas."
+  },
+  "ABILITY_STORM_DRAIN": {
+    "name": "Colector",
+    "description": "Atrae movimientos de Agua."
+  },
+  "ABILITY_ICE_BODY": {
+    "name": "Gélido",
+    "description": "Recupera PS con Granizo."
+  },
+  "ABILITY_SOLID_ROCK": {
+    "name": "Roca sólida",
+    "description": "Debilita supereficaces."
+  },
+  "ABILITY_SNOW_WARNING": {
+    "name": "Nevada",
+    "description": "Trae Granizo al combate"
+  },
+  "ABILITY_HONEY_GATHER": {
+    "name": "Recogemiel",
+    "description": "Puede encontrar miel."
+  },
+  "ABILITY_FRISK": {
+    "name": "Cacheo",
+    "description": "Puede ver el objeto rival."
+  },
+  "ABILITY_RECKLESS": {
+    "name": "Audaz",
+    "description": "Potencia ataques de retroceso."
+  },
+  "ABILITY_MULTITYPE": {
+    "name": "Multitipo",
+    "description": "Cambio tipo según tabla."
+  },
+  "ABILITY_FLOWER_GIFT": {
+    "name": "Don floral",
+    "description": "Se transforma con Sol."
+  },
+  "ABILITY_BAD_DREAMS": {
+    "name": "Mal sueño",
+    "description": "Daña al rival dormido."
+  },
+  "ABILITY_PICKPOCKET": {
+    "name": "Hurto",
+    "description": "Roba el objeto al rival."
+  },
+  "ABILITY_SHEER_FORCE": {
+    "name": "Potencia bruta",
+    "description": "Cambia efecto por potencia."
+  },
+  "ABILITY_CONTRARY": {
+    "name": "Respondón",
+    "description": "Invierte cambios en estadísticas."
+  },
+  "ABILITY_UNNERVE": {
+    "name": "Nerviosismo",
+    "description": "Rival no puede comer baya."
+  },
+  "ABILITY_DEFIANT": {
+    "name": "Competitivo",
+    "description": "Bajón de estadísticas sube ataque."
+  },
+  "ABILITY_DEFEATIST": {
+    "name": "Flaqueza",
+    "description": "Se rinde con mitad de PS."
+  },
+  "ABILITY_CURSED_BODY": {
+    "name": "Cuerpo maldito",
+    "description": "Anula ataques al contacto."
+  },
+  "ABILITY_HEALER": {
+    "name": "Alma cura",
+    "description": "Cura estado del aliado."
+  },
+  "ABILITY_FRIEND_GUARD": {
+    "name": "Compiescolta",
+    "description": "Reduce el daño a aliados."
+  },
+  "ABILITY_WEAK_ARMOR": {
+    "name": "Armadura frágil",
+    "description": "Sube velocidad si sufre daño físico."
+  },
+  "ABILITY_HEAVY_METAL": {
+    "name": "Metal pesado",
+    "description": "Duplica su peso."
+  },
+  "ABILITY_LIGHT_METAL": {
+    "name": "Metal liviano",
+    "description": "Reduce a la mitad su peso."
+  },
+  "ABILITY_MULTISCALE": {
+    "name": "Multiescamas",
+    "description": "Reduce daño si PS 100%."
+  },
+  "ABILITY_TOXIC_BOOST": {
+    "name": "Ímpetu tóxico",
+    "description": "Sube ataque si es envenenado."
+  },
+  "ABILITY_FLARE_BOOST": {
+    "name": "Ímpetu ardiente",
+    "description": "Sube ataque si está quemado."
+  },
+  "ABILITY_HARVEST": {
+    "name": "Cosecha",
+    "description": "Puede reutilizar bayas."
+  },
+  "ABILITY_TELEPATHY": {
+    "name": "Telepatía",
+    "description": "Elude los ataques aliados."
+  },
+  "ABILITY_MOODY": {
+    "name": "Veleta",
+    "description": "Sube estadística al azar."
+  },
+  "ABILITY_OVERCOAT": {
+    "name": "Funda",
+    "description": "Bloquea clima y polvo."
+  },
+  "ABILITY_POISON_TOUCH": {
+    "name": "Toque tóxico",
+    "description": "Envenena al contacto."
+  },
+  "ABILITY_REGENERATOR": {
+    "name": "Regeneración",
+    "description": "Cura al cambio."
+  },
+  "ABILITY_BIG_PECKS": {
+    "name": "Sacapecho",
+    "description": "Impide bajón de defensa."
+  },
+  "ABILITY_SAND_RUSH": {
+    "name": "Ímpetu arena",
+    "description": "Sube velocidad con Arena."
+  },
+  "ABILITY_WONDER_SKIN": {
+    "name": "Piel milagro",
+    "description": "Reduce problemas de estado."
+  },
+  "ABILITY_ANALYTIC": {
+    "name": "Cálculo final",
+    "description": "Ser último sube potencia."
+  },
+  "ABILITY_ILLUSION": {
+    "name": "Ilusión",
+    "description": "Adopta aspecto compañero."
+  },
+  "ABILITY_IMPOSTER": {
+    "name": "Impostor",
+    "description": "Se transforma en el rival."
+  },
+  "ABILITY_INFILTRATOR": {
+    "name": "Allanamiento",
+    "description": "Atraviesa barrera rival."
+  },
+  "ABILITY_MUMMY": {
+    "name": "Momia",
+    "description": "Se propaga con contacto."
+  },
+  "ABILITY_MOXIE": {
+    "name": "Autoestima",
+    "description": "Debilitar sube el ataque."
+  },
+  "ABILITY_JUSTIFIED": {
+    "name": "Justiciero",
+    "description": "Siniestro sube ataque."
+  },
+  "ABILITY_RATTLED": {
+    "name": "Cobardía",
+    "description": "Sube velocidad con susto."
+  },
+  "ABILITY_MAGIC_BOUNCE": {
+    "name": "Espejo mágico",
+    "description": "Refleja movientos de estado."
+  },
+  "ABILITY_SAP_SIPPER": {
+    "name": "Herbívoro",
+    "description": "Planta sube ataque."
+  },
+  "ABILITY_PRANKSTER": {
+    "name": "Bromista",
+    "description": "Estado tienen prioridad."
+  },
+  "ABILITY_SAND_FORCE": {
+    "name": "Poder arena",
+    "description": "Sube ataque en Arena."
+  },
+  "ABILITY_IRON_BARBS": {
+    "name": "Punta acero",
+    "description": "Hiere al contacto."
+  },
+  "ABILITY_ZEN_MODE": {
+    "name": "Modo Daruma",
+    "description": "Transforma a mitad de PS."
+  },
+  "ABILITY_VICTORY_STAR": {
+    "name": "Tinovictoria",
+    "description": "Sube precisión del equipo."
+  },
+  "ABILITY_TURBOBLAZE": {
+    "name": "Turbollama",
+    "description": "Rompe habilidades."
+  },
+  "ABILITY_TERAVOLT": {
+    "name": "Terravoltaje",
+    "description": "Rompe habilidades."
+  },
+  "ABILITY_AROMA_VEIL": {
+    "name": "Velo aroma",
+    "description": "Previene límite de ataques."
+  },
+  "ABILITY_FLOWER_VEIL": {
+    "name": "Velo flor",
+    "description": "Protege al tipo Planta."
+  },
+  "ABILITY_CHEEK_POUCH": {
+    "name": "Carrillo",
+    "description": "Restaura PS si come bayas."
+  },
+  "ABILITY_PROTEAN": {
+    "name": "Mutatipo",
+    "description": "Cambia tipo al ataque usado."
+  },
+  "ABILITY_FUR_COAT": {
+    "name": "Pelaje recio",
+    "description": "Reduce el daño físico."
+  },
+  "ABILITY_MAGICIAN": {
+    "name": "Mago",
+    "description": "Roba objeto rival."
+  },
+  "ABILITY_BULLETPROOF": {
+    "name": "Antibalas",
+    "description": "Evita algunos proyectiles."
+  },
+  "ABILITY_COMPETITIVE": {
+    "name": "Tenacidad",
+    "description": "Sube ataque especial si baja estadística."
+  },
+  "ABILITY_STRONG_JAW": {
+    "name": "Mandíbula fuerte",
+    "description": "Potencia mordiscos."
+  },
+  "ABILITY_REFRIGERATE": {
+    "name": "Piel helada",
+    "description": "Ataques Normales pasan a Hielo."
+  },
+  "ABILITY_SWEET_VEIL": {
+    "name": "Velo dulce",
+    "description": "Previene sueño de equipo."
+  },
+  "ABILITY_STANCE_CHANGE": {
+    "name": "Cambio táctico",
+    "description": "Transforma según combate."
+  },
+  "ABILITY_GALE_WINGS": {
+    "name": "Alas vendaval",
+    "description": "Volador tiene prioridad."
+  },
+  "ABILITY_MEGA_LAUNCHER": {
+    "name": "Megadisparador",
+    "description": "Potencia pulsos."
+  },
+  "ABILITY_GRASS_PELT": {
+    "name": "Manto frondoso",
+    "description": "Sube defensa en hierba."
+  },
+  "ABILITY_SYMBIOSIS": {
+    "name": "Simbiosis",
+    "description": "Pasa objeto a aliado."
+  },
+  "ABILITY_TOUGH_CLAWS": {
+    "name": "Garra dura",
+    "description": "Potencia contacto."
+  },
+  "ABILITY_PIXILATE": {
+    "name": "Piel feérica",
+    "description": "Ataques Normales pasan a Hada."
+  },
+  "ABILITY_GOOEY": {
+    "name": "Baba",
+    "description": "Baja velocidad al contacto."
+  },
+  "ABILITY_AERILATE": {
+    "name": "Piel celeste",
+    "description": "Ataques Normales pasan a Volador."
+  },
+  "ABILITY_PARENTAL_BOND": {
+    "name": "Amor filial",
+    "description": "Golpea 2 veces."
+  },
+  "ABILITY_DARK_AURA": {
+    "name": "Aura oscura",
+    "description": "Potencia Siniestro."
+  },
+  "ABILITY_FAIRY_AURA": {
+    "name": "Aura feérica",
+    "description": "Potencia Hada."
+  },
+  "ABILITY_AURA_BREAK": {
+    "name": "Rompeaura",
+    "description": "Invierte habilidades de aura."
+  },
+  "ABILITY_PRIMORDIAL_SEA": {
+    "name": "Mar del Albor",
+    "description": "Invoca Diluvio."
+  },
+  "ABILITY_DESOLATE_LAND": {
+    "name": "Tierra del Ocaso",
+    "description": "Invoca Sol abrasador."
+  },
+  "ABILITY_DELTA_STREAM": {
+    "name": "Ráfaga Delta",
+    "description": "Invoca Turbulencias."
+  },
+  "ABILITY_STAMINA": {
+    "name": "Firmeza",
+    "description": "Sube defensa con cada golpe."
+  },
+  "ABILITY_WIMP_OUT": {
+    "name": "Huida",
+    "description": "Huye con mitad de PS."
+  },
+  "ABILITY_EMERGENCY_EXIT": {
+    "name": "Retirada",
+    "description": "Huye a la mitad de PS."
+  },
+  "ABILITY_WATER_COMPACTION": {
+    "name": "Hidrorrefuerzo",
+    "description": "Agua potencia defensa."
+  },
+  "ABILITY_MERCILESS": {
+    "name": "Ensañamiento",
+    "description": "Golpe crítico a envenenado."
+  },
+  "ABILITY_SHIELDS_DOWN": {
+    "name": "Escudo limitado",
+    "description": "Se rompe con mitad de PS."
+  },
+  "ABILITY_STAKEOUT": {
+    "name": "Vigilante",
+    "description": "Duplica daño si cambian."
+  },
+  "ABILITY_WATER_BUBBLE": {
+    "name": "Pompa",
+    "description": "Protege de Fuego y quemaduras."
+  },
+  "ABILITY_STEELWORKER": {
+    "name": "Acero templado",
+    "description": "Potencia Acero."
+  },
+  "ABILITY_BERSERK": {
+    "name": "Cólera",
+    "description": "Sube ataque especial si pocos PS."
+  },
+  "ABILITY_SLUSH_RUSH": {
+    "name": "Quitanieves",
+    "description": "Sube velocidad en Granizo/Nieve."
+  },
+  "ABILITY_LONG_REACH": {
+    "name": "Remoto",
+    "description": "Nunca hace contacto."
+  },
+  "ABILITY_LIQUID_VOICE": {
+    "name": "Voz fluida",
+    "description": "Sonido pasa a Agua."
+  },
+  "ABILITY_TRIAGE": {
+    "name": "Primer auxilio",
+    "description": "Curación tiene prioridad."
+  },
+  "ABILITY_GALVANIZE": {
+    "name": "Piel eléctrica",
+    "description": "Normal pasa a Eléctrico."
+  },
+  "ABILITY_SURGE_SURFER": {
+    "name": "Cola surf",
+    "description": "Rápido en electricidad."
+  },
+  "ABILITY_SCHOOLING": {
+    "name": "Banco",
+    "description": "Forma banco con muchos PS."
+  },
+  "ABILITY_DISGUISE": {
+    "name": "Disfraz",
+    "description": "Protege de un golpe."
+  },
+  "ABILITY_BATTLE_BOND": {
+    "name": "Fuerte afecto",
+    "description": "Cambia forma después de KO."
+  },
+  "ABILITY_POWER_CONSTRUCT": {
+    "name": "Agrupamiento",
+    "description": "Células ayudan si está débil."
+  },
+  "ABILITY_CORROSION": {
+    "name": "Corrosión",
+    "description": "Envenena todos los tipos."
+  },
+  "ABILITY_COMATOSE": {
+    "name": "Letargo perenne",
+    "description": "Actúa como dormido."
+  },
+  "ABILITY_QUEENLY_MAJESTY": {
+    "name": "Regia presencia",
+    "description": "Protege de prioridad."
+  },
+  "ABILITY_INNARDS_OUT": {
+    "name": "Revés",
+    "description": "Hiere al agresor al KO."
+  },
+  "ABILITY_DANCER": {
+    "name": "Pareja de baile",
+    "description": "Copia bailes."
+  },
+  "ABILITY_BATTERY": {
+    "name": "Batería",
+    "description": "Sube ataque especial aliado."
+  },
+  "ABILITY_FLUFFY": {
+    "name": "Peluche",
+    "description": "Sube defensa, débil a fuego."
+  },
+  "ABILITY_DAZZLING": {
+    "name": "Cuerpo vívido",
+    "description": "Protege de prioridad."
+  },
+  "ABILITY_SOUL_HEART": {
+    "name": "Coránima",
+    "description": "Debilitar sube ataque especial."
+  },
+  "ABILITY_TANGLING_HAIR": {
+    "name": "Rizos rebeldes",
+    "description": "Baja velococidad al contacto."
+  },
+  "ABILITY_RECEIVER": {
+    "name": "Receptor",
+    "description": "Copia habilidad de aliado."
+  },
+  "ABILITY_POWER_OF_ALCHEMY": {
+    "name": "Reacción química",
+    "description": "Copia habilidad de aliado."
+  },
+  "ABILITY_BEAST_BOOST": {
+    "name": "Ultraimpulso",
+    "description": "KO sube mejor estadística."
+  },
+  "ABILITY_RKS_SYSTEM": {
+    "name": "Sistema Alfa",
+    "description": "Disco cambia su tipo."
+  },
+  "ABILITY_ELECTRIC_SURGE": {
+    "name": "Electrogénesis",
+    "description": "Pone Campo Eléctrico."
+  },
+  "ABILITY_PSYCHIC_SURGE": {
+    "name": "Psicogénesis",
+    "description": "Pone Campo Psíquico."
+  },
+  "ABILITY_MISTY_SURGE": {
+    "name": "Nebulogénesis",
+    "description": "Pone Campo de Niebla."
+  },
+  "ABILITY_GRASSY_SURGE": {
+    "name": "Herbogénesis",
+    "description": "Pone Campo de Hierba."
+  },
+  "ABILITY_FULL_METAL_BODY": {
+    "name": "Guardia metálica",
+    "description": "Previene reducción de estadísticas."
+  },
+  "ABILITY_SHADOW_SHIELD": {
+    "name": "Guardia espectro",
+    "description": "Reduce daño si PS 100%."
+  },
+  "ABILITY_PRISM_ARMOR": {
+    "name": "Armadura prisma",
+    "description": "Debilita supereficaces."
+  },
+  "ABILITY_NEUROFORCE": {
+    "name": "Fuerza cerebral",
+    "description": "Potencia supereficaces."
+  },
+  "ABILITY_INTREPID_SWORD": {
+    "name": "Espada indómita",
+    "description": "Sube ataque al entrar."
+  },
+  "ABILITY_DAUNTLESS_SHIELD": {
+    "name": "Escudo Recio",
+    "description": "Sube defensa al entrar."
+  },
+  "ABILITY_LIBERO": {
+    "name": "Líbero",
+    "description": "Cambia tipo al ataque usado."
+  },
+  "ABILITY_BALL_FETCH": {
+    "name": "Recogebolas",
+    "description": "Recupera Poké Balls."
+  },
+  "ABILITY_COTTON_DOWN": {
+    "name": "Pelusa",
+    "description": "Baja velocidad al contacto."
+  },
+  "ABILITY_PROPELLER_TAIL": {
+    "name": "Hélice caudal",
+    "description": "Ignora cambios de posición."
+  },
+  "ABILITY_MIRROR_ARMOR": {
+    "name": "Coraza reflejo",
+    "description": "Refleja reducción de estadísticas."
+  },
+  "ABILITY_GULP_MISSILE": {
+    "name": "Tragamisil",
+    "description": "Escupe presa si es golpeado."
+  },
+  "ABILITY_STALWART": {
+    "name": "Acérrimo",
+    "description": "Ignora cambios de posición."
+  },
+  "ABILITY_STEAM_ENGINE": {
+    "name": "Combustible",
+    "description": "Sube velocidad con Fuego y Agua."
+  },
+  "ABILITY_PUNK_ROCK": {
+    "name": "Punk rock",
+    "description": "Sube y resiste sonido."
+  },
+  "ABILITY_SAND_SPIT": {
+    "name": "Expulsarena",
+    "description": "Pone Arena si lo golpean."
+  },
+  "ABILITY_ICE_SCALES": {
+    "name": "Escama de hielo",
+    "description": "Reduce daño especial."
+  },
+  "ABILITY_RIPEN": {
+    "name": "Maduración",
+    "description": "Duplica efecto de bayas."
+  },
+  "ABILITY_ICE_FACE": {
+    "name": "Cara de hielo",
+    "description": "Cara regenera con Granizo."
+  },
+  "ABILITY_POWER_SPOT": {
+    "name": "Fuente energía",
+    "description": "Potencia ataques aliados."
+  },
+  "ABILITY_MIMICRY": {
+    "name": "Mimetismo",
+    "description": "Cambia tipo al campo."
+  },
+  "ABILITY_SCREEN_CLEANER": {
+    "name": "Antibarrera",
+    "description": "Elimina las barreras."
+  },
+  "ABILITY_STEELY_SPIRIT": {
+    "name": "Alma acerada",
+    "description": "Potencia Acero aliado."
+  },
+  "ABILITY_PERISH_BODY": {
+    "name": "Cuerpo mortal",
+    "description": "Debilita al rival en 3 turnos."
+  },
+  "ABILITY_WANDERING_SPIRIT": {
+    "name": "Alma errante",
+    "description": "Cambia habilidad al contacto."
+  },
+  "ABILITY_GORILLA_TACTICS": {
+    "name": "Monotema",
+    "description": "Sube ataque pero solo 1 movimiento."
+  },
+  "ABILITY_NEUTRALIZING_GAS": {
+    "name": "Gas reactivo",
+    "description": "Desactiva todas las habilidades."
+  },
+  "ABILITY_PASTEL_VEIL": {
+    "name": "Velo Pastel",
+    "description": "Protege equipo del veneno."
+  },
+  "ABILITY_HUNGER_SWITCH": {
+    "name": "Mutapetito",
+    "description": "Cambia forma cada turno."
+  },
+  "ABILITY_QUICK_DRAW": {
+    "name": "Mano rápida",
+    "description": "A veces se mueve primero."
+  },
+  "ABILITY_UNSEEN_FIST": {
+    "name": "Puño invisible",
+    "description": "Evade protección física."
+  },
+  "ABILITY_CURIOUS_MEDICINE": {
+    "name": "Medicina extraña",
+    "description": "Anula cambios de estadísticas en equipo."
+  },
+  "ABILITY_TRANSISTOR": {
+    "name": "Transistor",
+    "description": "Potencia Eléctricidad."
+  },
+  "ABILITY_DRAGONS_MAW": {
+    "name": "Mandíbula dragón",
+    "description": "Sube ataques Dragón."
+  },
+  "ABILITY_CHILLING_NEIGH": {
+    "name": "Relincho blanco",
+    "description": "KOs suben ataque."
+  },
+  "ABILITY_GRIM_NEIGH": {
+    "name": "Relincho negro",
+    "description": "KOs suben ataque especial."
+  },
+  "ABILITY_AS_ONE_ICE_RIDER": {
+    "name": "Unidad ecuestre",
+    "description": "Nerviosismo + Relincho negro."
+  },
+  "ABILITY_AS_ONE_SHADOW_RIDER": {
+    "name": "Unidad ecuestre",
+    "description": "Nerviosismo + Relincho blanco."
+  },
+  "ABILITY_LINGERING_AROMA": {
+    "name": "Olor persistente",
+    "description": "Se propaga con contacto."
+  },
+  "ABILITY_SEED_SOWER": {
+    "name": "Disemillar",
+    "description": "Cambia terreno al ser golpeado."
+  },
+  "ABILITY_THERMAL_EXCHANGE": {
+    "name": "Termoconversión",
+    "description": "El fuego aumenta el ataque."
+  },
+  "ABILITY_ANGER_SHELL": {
+    "name": "Coraza ira",
+    "description": "Se enfada a mitad de PS."
+  },
+  "ABILITY_PURIFYING_SALT": {
+    "name": "Sal purificadora",
+    "description": "Protección de sales puras."
+  },
+  "ABILITY_WELL_BAKED_BODY": {
+    "name": "Cuerpo horneado",
+    "description": "Aumenta defensa si recibe fuego."
+  },
+  "ABILITY_WIND_RIDER": {
+    "name": "Surcavientos",
+    "description": "Volador aumenta el ataque."
+  },
+  "ABILITY_GUARD_DOG": {
+    "name": "Perro guardián",
+    "description": "Imposible de intimidar."
+  },
+  "ABILITY_ROCKY_PAYLOAD": {
+    "name": "Transportarrocas",
+    "description": "Potencia Roca."
+  },
+  "ABILITY_WIND_POWER": {
+    "name": "Energía eólica",
+    "description": "Recupera energía con Volador."
+  },
+  "ABILITY_ZERO_TO_HERO": {
+    "name": "Cambio heroico",
+    "description": "Cambia de forma al salir."
+  },
+  "ABILITY_COMMANDER": {
+    "name": "Comandar",
+    "description": "Da órdenes a Dondozo."
+  },
+  "ABILITY_ELECTROMORPHOSIS": {
+    "name": "Dinamo",
+    "description": "Se recarga al contacto."
+  },
+  "ABILITY_PROTOSYNTHESIS": {
+    "name": "Paleosíntesis",
+    "description": "Sol sube mejor estadística."
+  },
+  "ABILITY_QUARK_DRIVE": {
+    "name": "Carga cuark",
+    "description": "Campo elécrico sube mejor estadística."
+  },
+  "ABILITY_GOOD_AS_GOLD": {
+    "name": "Cuerpo áureo",
+    "description": "Evita movimientos de estado."
+  },
+  "ABILITY_VESSEL_OF_RUIN": {
+    "name": "Caldero debacle",
+    "description": "Reduce ataque especial rival."
+  },
+  "ABILITY_SWORD_OF_RUIN": {
+    "name": "Espada debacle",
+    "description": "Reduce defensa rival."
+  },
+  "ABILITY_TABLETS_OF_RUIN": {
+    "name": "Tablilla debacle",
+    "description": "Reduce ataque rival."
+  },
+  "ABILITY_BEADS_OF_RUIN": {
+    "name": "Abalorio debacle",
+    "description": "Reduce defensa especial rival."
+  },
+  "ABILITY_ORICHALCUM_PULSE": {
+    "name": "Latido oricalco",
+    "description": "Invoca el Sol en combate."
+  },
+  "ABILITY_HADRON_ENGINE": {
+    "name": "Motor hadrónico",
+    "description": "Pone campo eléctrico y potencia."
+  },
+  "ABILITY_OPPORTUNIST": {
+    "name": "Oportunista",
+    "description": "Copia cambios de estadísticas rivales."
+  },
+  "ABILITY_CUD_CHEW": {
+    "name": "Rumia",
+    "description": "Consume una baya ya usada."
+  },
+  "ABILITY_SHARPNESS": {
+    "name": "Cortante",
+    "description": "Potencia cortes."
+  },
+  "ABILITY_SUPREME_OVERLORD": {
+    "name": "General supremo",
+    "description": "Recupera fuerza de caídos."
+  },
+  "ABILITY_COSTAR": {
+    "name": "Unísono",
+    "description": "Copia cambios aliados de estadísticas."
+  },
+  "ABILITY_TOXIC_DEBRIS": {
+    "name": "Capa tóxica",
+    "description": "Al golpear, caen puás tóxicas."
+  },
+  "ABILITY_ARMOR_TAIL": {
+    "name": "Cola armadura",
+    "description": "Protege de la prioridad."
+  },
+  "ABILITY_EARTH_EATER": {
+    "name": "Geofagia",
+    "description": "Come Tierra para curarse."
+  },
+  "ABILITY_MYCELIUM_MIGHT": {
+    "name": "Poder fúngico",
+    "description": "Movimientos de estado no fallan."
+  },
+  "ABILITY_HOSPITALITY": {
+    "name": "Hospitalidad",
+    "description": "Recupera PS de aliados."
+  },
+  "ABILITY_MINDS_EYE": {
+    "name": "Ojo mental",
+    "description": "Vista lince + Intrépido."
+  },
+  "ABILITY_EMBODY_ASPECT_TEAL_MASK": {
+    "name": "Evocarrecuerdos",
+    "description": "Aumenta velocidad"
+  },
+  "ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK": {
+    "name": "Evocarrecuerdos",
+    "description": "Aumenta ataque."
+  },
+  "ABILITY_EMBODY_ASPECT_WELLSPRING_MASK": {
+    "name": "Evocarrecuerdos",
+    "description": "Aumenta defensa especial."
+  },
+  "ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK": {
+    "name": "Evocarrecuerdos",
+    "description": "Aumenta defensa."
+  },
+  "ABILITY_TOXIC_CHAIN": {
+    "name": "Cadena tóxica",
+    "description": "Ataques pueden envenenar."
+  },
+  "ABILITY_SUPERSWEET_SYRUP": {
+    "name": "Néctar dulce",
+    "description": "Baja la evasion rival."
+  },
+  "ABILITY_TERA_SHIFT": {
+    "name": "Teracambio",
+    "description": "Teracristaliza al entrar."
+  },
+  "ABILITY_TERA_SHELL": {
+    "name": "Teracaparazón",
+    "description": "Si PS al 100%, resiste ataques."
+  },
+  "ABILITY_TERAFORM_ZERO": {
+    "name": "Teraformación 0",
+    "description": "Elimina clima y terreno."
+  },
+  "ABILITY_POISON_PUPPETEER": {
+    "name": "Títere tóxico",
+    "description": "Confunde si envenena."
+  }
+}

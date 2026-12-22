@@ -1,0 +1,152 @@
+[
+  {
+    "id": "NATURE_HARDY",
+    "name": "Fuerte",
+    "statUp": "",
+    "statDown": ""
+  },
+  {
+    "id": "NATURE_LONELY",
+    "name": "Huraña",
+    "statUp": "atk",
+    "statDown": "def"
+  },
+  {
+    "id": "NATURE_BRAVE",
+    "name": "Audaz",
+    "statUp": "atk",
+    "statDown": "spd"
+  },
+  {
+    "id": "NATURE_ADAMANT",
+    "name": "Firme",
+    "statUp": "atk",
+    "statDown": "spAtk"
+  },
+  {
+    "id": "NATURE_NAUGHTY",
+    "name": "Pícara",
+    "statUp": "atk",
+    "statDown": "spDef"
+  },
+  {
+    "id": "NATURE_BOLD",
+    "name": "Osada",
+    "statUp": "def",
+    "statDown": "atk"
+  },
+  {
+    "id": "NATURE_DOCILE",
+    "name": "Dócil",
+    "statUp": "",
+    "statDown": ""
+  },
+  {
+    "id": "NATURE_RELAXED",
+    "name": "Plácida",
+    "statUp": "def",
+    "statDown": "spd"
+  },
+  {
+    "id": "NATURE_IMPISH",
+    "name": "Agitada",
+    "statUp": "def",
+    "statDown": "spAtk"
+  },
+  {
+    "id": "NATURE_LAX",
+    "name": "Floja",
+    "statUp": "def",
+    "statDown": "spDef"
+  },
+  {
+    "id": "NATURE_TIMID",
+    "name": "Miedosa",
+    "statUp": "spd",
+    "statDown": "atk"
+  },
+  {
+    "id": "NATURE_HASTY",
+    "name": "Activa",
+    "statUp": "spd",
+    "statDown": "def"
+  },
+  {
+    "id": "NATURE_SERIOUS",
+    "name": "Seria",
+    "statUp": "",
+    "statDown": ""
+  },
+  {
+    "id": "NATURE_JOLLY",
+    "name": "Alegre",
+    "statUp": "spd",
+    "statDown": "spAtk"
+  },
+  {
+    "id": "NATURE_NAIVE",
+    "name": "Ingenua",
+    "statUp": "spd",
+    "statDown": "spDef"
+  },
+  {
+    "id": "NATURE_MODEST",
+    "name": "Modesta",
+    "statUp": "spAtk",
+    "statDown": "atk"
+  },
+  {
+    "id": "NATURE_MILD",
+    "name": "Afable",
+    "statUp": "spAtk",
+    "statDown": "def"
+  },
+  {
+    "id": "NATURE_QUIET",
+    "name": "Mansa",
+    "statUp": "spAtk",
+    "statDown": "spd"
+  },
+  {
+    "id": "NATURE_BASHFUL",
+    "name": "Tímida",
+    "statUp": "",
+    "statDown": ""
+  },
+  {
+    "id": "NATURE_RASH",
+    "name": "Alocada",
+    "statUp": "spAtk",
+    "statDown": "spDef"
+  },
+  {
+    "id": "NATURE_CALM",
+    "name": "Serena",
+    "statUp": "spDef",
+    "statDown": "atk"
+  },
+  {
+    "id": "NATURE_GENTLE",
+    "name": "Amable",
+    "statUp": "spDef",
+    "statDown": "def"
+  },
+  {
+    "id": "NATURE_SASSY",
+    "name": "Grosera",
+    "statUp": "spDef",
+    "statDown": "spd"
+  },
+  {
+    "id": "NATURE_CAREFUL",
+    "name": "Cauta",
+    "statUp": "spDef",
+    "statDown": "spAtk"
+  },
+  {
+    "id": "NATURE_QUIRKY",
+    "name": "Rara",
+    "statUp": "",
+    "statDown": ""
+  }
+]

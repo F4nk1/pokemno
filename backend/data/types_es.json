@@ -1,0 +1,186 @@
+{
+  "names": {
+    "TYPE_NONE": "No",
+    "TYPE_NORMAL": "Normal",
+    "TYPE_FIGHTING": "Lucha",
+    "TYPE_FLYING": "Volador",
+    "TYPE_POISON": "Veneno",
+    "TYPE_GROUND": "Tierra",
+    "TYPE_ROCK": "Roca",
+    "TYPE_BUG": "Bicho",
+    "TYPE_GHOST": "Fantasma",
+    "TYPE_STEEL": "Acero",
+    "TYPE_MYSTERY": "???",
+    "TYPE_FIRE": "Fuego",
+    "TYPE_WATER": "Agua",
+    "TYPE_GRASS": "Planta",
+    "TYPE_ELECTRIC": "Eléctrico",
+    "TYPE_PSYCHIC": "Psíquico",
+    "TYPE_ICE": "Hielo",
+    "TYPE_DRAGON": "Dragón",
+    "TYPE_DARK": "Siniestro",
+    "TYPE_FAIRY": "Hada",
+    "TYPE_STELLAR": "Estelar"
+  },
+  "chart": {
+    "TYPE_NONE": {},
+    "TYPE_NORMAL": {
+      "TYPE_ROCK": 0.5,
+      "TYPE_GHOST": 0.0,
+      "TYPE_STEEL": 0.5
+    },
+    "TYPE_FIGHTING": {
+      "TYPE_NORMAL": 2.0,
+      "TYPE_FLYING": 0.5,
+      "TYPE_POISON": 0.5,
+      "TYPE_ROCK": 2.0,
+      "TYPE_BUG": 0.5,
+      "TYPE_GHOST": 0.0,
+      "TYPE_STEEL": 2.0,
+      "TYPE_PSYCHIC": 0.5,
+      "TYPE_ICE": 2.0,
+      "TYPE_DARK": 2.0,
+      "TYPE_FAIRY": 0.5
+    },
+    "TYPE_FLYING": {
+      "TYPE_FIGHTING": 2.0,
+      "TYPE_ROCK": 0.5,
+      "TYPE_BUG": 2.0,
+      "TYPE_STEEL": 0.5,
+      "TYPE_GRASS": 2.0,
+      "TYPE_ELECTRIC": 0.5
+    },
+    "TYPE_POISON": {
+      "TYPE_POISON": 0.5,
+      "TYPE_GROUND": 0.5,
+      "TYPE_ROCK": 0.5,
+      "TYPE_GHOST": 0.5,
+      "TYPE_STEEL": 0.0,
+      "TYPE_GRASS": 2.0,
+      "TYPE_FAIRY": 2.0
+    },
+    "TYPE_GROUND": {
+      "TYPE_FLYING": 0.0,
+      "TYPE_POISON": 2.0,
+      "TYPE_ROCK": 2.0,
+      "TYPE_BUG": 0.5,
+      "TYPE_STEEL": 2.0,
+      "TYPE_FIRE": 2.0,
+      "TYPE_GRASS": 0.5,
+      "TYPE_ELECTRIC": 2.0
+    },
+    "TYPE_ROCK": {
+      "TYPE_FIGHTING": 0.5,
+      "TYPE_FLYING": 2.0,
+      "TYPE_GROUND": 0.5,
+      "TYPE_BUG": 2.0,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 2.0,
+      "TYPE_ICE": 2.0
+    },
+    "TYPE_BUG": {
+      "TYPE_FIGHTING": 0.5,
+      "TYPE_FLYING": 0.5,
+      "TYPE_POISON": 0.5,
+      "TYPE_GHOST": 0.5,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 0.5,
+      "TYPE_GRASS": 2.0,
+      "TYPE_PSYCHIC": 2.0,
+      "TYPE_DARK": 2.0,
+      "TYPE_FAIRY": 0.5
+    },
+    "TYPE_GHOST": {
+      "TYPE_NORMAL": 0.0,
+      "TYPE_GHOST": 2.0,
+      "TYPE_PSYCHIC": 2.0,
+      "TYPE_DARK": 0.5
+    },
+    "TYPE_STEEL": {
+      "TYPE_ROCK": 2.0,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 0.5,
+      "TYPE_WATER": 0.5,
+      "TYPE_ELECTRIC": 0.5,
+      "TYPE_ICE": 2.0,
+      "TYPE_FAIRY": 2.0
+    },
+    "TYPE_MYSTERY": {},
+    "TYPE_FIRE": {
+      "TYPE_ROCK": 0.5,
+      "TYPE_BUG": 2.0,
+      "TYPE_STEEL": 2.0,
+      "TYPE_FIRE": 0.5,
+      "TYPE_WATER": 0.5,
+      "TYPE_GRASS": 2.0,
+      "TYPE_ICE": 2.0,
+      "TYPE_DRAGON": 0.5
+    },
+    "TYPE_WATER": {
+      "TYPE_GROUND": 2.0,
+      "TYPE_ROCK": 2.0,
+      "TYPE_FIRE": 2.0,
+      "TYPE_WATER": 0.5,
+      "TYPE_GRASS": 0.5,
+      "TYPE_DRAGON": 0.5
+    },
+    "TYPE_GRASS": {
+      "TYPE_FLYING": 0.5,
+      "TYPE_POISON": 0.5,
+      "TYPE_GROUND": 2.0,
+      "TYPE_ROCK": 2.0,
+      "TYPE_BUG": 0.5,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 0.5,
+      "TYPE_WATER": 2.0,
+      "TYPE_GRASS": 0.5,
+      "TYPE_DRAGON": 0.5
+    },
+    "TYPE_ELECTRIC": {
+      "TYPE_FLYING": 2.0,
+      "TYPE_GROUND": 0.0,
+      "TYPE_WATER": 2.0,
+      "TYPE_GRASS": 0.5,
+      "TYPE_ELECTRIC": 0.5,
+      "TYPE_DRAGON": 0.5
+    },
+    "TYPE_PSYCHIC": {
+      "TYPE_FIGHTING": 2.0,
+      "TYPE_POISON": 2.0,
+      "TYPE_STEEL": 0.5,
+      "TYPE_PSYCHIC": 0.5,
+      "TYPE_DARK": 0.0
+    },
+    "TYPE_ICE": {
+      "TYPE_FLYING": 2.0,
+      "TYPE_GROUND": 2.0,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 0.5,
+      "TYPE_WATER": 0.5,
+      "TYPE_GRASS": 2.0,
+      "TYPE_ICE": 0.5,
+      "TYPE_DRAGON": 2.0
+    },
+    "TYPE_DRAGON": {
+      "TYPE_STEEL": 0.5,
+      "TYPE_DRAGON": 2.0,
+      "TYPE_FAIRY": 0.0
+    },
+    "TYPE_DARK": {
+      "TYPE_FIGHTING": 0.5,
+      "TYPE_GHOST": 2.0,
+      "TYPE_PSYCHIC": 2.0,
+      "TYPE_DARK": 0.5,
+      "TYPE_FAIRY": 0.5
+    },
+    "TYPE_FAIRY": {
+      "TYPE_FIGHTING": 2.0,
+      "TYPE_POISON": 0.5,
+      "TYPE_STEEL": 0.5,
+      "TYPE_FIRE": 0.5,
+      "TYPE_DRAGON": 2.0,
+      "TYPE_DARK": 2.0
+    },
+    "TYPE_STELLAR": {}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "spawn": {
+    "mapId": "MAP_LITTLEROOT_TOWN",
+    "x": 10,
+    "y": 9,
+    "facing": "down"
+  },
+  "maps": {}
+}

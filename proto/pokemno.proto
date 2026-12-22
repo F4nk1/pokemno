@@ -1,0 +1,597 @@
+syntax = "proto3";
+
+package pokemno.v1;
+
+option go_package = "github.com/F4nk1/pokemno/backend/source/proto;pb";
+
+enum Direction {
+  DIRECTION_UNSPECIFIED = 0;
+  DIRECTION_DOWN = 1;
+  DIRECTION_UP = 2;
+  DIRECTION_LEFT = 3;
+  DIRECTION_RIGHT = 4;
+}
+
+enum BattleKind {
+  BATTLE_KIND_UNSPECIFIED = 0;
+  BATTLE_KIND_WILD = 1;
+  BATTLE_KIND_TRAINER = 2;
+  BATTLE_KIND_PVP = 3;
+}
+
+enum BattleOutcome {
+  BATTLE_OUTCOME_UNSPECIFIED = 0;
+  BATTLE_OUTCOME_ONGOING = 1;
+  BATTLE_OUTCOME_WON = 2;
+  BATTLE_OUTCOME_LOST = 3;
+  BATTLE_OUTCOME_FLED = 4;
+  BATTLE_OUTCOME_CAUGHT = 5;
+  BATTLE_OUTCOME_WILD_FLED = 6;
+}
+
+message AvatarStyle {
+  string base = 1;   // "brendan" | "may"
+  int32 skin = 2;
+  int32 hair = 3;
+  int32 outfit = 4;
+  int32 accent = 5;
+  int32 pants = 6;
+}
+
+message ItemView {
+  string item_id = 1;
+  string name = 2;
+  int32 quantity = 3;
+  string pocket = 4;
+  string category = 5;
+  bool is_ball = 6;
+  bool usable_in_battle = 7;
+  bool usable_overworld = 8;
+  bool equippable = 9;
+  bool is_revive = 10;
+  bool is_evo_stone = 11;
+  bool is_mega_stone = 12;
+  string description = 13;
+  int32 sell_price = 14;
+  bool is_tm = 15;
+  int32 buy_price = 16;
+  float catch_mult = 17;
+}
+
+message ShopItem {
+  string item_id = 1;
+  string name = 2;
+  int32 price = 3;
+}
+
+message BadgeView {
+  string badge_id = 1;
+  string name = 2;
+}
+
+message PokedexEntry {
+  int32 species_id = 1;
+  string name = 2;
+  bool seen = 3;
+  bool caught = 4;
+  bool shiny_caught = 5;
+  repeated string types = 6;
+}
+
+message ClientEnvelope {
+  oneof payload {
+    Ping ping = 1;
+    MoveStep move_step = 2;
+    RequestStarters request_starters = 3;
+    ChooseStarter choose_starter = 4;
+    BattleAction battle_action = 5;
+    Interact interact = 6;
+    UpdateAvatar update_avatar = 7;
+    UseItem use_item = 8;
+    BuyItem buy_item = 9;
+    RequestPc request_pc = 10;
+    DepositPokemon deposit_pokemon = 11;
+    WithdrawPokemon withdraw_pokemon = 12;
+    RequestPokedex request_pokedex = 13;
+    RequestProfile request_profile = 14;
+    SendChat send_chat = 15;
+    ChallengePvp challenge_pvp = 16;
+    RespondPvp respond_pvp = 17;
+    EquipItem equip_item = 18;
+    LearnMoveChoice learn_move_choice = 19;
+    TradeRequest trade_request = 20;
+    TradeRespond trade_respond = 21;
+    TradeSelectMon trade_select_mon = 22;
+    TradeConfirm trade_confirm = 23;
+    TradeCancel trade_cancel = 24;
+    ReorderParty reorder_party = 25;
+    SellItem sell_item = 26;
+    FlyToMap fly_to_map = 27;
+    RenamePokemon rename_pokemon = 28;
+    ReleasePokemon release_pokemon = 29;
+    FieldAction field_action = 30;
+    ConfirmFerry confirm_ferry = 31;
+  }
+}
+
+message ServerEnvelope {
+  oneof payload {
+    Pong pong = 1;
+    Welcome welcome = 2;
+    MoveAck move_ack = 3;
+    PlayerMoved player_moved = 4;
+    StarterOptions starter_options = 5;
+    StarterChosen starter_chosen = 6;
+    BattleState battle_state = 7;
+    ErrorMessage error = 8;
+    DialogMessage dialog = 9;
+    AvatarUpdated avatar_updated = 10;
+    InventoryUpdate inventory_update = 11;
+    PlayerLeft player_left = 12;
+    ShopOpened shop_opened = 13;
+    PcState pc_state = 14;
+    PokedexState pokedex_state = 15;
+    TrainerProfile trainer_profile = 16;
+    ChatBroadcast chat_broadcast = 17;
+    FeedBroadcast feed_broadcast = 18;
+    PvpChallenge pvp_challenge = 19;
+    MoveLearnPrompt move_learn_prompt = 20;
+    TradeInvite trade_invite = 21;
+    TradeState trade_state = 22;
+    FerryPrompt ferry_prompt = 23;
+  }
+}
+
+message Ping {}
+message Pong {}
+
+message MoveStep {
+  uint32 seq = 1;
+  Direction direction = 2;
+  bool running = 3;
+}
+
+message RequestStarters {}
+
+message ChooseStarter {
+  uint32 slot = 1;
+}
+
+message Interact {
+  Direction direction = 1;
+}
+
+message UpdateAvatar {
+  AvatarStyle avatar = 1;
+}
+
+message UseItem {
+  string item_id = 1;
+  string pokemon_id = 2;
+}
+
+message EquipItem {
+  string item_id = 1;
+  string pokemon_id = 2;
+}
+
+message LearnMoveChoice {
+  string pokemon_id = 1;
+  string move_id = 2;
+  int32 replace_slot = 3; // 0..3 or -1 to skip
+}
+
+message MoveLearnPrompt {
+  string pokemon_id = 1;
+  string pokemon_name = 2;
+  string move_id = 3;
+  string move_name = 4;
+  string move_type = 5;
+  int32 power = 6;
+  repeated MoveView current_moves = 7;
+}
+
+message BuyItem {
+  string item_id = 1;
+  int32 quantity = 2;
+}
+
+message RequestPc {}
+message DepositPokemon { string pokemon_id = 1; }
+message WithdrawPokemon { string pokemon_id = 1; }
+message RequestPokedex {}
+message RequestProfile {}
+
+message ReorderParty {
+  int32 from_slot = 1;
+  int32 to_slot = 2;
+}
+
+message SendChat {
+  string text = 1;
+}
+
+message ChallengePvp {
+  string target_user_id = 1;
+}
+
+message RespondPvp {
+  string challenge_id = 1;
+  bool accept = 2;
+}
+
+message BattleAction {
+  string battle_id = 1;
+  oneof action {
+    UseMove move = 2;
+    ThrowBall throw_ball = 3;
+    RunAction run = 4;
+    SwitchPokemon switch_pokemon = 5;
+    UseBattleItem use_item = 6;
+  }
+}
+
+message UseMove {
+  uint32 slot = 1;
+  bool mega_evolve = 2;
+}
+
+message ThrowBall {
+  string item_id = 1;
+}
+
+message RunAction {}
+
+message SwitchPokemon {
+  string pokemon_id = 1;
+}
+
+message UseBattleItem {
+  string item_id = 1;
+}
+
+message CharacterView {
+  string id = 1;
+  string user_id = 2;
+  string username = 3;
+  string map_id = 4;
+  int32 x = 5;
+  int32 y = 6;
+  Direction facing = 7;
+  int32 money = 8;
+  bool has_starter = 9;
+  AvatarStyle avatar = 10;
+  int32 lead_species_id = 11;
+  bool lead_is_shiny = 12;
+  bool surfing = 13;
+  bool biking = 14;
+  bool running = 15;
+  bool in_battle = 16;
+}
+
+message MoveView {
+  int32 slot = 1;
+  string move_id = 2;
+  string name = 3;
+  string move_type = 4;
+  string category = 5;
+  int32 power = 6;
+  int32 pp = 7;
+  int32 max_pp = 8;
+  string description = 9;
+  int32 accuracy = 10;
+}
+
+message PokemonView {
+  string id = 1;
+  int32 species_id = 2;
+  string form_id = 3;
+  string name = 4;
+  string nickname = 5;
+  int32 level = 6;
+  int32 hp = 7;
+  int32 max_hp = 8;
+  string status = 9;
+  bool is_shiny = 10;
+  repeated string types = 11;
+  string held_item_id = 12;
+  bool can_mega_evolve = 13;
+  bool is_mega = 14;
+  repeated MoveView moves = 15;
+  int32 exp = 16;
+  int32 exp_to_next = 17;
+  string ability_name = 18;
+  string nature = 19;
+  string held_item_name = 20;
+  string gender = 21;
+  int32 iv_hp = 22;
+  int32 iv_atk = 23;
+  int32 iv_def = 24;
+  int32 iv_sp_atk = 25;
+  int32 iv_sp_def = 26;
+  int32 iv_spd = 27;
+  int32 ev_hp = 28;
+  int32 ev_atk = 29;
+  int32 ev_def = 30;
+  int32 ev_sp_atk = 31;
+  int32 ev_sp_def = 32;
+  int32 ev_spd = 33;
+  int32 stat_atk = 34;
+  int32 stat_def = 35;
+  int32 stat_sp_atk = 36;
+  int32 stat_sp_def = 37;
+  int32 stat_spd = 38;
+  int32 friendship = 39;
+  string caught_map_name = 40;
+  string ability_description = 41;
+}
+
+message StarterChoice {
+  uint32 slot = 1;
+  int32 species_id = 2;
+  string name = 3;
+  int32 level = 4;
+  int32 bst = 5;
+  repeated string types = 6;
+}
+
+message Welcome {
+  string room_id = 1;
+  string room_name = 2;
+  string seed = 3;
+  CharacterView self = 4;
+  int32 online_count = 5;
+  repeated StarterChoice starters = 6;
+  repeated PokemonView party = 7;
+  string map_name = 8;
+  int32 map_width = 9;
+  int32 map_height = 10;
+  bool route_locked = 11;
+  repeated ItemView bag = 12;
+  repeated CharacterView players_in_map = 13;
+  string battle_env = 14;
+  repeated ChatBroadcast recent_chat = 15;
+  repeated FeedBroadcast recent_feed = 16;
+  repeated BadgeView badges = 17;
+  int32 money = 18;
+  string music_id = 19;
+  repeated string hidden_flags = 20;
+  repeated string visited_maps = 21;
+  string day_phase = 22;
+}
+
+message MoveAck {
+  uint32 seq = 1;
+  bool accepted = 2;
+  string map_id = 3;
+  int32 x = 4;
+  int32 y = 5;
+  Direction facing = 6;
+  string map_name = 7;
+  int32 map_width = 8;
+  int32 map_height = 9;
+  bool route_locked = 10;
+  string battle_env = 11;
+  bool warped = 12;
+  bool map_changed = 13;
+  bool jumped = 14;
+  repeated CharacterView players_in_map = 15;
+  int32 online_count = 16;
+  string music_id = 17;
+  repeated string hidden_flags = 18;
+  bool surfing = 19;
+  bool biking = 20;
+  string day_phase = 21;
+  repeated string visited_maps = 22;
+  string ground_fx = 23;
+  bool running = 24;
+}
+
+message PlayerMoved {
+  CharacterView player = 1;
+}
+
+message PlayerLeft {
+  string user_id = 1;
+}
+
+message AvatarUpdated {
+  string user_id = 1;
+  AvatarStyle avatar = 2;
+}
+
+message InventoryUpdate {
+  repeated ItemView bag = 1;
+  repeated PokemonView party = 2;
+  int32 money = 3;
+  repeated string hidden_flags = 4;
+}
+
+message ShopOpened {
+  string shop_name = 1;
+  int32 money = 2;
+  repeated ShopItem items = 3;
+}
+
+message PcState {
+  repeated PokemonView party = 1;
+  repeated PokemonView boxes = 2;
+  repeated PokemonView graveyard = 3;
+}
+
+message SellItem {
+  string item_id = 1;
+  int32 quantity = 2;
+}
+
+message FlyToMap {
+  string map_id = 1;
+}
+
+message RenamePokemon {
+  string pokemon_id = 1;
+  string nickname = 2;
+}
+
+message ReleasePokemon {
+  string pokemon_id = 1;
+}
+
+message FieldAction {
+  string action = 1; // "surf" | "fish" | "bike"
+}
+
+message ConfirmFerry {
+  string npc_id = 1;
+}
+
+message FerryPrompt {
+  string npc_id = 1;
+  string captain_name = 2;
+  string dest_map_id = 3;
+  string dest_name = 4;
+  string vessel = 5; // "boat" | "ship" | "submarine"
+}
+
+message PokedexState {
+  int32 total_seen = 1;
+  int32 total_caught = 2;
+  int32 total_shiny = 3;
+  repeated PokedexEntry entries = 4;
+}
+
+message TrainerProfile {
+  string username = 1;
+  int32 money = 2;
+  repeated BadgeView badges = 3;
+  int32 seen_count = 4;
+  int32 caught_count = 5;
+  int32 shiny_count = 6;
+  AvatarStyle avatar = 7;
+}
+
+message ChatBroadcast {
+  string user_id = 1;
+  string username = 2;
+  string text = 3;
+  int64 ts = 4;
+}
+
+message FeedBroadcast {
+  string event_type = 1;
+  string message = 2;
+  int64 ts = 3;
+}
+
+message PvpChallenge {
+  string challenge_id = 1;
+  string from_user_id = 2;
+  string from_username = 3;
+}
+
+message TradeRequest {
+  string target_user_id = 1;
+}
+
+message TradeRespond {
+  string trade_id = 1;
+  bool accept = 2;
+}
+
+message TradeSelectMon {
+  string trade_id = 1;
+  string pokemon_id = 2;
+}
+
+message TradeConfirm {
+  string trade_id = 1;
+}
+
+message TradeCancel {
+  string trade_id = 1;
+}
+
+message TradeInvite {
+  string trade_id = 1;
+  string from_user_id = 2;
+  string from_username = 3;
+}
+
+message TradeState {
+  string trade_id = 1;
+  string status = 2; // "open" | "completed" | "cancelled"
+  string partner_username = 3;
+  PokemonView my_offer = 4;
+  PokemonView partner_offer = 5;
+  bool my_confirmed = 6;
+  bool partner_confirmed = 7;
+  repeated PokemonView my_party = 8;
+}
+
+message StarterOptions {
+  repeated StarterChoice choices = 1;
+}
+
+message StarterChosen {
+  PokemonView pokemon = 1;
+}
+
+message BattleEvent {
+  string kind = 1;
+  string text = 2;
+  int32 hp_after = 3;
+  string side = 4;
+  bool caught = 5;
+  int32 shakes = 6;
+  string move_type = 7;
+  string move_category = 8;
+  int32 effectiveness = 9;
+  int32 max_hp = 10;
+}
+
+message BattleState {
+  string battle_id = 1;
+  BattleKind kind = 2;
+  BattleOutcome outcome = 3;
+  string map_id = 4;
+  bool can_catch = 5;
+  bool route_locked = 6;
+  bool shiny_clause_active = 7;
+  int32 turn = 8;
+  PokemonView player_mon = 9;
+  PokemonView opponent_mon = 10;
+  repeated BattleEvent events = 11;
+  repeated PokemonView party = 12;
+  repeated ItemView bag = 13;
+  string battle_env = 14;
+  string trainer_name = 15;
+  int32 money = 16;
+  int32 opponent_remaining = 17;
+  repeated BadgeView badges = 18;
+  bool needs_switch = 19;
+  bool mega_already_used = 20;
+  string music_id = 21;
+  string weather = 22;
+  string terrain = 23;
+  repeated string player_hazards = 24;
+  repeated string opponent_hazards = 25;
+  int32 turn_deadline_sec = 26;
+  string intro_fx = 27;
+  int32 intro_x = 28;
+  int32 intro_y = 29;
+  bool already_caught = 30;
+}
+
+message DialogMessage {
+  string speaker = 1;
+  string text = 2;
+  string fx_kind = 3;
+  int32 fx_x = 4;
+  int32 fx_y = 5;
+  string npc_id = 6;
+}
+
+message ErrorMessage {
+  int32 code = 1;
+  string message = 2;
+}

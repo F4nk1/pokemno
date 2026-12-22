@@ -1,0 +1,171 @@
+{
+  "mode": "hoenn_bfs",
+  "spawn": {
+    "mapId": "MAP_LITTLEROOT_TOWN",
+    "x": 10,
+    "y": 9,
+    "facing": "down"
+  },
+  "seedMaps": [
+    "MAP_LITTLEROOT_TOWN",
+    "MAP_SOOTOPOLIS_CITY"
+  ],
+  "excludePatterns": [
+    "Frlg",
+    "BattleFrontier",
+    "SecretBase",
+    "ContestHall",
+    "LinkContest",
+    "UnionRoom",
+    "TradeCenter",
+    "RecordCorner",
+    "InsideOfTruck",
+    "BattleColosseum",
+    "MysteryGift",
+    "TerraCave",
+    "MarineCave",
+    "AlteringCave",
+    "TrainerHill",
+    "BirthIsland",
+    "FarawayIsland",
+    "NavelRock",
+    "SouthernIsland",
+    "ArtisanCave",
+    "DesertUnderpass",
+    "MirageTower",
+    "BattleTent"
+  ],
+  "nameOverrides": {
+    "LittlerootTown_ProfessorBirchsLab": "Lab. Prof. Abedul",
+    "LittlerootTown_BrendansHouse_1F": "Tu Casa (1P)",
+    "LittlerootTown_BrendansHouse_2F": "Tu Casa (2P)",
+    "LittlerootTown_MaysHouse_1F": "Casa Vecina (1P)",
+    "LittlerootTown_MaysHouse_2F": "Casa Vecina (2P)",
+    "EverGrandeCity_SidneysRoom": "Alto Mando — Sixto",
+    "EverGrandeCity_PhoebesRoom": "Alto Mando — Fátima",
+    "EverGrandeCity_GlaciasRoom": "Alto Mando — Nívea",
+    "EverGrandeCity_DrakesRoom": "Alto Mando — Dracón",
+    "EverGrandeCity_ChampionsRoom": "Sala del Campeón",
+    "EverGrandeCity_HallOfFame": "Salón de la Fama"
+  },
+  "requiredBadgesByMap": {
+    "MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM": 8
+  },
+  "ferryLinks": [
+    {
+      "mapId": "MAP_PETALBURG_CITY",
+      "id": "FERRY_TO_DEWFORD",
+      "gfx": "OBJ_EVENT_GFX_EXPERT_M",
+      "name": "Sr. Arenque",
+      "vessel": "boat",
+      "destLabel": "Pueblo Azuliza",
+      "x": 20,
+      "y": 9,
+      "facing": "down",
+      "destMap": "MAP_DEWFORD_TOWN",
+      "destX": 12,
+      "destY": 12
+    },
+    {
+      "mapId": "MAP_DEWFORD_TOWN",
+      "id": "FERRY_TO_SLATEPORT",
+      "gfx": "OBJ_EVENT_GFX_EXPERT_M",
+      "name": "Sr. Arenque",
+      "vessel": "boat",
+      "destLabel": "Ciudad Portual",
+      "x": 12,
+      "y": 11,
+      "facing": "left",
+      "destMap": "MAP_SLATEPORT_CITY",
+      "destX": 23,
+      "destY": 19
+    },
+    {
+      "mapId": "MAP_SLATEPORT_CITY",
+      "id": "FERRY_TO_PETALBURG",
+      "gfx": "OBJ_EVENT_GFX_EXPERT_M",
+      "name": "Sr. Arenque",
+      "vessel": "boat",
+      "destLabel": "Ciudad Petalia",
+      "x": 23,
+      "y": 18,
+      "facing": "down",
+      "destMap": "MAP_PETALBURG_CITY",
+      "destX": 20,
+      "destY": 10
+    },
+    {
+      "mapId": "MAP_SLATEPORT_CITY",
+      "id": "FERRY_TO_LILYCOVE",
+      "gfx": "OBJ_EVENT_GFX_SAILOR",
+      "name": "Capitán S.S. Marea",
+      "vessel": "ship",
+      "destLabel": "Ciudad Calagua",
+      "x": 25,
+      "y": 17,
+      "facing": "down",
+      "destMap": "MAP_LILYCOVE_CITY",
+      "destX": 17,
+      "destY": 31
+    },
+    {
+      "mapId": "MAP_LILYCOVE_CITY",
+      "id": "FERRY_TO_MOSSDEEP",
+      "gfx": "OBJ_EVENT_GFX_SAILOR",
+      "name": "Capitán S.S. Marea",
+      "vessel": "ship",
+      "destLabel": "Ciudad Algaria",
+      "x": 17,
+      "y": 32,
+      "facing": "up",
+      "destMap": "MAP_MOSSDEEP_CITY",
+      "destX": 28,
+      "destY": 25
+    },
+    {
+      "mapId": "MAP_MOSSDEEP_CITY",
+      "id": "FERRY_TO_SOOTOPOLIS",
+      "gfx": "OBJ_EVENT_GFX_SAILOR",
+      "name": "Capitán Submarino",
+      "vessel": "submarine",
+      "destLabel": "Arrecípolis",
+      "x": 28,
+      "y": 26,
+      "facing": "up",
+      "destMap": "MAP_SOOTOPOLIS_CITY",
+      "destX": 40,
+      "destY": 36
+    },
+    {
+      "mapId": "MAP_SOOTOPOLIS_CITY",
+      "id": "FERRY_TO_EVERGRANDE",
+      "gfx": "OBJ_EVENT_GFX_SAILOR",
+      "name": "Capitán S.S. Marea",
+      "vessel": "ship",
+      "destLabel": "Ciudad Colosalia",
+      "x": 40,
+      "y": 37,
+      "facing": "up",
+      "destMap": "MAP_EVER_GRANDE_CITY",
+      "destX": 22,
+      "destY": 54
+    },
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY",
+      "id": "FERRY_TO_SLATEPORT",
+      "gfx": "OBJ_EVENT_GFX_SAILOR",
+      "name": "Capitán S.S. Marea",
+      "vessel": "ship",
+      "destLabel": "Ciudad Portual",
+      "x": 22,
+      "y": 55,
+      "facing": "up",
+      "destMap": "MAP_SLATEPORT_CITY",
+      "destX": 24,
+      "destY": 19
+    }
+  ],
+  "walkableOverrides": {
+    "MAP_MAUVILLE_CITY_GYM": [[4, 7], [5, 7]]
+  }
+}

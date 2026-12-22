@@ -1,0 +1,15 @@
+.env
+backend/.env
+backend/bin/
+backend/main
+vendor/
+client/assets/pack/
+client/.gradle/
+client/.kotlin/
+client/build/
+client/**/build/
+client/local.properties
+__pycache__/
+*.pyc
+.idea/
+*.log
