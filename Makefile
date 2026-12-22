@@ -1,12 +1,13 @@
 BACKEND_DIR=backend
 CLIENT_DIR=client
-DB_SCRIPT=./database/PokeData.sh
+MIGRATE_SCRIPT=./database/migrate.sh
 COMPOSE=docker compose
 PYTHON=python3
+PIPELINE=PYTHONPATH=tools $(PYTHON) -m pokemno_pipeline
 JAVA21_HOME?=/usr/lib/jvm/java-21-openjdk
 
 .DEFAULT_GOAL := help
-.PHONY: help sync-vendor db-sql db-setup db-migrate run test build test-client test-all \
+.PHONY: help sync-vendor db-setup db-migrate db-status db-reset run test build test-client test-all \
         extract assets proto verify-data \
         docker-up docker-down docker-reset docker-logs
 
@@ -16,18 +17,19 @@ help:
 	@echo "  extract      - Compile all JSON game data from vendor/Pokeemerald-Base-Hispana"
 	@echo "  assets       - Export sprites, maps, manifests, and OGG/WAV audio from vendor/"
 	@echo "  proto        - Regenerate Go bindings and run Gradle :core:generateProto for Java"
-	@echo "  verify-data  - Run data & asset integrity checks (tools/verify_gamedata.py)"
-	@echo "  db-sql       - Generate database/PokeData.sql from database/tables/*.sql"
-	@echo "  db-setup     - Generate PokeData.sql and recreate PostgreSQL DB from zero"
-	@echo "  db-migrate   - Apply idempotent SQL migrations without wiping live data"
+	@echo "  verify-data  - Run data & asset integrity checks (pokemno_pipeline verify)"
+	@echo "  db-setup     - Apply all versioned goose migrations safely (alias of db-migrate)"
+	@echo "  db-migrate   - Apply pending PostgreSQL migrations via goose (goose_db_version)"
+	@echo "  db-status    - Show PostgreSQL migration status via goose"
+	@echo "  db-reset     - [DEV ONLY] Drop & recreate PostgreSQL DB from zero and run migrations"
 	@echo "  run          - Run Go backend locally"
-	@echo "  test         - Run Go backend unit tests"
+	@echo "  test         - Run Go backend unit & E2E tests"
 	@echo "  test-client  - Run LibGDX Kotlin client tests & compile lwjgl3"
 	@echo "  test-all     - Run verify-data, Go tests/build, and Kotlin client tests/compile"
-	@echo "  build        - Build Go binary"
-	@echo "  docker-up    - Generate PokeData.sql and start PostgreSQL + Go API"
+	@echo "  build        - Build Go API & migrate binaries"
+	@echo "  docker-up    - Start PostgreSQL, run goose migrations, and start Go API"
 	@echo "  docker-down  - Stop Docker Compose stack"
-	@echo "  docker-reset - Wipe DB volume, regenerate SQL, and start fresh"
+	@echo "  docker-reset - [DEV ONLY] Wipe DB volume, run migrations, and start fresh"
 	@echo "  docker-logs  - Follow Docker Compose logs"
 
 sync-vendor:
@@ -35,13 +37,10 @@ sync-vendor:
 	@./tools/sync_vendor.sh
 
 extract:
-	@$(PYTHON) tools/extract_hispana_data.py
-	@$(PYTHON) tools/extract_trainers.py
+	@$(PIPELINE) extract
 
 assets:
-	@$(PYTHON) tools/export_resource_pack.py
-	@$(PYTHON) tools/export_world_assets.py
-	@$(PYTHON) tools/generate_audio.py
+	@$(PIPELINE) assets
 
 proto:
 	@PATH="$$HOME/go/bin:$$PATH" protoc \
@@ -51,19 +50,21 @@ proto:
 	@JAVA_HOME=$(JAVA21_HOME) ./$(CLIENT_DIR)/gradlew -p $(CLIENT_DIR) :core:generateProto --no-daemon
 
 verify-data:
-	@$(PYTHON) tools/verify_gamedata.py
+	@$(PIPELINE) verify
 
-db-sql:
-	@chmod +x $(DB_SCRIPT)
-	@$(DB_SCRIPT)
-
-db-setup:
-	@chmod +x $(DB_SCRIPT)
-	@$(DB_SCRIPT) --apply
+db-setup: db-migrate
 
 db-migrate:
-	@chmod +x ./database/migrate.sh
-	@./database/migrate.sh
+	@chmod +x $(MIGRATE_SCRIPT)
+	@$(MIGRATE_SCRIPT) up
+
+db-status:
+	@chmod +x $(MIGRATE_SCRIPT)
+	@$(MIGRATE_SCRIPT) status
+
+db-reset:
+	@chmod +x $(MIGRATE_SCRIPT)
+	@$(MIGRATE_SCRIPT) --recreate-db
 
 run:
 	@cd $(BACKEND_DIR) && go run ./cmd/server
@@ -73,19 +74,20 @@ test:
 
 build:
 	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-api ./cmd/server
+	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-migrate ./cmd/migrate
 
 test-client:
 	@JAVA_HOME=$(JAVA21_HOME) ./$(CLIENT_DIR)/gradlew -p $(CLIENT_DIR) :core:test :lwjgl3:compileKotlin --no-daemon
 
 test-all: verify-data test build test-client
 
-docker-up: db-sql
+docker-up:
 	@$(COMPOSE) up -d --build
 
 docker-down:
 	@$(COMPOSE) down
 
-docker-reset: db-sql
+docker-reset:
 	@$(COMPOSE) down -v
 	@$(COMPOSE) up -d --build
 

@@ -18,8 +18,8 @@ flowchart LR
 - **Backend (`backend/`)**: Servidor en **Go** con layout idiomático (`cmd/server` + `internal/*`), API REST (`gorilla/mux`), autenticación JWT, WebSocket en tiempo real (`coder/websocket` + Protobuf binario), motor de combate (`internal/battle`), servicios de casos de uso (`internal/service`), aleatorizador determinista por semilla (`internal/randomizer`) y persistencia en **PostgreSQL** (`pgx/v5`).
 - **Cliente (`client/`)**: Aplicación multiplataforma en **Kotlin + LibGDX** con módulo compartido (`:core`), lanzador Desktop (`:lwjgl3`) y lanzador móvil (`:android`). Genera los bindings Java de Protobuf en tiempo de compilación mediante el plugin `com.google.protobuf` de Gradle.
 - **Contrato (`proto/pokemno.proto`)**: Esquema Protobuf v3 único para toda la mensajería WebSocket en tiempo real.
-- **Base de datos (`database/`)**: Esquema SQL modular (`database/tables/*.sql`), script consolidador (`PokeData.sh`) y migraciones idempotentes (`database/migrations/`).
-- **Pipeline de datos y assets (`tools/`)**: Scripts en Python que extraen especies, movimientos, objetos, entrenadores, mapas, sprites y audio desde `vendor/Pokeemerald-Base-Hispana` (PBH).
+- **Base de datos (`database/`)**: Migraciones SQL versionadas gestionadas con **Goose** (`database/migrations/00001_*.sql`, `00002_*.sql`, tabla de control `goose_db_version`) y runner Go embebido (`backend/cmd/migrate`).
+- **Pipeline de datos y assets (`tools/`)**: Paquete modular Python `tools/pokemno_pipeline/` (`parsers/`, `extractors/`, `exporters/`, `verify.py`, `cli.py`) que extrae especies, movimientos, objetos, entrenadores, mapas, sprites y audio desde `vendor/Pokeemerald-Base-Hispana` (PBH).
 
 ## Prerrequisitos
 
@@ -61,7 +61,7 @@ make docker-up
 ```
 O localmente contra un PostgreSQL existente:
 ```bash
-make db-setup
+make db-migrate
 make run
 ```
 
@@ -92,7 +92,9 @@ pokemno/
 ├── proto/
 │   └── pokemno.proto           # Contrato Protobuf v3 cliente <-> servidor
 ├── backend/
-│   ├── cmd/server/main.go      # Entrypoint del servidor Go
+│   ├── cmd/
+│   │   ├── server/main.go      # Entrypoint del servidor Go
+│   │   └── migrate/main.go     # Runner Goose para migraciones PostgreSQL
 │   ├── data/                   # Catálogos JSON inmutables (especies, moves, mapas, etc.)
 │   └── internal/
 │       ├── auth/               # JWT y hashing de contraseñas
@@ -117,18 +119,18 @@ pokemno/
 │   ├── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
 │   └── android/                # Lanzador Android (nativos extraídos en build-time)
 ├── database/
-│   ├── tables/                 # DDL modular por tabla (00..15)
-│   ├── migrations/             # Migraciones SQL idempotentes
-│   └── PokeData.sh             # Generador/aplicador de PokeData.sql
+│   ├── migrations/             # Migraciones versionadas Goose (00001_initial_schema.sql, 00002_...)
+│   ├── migrate.sh              # Wrapper CLI de migraciones (goose / go run ./cmd/migrate)
+│   └── README.md               # Diagrama ER y guía de migraciones
 ├── tools/
 │   ├── sync_vendor.sh          # Sincronización reproducible de Pokeemerald-Base-Hispana
-│   ├── extract_hispana_data.py # CLI extractor de especies, moves, items y encuentros
-│   ├── hispana_extract/        # Paquete modular del extractor C-preprocessor (cpp_parser, catalog, species, world)
-│   ├── extract_trainers.py     # Extractor de entrenadores
-│   ├── export_resource_pack.py # Exportador de sprites y UI del cliente
-│   ├── export_world_assets.py  # CLI compilador de mapas, tilesets, sprites y UI
-│   ├── world_export/           # Paquete modular del compilador de Hoenn (constants, tilesets, scripts, maps_compiler, sprites_ui)
-│   ├── generate_audio.py       # Generador/exportador de audio OGG/WAV
-│   └── verify_gamedata.py      # Validador integral de datos y assets
+│   ├── world_scope.json        # Configuración del alcance Hoenn BFS
+│   ├── pokemno_pipeline/       # Paquete Python modular (parsers/, extractors/, exporters/, verify.py, cli.py)
+│   ├── extract_hispana_data.py # Wrapper CLI -> pokemno_pipeline extract --catalog-only
+│   ├── extract_trainers.py     # Wrapper CLI -> pokemno_pipeline extract --trainers-only
+│   ├── export_resource_pack.py # Wrapper CLI -> pokemno_pipeline assets --pack-only
+│   ├── export_world_assets.py  # Wrapper CLI -> pokemno_pipeline assets --world-only
+│   ├── generate_audio.py       # Wrapper CLI -> pokemno_pipeline assets --audio-only
+│   └── verify_gamedata.py      # Wrapper CLI -> pokemno_pipeline verify
 └── vendor/                     # Dependencias externas locales (ignorado en Git)
 ```

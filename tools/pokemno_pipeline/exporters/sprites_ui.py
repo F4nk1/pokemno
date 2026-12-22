@@ -1,0 +1,320 @@
+"""Exporters for field FX, avatars, NPCs, battle backgrounds, type/item/UI icons, and fonts."""
+from __future__ import annotations
+
+import json
+import math
+import shutil
+import struct
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw
+
+from ..parsers.tilesets import (
+    draw_8x8_tile,
+    indexed_to_transparent_rgba,
+    load_indexed_tiles,
+    parse_jasc_pal,
+)
+from ..paths import AVATAR_ANIM_SPECS, PACK, REPO, ROOT
+
+
+def export_field_effects() -> dict[str, dict[str, int]]:
+    fx_dir = PACK / "sprites/fx"
+    fx_dir.mkdir(parents=True, exist_ok=True)
+    specs = [
+        ("surf_blob", "graphics/field_effects/pics/surf_blob.png", 32, 32),
+        ("exclamation", "graphics/field_effects/pics/emotion_exclamation.png", 16, 16),
+        ("short_grass", "graphics/field_effects/pics/short_grass.png", 16, 16),
+        ("sand_footprints", "graphics/field_effects/pics/sand_footprints.png", 16, 16),
+        ("bike_tire_tracks", "graphics/field_effects/pics/bike_tire_tracks.png", 16, 16),
+        ("ripple", "graphics/field_effects/pics/ripple.png", 16, 16),
+        ("ground_impact_dust", "graphics/field_effects/pics/ground_impact_dust.png", 16, 8),
+        ("cut_grass", "graphics/field_effects/pics/cut_grass.png", 8, 8),
+        ("pokeball_glow", "graphics/field_effects/pics/pokeball_glow.png", 8, 8),
+        ("bird", "graphics/field_effects/pics/bird.png", 32, 32),
+        ("shadow_medium", "graphics/field_effects/pics/shadow_medium.png", 16, 8),
+        ("jump_small_splash", "graphics/field_effects/pics/jump_small_splash.png", 16, 8),
+        ("mr_brineys_boat", "graphics/object_events/pics/misc/mr_brineys_boat.png", 32, 32),
+        ("ss_tidal", "graphics/object_events/pics/misc/ss_tidal.png", 96, 40),
+    ]
+    manifest: dict[str, dict[str, int]] = {}
+    for key, rel, fw, fh in specs:
+        src = REPO / rel
+        if not src.exists():
+            continue
+        w, h = indexed_to_transparent_rgba(src, fx_dir / f"{key}.png")
+        manifest[key] = {
+            "frameWidth": min(fw, w),
+            "frameHeight": min(fh, h),
+            "frameCount": max(1, w // max(1, min(fw, w))),
+        }
+    (fx_dir / "fx_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def export_avatars_and_npcs(used_npcs_gfx: dict[str, dict[str, Any]]) -> dict[str, dict[str, int]]:
+    av_dir = PACK / "sprites/avatars"
+    av_dir.mkdir(parents=True, exist_ok=True)
+    meta: dict[str, Any] = {}
+    for name in ("brendan", "may"):
+        anim_metrics: dict[str, dict[str, int]] = {}
+        for anim, (fw, fh) in AVATAR_ANIM_SPECS.items():
+            src = REPO / f"graphics/object_events/pics/people/{name}/{anim}.png"
+            if src.exists():
+                w, h = indexed_to_transparent_rgba(src, av_dir / f"{name}_{anim}.png")
+                anim_metrics[anim] = {
+                    "frameWidth": min(fw, w),
+                    "frameHeight": min(fh, h),
+                    "frameCount": max(1, w // max(1, min(fw, w))),
+                }
+        pal_src = Image.open(REPO / f"graphics/object_events/pics/people/{name}/walking.png")
+        pal = pal_src.getpalette()[:48]
+        hex_pal = [f"#{pal[i*3]:02X}{pal[i*3+1]:02X}{pal[i*3+2]:02X}" for i in range(16)]
+        if name == "brendan":
+            slots = {"skin": [1, 2, 3], "hair": [9, 14], "outfit": [12, 13], "accent": [10, 11], "pants": [5, 6, 7]}
+        else:
+            slots = {"skin": [1, 2, 3], "hair": [7, 8], "outfit": [12, 13], "accent": [10, 11], "pants": [5, 6]}
+        meta[name] = {
+            "palette": hex_pal,
+            "slots": slots,
+            "frameWidth": 16,
+            "frameHeight": 32,
+            "anims": anim_metrics,
+        }
+    (av_dir / "avatar_palettes.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+    npc_dir = PACK / "sprites/npcs"
+    npc_dir.mkdir(parents=True, exist_ok=True)
+    npcs_manifest: dict[str, dict[str, int]] = {}
+    for gfx_info in used_npcs_gfx.values():
+        src = REPO / "graphics/object_events/pics" / gfx_info["relPng"]
+        if not src.exists():
+            continue
+        stem = gfx_info["sprite"]
+        w, h = indexed_to_transparent_rgba(src, npc_dir / f"{stem}.png")
+        fw = min(gfx_info["frameWidth"], w)
+        fh = min(gfx_info["frameHeight"], h)
+        npcs_manifest[stem] = {
+            "frameWidth": fw,
+            "frameHeight": fh,
+            "frameCount": max(1, w // max(1, fw)),
+        }
+    return npcs_manifest
+
+
+def export_battle_environments() -> None:
+    out_dir = PACK / "battle_bg"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for env_name in ("tall_grass", "long_grass", "building", "pond_water", "cave", "sand", "rock"):
+        ed = REPO / "graphics/battle_environment" / env_name
+        if not (ed / "tiles.png").exists() or not (ed / "map.bin").exists():
+            continue
+        tiles = load_indexed_tiles(ed / "tiles.png")
+        pal_path = ed / "palette.pal"
+        raw_pal = parse_jasc_pal(pal_path) if pal_path.exists() else []
+        lines = [l.strip() for l in pal_path.read_text(encoding="utf-8", errors="ignore").splitlines() if l.strip()]
+        total_colors = int(lines[2]) if len(lines) > 2 and lines[2].isdigit() else 16
+        all_colors = []
+        for l in lines[3 : 3 + total_colors]:
+            parts = l.split()
+            if len(parts) >= 3:
+                all_colors.append((int(parts[0]), int(parts[1]), int(parts[2])))
+        pals = [all_colors[i : i + 16] for i in range(0, len(all_colors), 16)]
+        while len(pals) < 5:
+            pals.append(pals[0] if pals else raw_pal)
+
+        map_raw = (ed / "map.bin").read_bytes()
+        w_tiles, h_tiles = 32, 14
+        img = Image.new("RGBA", (w_tiles * 8, h_tiles * 8), pals[0][0] + (255,) if pals[0] else (20, 30, 40, 255))
+        for ty in range(h_tiles):
+            for tx in range(w_tiles):
+                off = (ty * w_tiles + tx) * 2
+                if off + 2 > len(map_raw):
+                    continue
+                val = struct.unpack_from("<H", map_raw, off)[0]
+                tile_id = val & 0x03FF
+                hflip = bool((val >> 10) & 1)
+                vflip = bool((val >> 11) & 1)
+                pal_id = (val >> 12) & 0x0F
+                mapped_pal = pals[min(max(0, pal_id - 2), len(pals) - 1)] if len(pals) >= 3 and pal_id >= 2 else pals[0]
+                if len(mapped_pal) < 16:
+                    mapped_pal = mapped_pal + [(0, 0, 0)] * (16 - len(mapped_pal))
+                if tile_id < len(tiles):
+                    draw_8x8_tile(img, tx * 8, ty * 8, tiles[tile_id], mapped_pal, hflip, vflip, opaque_zero=True)
+        img.save(out_dir / f"{env_name}.png")
+
+
+def export_type_and_item_icons() -> None:
+    t_out = PACK / "ui/types"
+    t_out.mkdir(parents=True, exist_ok=True)
+    for p in (REPO / "graphics/types").glob("*.png"):
+        if p.stem.startswith("contest_") or p.stem.startswith("battle_icons") or p.stem in ("fight",):
+            continue
+        indexed_to_transparent_rgba(p, t_out / p.name)
+
+    i_out = PACK / "ui/items"
+    i_out.mkdir(parents=True, exist_ok=True)
+    for p in (REPO / "graphics/items/icons").glob("*.png"):
+        indexed_to_transparent_rgba(p, i_out / p.name)
+
+
+def export_minimalist_ui_icons() -> None:
+    out = PACK / "ui/icons"
+    out.mkdir(parents=True, exist_ok=True)
+    S = 192
+    FG = (241, 245, 249, 255)
+    LW = 13
+
+    def make(name: str, draw_fn) -> None:
+        img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        draw_fn(d)
+        img.resize((48, 48), Image.Resampling.LANCZOS).save(out / f"{name}.png")
+
+    def pokeball(d: ImageDraw.ImageDraw) -> None:
+        d.ellipse((24, 24, 168, 168), outline=FG, width=LW)
+        d.line((24, 96, 72, 96), fill=FG, width=LW)
+        d.line((120, 96, 168, 96), fill=FG, width=LW)
+        d.ellipse((70, 70, 122, 122), outline=FG, width=LW)
+        d.ellipse((86, 86, 106, 106), fill=FG)
+
+    def bag(d: ImageDraw.ImageDraw) -> None:
+        d.rounded_rectangle((36, 62, 156, 164), radius=22, outline=FG, width=LW)
+        d.arc((64, 26, 128, 96), start=180, end=360, fill=FG, width=LW)
+        d.line((36, 104, 156, 104), fill=FG, width=LW)
+        d.rounded_rectangle((84, 94, 108, 122), radius=5, fill=FG)
+
+    def avatar(d: ImageDraw.ImageDraw) -> None:
+        d.ellipse((64, 28, 128, 92), outline=FG, width=LW)
+        d.arc((32, 106, 160, 212), start=190, end=350, fill=FG, width=LW)
+
+    def party(d: ImageDraw.ImageDraw) -> None:
+        for cx, cy in ((56, 66), (136, 66), (56, 130), (136, 130)):
+            d.ellipse((cx - 26, cy - 26, cx + 26, cy + 26), outline=FG, width=10)
+            d.line((cx - 24, cy, cx + 24, cy), fill=FG, width=9)
+            d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=FG)
+
+    def map_icon(d: ImageDraw.ImageDraw) -> None:
+        d.polygon([(26, 48), (74, 30), (118, 48), (166, 30), (166, 146), (118, 164), (74, 146), (26, 164)], outline=FG, width=LW)
+        d.line((74, 30, 74, 146), fill=FG, width=9)
+        d.line((118, 48, 118, 164), fill=FG, width=9)
+
+    def heal(d: ImageDraw.ImageDraw) -> None:
+        d.rounded_rectangle((28, 28, 164, 164), radius=34, outline=FG, width=LW)
+        d.rectangle((84, 54, 108, 138), fill=FG)
+        d.rectangle((54, 84, 138, 108), fill=FG)
+
+    def logout(d: ImageDraw.ImageDraw) -> None:
+        d.line((102, 32, 38, 32), fill=FG, width=LW)
+        d.line((38, 32, 38, 160), fill=FG, width=LW)
+        d.line((38, 160, 102, 160), fill=FG, width=LW)
+        d.line((76, 96, 158, 96), fill=FG, width=LW)
+        d.line((128, 66, 158, 96), fill=FG, width=LW)
+        d.line((128, 126, 158, 96), fill=FG, width=LW)
+
+    def sword(d: ImageDraw.ImageDraw) -> None:
+        d.line((44, 148, 152, 40), fill=FG, width=16)
+        d.line((124, 40, 152, 40), fill=FG, width=13)
+        d.line((152, 40, 152, 68), fill=FG, width=13)
+        d.line((54, 102, 92, 140), fill=FG, width=13)
+        d.line((32, 160, 62, 130), fill=FG, width=13)
+
+    def run_icon(d: ImageDraw.ImageDraw) -> None:
+        d.line((42, 62, 118, 62), fill=FG, width=LW)
+        d.line((32, 96, 148, 96), fill=FG, width=LW)
+        d.line((54, 130, 118, 130), fill=FG, width=LW)
+        d.line((126, 70, 156, 96), fill=FG, width=LW)
+        d.line((126, 122, 156, 96), fill=FG, width=LW)
+
+    def refresh(d: ImageDraw.ImageDraw) -> None:
+        d.arc((32, 32, 160, 160), start=35, end=310, fill=FG, width=LW)
+        d.polygon([(148, 30), (168, 72), (124, 68)], fill=FG)
+
+    def close(d: ImageDraw.ImageDraw) -> None:
+        d.line((44, 44, 148, 148), fill=FG, width=15)
+        d.line((148, 44, 44, 148), fill=FG, width=15)
+
+    def plus(d: ImageDraw.ImageDraw) -> None:
+        d.line((96, 36, 96, 156), fill=FG, width=15)
+        d.line((36, 96, 156, 96), fill=FG, width=15)
+
+    def users(d: ImageDraw.ImageDraw) -> None:
+        d.ellipse((46, 38, 98, 90), outline=FG, width=11)
+        d.arc((18, 102, 126, 198), start=195, end=345, fill=FG, width=11)
+        d.ellipse((106, 48, 146, 88), outline=FG, width=10)
+        d.arc((98, 100, 174, 184), start=220, end=345, fill=FG, width=10)
+
+    def lock(d: ImageDraw.ImageDraw) -> None:
+        d.rounded_rectangle((42, 86, 150, 162), radius=16, outline=FG, width=LW)
+        d.arc((62, 34, 130, 118), start=180, end=360, fill=FG, width=LW)
+        d.ellipse((86, 114, 106, 134), fill=FG)
+
+    def unlock(d: ImageDraw.ImageDraw) -> None:
+        d.rounded_rectangle((42, 86, 150, 162), radius=16, outline=FG, width=LW)
+        d.arc((62, 30, 130, 108), start=180, end=325, fill=FG, width=LW)
+        d.ellipse((86, 114, 106, 134), fill=FG)
+
+    def sparkle(d: ImageDraw.ImageDraw) -> None:
+        pts = [(96, 22), (114, 78), (170, 96), (114, 114), (96, 170), (78, 114), (22, 96), (78, 78)]
+        d.polygon(pts, fill=FG)
+
+    def mega(d: ImageDraw.ImageDraw) -> None:
+        d.ellipse((28, 28, 164, 164), outline=FG, width=11)
+        d.arc((52, 46, 140, 146), start=210, end=30, fill=FG, width=10)
+        d.arc((52, 46, 140, 146), start=30, end=210, fill=FG, width=10)
+        d.ellipse((80, 80, 112, 112), fill=FG)
+
+    def sound_on(d: ImageDraw.ImageDraw) -> None:
+        d.polygon([(34, 72), (68, 72), (104, 42), (104, 150), (68, 120), (34, 120)], outline=FG, width=11)
+        d.arc((108, 60, 144, 132), start=300, end=60, fill=FG, width=11)
+        d.arc((122, 40, 168, 152), start=300, end=60, fill=FG, width=11)
+
+    def sound_off(d: ImageDraw.ImageDraw) -> None:
+        d.polygon([(34, 72), (68, 72), (104, 42), (104, 150), (68, 120), (34, 120)], outline=FG, width=11)
+        d.line((124, 70, 164, 122), fill=FG, width=12)
+        d.line((164, 70, 124, 122), fill=FG, width=12)
+
+    def arrow(angle_deg: float):
+        def fn(d: ImageDraw.ImageDraw) -> None:
+            rad = math.radians(angle_deg)
+            cx, cy = 96, 96
+
+            def rot(x: float, y: float) -> tuple[float, float]:
+                return (cx + x * math.cos(rad) - y * math.sin(rad), cy + x * math.sin(rad) + y * math.cos(rad))
+
+            d.line((rot(-22, -46), rot(26, 0)), fill=FG, width=16)
+            d.line((rot(26, 0), rot(-22, 46)), fill=FG, width=16)
+        return fn
+
+    def check(d: ImageDraw.ImageDraw) -> None:
+        d.line((34, 98, 78, 144), fill=FG, width=15)
+        d.line((78, 144, 158, 52), fill=FG, width=15)
+
+    def settings(d: ImageDraw.ImageDraw) -> None:
+        d.ellipse((68, 68, 124, 124), outline=FG, width=12)
+        d.ellipse((46, 46, 146, 146), outline=FG, width=10)
+        for i in range(8):
+            a = math.radians(i * 45)
+            d.line((96 + math.cos(a) * 50, 96 + math.sin(a) * 50, 96 + math.cos(a) * 74, 96 + math.sin(a) * 74), fill=FG, width=16)
+
+    for nm, fn in [
+        ("pokeball", pokeball), ("bag", bag), ("avatar", avatar), ("party", party),
+        ("map", map_icon), ("heal", heal), ("logout", logout), ("sword", sword),
+        ("run", run_icon), ("refresh", refresh), ("close", close), ("plus", plus),
+        ("users", users), ("lock", lock), ("unlock", unlock), ("sparkle", sparkle),
+        ("mega", mega), ("check", check), ("settings", settings),
+        ("sound_on", sound_on), ("sound_off", sound_off),
+        ("arrow_right", arrow(0)), ("arrow_down", arrow(90)),
+        ("arrow_left", arrow(180)), ("arrow_up", arrow(270)),
+    ]:
+        make(nm, fn)
+
+
+def export_fonts() -> None:
+    dst = ROOT / "client/assets/fonts"
+    dst.mkdir(parents=True, exist_ok=True)
+    for fn in ("NotoSans-Regular.ttf", "NotoSans-Medium.ttf", "NotoSans-Bold.ttf"):
+        src = Path("/usr/share/fonts/noto") / fn
+        if src.exists():
+            shutil.copy2(src, dst / fn)
