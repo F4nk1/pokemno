@@ -19,7 +19,6 @@ import com.pokemno.client.net.RoomRulesInput
 import com.pokemno.client.state.GameEvent
 import com.pokemno.client.state.RoomInfo
 import com.pokemno.client.ui.UiTheme
-import kotlin.random.Random
 
 class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
     private val stage = Stage(FitViewport(1280f, 720f), game.batch)
@@ -38,7 +37,6 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
     private val roomSeedField = TextField("", game.skin).apply { messageText = "Semilla (opcional)" }
     private val joinCodeField = TextField("", game.skin).apply { messageText = "Código sala" }
 
-    // Reglas configurables al crear sala
     private var ruleRandomize = true
     private var rulePermadeath = false
     private var ruleLevelCap = true
@@ -50,8 +48,15 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
     private val roomsListTable = Table().apply { top().left() }
 
     private var rooms: List<RoomInfo> = emptyList()
-    private var connectingRoom = false
     private var animTime = 0f
+
+    private val controller = AuthRoomController(
+        game = game,
+        onStatus = ::setStatus,
+        onSession = { sessionLabel.setText("Conectado como ${it.username}") },
+        onRoomsLoaded = { list -> rooms = list; renderRoomsList() },
+        onConnectDone = {},
+    )
 
     init {
         Gdx.input.inputProcessor = stage
@@ -62,61 +67,44 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
 
         if (game.state.session != null) {
             sessionLabel.setText("Conectado como ${game.state.session!!.username}")
-            refreshRoomsAsync()
+            controller.refreshRooms(serverField.text.trim())
         } else if (game.autoLaunch != null && !game.autoLaunchConsumed) {
             game.autoLaunchConsumed = true
-            startAutoLaunch(game.autoLaunch)
-        }
-    }
-
-    private fun startAutoLaunch(cfg: com.pokemno.client.AutoLaunchConfig) {
-        val url = game.defaultServerUrl
-        userField.text = cfg.username
-        roomNameField.text = cfg.roomName
-        roomSeedField.text = cfg.seed
-        connectingRoom = true
-        setStatus("Auto-conectando como ${cfg.username}...", false)
-        game.ioExecutor.submit {
-            try {
-                val session = try {
-                    game.api.login(url, cfg.username, cfg.password)
-                } catch (_: Exception) {
-                    game.api.register(url, cfg.username, cfg.password)
-                }
-                val list = game.api.listRooms(url, session.accessToken)
-                val target = list.firstOrNull { it.name.equals(cfg.roomName, ignoreCase = true) }
-                    ?: game.api.createRoom(url, session.accessToken, cfg.roomName, cfg.seed)
-                val joined = game.api.joinRoom(url, session.accessToken, target.id)
-                Gdx.app.postRunnable {
-                    game.state.session = session
-                    sessionLabel.setText("Conectado como ${session.username}")
-                    game.state.resetRoomState()
-                    game.state.currentRoom = joined
-                    game.ws.connect(url, session.accessToken, joined.id)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable {
-                    connectingRoom = false
-                    setStatus("Error en auto-inicio: ${e.message}", true)
-                }
-            }
+            userField.text = game.autoLaunch.username
+            roomNameField.text = game.autoLaunch.roomName
+            roomSeedField.text = game.autoLaunch.seed
+            controller.startAutoLaunch(game.autoLaunch)
         }
     }
 
     private fun buildLayout() {
         val header = Table().apply { left() }
         val brandRow = Table()
-        UiTheme.iconImage("pokeball", UiTheme.accentHover)?.let {
-            brandRow.add(it).size(28f).padRight(10f)
-        }
+        UiTheme.iconImage("pokeball", UiTheme.accentHover)?.let { brandRow.add(it).size(28f).padRight(10f) }
         brandRow.add(Label("POKEMNO", game.skin, "title"))
         header.add(brandRow).left().row()
-        header.add(Label("Hoenn  ·  Gen 1–9  ·  Megaevolución  ·  Randomlocke & Canónico", game.skin, "muted"))
-            .left().padTop(2f)
+        header.add(Label("Hoenn  ·  Gen 1–9  ·  Megaevolución  ·  Randomlocke & Canónico", game.skin, "muted")).left().padTop(2f)
 
         val content = Table()
+        val authCard = buildAuthCard()
+        val roomsCard = buildRoomsCard()
 
-        // Panel izquierdo: Acceso (estilo ventana pizarra con cabecera azul acero)
+        content.add(authCard).width(380f).top().fillY().padRight(20f)
+        content.add(roomsCard).expand().fill().top()
+
+        val statusBar = Table().apply {
+            pad(6f, 2f, 0f, 2f)
+            add(statusLabel).expandX().fillX().left()
+            add(Label("Villa Raíz  ·  Petalia  ·  Azuliza  ·  Portual  ·  Malvalona  ·  Seguidores", game.skin, "tiny")).right()
+        }
+
+        root.add(header).expandX().fillX().padBottom(18f).row()
+        root.add(content).expand().fill().padBottom(10f).row()
+        root.add(statusBar).expandX().fillX()
+        renderRoomsList()
+    }
+
+    private fun buildAuthCard(): Table {
         val authCard = Table().apply {
             background = game.skin.getDrawable("slate-window")
             top().left()
@@ -128,7 +116,7 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
         UiTheme.iconImage("avatar", Color.WHITE)?.let { authHead.add(it).size(17f).padRight(8f) }
         authHead.add(Label("Entrenador", game.skin, "medium").apply { color = Color.WHITE }).expandX().left()
         val healthBtn = UiTheme.transparentIconButton(game.skin, "refresh", Color.WHITE)
-        healthBtn.addListener(click { checkHealthAsync() })
+        healthBtn.addListener(click { controller.checkHealth(serverField.text.trim()) })
         authHead.add(healthBtn).size(26f)
         authCard.add(authHead).expandX().fillX().row()
 
@@ -139,16 +127,16 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
         }
         authBody.add(Label("SERVIDOR", game.skin, "tiny")).padBottom(2f).row()
         authBody.add(serverField).height(38f).padBottom(10f).row()
-
         authBody.add(Label("USUARIO", game.skin, "tiny")).padBottom(2f).row()
         authBody.add(userField).height(38f).padBottom(10f).row()
-
         authBody.add(Label("CONTRASEÑA", game.skin, "tiny")).padBottom(2f).row()
         authBody.add(passField).height(38f).padBottom(16f).row()
 
         val authBtns = Table()
         val loginBtn = TextButton("Entrar", game.skin, "primary")
         val registerBtn = TextButton("Crear cuenta", game.skin, "ghost")
+        loginBtn.addListener(click { controller.submitAuth(serverField.text.trim(), userField.text.trim(), passField.text, false) })
+        registerBtn.addListener(click { controller.submitAuth(serverField.text.trim(), userField.text.trim(), passField.text, true) })
         authBtns.add(loginBtn).expandX().fillX().height(40f).padRight(8f)
         authBtns.add(registerBtn).expandX().fillX().height(40f)
         authBody.add(authBtns).padBottom(12f).row()
@@ -156,8 +144,10 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
         authBody.add(Table().apply { background = game.skin.getDrawable("divider") }).height(1f).padBottom(8f).row()
         authBody.add(sessionLabel).left()
         authCard.add(authBody).expand().fill()
+        return authCard
+    }
 
-        // Panel derecho: Salas
+    private fun buildRoomsCard(): Table {
         val roomsCard = Table().apply {
             background = game.skin.getDrawable("slate-window")
             defaults().left().fillX()
@@ -166,16 +156,14 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
             background = game.skin.getDrawable("steel-header")
             pad(8f, 16f, 8f, 12f)
         }
-        UiTheme.iconImage("users", Color.WHITE)?.let {
-            roomsHead.add(it).size(17f).padRight(8f)
-        }
+        UiTheme.iconImage("users", Color.WHITE)?.let { roomsHead.add(it).size(17f).padRight(8f) }
         roomsHead.add(Label("Salas Multijugador", game.skin, "medium").apply { color = Color.WHITE }).expandX().left()
         roomsHead.add(joinCodeField).width(116f).height(28f).padRight(6f)
         val joinCodeBtn = TextButton("Código", game.skin, "accent")
-        joinCodeBtn.addListener(click { joinRoomByCodeAsync() })
+        joinCodeBtn.addListener(click { controller.joinRoomByCode(serverField.text.trim(), joinCodeField.text.trim()) })
         roomsHead.add(joinCodeBtn).width(74f).height(28f).padRight(8f)
         val refreshBtn = UiTheme.transparentIconButton(game.skin, "refresh", Color.WHITE)
-        refreshBtn.addListener(click { refreshRoomsAsync() })
+        refreshBtn.addListener(click { controller.refreshRooms(serverField.text.trim()) })
         roomsHead.add(refreshBtn).size(26f)
         roomsCard.add(roomsHead).expandX().fillX().row()
 
@@ -187,10 +175,12 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
         createRow.add(roomNameField).expandX().fillX().height(36f).padRight(8f)
         createRow.add(roomSeedField).width(155f).height(36f).padRight(8f)
         val createBtn = TextButton("Crear", game.skin, "primary")
+        createBtn.addListener(click {
+            controller.createRoom(serverField.text.trim(), roomNameField.text.trim(), roomSeedField.text.trim(), currentRules())
+        })
         createRow.add(createBtn).width(88f).height(36f)
         roomsBody.add(createRow).padBottom(8f).row()
 
-        // Barra compacta de reglas (RoomRules dinámicas)
         val rulesRow = Table().apply { left() }
         fun makeRuleToggle(label: () -> String, active: () -> Boolean, onToggle: () -> Unit): TextButton {
             lateinit var btn: TextButton
@@ -202,21 +192,11 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
             })
             return btn
         }
-        rulesRow.add(makeRuleToggle({ if (ruleRandomize) "Randomlocke" else "Hoenn Clásico" }, { ruleRandomize }) {
-            ruleRandomize = !ruleRandomize
-        }).height(26f).padRight(6f)
-        rulesRow.add(makeRuleToggle({ if (rulePermadeath) "Muerte Perm: ON" else "Muerte Perm: OFF" }, { rulePermadeath }) {
-            rulePermadeath = !rulePermadeath
-        }).height(26f).padRight(6f)
-        rulesRow.add(makeRuleToggle({ if (ruleLevelCap) "Tope Nv: ON" else "Tope Nv: OFF" }, { ruleLevelCap }) {
-            ruleLevelCap = !ruleLevelCap
-        }).height(26f).padRight(6f)
-        rulesRow.add(makeRuleToggle({ if (ruleMega) "Mega: ON" else "Mega: OFF" }, { ruleMega }) {
-            ruleMega = !ruleMega
-        }).height(26f).padRight(6f)
-        rulesRow.add(makeRuleToggle({ "Gen 1–$ruleMaxGen" }, { ruleMaxGen == 9 }) {
-            ruleMaxGen = if (ruleMaxGen == 9) 3 else 9
-        }).height(26f)
+        rulesRow.add(makeRuleToggle({ if (ruleRandomize) "Randomlocke" else "Hoenn Clásico" }, { ruleRandomize }) { ruleRandomize = !ruleRandomize }).height(26f).padRight(6f)
+        rulesRow.add(makeRuleToggle({ if (rulePermadeath) "Muerte Perm: ON" else "Muerte Perm: OFF" }, { rulePermadeath }) { rulePermadeath = !rulePermadeath }).height(26f).padRight(6f)
+        rulesRow.add(makeRuleToggle({ if (ruleLevelCap) "Tope Nv: ON" else "Tope Nv: OFF" }, { ruleLevelCap }) { ruleLevelCap = !ruleLevelCap }).height(26f).padRight(6f)
+        rulesRow.add(makeRuleToggle({ if (ruleMega) "Mega: ON" else "Mega: OFF" }, { ruleMega }) { ruleMega = !ruleMega }).height(26f).padRight(6f)
+        rulesRow.add(makeRuleToggle({ "Gen 1–$ruleMaxGen" }, { ruleMaxGen == 9 }) { ruleMaxGen = if (ruleMaxGen == 9) 3 else 9 }).height(26f)
         roomsBody.add(rulesRow).padBottom(12f).row()
 
         val scroll = ScrollPane(roomsListTable, game.skin).apply {
@@ -225,196 +205,20 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
         }
         roomsBody.add(scroll).expand().fill().minHeight(240f).row()
         roomsCard.add(roomsBody).expand().fill()
-
-        content.add(authCard).width(380f).top().fillY().padRight(20f)
-        content.add(roomsCard).expand().fill().top()
-
-        val statusBar = Table().apply {
-            pad(6f, 2f, 0f, 2f)
-            add(statusLabel).expandX().fillX().left()
-            add(Label("Villa Raíz  ·  Petalia  ·  Azuliza  ·  Portual  ·  Malvalona  ·  Seguidores", game.skin, "tiny"))
-                .right()
-        }
-
-        root.add(header).expandX().fillX().padBottom(18f).row()
-        root.add(content).expand().fill().padBottom(10f).row()
-        root.add(statusBar).expandX().fillX()
-
-        loginBtn.addListener(click { submitAuth(isRegister = false) })
-        registerBtn.addListener(click { submitAuth(isRegister = true) })
-        createBtn.addListener(click { createRoomAsync() })
-
-        renderRoomsList()
+        return roomsCard
     }
 
-    private fun checkHealthAsync() {
-        val url = serverField.text.trim()
-        game.state.serverUrl = url
-        setStatus("Comprobando servidor...", isError = false)
-        game.ioExecutor.submit {
-            val ok = game.api.checkHealth(url)
-            Gdx.app.postRunnable {
-                if (ok) {
-                    setStatus("Servidor y base de datos PokeData en línea.", isError = false)
-                } else {
-                    setStatus("Sin respuesta en $url/health.", isError = true)
-                }
-            }
-        }
-    }
-
-    private fun submitAuth(isRegister: Boolean) {
-        val url = serverField.text.trim()
-        val username = userField.text.trim()
-        val password = passField.text
-        game.state.serverUrl = url
-
-        if (username.length < 3) {
-            setStatus("El usuario debe tener entre 3 y 24 caracteres.", isError = true)
-            return
-        }
-        if (password.length < 6) {
-            setStatus("La contraseña debe tener al menos 6 caracteres.", isError = true)
-            return
-        }
-
-        setStatus(if (isRegister) "Registrando entrenador..." else "Iniciando sesión...", isError = false)
-        game.ioExecutor.submit {
-            try {
-                val session = if (isRegister) {
-                    game.api.register(url, username, password)
-                } else {
-                    game.api.login(url, username, password)
-                }
-                val list = game.api.listRooms(url, session.accessToken)
-                Gdx.app.postRunnable {
-                    game.state.session = session
-                    sessionLabel.setText("Conectado como ${session.username}")
-                    rooms = list
-                    renderRoomsList()
-                    setStatus("Bienvenido, ${session.username}.", isError = false)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable {
-                    setStatus("Error: ${e.message}", isError = true)
-                }
-            }
-        }
-    }
-
-    private fun refreshRoomsAsync() {
-        val session = game.state.session ?: return setStatus("Inicia sesión para consultar las salas.", true)
-        val url = serverField.text.trim()
-        game.state.serverUrl = url
-        game.ioExecutor.submit {
-            try {
-                val list = game.api.listRooms(url, session.accessToken)
-                Gdx.app.postRunnable {
-                    rooms = list
-                    renderRoomsList()
-                    setStatus("${list.size} sala(s) disponible(s).", isError = false)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable { setStatus("Error al listar salas: ${e.message}", true) }
-            }
-        }
-    }
-
-    private fun createRoomAsync() {
-        val session = game.state.session ?: return setStatus("Inicia sesión antes de crear una sala.", true)
-        val name = roomNameField.text.trim()
-        if (name.length < 2) return setStatus("Nombre de sala demasiado corto.", true)
-        val seed = roomSeedField.text.trim().ifBlank { "HOENN-${Random.nextInt(10000, 99999)}" }
-        val url = serverField.text.trim()
-        game.state.serverUrl = url
-        val rules = RoomRulesInput(
-            maxGeneration = ruleMaxGen,
-            megaEnabled = ruleMega,
-            permadeath = rulePermadeath,
-            levelCapByBadge = ruleLevelCap,
-            firstEncounterOnly = ruleRandomize,
-            dupesClause = ruleRandomize,
-            shinyClause = true,
-            uniqueStarters = ruleRandomize,
-            randomizeStarters = ruleRandomize,
-            randomizeWild = ruleRandomize,
-            randomizeTrainers = ruleRandomize,
-            randomizeItems = ruleRandomize,
-        )
-        setStatus("Creando sala...", false)
-        game.ioExecutor.submit {
-            try {
-                val created = game.api.createRoom(url, session.accessToken, name, seed, rules = rules)
-                val list = game.api.listRooms(url, session.accessToken)
-                Gdx.app.postRunnable {
-                    rooms = list
-                    renderRoomsList()
-                    setStatus("Sala '${created.name}' creada (código ${created.code}).", false)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable { setStatus("Error al crear sala: ${e.message}", true) }
-            }
-        }
-    }
-
-    private fun joinRoomByCodeAsync() {
-        val session = game.state.session ?: return setStatus("Inicia sesión antes de unirte por código.", true)
-        val code = joinCodeField.text.trim()
-        if (code.length < 3) return setStatus("Introduce un código de sala válido.", true)
-        if (connectingRoom) return
-        connectingRoom = true
-        val url = serverField.text.trim()
-        game.state.serverUrl = url
-        setStatus("Buscando sala $code...", false)
-        game.ioExecutor.submit {
-            try {
-                val joined = game.api.joinRoomByCode(url, session.accessToken, code)
-                Gdx.app.postRunnable {
-                    game.state.resetRoomState()
-                    game.state.currentRoom = joined
-                    game.ws.connect(url, session.accessToken, joined.id)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable {
-                    connectingRoom = false
-                    setStatus("Error al unir por código: ${e.message}", true)
-                }
-            }
-        }
-    }
-
-    private fun joinRoomAsync(room: RoomInfo) {
-        val session = game.state.session ?: return
-        if (connectingRoom) return
-        connectingRoom = true
-        val url = serverField.text.trim()
-        game.state.serverUrl = url
-        setStatus("Entrando en ${room.name}...", false)
-        game.ioExecutor.submit {
-            try {
-                val joined = game.api.joinRoom(url, session.accessToken, room.id)
-                Gdx.app.postRunnable {
-                    game.state.resetRoomState()
-                    game.state.currentRoom = joined
-                    game.ws.connect(url, session.accessToken, joined.id)
-                }
-            } catch (e: Exception) {
-                Gdx.app.postRunnable {
-                    connectingRoom = false
-                    setStatus("Error al entrar: ${e.message}", true)
-                }
-            }
-        }
-    }
+    private fun currentRules() = RoomRulesInput(
+        maxGeneration = ruleMaxGen, megaEnabled = ruleMega, permadeath = rulePermadeath,
+        levelCapByBadge = ruleLevelCap, firstEncounterOnly = ruleRandomize, dupesClause = ruleRandomize,
+        shinyClause = true, uniqueStarters = ruleRandomize, randomizeStarters = ruleRandomize,
+        randomizeWild = ruleRandomize, randomizeTrainers = ruleRandomize, randomizeItems = ruleRandomize,
+    )
 
     private fun renderRoomsList() {
         roomsListTable.clear()
         if (rooms.isEmpty()) {
-            val msg = if (game.state.session == null) {
-                "Inicia sesión para ver las salas abiertas."
-            } else {
-                "No hay salas activas. Crea una arriba."
-            }
+            val msg = if (game.state.session == null) "Inicia sesión para ver las salas abiertas." else "No hay salas activas. Crea una arriba."
             roomsListTable.add(Label(msg, game.skin, "muted")).pad(20f).left().row()
             return
         }
@@ -436,7 +240,7 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
             info.add(Label(details, game.skin, "tiny")).left().padTop(2f)
 
             val joinBtn = TextButton("Entrar", game.skin, "primary")
-            joinBtn.addListener(click { joinRoomAsync(room) })
+            joinBtn.addListener(click { controller.joinRoom(serverField.text.trim(), room) })
             card.add(info).expandX().fillX().left().padRight(12f)
             card.add(joinBtn).width(88f).height(34f).right()
             roomsListTable.add(card).expandX().fillX().padBottom(8f).row()
@@ -493,18 +297,18 @@ class AuthRoomScreen(private val game: PokemnoGame) : ScreenAdapter() {
             val ev = game.state.pendingEvents.poll() ?: break
             when (ev) {
                 is GameEvent.WelcomeReceived -> {
-                    connectingRoom = false
+                    controller.connectingRoom = false
                     game.showWorldScreen()
                     return
                 }
                 is GameEvent.ConnectionChanged -> {
-                    if (!ev.connected && connectingRoom) {
-                        connectingRoom = false
+                    if (!ev.connected && controller.connectingRoom) {
+                        controller.connectingRoom = false
                         setStatus("WebSocket falló: ${ev.detail}", true)
                     }
                 }
                 is GameEvent.ErrorReceived -> {
-                    connectingRoom = false
+                    controller.connectingRoom = false
                     setStatus(ev.message, true)
                 }
                 else -> Unit
