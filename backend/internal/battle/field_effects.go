@@ -115,6 +115,21 @@ func ApplyFieldMoveEffect(f *BattleField, atk, def *Combatant, atkSide, defSide 
 		return false, nil
 	}
 	switch mv.Effect {
+	case "EFFECT_WEATHER":
+		switch mv.Type {
+		case "TYPE_FIRE":
+			f.Weather, f.WeatherTurns = "sun", 5
+			return true, []Event{{Kind: "weather", Side: atkSide, Text: "¡El sol comenzó a brillar con fuerza!"}}
+		case "TYPE_WATER":
+			f.Weather, f.WeatherTurns = "rain", 5
+			return true, []Event{{Kind: "weather", Side: atkSide, Text: "¡Comenzó a llover!"}}
+		case "TYPE_ROCK":
+			f.Weather, f.WeatherTurns = "sand", 5
+			return true, []Event{{Kind: "weather", Side: atkSide, Text: "¡Se desató una tormenta de arena!"}}
+		case "TYPE_ICE":
+			f.Weather, f.WeatherTurns = "hail", 5
+			return true, []Event{{Kind: "weather", Side: atkSide, Text: "¡Comenzó a nevar!"}}
+		}
 	case "EFFECT_SUNNY_DAY":
 		f.Weather, f.WeatherTurns = "sun", 5
 		return true, []Event{{Kind: "weather", Side: atkSide, Text: "¡El sol comenzó a brillar con fuerza!"}}

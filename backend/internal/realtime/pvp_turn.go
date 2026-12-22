@@ -102,7 +102,7 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 	}
 
 	pickMove := func(atk *battle.Combatant, act *PvpAction) gamedata.Move {
-		if !atk.HasAnyPP() {
+		if !atk.HasUsablePP(cat) {
 			return battle.StruggleMove(cat)
 		}
 		slot := act.MoveSlot
@@ -111,6 +111,9 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 		}
 		if atk.Moves[slot].PP > 0 {
 			atk.Moves[slot].PP--
+		}
+		if atk.HasChoiceItem(cat) {
+			atk.LockedMoveID = atk.Moves[slot].MoveID
 		}
 		return cat.Moves[atk.Moves[slot].MoveID]
 	}

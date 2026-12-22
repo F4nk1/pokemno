@@ -175,14 +175,14 @@ func ResolvePokeball(
 	}
 
 	odds := ComputeBallShakeOdds(wild.MaxHP, wild.HP, wild.Species.CatchRate, ballMult, wild.Status)
-	shakes := 0
-	for shakes < 3 {
+	checks := 0
+	for checks < 4 {
 		if rng.Intn(65536) >= odds {
 			break
 		}
-		shakes++
+		checks++
 	}
-	if shakes == 3 {
+	if checks == 4 {
 		return CatchResult{
 			Caught: true,
 			Shakes: 3,
@@ -198,14 +198,59 @@ func ResolvePokeball(
 	}
 	return CatchResult{
 		Caught: false,
-		Shakes: shakes,
+		Shakes: checks,
 		Event: Event{
 			Kind:    "catch_attempt",
 			Side:    "opponent",
 			Caught:  false,
-			Shakes:  shakes,
+			Shakes:  checks,
 			HPAfter: wild.HP,
 			Text:    fmt.Sprintf("¡%s se liberó de la %s!", wild.EffectiveName(), ballName),
 		},
 	}
+}
+
+// TryEscapeWild evaluates wild battle flee odds using Pokeemerald-Base-Hispana rules:
+// Ghost types, Run Away, and Smoke Ball always escape (bypassing traps);
+// Shadow Tag, Arena Trap (grounded targets), and Magnet Pull (Steel targets) block escape;
+// otherwise speed comparison + ((playerSpd * 128) / max(1, wildSpd) + 30 * escapeAttempts) vs 256.
+func TryEscapeWild(cat *gamedata.Catalog, player, wild *Combatant, escapeAttempts int, rng *rand.Rand) (escaped bool, trapMsg string) {
+	if player == nil || wild == nil {
+		return true, ""
+	}
+	if hasType(player, "TYPE_GHOST") || player.EffectiveAbility() == "ABILITY_RUN_AWAY" {
+		return true, ""
+	}
+	if cat != nil && player.HeldItemID != "" {
+		if it, ok := cat.Items[player.HeldItemID]; ok && it.HoldEffect == "HOLD_EFFECT_CAN_ALWAYS_RUN" {
+			return true, ""
+		}
+	}
+
+	wildAb := wild.EffectiveAbility()
+	switch wildAb {
+	case "ABILITY_SHADOW_TAG":
+		if player.EffectiveAbility() != "ABILITY_SHADOW_TAG" {
+			return false, fmt.Sprintf("¡No puedes escapar por %s de %s!", cat.AbilityName(wildAb), wild.EffectiveName())
+		}
+	case "ABILITY_ARENA_TRAP":
+		if !hasType(player, "TYPE_FLYING") && player.EffectiveAbility() != "ABILITY_LEVITATE" {
+			return false, fmt.Sprintf("¡No puedes escapar por %s de %s!", cat.AbilityName(wildAb), wild.EffectiveName())
+		}
+	case "ABILITY_MAGNET_PULL":
+		if hasType(player, "TYPE_STEEL") {
+			return false, fmt.Sprintf("¡No puedes escapar por %s de %s!", cat.AbilityName(wildAb), wild.EffectiveName())
+		}
+	}
+
+	playerSpd := max(1, player.EffectiveSpeed(cat))
+	wildSpd := max(1, wild.EffectiveSpeed(cat))
+	if playerSpd >= wildSpd {
+		return true, ""
+	}
+	odds := (playerSpd*128)/max(1, wildSpd) + 30*max(1, escapeAttempts)
+	if odds >= 256 || rng.Intn(256) < odds {
+		return true, ""
+	}
+	return false, ""
 }

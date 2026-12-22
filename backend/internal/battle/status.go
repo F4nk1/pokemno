@@ -94,7 +94,91 @@ func ApplyEndOfTurnEffects(cat *gamedata.Catalog, c, opp *Combatant, side, oppSi
 		c.HP = max(0, c.HP-dmg)
 		out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El veneno grave daña a %s!", c.EffectiveName())})
 	}
+	out = append(out, TryTriggerBerry(cat, c, side)...)
 	return out
+}
+
+// TryTriggerBerry immediately consumes held HP-recovery or status/confusion-cure berries
+// whenever their trigger condition is met (after taking damage, status, or end-of-turn residual damage).
+func TryTriggerBerry(cat *gamedata.Catalog, c *Combatant, side string) []Event {
+	if cat == nil || c == nil || c.HP <= 0 || c.HeldItemID == "" {
+		return nil
+	}
+	it, ok := cat.Items[c.HeldItemID]
+	if !ok {
+		return nil
+	}
+	switch it.HoldEffect {
+	case "HOLD_EFFECT_RESTORE_HP":
+		if c.HP*2 <= c.MaxHP {
+			heal := it.HoldEffectParam
+			if heal <= 0 {
+				heal = max(1, c.MaxHP/4)
+			}
+			c.HP = min(c.MaxHP, c.HP+heal)
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y recuperó PS!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_RESTORE_PCT_HP":
+		if c.HP*2 <= c.MaxHP {
+			pct := it.HoldEffectParam
+			if pct <= 0 {
+				pct = 25
+			}
+			heal := max(1, (c.MaxHP*pct)/100)
+			c.HP = min(c.MaxHP, c.HP+heal)
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y recuperó PS!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_STATUS":
+		if c.Status != "none" || c.ConfusionTurns > 0 {
+			c.Status = "none"
+			c.SleepTurns = 0
+			c.ToxicTurns = 0
+			c.ConfusionTurns = 0
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se curó!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_CONFUSION":
+		if c.ConfusionTurns > 0 {
+			c.ConfusionTurns = 0
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y salió de la confusión!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_PAR":
+		if c.Status == "par" {
+			c.Status = "none"
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se curó!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_PSN":
+		if c.Status == "psn" || c.Status == "tox" {
+			c.Status = "none"
+			c.ToxicTurns = 0
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se curó!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_BRN":
+		if c.Status == "brn" {
+			c.Status = "none"
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se curó!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_SLP":
+		if c.Status == "slp" {
+			c.Status = "none"
+			c.SleepTurns = 0
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se despertó!", c.EffectiveName(), it.Name)}}
+		}
+	case "HOLD_EFFECT_CURE_FRZ":
+		if c.Status == "frz" {
+			c.Status = "none"
+			c.HeldItemID = ""
+			return []Event{{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se descongeló!", c.EffectiveName(), it.Name)}}
+		}
+	}
+	return nil
 }
 
 func applyEndOfTurnHeldItem(c *Combatant, it gamedata.Item, side string) []Event {
@@ -113,23 +197,6 @@ func applyEndOfTurnHeldItem(c *Combatant, it gamedata.Item, side string) []Event
 			c.HP = max(0, c.HP-dmg)
 			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El Lodo Negro dañó a %s!", c.EffectiveName())})
 		}
-	} else if it.HoldEffect == "HOLD_EFFECT_RESTORE_HP" && c.HP*2 <= c.MaxHP {
-		heal := it.HoldEffectParam
-		if heal <= 0 {
-			heal = max(1, c.MaxHP/4)
-		}
-		c.HP = min(c.MaxHP, c.HP+heal)
-		c.HeldItemID = ""
-		out = append(out, Event{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y recuperó PS!", c.EffectiveName(), it.Name)})
-	} else if c.Status != "none" && (it.HoldEffect == "HOLD_EFFECT_CURE_STATUS" ||
-		(it.HoldEffect == "HOLD_EFFECT_CURE_PAR" && c.Status == "par") ||
-		(it.HoldEffect == "HOLD_EFFECT_CURE_PSN" && (c.Status == "psn" || c.Status == "tox")) ||
-		(it.HoldEffect == "HOLD_EFFECT_CURE_BRN" && c.Status == "brn") ||
-		(it.HoldEffect == "HOLD_EFFECT_CURE_SLP" && c.Status == "slp") ||
-		(it.HoldEffect == "HOLD_EFFECT_CURE_FRZ" && c.Status == "frz")) {
-		c.Status = "none"
-		c.HeldItemID = ""
-		out = append(out, Event{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s comió su %s y se curó!", c.EffectiveName(), it.Name)})
 	} else if it.HoldEffect == "HOLD_EFFECT_FLAME_ORB" && c.Status == "none" && !hasType(c, "TYPE_FIRE") {
 		c.Status = "brn"
 		out = append(out, Event{Kind: "status", Side: side, Text: fmt.Sprintf("¡La Llamasfera quemó a %s!", c.EffectiveName())})

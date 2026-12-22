@@ -24,6 +24,7 @@ type ActiveBattle struct {
 	RouteLocked          bool
 	ShinyClauseActive    bool
 	Turn                 int
+	EscapeAttempts       int
 	PlayerParty          []*Combatant
 	ActiveIdx            int
 	Participants         map[string]bool

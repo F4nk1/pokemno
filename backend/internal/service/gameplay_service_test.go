@@ -341,3 +341,106 @@ func TestClassifyDBErrorAndEncounterZones(t *testing.T) {
 		t.Fatalf("expected MAP_ROUTE101, got %q", got)
 	}
 }
+
+func TestBattleServiceChoiceLockTurnIncrementAndFailedFlee(t *testing.T) {
+	cat, err := gamedata.Load("../../data")
+	if err != nil {
+		t.Fatalf("load catalog: %v", err)
+	}
+	sp1 := cat.SpeciesByID[143] // Snorlax (slow, high HP)
+	sp2 := cat.SpeciesByID[252] // Treecko (second party member for switch)
+	wildSp := cat.SpeciesByID[291] // Ninjask (very fast wild mon)
+
+	repo := newStubRepo(nil)
+	reg := newStubBattleRegistry()
+	bs := NewBattleService(repo, cat, reg)
+
+	mon1 := &battle.Combatant{
+		ID: "mon-1", Species: sp1, Nickname: "Snorlax", Level: 30,
+		HP: 200, MaxHP: 200, Atk: 90, Def: 90, SpAtk: 50, SpDef: 90, Spd: 15,
+		HeldItemID: "ITEM_CHOICE_BAND", Status: "none",
+		Moves: []battle.MoveSlot{
+			{Slot: 0, MoveID: "MOVE_GROWL", PP: 40, MaxPP: 40},
+			{Slot: 1, MoveID: "MOVE_TACKLE", PP: 35, MaxPP: 35},
+		},
+	}
+	mon2 := &battle.Combatant{
+		ID: "mon-2", Species: sp2, Nickname: "Treecko", Level: 30,
+		HP: 120, MaxHP: 120, Atk: 60, Def: 60, SpAtk: 60, SpDef: 60, Spd: 80,
+		Status: "none",
+		Moves:  []battle.MoveSlot{{Slot: 0, MoveID: "MOVE_POUND", PP: 35, MaxPP: 35}},
+	}
+	wild := &battle.Combatant{
+		ID: "wild-1", Species: wildSp, Nickname: "Ninjask", Level: 30,
+		HP: 150, MaxHP: 150, Atk: 30, Def: 80, SpAtk: 30, SpDef: 80, Spd: 200,
+		Status: "none",
+		Moves:  []battle.MoveSlot{{Slot: 0, MoveID: "MOVE_GROWL", PP: 40, MaxPP: 40}},
+	}
+	b := &battle.ActiveBattle{
+		ID: "battle-1", RoomID: "room-1", CharacterID: "char-1", MapID: "MAP_ROUTE101",
+		LastActivityAt: time.Now(), Turn: 1, Field: battle.NewBattleField(),
+		PlayerParty: []*battle.Combatant{mon1, mon2}, ActiveIdx: 0,
+		Participants: map[string]bool{"mon-1": true},
+		PlayerMon: mon1, WildMon: wild,
+	}
+	reg.SetBattle(b)
+
+	room := &model.Room{ID: "room-1", Seed: "SEED", Rules: model.DefaultRoomRules()}
+	ch := &model.Character{ID: "char-1", UserID: "user-1", RoomID: room.ID, MapID: "MAP_ROUTE101"}
+	sess := &stubSession{userID: "user-1", username: "Bruno", charID: "char-1", mapID: ch.MapID}
+	rng := rand.New(rand.NewSource(11))
+
+	// 1. Choice Band locks into slot 0 (MOVE_GROWL) after using it.
+	r1 := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "move", MoveSlot: 0,
+	}, rng)
+	if r1.Err != nil || mon1.LockedMoveID != "MOVE_GROWL" {
+		t.Fatalf("expected Choice Band to lock MOVE_GROWL, err=%v locked=%q", r1.Err, mon1.LockedMoveID)
+	}
+	if b.Turn != 2 {
+		t.Fatalf("expected Turn=2 after move turn, got %d", b.Turn)
+	}
+
+	// Attempting slot 1 (MOVE_TACKLE) while Choice-locked must be rejected.
+	rBlocked := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "move", MoveSlot: 1,
+	}, rng)
+	if rBlocked.Err == nil {
+		t.Fatal("expected Choice Band to reject selecting a different move")
+	}
+
+	// 2. Failed wild flee executes opponent turn AND increments b.Turn.
+	// Pick a deterministic seed where rng.Intn(256) >= (15*128)/200 + 30 = 39.
+	var failSeed int64 = 1
+	for ; failSeed < 500; failSeed++ {
+		if rand.New(rand.NewSource(failSeed)).Intn(256) >= 39 {
+			break
+		}
+	}
+	rFleeFail := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "run",
+	}, rand.New(rand.NewSource(failSeed)))
+	if rFleeFail.Err != nil || rFleeFail.Outcome != OutcomeOngoing {
+		t.Fatalf("expected failed flee to stay ongoing, outcome=%q err=%v", rFleeFail.Outcome, rFleeFail.Err)
+	}
+	if len(rFleeFail.Events) < 2 || rFleeFail.Events[0].Kind != "flee_fail" {
+		t.Fatalf("expected flee_fail followed by opponent turn events, got %+v", rFleeFail.Events)
+	}
+	if b.Turn != 3 {
+		t.Fatalf("expected Turn=3 after failed flee opponent turn, got %d", b.Turn)
+	}
+
+	// 3. Switching clears Choice lock AND increments b.Turn via performOpponentTurn.
+	rSwitch := bs.ExecuteAction(context.Background(), sess, room, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "switch", SwitchPokemonID: "mon-2",
+	}, rng)
+	if rSwitch.Err != nil {
+		t.Fatalf("unexpected switch error: %v", rSwitch.Err)
+	}
+	if mon1.LockedMoveID != "" {
+		t.Fatalf("expected switching out to clear LockedMoveID, still %q", mon1.LockedMoveID)
+	}
+	if b.Turn != 4 {
+		t.Fatalf("expected Turn=4 after voluntary switch opponent turn, got %d", b.Turn)
+	}
+}

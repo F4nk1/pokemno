@@ -13,6 +13,14 @@ func ChooseAIMove(cat *gamedata.Catalog, ai, target *Combatant, isTrainer bool, 
 		return -1
 	}
 	usable := make([]int, 0, len(ai.Moves))
+	if ai.HasChoiceItem(cat) && ai.LockedMoveID != "" {
+		for i, ms := range ai.Moves {
+			if ms.MoveID == ai.LockedMoveID && ms.PP > 0 {
+				return i
+			}
+		}
+		return -1
+	}
 	for i, ms := range ai.Moves {
 		if ms.PP > 0 {
 			usable = append(usable, i)

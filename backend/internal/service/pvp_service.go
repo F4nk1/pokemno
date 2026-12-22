@@ -158,7 +158,7 @@ func (ps *PvpService) ExecuteAction(c *realtime.Client, room *model.Room, in Bat
 		}
 	}
 
-	act, err := parsePvpInput(selfMon, selfParty, in)
+	act, err := parsePvpInput(ps.cat, selfMon, selfParty, in)
 	if err != nil {
 		return PvpActionResult{Handled: true, Err: err}
 	}
@@ -239,7 +239,7 @@ func (ps *PvpService) forfeitLocked(room *model.Room, m *realtime.PvpMatch, isA 
 	}
 }
 
-func parsePvpInput(selfMon *battle.Combatant, selfParty []*battle.Combatant, in BattleActionInput) (*realtime.PvpAction, *ServiceError) {
+func parsePvpInput(cat *gamedata.Catalog, selfMon *battle.Combatant, selfParty []*battle.Combatant, in BattleActionInput) (*realtime.PvpAction, *ServiceError) {
 	switch in.Kind {
 	case "run":
 		return &realtime.PvpAction{Kind: "run"}, nil
@@ -255,8 +255,17 @@ func parsePvpInput(selfMon *battle.Combatant, selfParty []*battle.Combatant, in 
 		}
 		return nil, &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes cambiar a ese Pokémon."}
 	case "move":
-		if selfMon.HasAnyPP() && (in.MoveSlot < 0 || in.MoveSlot >= len(selfMon.Moves) || selfMon.Moves[in.MoveSlot].PP <= 0) {
-			return nil, &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "¡No quedan PP para ese movimiento!"}
+		if selfMon.HasUsablePP(cat) {
+			if in.MoveSlot < 0 || in.MoveSlot >= len(selfMon.Moves) || selfMon.Moves[in.MoveSlot].PP <= 0 {
+				return nil, &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "¡No quedan PP para ese movimiento!"}
+			}
+			if selfMon.HasChoiceItem(cat) && selfMon.LockedMoveID != "" && selfMon.Moves[in.MoveSlot].MoveID != selfMon.LockedMoveID {
+				lockedName := cat.Moves[selfMon.LockedMoveID].Name
+				if lockedName == "" {
+					lockedName = selfMon.LockedMoveID
+				}
+				return nil, &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: fmt.Sprintf("Tu objeto Elección solo te permite usar %s hasta cambiar de Pokémon.", lockedName)}
+			}
 		}
 		return &realtime.PvpAction{Kind: "move", MoveSlot: in.MoveSlot, MegaEvolve: in.MegaEvolve}, nil
 	default:

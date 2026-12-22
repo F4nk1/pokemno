@@ -209,7 +209,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	res := BattleTurnResult{Battle: b, Outcome: OutcomeOngoing}
 	switch in.Kind {
 	case "run":
-		bs.actionRun(ctx, sess, room, ch, b, &res)
+		bs.actionRun(ctx, sess, room, ch, b, rng, &res)
 	case "switch":
 		bs.actionSwitch(ctx, sess, room, ch, b, in.SwitchPokemonID, rng, &res)
 	case "item":
@@ -253,9 +253,23 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	return res
 }
 
-func (bs *BattleService) actionRun(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
+func (bs *BattleService) actionRun(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, rng *rand.Rand, res *BattleTurnResult) {
 	if b.IsTrainer && !b.IsPvP {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes huir de un combate contra un entrenador."}
+		return
+	}
+	b.EscapeAttempts++
+	escaped, trapMsg := battle.TryEscapeWild(bs.cat, b.PlayerMon, b.WildMon, b.EscapeAttempts, rng)
+	if trapMsg != "" {
+		b.EscapeAttempts--
+		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: trapMsg}
+		return
+	}
+	if !escaped {
+		res.Events = append(res.Events, battle.Event{Kind: "flee_fail", Side: "player", Text: "¡No conseguiste escapar!"})
+		if !b.AwaitingForcedSwitch {
+			bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
+		}
 		return
 	}
 	if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
@@ -307,87 +321,6 @@ func (bs *BattleService) actionSwitch(ctx context.Context, sess PlayerSession, r
 	}
 }
 
-func (bs *BattleService) actionUseItem(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
-	it, exists := bs.cat.Items[itemID]
-	if !exists || !it.UsableInBattle || it.IsBall {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Objeto no válido en combate"}
-		return
-	}
-	newHP, newStatus, msgVerb, canApply := battle.ApplyMedicineEffect(it, b.PlayerMon.HP, b.PlayerMon.MaxHP, b.PlayerMon.Status)
-	if !canApply {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: msgVerb}
-		return
-	}
-	ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
-	if err != nil || !ok {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto"}
-		return
-	}
-	b.PlayerMon.HP, b.PlayerMon.Status = newHP, newStatus
-	res.Events = append(res.Events, battle.Event{
-		Kind: "heal", Side: "player", HPAfter: b.PlayerMon.HP,
-		Text: fmt.Sprintf("¡Usaste %s! %s %s.", it.Name, b.PlayerMon.EffectiveName(), msgVerb),
-	})
-	bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
-}
-
-func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
-	if b.IsTrainer {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes lanzar Poké Balls en un combate de entrenador."}
-		return
-	}
-	if itemID == "" {
-		itemID = "ITEM_POKE_BALL"
-	}
-	it, exists := bs.cat.Items[itemID]
-	if !exists || !it.IsBall {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Ese objeto no es una Poké Ball."}
-		return
-	}
-	ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
-	if err != nil || !ok {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "¡No te quedan " + it.Name + "!"}
-		return
-	}
-	catchRes := battle.ResolvePokeball(bs.cat, b.WildMon, itemID, b.RouteLocked, b.ShinyClauseActive, b.Turn, rng)
-	res.Events = append(res.Events, catchRes.Event)
-	if catchRes.Caught {
-		caught := &model.PokemonInstance{
-			SpeciesID: b.WildMon.Species.SpeciesID, Nickname: b.WildMon.Nickname,
-			Level: b.WildMon.Level, HP: b.WildMon.HP, MaxHP: b.WildMon.MaxHP,
-			IVHP: b.WildMon.IVs.HP, IVAtk: b.WildMon.IVs.Atk, IVDef: b.WildMon.IVs.Def,
-			IVSpAtk: b.WildMon.IVs.SpAtk, IVSpDef: b.WildMon.IVs.SpDef, IVSpd: b.WildMon.IVs.Spd,
-			AbilityID: b.WildMon.AbilityID, Nature: b.WildMon.Nature, Gender: b.WildMon.Gender,
-			IsShiny: b.WildMon.IsShiny, Status: b.WildMon.Status, BallItemID: itemID,
-		}
-		for _, mv := range b.WildMon.Moves {
-			caught.Moves = append(caught.Moves, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
-		}
-		if err := bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, caught); err != nil {
-			tracer.Errorf(ctx, "SaveCaughtPokemon failed (char=%s map=%s species=%d): %v", ch.ID, b.MapID, caught.SpeciesID, err)
-			res.Err = &ServiceError{Code: common.DATABASE_ERROR, Message: "No se pudo guardar el Pokémon capturado."}
-			return
-		}
-		// Shiny Clause: never burn a free encounter zone when catching via Shiny Clause.
-		if room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
-			if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "caught"); err != nil {
-				tracer.Errorf(ctx, "LockRouteEncounter(caught) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
-			} else {
-				sess.InvalidateRouteLockCache()
-			}
-		}
-		wm := bs.cat.World.Maps[b.MapID]
-		if b.WildMon.IsShiny {
-			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "shiny", Message: fmt.Sprintf("¡%s capturó un %s variocolor en %s!", sess.SessionUsername(), b.WildMon.EffectiveName(), wm.Name)})
-		} else {
-			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "catch", Message: fmt.Sprintf("%s capturó a %s en %s.", sess.SessionUsername(), b.WildMon.EffectiveName(), wm.Name)})
-		}
-		res.Outcome = OutcomeCaught
-		return
-	}
-	bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
-}
-
 func (bs *BattleService) actionMove(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, mvSlot int, megaEvolve bool, rng *rand.Rand, res *BattleTurnResult) {
 	if megaEvolve && room.Rules.MegaEnabled && !b.PlayerMegaUsed {
 		if mega := b.PlayerMon.CanMegaEvolve(); mega != nil {
@@ -398,18 +331,30 @@ func (bs *BattleService) actionMove(ctx context.Context, sess PlayerSession, roo
 	}
 
 	var pMv gamedata.Move
-	if !b.PlayerMon.HasAnyPP() {
+	if !b.PlayerMon.HasUsablePP(bs.cat) {
 		pMv = battle.StruggleMove(bs.cat)
 	} else {
 		if mvSlot < 0 || mvSlot >= len(b.PlayerMon.Moves) {
 			mvSlot = 0
 		}
-		if b.PlayerMon.Moves[mvSlot].PP <= 0 {
+		chosen := &b.PlayerMon.Moves[mvSlot]
+		if b.PlayerMon.HasChoiceItem(bs.cat) && b.PlayerMon.LockedMoveID != "" && chosen.MoveID != b.PlayerMon.LockedMoveID {
+			lockedName := bs.cat.Moves[b.PlayerMon.LockedMoveID].Name
+			if lockedName == "" {
+				lockedName = b.PlayerMon.LockedMoveID
+			}
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: fmt.Sprintf("Tu objeto Elección solo te permite usar %s hasta cambiar de Pokémon.", lockedName)}
+			return
+		}
+		if chosen.PP <= 0 {
 			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "¡No quedan PP para ese movimiento!"}
 			return
 		}
-		b.PlayerMon.Moves[mvSlot].PP--
-		pMv = bs.cat.Moves[b.PlayerMon.Moves[mvSlot].MoveID]
+		chosen.PP--
+		pMv = bs.cat.Moves[chosen.MoveID]
+		if b.PlayerMon.HasChoiceItem(bs.cat) {
+			b.PlayerMon.LockedMoveID = chosen.MoveID
+		}
 	}
 
 	if b.IsTrainer {
@@ -432,6 +377,9 @@ func (bs *BattleService) actionMove(ctx context.Context, sess PlayerSession, roo
 			b.WildMon.Moves[wSlot].PP--
 		}
 		oMv = bs.cat.Moves[b.WildMon.Moves[wSlot].MoveID]
+		if b.WildMon.HasChoiceItem(bs.cat) {
+			b.WildMon.LockedMoveID = b.WildMon.Moves[wSlot].MoveID
+		}
 	}
 
 	if battle.PlayerGoesFirstWithField(bs.cat, b.Field, b.PlayerMon, b.WildMon, pMv, oMv, rng) {
@@ -459,9 +407,13 @@ func (bs *BattleService) performOpponentTurn(ctx context.Context, sess PlayerSes
 			b.WildMon.Moves[wSlot].PP--
 		}
 		wMv = bs.cat.Moves[b.WildMon.Moves[wSlot].MoveID]
+		if b.WildMon.HasChoiceItem(bs.cat) {
+			b.WildMon.LockedMoveID = b.WildMon.Moves[wSlot].MoveID
+		}
 	}
 	res.Events = append(res.Events, battle.ExecuteMoveTurnWithField(bs.cat, b.Field, b.WildMon, b.PlayerMon, "opponent", "player", wMv, rng)...)
 	bs.finishBattleTurn(ctx, sess, room, ch, b, res)
+	b.Turn++
 }
 
 func (bs *BattleService) finishBattleTurn(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {

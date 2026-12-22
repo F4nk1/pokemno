@@ -3,7 +3,6 @@ package battle
 import (
 	"fmt"
 	"math/rand"
-	"strings"
 
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 )
@@ -127,7 +126,7 @@ func applyMovePrimaryEffect(cat *gamedata.Catalog, atk, def *Combatant, atkSide,
 func resolvePostHitEffects(cat *gamedata.Catalog, field *BattleField, atk, def *Combatant, atkSide, defSide string, mv gamedata.Move, totalDmg int, rng *rand.Rand) []Event {
 	var events []Event
 
-	if mv.Effect == "EFFECT_KNOCK_OFF" && def.HeldItemID != "" && !strings.Contains(def.HeldItemID, "ITE") {
+	if mv.Effect == "EFFECT_KNOCK_OFF" && CanKnockOffItem(cat, def) {
 		itName := def.HeldItemID
 		if cat != nil {
 			if it, ok := cat.Items[def.HeldItemID]; ok && it.Name != "" {
@@ -135,6 +134,7 @@ func resolvePostHitEffects(cat *gamedata.Catalog, field *BattleField, atk, def *
 			}
 		}
 		def.HeldItemID = ""
+		def.LockedMoveID = ""
 		events = append(events, Event{Kind: "status", Side: defSide, Text: fmt.Sprintf("¡%s dejó caer su %s!", def.EffectiveName(), itName)})
 	}
 	if mv.Effect == "EFFECT_RAPID_SPIN" && atk.HP > 0 {

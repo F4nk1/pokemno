@@ -9,7 +9,25 @@ import (
 )
 
 // CheckAccuracy evaluates move accuracy (0 = never misses) adjusted by Acc/Eva stages.
+// For EFFECT_OHKO moves, PBH rules apply: Acc/Eva stages are ignored, Sturdy / higher target level /
+// Ice-type immunity against Sheer Cold always fail, and hit chance is 30 + (atk.Level - def.Level)%.
 func CheckAccuracy(atk, def *Combatant, mv gamedata.Move, rng *rand.Rand) bool {
+	if mv.Effect == "EFFECT_OHKO" {
+		if atk.Level < def.Level {
+			return false
+		}
+		if def.EffectiveAbility() == "ABILITY_STURDY" {
+			return false
+		}
+		if mv.Type == "TYPE_ICE" && hasType(def, "TYPE_ICE") {
+			return false
+		}
+		hitChance := 30 + (atk.Level - def.Level)
+		if hitChance >= 100 {
+			return true
+		}
+		return rng.Intn(100) < hitChance
+	}
 	if mv.Accuracy <= 0 || mv.Target == "TARGET_USER" {
 		return true
 	}
@@ -48,8 +66,6 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 		return 0, 0, false
 	}
 
-	atkStat, defStat := computeAttackDefenseStats(cat, atk, def, mv)
-
 	critDenom := 24
 	if mv.CritStage >= 1 {
 		critDenom = 8
@@ -59,23 +75,9 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 	}
 	crit = rng.Intn(critDenom) == 0
 
-	if crit && mv.Category == "physical" {
-		if atk.Stages.Atk < 0 {
-			atkStat = float64(atk.Atk)
-		}
-		if def.Stages.Def > 0 {
-			defStat = float64(def.Def)
-		}
-	} else if crit && mv.Category == "special" {
-		if atk.Stages.SpAtk < 0 {
-			atkStat = float64(atk.SpAtk)
-		}
-		if def.Stages.SpDef > 0 {
-			defStat = float64(def.SpDef)
-		}
-	}
+	atkStat, defStat := computeAttackDefenseStats(cat, atk, def, mv, crit)
 
-	power := computeEffectivePower(atk, def, mv)
+	power := computeEffectivePower(cat, atk, def, mv)
 	base := (power*atkStat*float64(2*atk.Level/5+2))/defStat/50.0 + 2.0
 	mult := computeDamageMultiplier(cat, field, atk, def, mv, defSide, eff, crit)
 
@@ -87,16 +89,32 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 	return dmg, eff, crit
 }
 
-func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv gamedata.Move) (float64, float64) {
-	atkStat := float64(atk.Atk) * StageMultiplier(atk.Stages.Atk)
-	defStat := float64(def.Def) * StageMultiplier(def.Stages.Def)
+func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv gamedata.Move, crit bool) (float64, float64) {
+	atkBase := float64(atk.Atk)
+	atkStage := atk.Stages.Atk
+	defBase := float64(def.Def)
+	defStage := def.Stages.Def
 	if mv.Category == "special" {
-		atkStat = float64(atk.SpAtk) * StageMultiplier(atk.Stages.SpAtk)
-		defStat = float64(def.SpDef) * StageMultiplier(def.Stages.SpDef)
+		atkBase = float64(atk.SpAtk)
+		atkStage = atk.Stages.SpAtk
+		defBase = float64(def.SpDef)
+		defStage = def.Stages.SpDef
 	}
 	if mv.Effect == "EFFECT_PSYSHOCK" {
-		defStat = float64(def.Def) * StageMultiplier(def.Stages.Def)
+		defBase = float64(def.Def)
+		defStage = def.Stages.Def
 	}
+	// Critical hits ignore ONLY unfavorable stat stages, keeping all ability & held-item modifiers intact.
+	if crit {
+		if atkStage < 0 {
+			atkStage = 0
+		}
+		if defStage > 0 {
+			defStage = 0
+		}
+	}
+	atkStat := atkBase * StageMultiplier(atkStage)
+	defStat := defBase * StageMultiplier(defStage)
 	if defStat < 1 {
 		defStat = 1
 	}
@@ -123,7 +141,7 @@ func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv ga
 			defStat *= 1.5
 		}
 	}
-	if cat != nil && def.HeldItemID != "" && mv.Category == "special" {
+	if cat != nil && def.HeldItemID != "" && mv.Category == "special" && mv.Effect != "EFFECT_PSYSHOCK" {
 		if it, ok := cat.Items[def.HeldItemID]; ok && it.HoldEffect == "HOLD_EFFECT_ASSAULT_VEST" {
 			defStat *= 1.5
 		}
@@ -137,7 +155,7 @@ func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv ga
 	return atkStat, defStat
 }
 
-func computeEffectivePower(atk, def *Combatant, mv gamedata.Move) float64 {
+func computeEffectivePower(cat *gamedata.Catalog, atk, def *Combatant, mv gamedata.Move) float64 {
 	power := float64(mv.Power)
 	atkAb := atk.EffectiveAbility()
 	if atkAb == "ABILITY_TECHNICIAN" && mv.Power <= 60 {
@@ -146,7 +164,7 @@ func computeEffectivePower(atk, def *Combatant, mv gamedata.Move) float64 {
 	if atkAb == "ABILITY_SHEER_FORCE" && mv.AdditionalChance > 0 {
 		power *= 1.3
 	}
-	if mv.Effect == "EFFECT_KNOCK_OFF" && def.HeldItemID != "" {
+	if mv.Effect == "EFFECT_KNOCK_OFF" && CanKnockOffItem(cat, def) {
 		power *= 1.5
 	}
 	if atk.HP*3 <= atk.MaxHP {

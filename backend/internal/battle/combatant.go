@@ -84,12 +84,14 @@ type Combatant struct {
 	ToxicTurns     int
 	ConfusionTurns int
 	Protected      bool
+	ProtectStreak  int
 	Flinched       bool
 	LeechSeeded    bool
 	TauntTurns     int
 	Stages         StatStages
 	IsShiny        bool
 	HeldItemID     string
+	LockedMoveID   string
 	HasMegaEvolved bool
 	Moves          []MoveSlot
 }
@@ -127,10 +129,12 @@ func (c *Combatant) ClearSwitchVolatiles() {
 	c.Stages.Reset()
 	c.ConfusionTurns = 0
 	c.Protected = false
+	c.ProtectStreak = 0
 	c.Flinched = false
 	c.LeechSeeded = false
 	c.TauntTurns = 0
 	c.ToxicTurns = 0
+	c.LockedMoveID = ""
 }
 
 func (c *Combatant) RecalculateStats(cat *gamedata.Catalog) {
@@ -180,6 +184,61 @@ func (c *Combatant) HasAnyPP() bool {
 		}
 	}
 	return false
+}
+
+// HasUsablePP reports whether the combatant can legally select at least one move
+// (accounting for Choice-item move locking so 0-PP locked moves fall back to Struggle).
+func (c *Combatant) HasUsablePP(cat *gamedata.Catalog) bool {
+	if c.HasChoiceItem(cat) && c.LockedMoveID != "" {
+		for _, mv := range c.Moves {
+			if mv.MoveID == c.LockedMoveID && mv.PP > 0 {
+				return true
+			}
+		}
+		return false
+	}
+	return c.HasAnyPP()
+}
+
+// HasChoiceItem reports whether the combatant currently holds Choice Band, Specs, or Scarf.
+func (c *Combatant) HasChoiceItem(cat *gamedata.Catalog) bool {
+	if cat == nil || c.HeldItemID == "" {
+		return false
+	}
+	it, ok := cat.Items[c.HeldItemID]
+	if !ok {
+		return false
+	}
+	return it.HoldEffect == "HOLD_EFFECT_CHOICE_BAND" ||
+		it.HoldEffect == "HOLD_EFFECT_CHOICE_SPECS" ||
+		it.HoldEffect == "HOLD_EFFECT_CHOICE_SCARF"
+}
+
+// CanKnockOffItem reports whether the defender's held item can be removed by Knock Off
+// according to PBH rules (blocking Mega Stones, Primal Orbs, and Z-Crystals, while allowing
+// items like Eviolite and White Herb).
+func CanKnockOffItem(cat *gamedata.Catalog, def *Combatant) bool {
+	if def == nil || def.HeldItemID == "" {
+		return false
+	}
+	if def.Species != nil {
+		for _, mega := range def.Species.MegaEvolutions {
+			if mega.StoneItem == def.HeldItemID {
+				return false
+			}
+		}
+	}
+	if cat != nil {
+		if it, ok := cat.Items[def.HeldItemID]; ok {
+			if it.IsMegaStone ||
+				it.HoldEffect == "HOLD_EFFECT_MEGA_STONE" ||
+				it.HoldEffect == "HOLD_EFFECT_PRIMAL_ORB" ||
+				it.HoldEffect == "HOLD_EFFECT_Z_CRYSTAL" {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func (c *Combatant) CanMegaEvolve() *gamedata.MegaForm {
