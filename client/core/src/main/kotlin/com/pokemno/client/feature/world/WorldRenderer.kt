@@ -8,13 +8,9 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.GlyphLayout
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Matrix4
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
-import com.pokemno.client.app.AssetStore
-import com.pokemno.client.avatar.AvatarRenderer
-import com.pokemno.client.domain.GameState
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
 import kotlin.math.PI
@@ -23,22 +19,23 @@ import kotlin.math.sin
 
 /** Renders the Hoenn tilemap, connected maps, entities, followers, shadows, decals, nameplates, and daylight tint. */
 internal class WorldRenderer(
-    private val batch: SpriteBatch,
-    skin: Skin,
-    private val state: GameState,
-    private val maps: MapPack,
-    private val avatars: AvatarRenderer,
-    private val fieldFx: FieldEffectAssets,
-    private val assets: AssetStore,
+    services: AppServices,
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
     private val worldCamera: OrthographicCamera,
     private val shapeRenderer: ShapeRenderer,
 ) {
+    private val batch = services.batch
+    private val state = services.state
+    private val maps = services.maps
+    private val avatars = services.avatars
+    private val fieldFx = services.fieldFx
+    private val assets = services.assets
+
     val mapScale = 3f
     val tileSize = 16f * mapScale
 
-    private val worldFont: BitmapFont = skin.getFont("tiny-font")
+    private val worldFont: BitmapFont = services.skin.getFont("tiny-font")
     private val glyphLayout = GlyphLayout()
     private val pixelTex: Texture = Pixmap(1, 1, Pixmap.Format.RGBA8888).let { pm ->
         pm.setColor(Color.WHITE)

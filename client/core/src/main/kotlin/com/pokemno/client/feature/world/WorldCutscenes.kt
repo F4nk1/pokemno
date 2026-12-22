@@ -7,13 +7,9 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.GlyphLayout
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Matrix4
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
-import com.pokemno.client.audio.AudioManager
-import com.pokemno.client.domain.GameState
-import com.pokemno.client.net.WsProtobufClient
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.ui.UiTheme
 import kotlin.math.PI
 import kotlin.math.abs
@@ -21,15 +17,15 @@ import kotlin.math.sin
 
 /** Manages overworld timed cutscenes (ferry sailing, Fly takeoff, fishing, HM moves, battle wipe, warp fades). */
 internal class WorldCutscenes(
-    private val batch: SpriteBatch,
-    skin: Skin,
-    private val state: GameState,
-    private val fieldFx: FieldEffectAssets,
-    private val audio: AudioManager,
-    private val ws: WsProtobufClient,
+    services: AppServices,
     private val rt: WorldRuntimeState,
     private val onEnterBattle: () -> Unit,
 ) {
+    private val batch = services.batch
+    private val state = services.state
+    private val fieldFx = services.fieldFx
+    private val audio = services.audio
+    private val ws = services.ws
     var fieldSequenceKind: String = ""
         private set
     var fieldSequenceTimer: Float = 0f
@@ -47,7 +43,7 @@ internal class WorldCutscenes(
     private var pendingBattleAfterWipe: Boolean = false
     private var lastFishingDotCount: Int = 0
 
-    private val worldFont: BitmapFont = skin.getFont("tiny-font")
+    private val worldFont: BitmapFont = services.skin.getFont("tiny-font")
     private val glyphLayout = GlyphLayout()
     private val pixelTex: Texture = Pixmap(1, 1, Pixmap.Format.RGBA8888).let { pm ->
         pm.setColor(Color.WHITE)

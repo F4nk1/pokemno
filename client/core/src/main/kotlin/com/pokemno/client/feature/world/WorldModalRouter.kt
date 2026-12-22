@@ -5,12 +5,8 @@ import com.badlogic.gdx.math.Vector2
 import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.Stage
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.utils.viewport.ExtendViewport
-import com.pokemno.client.app.AssetStore
-import com.pokemno.client.audio.AudioManager
-import com.pokemno.client.avatar.AvatarRenderer
-import com.pokemno.client.domain.GameState
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.feature.party.BagModal
 import com.pokemno.client.feature.party.PartyModal
 import com.pokemno.client.feature.party.PokenavModal
@@ -23,34 +19,31 @@ import com.pokemno.client.feature.social.PlayersModal
 import com.pokemno.client.feature.social.PokedexProfileModals
 import com.pokemno.client.feature.social.ShopModal
 import com.pokemno.client.feature.social.TradeModal
-import com.pokemno.client.net.ApiClient
-import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.ui.ComicSpeechBubble
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import pokemno.v1.Pokemno
-import java.util.concurrent.ExecutorService
 
 /** Coordinates all overworld modal windows, speech bubbles, and feature modal transitions. */
 internal class WorldModalRouter(
-    private val skin: Skin,
-    private val state: GameState,
-    private val api: ApiClient,
-    private val ws: WsProtobufClient,
-    private val maps: MapPack,
-    private val avatars: AvatarRenderer,
-    private val assets: AssetStore,
-    private val audio: AudioManager,
-    private val ioExecutor: ExecutorService,
+    services: AppServices,
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
     private val hudStage: Stage,
     private val worldViewport: ExtendViewport,
     private val tileSize: Float,
     private val tooltips: FloatingTooltipOverlay,
-    private val onClosePopover: () -> Unit,
-    private val onShowToast: (String, Float) -> Unit,
+    private val overlay: WorldOverlaySink,
     private val onLogoutToAuth: () -> Unit,
 ) {
+    private val skin = services.skin
+    private val state = services.state
+    private val api = services.api
+    private val ws = services.ws
+    private val maps = services.maps
+    private val avatars = services.avatars
+    private val assets = services.assets
+    private val audio = services.audio
+    private val ioExecutor = services.ioExecutor
     var activeModal: Actor? = null
         private set
     var activeModalKind: String = ""
@@ -63,7 +56,7 @@ internal class WorldModalRouter(
 
     fun closeModal() {
         tooltips.hide()
-        onClosePopover()
+        overlay.closePopover()
         activeModal?.remove()
         activeModal = null
         activeModalKind = ""
@@ -215,7 +208,7 @@ internal class WorldModalRouter(
             state = state,
             assets = assets,
             audio = audio,
-            onToggleFollower = { on -> onShowToast(if (on) "Pokémon seguidor activado." else "Pokémon seguidor oculto.", 1.8f) },
+            onToggleFollower = { on -> overlay.showToast(if (on) "Pokémon seguidor activado." else "Pokémon seguidor oculto.", 1.8f) },
             onSummary = ::openPokemonSummary,
             onMakeLead = { idx -> ws.sendReorderParty(idx, 0) },
             onUnequip = { id -> ws.sendEquipItem("", id) },
@@ -276,7 +269,7 @@ internal class WorldModalRouter(
                 state.selfAvatar = style
                 ws.sendUpdateAvatar(style)
                 closeModal()
-                onShowToast("Apariencia actualizada.", 3.2f)
+                overlay.showToast("Apariencia actualizada.", 3.2f)
             },
             onClose = ::closeModal,
         ))

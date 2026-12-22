@@ -4,92 +4,59 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.OrthographicCamera
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.scenes.scene2d.Stage
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.utils.viewport.ExtendViewport
-import com.pokemno.client.app.AssetStore
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.app.AutoLaunchConfig
-import com.pokemno.client.audio.AudioManager
-import com.pokemno.client.avatar.AvatarRenderer
-import com.pokemno.client.domain.GameState
-import com.pokemno.client.net.ApiClient
-import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.UiTheme
-import java.util.concurrent.ExecutorService
 
 /** Thin ScreenAdapter glue composing overworld renderer, cutscenes, HUD, input, modals, and event handling. */
 class WorldScreen(
-    batch: SpriteBatch,
-    skin: Skin,
-    private val state: GameState,
-    api: ApiClient,
-    ws: WsProtobufClient,
-    maps: MapPack,
-    avatars: AvatarRenderer,
-    fieldFx: FieldEffectAssets,
-    assets: AssetStore,
-    audio: AudioManager,
-    ioExecutor: ExecutorService,
+    services: AppServices,
     autoLaunch: AutoLaunchConfig?,
     demoPlayed: Boolean,
     onMarkDemoPlayed: () -> Unit,
     onEnterBattle: () -> Unit,
     onLogoutToAuth: () -> Unit,
 ) : ScreenAdapter() {
+    private val state = services.state
     private val worldViewport = ExtendViewport(1280f, 720f)
     private val worldCamera = worldViewport.camera as OrthographicCamera
     private val shapeRenderer = ShapeRenderer()
-    private val hudStage = Stage(ExtendViewport(1280f, 720f), batch)
+    private val hudStage = Stage(ExtendViewport(1280f, 720f), services.batch)
     private val tooltips = FloatingTooltipOverlay(hudStage)
+    private val overlay = WorldOverlaySink(services.skin)
     private var exited = false
 
     private val rt = WorldRuntimeState(state)
     private val cutscenes = WorldCutscenes(
-        batch = batch,
-        skin = skin,
-        state = state,
-        fieldFx = fieldFx,
-        audio = audio,
-        ws = ws,
+        services = services,
         rt = rt,
         onEnterBattle = { exited = true; onEnterBattle() },
     )
-    private val renderer = WorldRenderer(batch, skin, state, maps, avatars, fieldFx, assets, rt, cutscenes, worldCamera, shapeRenderer)
-
-    private var hudRef: WorldHud? = null
-    private var inputRef: WorldInputController? = null
-
+    private val renderer = WorldRenderer(services, rt, cutscenes, worldCamera, shapeRenderer)
     private val modals = WorldModalRouter(
-        skin = skin, state = state, api = api, ws = ws, maps = maps, avatars = avatars,
-        assets = assets, audio = audio, ioExecutor = ioExecutor,
-        rt = rt, cutscenes = cutscenes, hudStage = hudStage, worldViewport = worldViewport,
-        tileSize = renderer.tileSize, tooltips = tooltips,
-        onClosePopover = { hudRef?.closePopover() },
-        onShowToast = { msg, sec -> hudRef?.showToast(msg, sec) },
+        services = services,
+        rt = rt,
+        cutscenes = cutscenes,
+        hudStage = hudStage,
+        worldViewport = worldViewport,
+        tileSize = renderer.tileSize,
+        tooltips = tooltips,
+        overlay = overlay,
         onLogoutToAuth = { exited = true; onLogoutToAuth() },
     )
-
-    private val hud: WorldHud
-    private val input: WorldInputController
-    private val events: WorldEventHandler
+    private val hud = WorldHud(services, cutscenes, hudStage, tooltips, overlay, modals)
+    private val input = WorldInputController(state, services.ws, rt, cutscenes, hud, modals, autoLaunch, demoPlayed, onMarkDemoPlayed)
+    private val events = WorldEventHandler(state, services.maps, services.audio, services.ws, rt, cutscenes, hud, modals) {
+        exited = true
+        onEnterBattle()
+    }
 
     init {
         Gdx.input.inputProcessor = hudStage
-        hud = WorldHud(
-            skin = skin, state = state, maps = maps, assets = assets, audio = audio, ws = ws,
-            rt = rt, cutscenes = cutscenes, hudStage = hudStage,
-            tooltips = tooltips, modals = modals,
-        )
-        hudRef = hud
-        input = WorldInputController(state, ws, rt, cutscenes, hud, modals, autoLaunch, demoPlayed, onMarkDemoPlayed)
-        inputRef = input
-        events = WorldEventHandler(state, maps, audio, ws, rt, cutscenes, hud, modals) {
-            exited = true
-            onEnterBattle()
-        }
 
         state.selfChar?.let { self ->
             rt.playerStep.snapTo(self.x, self.y)
@@ -99,12 +66,12 @@ class WorldScreen(
         }
         hud.build()
         hud.refreshHud()
-        audio.playMusicForMap(state.mapId, maps, state.musicId)
+        services.audio.playMusicForMap(state.mapId, services.maps, state.musicId)
 
         val self = state.selfChar
         if (self != null && !self.hasStarter) {
             if (state.starterChoices.isNotEmpty()) modals.showStarterModal(state.starterChoices)
-            else ws.sendRequestStarters()
+            else services.ws.sendRequestStarters()
         }
         input.setupDemoAutopilot()
     }

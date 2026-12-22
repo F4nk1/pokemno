@@ -2,7 +2,6 @@ package com.pokemno.client.app
 
 import com.badlogic.gdx.Game
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.pokemno.client.audio.AudioManager
 import com.pokemno.client.avatar.AvatarRenderer
 import com.pokemno.client.domain.GameState
@@ -17,7 +16,6 @@ import com.pokemno.client.net.ApiClient
 import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.state.ClientPrefs
 import com.pokemno.client.ui.UiTheme
-import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 data class AutoLaunchConfig(
@@ -29,8 +27,7 @@ data class AutoLaunchConfig(
 )
 
 /**
- * Application composition root: owns lifecycle, top-level singletons, and screen navigation.
- * Feature screens receive only the dependencies they need via constructor injection.
+ * Application composition root: owns lifecycle, [AppServices], and screen navigation.
  */
 class PokemnoGame(
     private val defaultServerUrl: String,
@@ -40,33 +37,38 @@ class PokemnoGame(
     private var autoLaunchConsumed: Boolean = false
     private var demoPlayed: Boolean = false
 
-    private lateinit var batch: SpriteBatch
-    private lateinit var skin: Skin
-    private lateinit var state: GameState
-    private lateinit var api: ApiClient
-    private lateinit var ws: WsProtobufClient
-    private lateinit var avatars: AvatarRenderer
-    private lateinit var maps: MapPack
-    private lateinit var fieldFx: FieldEffectAssets
-    private lateinit var assets: AssetStore
-    private lateinit var audio: AudioManager
-    private val ioExecutor: ExecutorService = Executors.newCachedThreadPool()
+    private lateinit var services: AppServices
 
     override fun create() {
-        batch = SpriteBatch()
-        skin = UiTheme.createSkin()
-        state = GameState(defaultServerUrl)
-        api = ApiClient()
-        ws = WsProtobufClient(state, api, ioExecutor)
-        avatars = AvatarRenderer()
-        maps = MapPack()
-        fieldFx = FieldEffectAssets()
-        assets = AssetStore(maps)
-        audio = AudioManager().apply { muted = initialMuted }
+        val batch = SpriteBatch()
+        val skin = UiTheme.createSkin()
+        val state = GameState(defaultServerUrl)
+        val api = ApiClient()
+        val ioExecutor = Executors.newCachedThreadPool()
+        val ws = WsProtobufClient(state, api, ioExecutor)
+        val avatars = AvatarRenderer()
+        val maps = MapPack()
+        val fieldFx = FieldEffectAssets()
+        val assets = AssetStore(maps)
+        val audio = AudioManager().apply { muted = initialMuted }
         ClientPrefs.loadInto(state, audio)
         if (initialMuted) audio.muted = true
         TypeChart.ensureLoaded()
         NatureTable.ensureLoaded()
+
+        services = AppServices(
+            batch = batch,
+            skin = skin,
+            state = state,
+            api = api,
+            ws = ws,
+            avatars = avatars,
+            maps = maps,
+            fieldFx = fieldFx,
+            assets = assets,
+            audio = audio,
+            ioExecutor = ioExecutor,
+        )
         showAuthRoomScreen()
     }
 
@@ -74,13 +76,7 @@ class PokemnoGame(
         val pendingAutoLaunch = if (!autoLaunchConsumed) autoLaunch else null
         setScreen(
             AuthRoomScreen(
-                batch = batch,
-                skin = skin,
-                state = state,
-                api = api,
-                ws = ws,
-                maps = maps,
-                ioExecutor = ioExecutor,
+                services = services,
                 defaultServerUrl = defaultServerUrl,
                 autoLaunch = pendingAutoLaunch,
                 onConsumeAutoLaunch = { autoLaunchConsumed = true },
@@ -92,17 +88,7 @@ class PokemnoGame(
     fun showWorldScreen() {
         setScreen(
             WorldScreen(
-                batch = batch,
-                skin = skin,
-                state = state,
-                api = api,
-                ws = ws,
-                maps = maps,
-                avatars = avatars,
-                fieldFx = fieldFx,
-                assets = assets,
-                audio = audio,
-                ioExecutor = ioExecutor,
+                services = services,
                 autoLaunch = autoLaunch,
                 demoPlayed = demoPlayed,
                 onMarkDemoPlayed = { demoPlayed = true },
@@ -115,29 +101,23 @@ class PokemnoGame(
     fun showBattleScreen() {
         setScreen(
             BattleScreen(
-                batch = batch,
-                skin = skin,
-                state = state,
-                ws = ws,
-                maps = maps,
-                assets = assets,
-                audio = audio,
+                services = services,
                 onExitToWorld = ::showWorldScreen,
             ),
         )
     }
 
     override fun dispose() {
-        ws.disconnect()
-        ioExecutor.shutdownNow()
+        services.ws.disconnect()
+        services.ioExecutor.shutdownNow()
         screen?.dispose()
-        assets.dispose()
-        avatars.dispose()
-        maps.dispose()
-        fieldFx.dispose()
-        audio.dispose()
+        services.assets.dispose()
+        services.avatars.dispose()
+        services.maps.dispose()
+        services.fieldFx.dispose()
+        services.audio.dispose()
         UiTheme.disposeOwnedTextures()
-        skin.dispose()
-        batch.dispose()
+        services.skin.dispose()
+        services.batch.dispose()
     }
 }

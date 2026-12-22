@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.ui.TextField
@@ -18,11 +17,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Scaling
-import com.pokemno.client.app.AssetStore
-import com.pokemno.client.audio.AudioManager
-import com.pokemno.client.domain.GameState
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.feature.party.PartyModal
-import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.ui.FadeOnHoverContainer
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.ModalChrome
@@ -31,30 +27,29 @@ import pokemno.v1.Pokemno
 
 /** Manages the overworld HUD: top-left info, fading hotbar 1-5, party strip, toasts, chat, and dock. */
 internal class WorldHud(
-    private val skin: Skin,
-    private val state: GameState,
-    private val maps: MapPack,
-    private val assets: AssetStore,
-    private val audio: AudioManager,
-    private val ws: WsProtobufClient,
-    private val rt: WorldRuntimeState,
+    services: AppServices,
     private val cutscenes: WorldCutscenes,
     private val hudStage: Stage,
     private val tooltips: FloatingTooltipOverlay,
+    private val overlay: WorldOverlaySink,
     private val modals: WorldModalRouter,
 ) {
+    private val skin = services.skin
+    private val state = services.state
+    private val maps = services.maps
+    private val assets = services.assets
+    private val audio = services.audio
+    private val ws = services.ws
+
     private val mapNameLabel = Label("", skin, "outlined")
     private val subInfoLabel = Label("", skin, "outlined-small")
     private val moneyLabel = Label("", skin, "outlined-small").apply { color = UiTheme.gold }
     private val routeIconImg = Image()
     private val routeTooltipLabel = Label("", skin, "outlined-small")
-    private val toastLabel = Label("", skin, "small")
-    private val toastBox = Table()
-    private var toastTimer = 0f
 
     private val hotbarContent = Table()
     private val partyStripContent = Table()
-    private val popovers = WorldPopovers(skin, state, audio, ws, hudStage, tooltips, modals, ::refreshPartyStrip, ::showToast)
+    private val popovers = WorldPopovers(services, hudStage, tooltips, overlay, modals, ::refreshPartyStrip)
 
     val activePopover: Actor? get() = popovers.activePopover
 
@@ -104,13 +99,6 @@ internal class WorldHud(
         topBar.add(hotbarFade).expandX().center().top()
         topBar.add().width(340f)
 
-        toastBox.apply {
-            background = skin.getDrawable("popover-bg")
-            pad(7f, 16f, 7f, 16f)
-            isVisible = false
-            add(toastLabel)
-        }
-
         val middleRow = Table().apply { pad(0f, 16f, 0f, 14f) }
         middleRow.add().expand().fill()
         val partyFade = FadeOnHoverContainer(
@@ -125,7 +113,7 @@ internal class WorldHud(
 
         val bottomBar = buildBottomBar()
         root.add(topBar).expandX().fillX().top().row()
-        root.add(toastBox).top().center().padTop(6f).row()
+        root.add(overlay.toastBox).top().center().padTop(6f).row()
         root.add(middleRow).expand().fill().row()
         root.add(bottomBar).expandX().fillX().bottom()
 
@@ -225,18 +213,9 @@ internal class WorldHud(
         hudStage.addActor(chatFeedBox)
     }
 
-    fun updateToast(delta: Float) {
-        if (toastTimer > 0f) {
-            toastTimer -= delta
-            if (toastTimer <= 0f) toastBox.isVisible = false
-        }
-    }
+    fun updateToast(delta: Float) = overlay.updateToast(delta)
 
-    fun showToast(text: String, seconds: Float = 3.2f) {
-        toastLabel.setText(text)
-        toastBox.isVisible = true
-        toastTimer = seconds
-    }
+    fun showToast(text: String, seconds: Float = 3.2f) = overlay.showToast(text, seconds)
 
     fun toggleChatBox() {
         chatOpen = !chatOpen

@@ -4,14 +4,11 @@ import com.badlogic.gdx.math.Vector2
 import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Label
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.utils.Align
-import com.pokemno.client.audio.AudioManager
-import com.pokemno.client.domain.GameState
-import com.pokemno.client.net.WsProtobufClient
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.state.ClientPrefs
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.UiTheme
@@ -19,28 +16,24 @@ import pokemno.v1.Pokemno
 
 /** Manages anchored HUD popovers (party slot actions, social/follower picker, quick menu). */
 internal class WorldPopovers(
-    private val skin: Skin,
-    private val state: GameState,
-    private val audio: AudioManager,
-    private val ws: WsProtobufClient,
+    services: AppServices,
     private val hudStage: Stage,
     private val tooltips: FloatingTooltipOverlay,
+    private val overlay: WorldOverlaySink,
     private val modals: WorldModalRouter,
     private val onRefreshPartyStrip: () -> Unit,
-    private val onShowToast: (String, Float) -> Unit,
 ) {
-    var activePopover: Actor? = null
-        private set
-    var activePopoverKind: String = ""
-        private set
+    private val skin = services.skin
+    private val state = services.state
+    private val audio = services.audio
+    private val ws = services.ws
+
+    val activePopover: Actor? get() = overlay.activePopover
+    val activePopoverKind: String get() = overlay.activePopoverKind
 
     private val tmpVec2 = Vector2()
 
-    fun close() {
-        activePopover?.remove()
-        activePopover = null
-        activePopoverKind = ""
-    }
+    fun close() = overlay.closePopover()
 
     fun openPartySlot(anchor: Actor, idx: Int, mon: Pokemno.PokemonView) {
         val pop = Table().apply {
@@ -54,7 +47,7 @@ internal class WorldPopovers(
         pop.add(popoverItem(if (state.followerSlotIndex == idx && state.showFollower) "Seguidor activo ✓" else "Elegir como seguidor") {
             state.followerSlotIndex = idx; state.showFollower = true
             ClientPrefs.saveFrom(state, audio); onRefreshPartyStrip(); close()
-            onShowToast("${mon.nickname.ifBlank { mon.name }} ahora te sigue.", 2.2f)
+            overlay.showToast("${mon.nickname.ifBlank { mon.name }} ahora te sigue.", 2.2f)
         }).row()
         val heal = state.bag.firstOrNull { it.usableOverworld && !it.isEvoStone && !it.isRevive && it.quantity > 0 }
         val revive = state.bag.firstOrNull { it.isRevive && it.quantity > 0 }
@@ -75,7 +68,7 @@ internal class WorldPopovers(
                 pop.add(popoverItem(if (state.showFollower) "Ocultar Seguidor" else "Mostrar Seguidor") {
                     state.showFollower = !state.showFollower; ClientPrefs.saveFrom(state, audio)
                     onRefreshPartyStrip(); close()
-                    onShowToast(if (state.showFollower) "Seguidor activado." else "Seguidor oculto.", 1.8f)
+                    overlay.showToast(if (state.showFollower) "Seguidor activado." else "Seguidor oculto.", 1.8f)
                 }).row()
                 pop.add(popoverItem("Sistema de PC / Cajas") { close(); ws.sendRequestPc() })
             } else {
@@ -85,7 +78,7 @@ internal class WorldPopovers(
                     pop.add(popoverItem("${mon.nickname.ifBlank { mon.name }} Nv.${mon.level}$mark") {
                         state.followerSlotIndex = idx; state.showFollower = true
                         ClientPrefs.saveFrom(state, audio); onRefreshPartyStrip(); close()
-                        onShowToast("${mon.nickname.ifBlank { mon.name }} ahora te sigue.", 2.0f)
+                        overlay.showToast("${mon.nickname.ifBlank { mon.name }} ahora te sigue.", 2.0f)
                     }).row()
                 }
             }
@@ -120,8 +113,8 @@ internal class WorldPopovers(
         val py = if (leftOf) (tmpVec2.y + anchor.height / 2f - content.height / 2f).coerceIn(10f, vh - content.height - 10f)
         else (tmpVec2.y + anchor.height + 10f).coerceIn(10f, vh - content.height - 10f)
         content.setPosition(px, py)
-        activePopover = content
-        activePopoverKind = kind
+        overlay.activePopover = content
+        overlay.activePopoverKind = kind
         hudStage.addActor(content)
         content.toFront()
     }

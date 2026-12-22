@@ -4,42 +4,34 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.ui.TextField
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.utils.viewport.FitViewport
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.app.AutoLaunchConfig
 import com.pokemno.client.domain.GameEvent
-import com.pokemno.client.domain.GameState
 import com.pokemno.client.domain.RoomInfo
-import com.pokemno.client.feature.world.MapPack
-import com.pokemno.client.net.ApiClient
 import com.pokemno.client.net.RoomRulesInput
-import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.ui.UiTheme
-import java.util.concurrent.ExecutorService
 
 class AuthRoomScreen(
-    private val batch: SpriteBatch,
-    private val skin: Skin,
-    private val state: GameState,
-    api: ApiClient,
-    ws: WsProtobufClient,
-    private val maps: MapPack,
-    ioExecutor: ExecutorService,
+    services: AppServices,
     defaultServerUrl: String,
     autoLaunch: AutoLaunchConfig?,
     onConsumeAutoLaunch: () -> Unit,
     private val onEnterWorld: () -> Unit,
 ) : ScreenAdapter() {
+    private val batch = services.batch
+    private val skin = services.skin
+    private val state = services.state
+    private val maps = services.maps
     private val stage = Stage(FitViewport(1280f, 720f), batch)
     private val shapeRenderer = ShapeRenderer()
     private val root = Table()
@@ -73,9 +65,9 @@ class AuthRoomScreen(
     private val controller = AuthRoomController(
         defaultServerUrl = defaultServerUrl,
         state = state,
-        api = api,
-        ws = ws,
-        ioExecutor = ioExecutor,
+        api = services.api,
+        ws = services.ws,
+        ioExecutor = services.ioExecutor,
         onStatus = ::setStatus,
         onSession = { sessionLabel.setText("Conectado como ${it.username}") },
         onRoomsLoaded = { list -> rooms = list; renderRoomsList() },

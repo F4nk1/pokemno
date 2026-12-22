@@ -5,7 +5,6 @@ import com.badlogic.gdx.Input
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
-import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.scenes.scene2d.Group
 import com.badlogic.gdx.scenes.scene2d.InputEvent
@@ -13,17 +12,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
-import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.viewport.FitViewport
-import com.pokemno.client.app.AssetStore
-import com.pokemno.client.audio.AudioManager
+import com.pokemno.client.app.AppServices
 import com.pokemno.client.domain.GameEvent
-import com.pokemno.client.domain.GameState
-import com.pokemno.client.feature.world.MapPack
-import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
@@ -31,19 +25,17 @@ import kotlin.math.roundToInt
 
 /** Thin ScreenAdapter glue composing [BattleTimeline], [BattleRenderer], [BattleCards], and [BattleMenus]. */
 class BattleScreen(
-    batch: SpriteBatch,
-    private val skin: Skin,
-    private val state: GameState,
-    ws: WsProtobufClient,
-    maps: MapPack,
-    private val assets: AssetStore,
-    private val audio: AudioManager,
+    services: AppServices,
     private val onExitToWorld: () -> Unit,
 ) : ScreenAdapter() {
-    private val stage = Stage(FitViewport(1280f, 720f), batch)
+    private val skin = services.skin
+    private val state = services.state
+    private val assets = services.assets
+    private val audio = services.audio
+    private val stage = Stage(FitViewport(1280f, 720f), services.batch)
     private val tooltips = FloatingTooltipOverlay(stage)
     private val shapeRenderer = ShapeRenderer()
-    private val renderer = BattleRenderer(batch, state, maps, assets)
+    private val renderer = BattleRenderer(services.batch, state, services.maps, assets)
 
     private val opponentCardHolder = Table()
     private val playerCardHolder = Table()
@@ -74,7 +66,7 @@ class BattleScreen(
         state = state,
         assets = assets,
         audio = audio,
-        ws = ws,
+        ws = services.ws,
         tooltips = tooltips,
         container = actionsContainer,
         onExitBattle = {
