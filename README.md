@@ -96,23 +96,24 @@ pokemno/
 │   ├── data/                   # Catálogos JSON inmutables (especies, moves, mapas, etc.)
 │   └── source/
 │       ├── auth/               # JWT y hashing de contraseñas
-│       ├── battle/             # Motor de combate (daño, estados, clima, IA)
+│       ├── battle/             # Motor de combate (combatant, damage, effects, capture, field, factory, stats)
 │       ├── common/             # Constantes y códigos de error
 │       ├── config/             # Carga de configuración desde entorno
 │       ├── database/           # Pool PostgreSQL (pgx/v5)
-│       ├── gamedata/           # Carga e indexación en memoria de backend/data/
+│       ├── gamedata/           # Carga e indexación en memoria de backend/data/ y consultas de mundo
 │       ├── middleware/         # Auth, CORS, rate limiting, logging y correlation ID
 │       ├── model/              # Modelos de dominio y persistencia
 │       ├── proto/              # Bindings Go generados desde proto/pokemno.proto
 │       ├── randomizer/         # Generador determinista para modo Randomlocke
-│       ├── realtime/           # Hub WebSocket por sala y estado de sesiones PvP
-│       ├── server/             # Capa de transporte HTTP y WebSocket
-│       ├── service/            # Casos de uso y reglas de negocio
-│       └── tracer/             # Logging estructurado (zap)
+│       ├── realtime/           # Hub WebSocket por sala y resolución de turnos PvP
+│       ├── server/             # Capa de transporte HTTP y WebSocket (ws_conn, ws_world, ws_battle, ws_pvp, ws_trade, ws_social, ws_views)
+│       ├── service/            # Casos de uso y reglas de negocio (pokemon, pokemon_pc, starters, inventory, world_social, room, user)
+│       ├── tracer/             # Logging estructurado (zap)
+│       └── world/              # Lógica pura de dominio de movimiento, fases del día, PC y línea de visión de entrenadores
 ├── client/
 │   ├── gradle/libs.versions.toml  # Catálogo único de versiones y dependencias Gradle
 │   ├── assets/                 # Fuentes y pack de recursos exportado localmente
-│   ├── core/                   # Lógica, pantallas, UI, red y audio (Kotlin + LibGDX)
+│   ├── core/                   # Pantallas modulares (World*, Battle*, AuthRoom*), UI/modales, estado, red y audio
 │   ├── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
 │   └── android/                # Lanzador Android (nativos extraídos en build-time)
 ├── database/
@@ -121,10 +122,12 @@ pokemno/
 │   └── PokeData.sh             # Generador/aplicador de PokeData.sql
 ├── tools/
 │   ├── sync_vendor.sh          # Sincronización reproducible de Pokeemerald-Base-Hispana
-│   ├── extract_hispana_data.py # Extractor de especies, moves, items, encuentros
+│   ├── extract_hispana_data.py # CLI extractor de especies, moves, items y encuentros
+│   ├── hispana_extract/        # Paquete modular del extractor C-preprocessor (cpp_parser, catalog, species, world)
 │   ├── extract_trainers.py     # Extractor de entrenadores
 │   ├── export_resource_pack.py # Exportador de sprites y UI del cliente
-│   ├── export_world_assets.py  # Exportador de mapas, tilesets y colisiones
+│   ├── export_world_assets.py  # CLI compilador de mapas, tilesets, sprites y UI
+│   ├── world_export/           # Paquete modular del compilador de Hoenn (constants, tilesets, scripts, maps_compiler, sprites_ui)
 │   ├── generate_audio.py       # Generador/exportador de audio OGG/WAV
 │   └── verify_gamedata.py      # Validador integral de datos y assets
 └── vendor/                     # Dependencias externas locales (ignorado en Git)
