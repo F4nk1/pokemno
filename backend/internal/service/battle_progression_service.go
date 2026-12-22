@@ -1,0 +1,232 @@
+package service
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/F4nk1/pokemno/backend/internal/battle"
+	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/realtime"
+	"github.com/F4nk1/pokemno/backend/internal/world"
+)
+
+func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+	playerFainted := b.PlayerMon.HP == 0
+	if playerFainted {
+		bs.persistCombatantState(ctx, b.PlayerMon)
+		if room.Rules.Permadeath && !b.IsPvP {
+			_ = bs.repo.SendToGraveyard(ctx, ch.ID, b.PlayerMon.ID)
+			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: fmt.Sprintf("¡%s ha caído para siempre (Permadeath)!", b.PlayerMon.EffectiveName())})
+			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "death", Message: fmt.Sprintf("El %s de %s cayó en combate (Permadeath).", b.PlayerMon.EffectiveName(), c.Username)})
+		} else {
+			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: fmt.Sprintf("¡%s se debilitó!", b.PlayerMon.EffectiveName())})
+		}
+	}
+
+	if b.WildMon.HP == 0 {
+		res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "opponent", Text: fmt.Sprintf("¡%s se debilitó!", b.WildMon.EffectiveName())})
+		if !b.IsPvP {
+			bs.awardBattleExpAndEvolve(ctx, c, room, ch, b, b.WildMon, res)
+		}
+		if b.IsTrainer && b.TrainerIdx+1 < len(b.TrainerParty) {
+			b.TrainerIdx++
+			b.WildMon = b.TrainerParty[b.TrainerIdx]
+			b.Participants = map[string]bool{}
+			if b.PlayerMon.HP > 0 {
+				b.Participants[b.PlayerMon.ID] = true
+			}
+			_ = bs.repo.MarkPokedexSeen(ctx, ch.ID, b.WildMon.Species.SpeciesID)
+			res.Events = append(res.Events, battle.Event{Kind: "send_out", Side: "opponent", Text: fmt.Sprintf("¡%s sacó a %s!", b.TrainerName, b.WildMon.EffectiveName())})
+			if b.PlayerMon.HP > 0 {
+				res.Events = append(res.Events, battle.ApplySwitchInHazardsAndAbilities(bs.cat, b.Field, b.WildMon, b.PlayerMon, "opponent", "player")...)
+			}
+		} else {
+			res.Outcome = OutcomeWon
+			bs.grantBattleVictoryRewards(ctx, c, room, ch, b, res)
+		}
+	}
+
+	if res.Outcome == OutcomeOngoing && playerFainted {
+		if b.NextAlivePlayerIndex(b.ActiveIdx) >= 0 {
+			b.AwaitingForcedSwitch = true
+			res.Events = append(res.Events, battle.Event{Kind: "switch_prompt", Side: "player", Text: "Elige el siguiente Pokémon de tu equipo."})
+		} else {
+			res.Outcome = OutcomeLost
+			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: "¡No te quedan Pokémon para combatir! Regresando al Centro Pokémon..."})
+		}
+	}
+}
+
+func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, res *BattleTurnResult) {
+	if b.IsTrainer && !b.IsPvP {
+		_ = bs.repo.SetFlag(ctx, ch.ID, "trainer:"+b.TrainerID, 1)
+		if b.RewardMoney > 0 {
+			_ = bs.repo.AddMoney(ctx, ch, b.RewardMoney)
+			res.Events = append(res.Events, battle.Event{Kind: "reward", Text: fmt.Sprintf("¡Ganaste $%d por vencer a %s!", b.RewardMoney, b.TrainerName)})
+		}
+		if b.BadgeID != "" {
+			if newly, _ := bs.repo.AwardBadge(ctx, ch.ID, b.BadgeID); newly {
+				res.Events = append(res.Events, battle.Event{Kind: "badge", Text: fmt.Sprintf("¡Obtuviste la %s!", b.BadgeName)})
+				res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "badge", Message: fmt.Sprintf("¡%s obtuvo la %s!", c.Username, b.BadgeName)})
+				if stoneID := battle.PickMegaStoneReward(bs.cat, b.PlayerParty); stoneID != "" {
+					if err := bs.repo.GrantItem(ctx, ch.ID, stoneID, 1); err == nil {
+						stoneName := stoneID
+						if def, ok := bs.cat.Items[stoneID]; ok && def.Name != "" {
+							stoneName = def.Name
+						}
+						res.Events = append(res.Events, battle.Event{Kind: "reward", Text: fmt.Sprintf("¡%s te entregó una %s!", b.TrainerName, stoneName)})
+					}
+				}
+			}
+		}
+	} else if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
+		_ = bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "defeated")
+	}
+}
+
+func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, opp *battle.Combatant, res *BattleTurnResult) {
+	levelCap := 100
+	if room.Rules.LevelCapByBadge {
+		badges, _ := bs.repo.ListBadges(ctx, ch.ID)
+		levelCap = bs.cat.LevelCapForBadges(len(badges))
+	}
+
+	recipients := make([]*battle.Combatant, 0, len(b.PlayerParty))
+	for _, cm := range b.PlayerParty {
+		if cm != nil && cm.HP > 0 && b.Participants[cm.ID] {
+			recipients = append(recipients, cm)
+		}
+	}
+	if len(recipients) == 0 {
+		return
+	}
+
+	gain := battle.ComputeExpGainFull(opp.Species.ExpYield, opp.Level, b.IsTrainer, len(recipients))
+	for _, winner := range recipients {
+		winner.EVs = battle.AddEVs(winner.EVs, opp.Species.EVYield)
+		if winner.Level >= levelCap {
+			res.Events = append(res.Events, battle.Event{Kind: "exp", Side: "player", Text: fmt.Sprintf("%s alcanzó el tope de nivel (%d) por medallas.", winner.EffectiveName(), levelCap)})
+			winner.RecalculateStats(bs.cat)
+			_ = bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs)
+			continue
+		}
+
+		exp, level, oldMaxHP, hp := winner.Exp+gain, winner.Level, winner.MaxHP, winner.HP
+		res.Events = append(res.Events, battle.Event{Kind: "exp", Side: "player", Text: fmt.Sprintf("¡%s ganó %d puntos de experiencia!", winner.EffectiveName(), gain)})
+
+		leveled := false
+		for level < levelCap && level < 100 {
+			needed := battle.ExpForNextLevelCurve(bs.cat, winner.Species.GrowthRate, level)
+			if needed <= 0 || exp < needed {
+				break
+			}
+			exp -= needed
+			level++
+			winner.Level = level
+			winner.RecalculateStats(bs.cat)
+			if hpDelta := winner.MaxHP - oldMaxHP; hpDelta > 0 {
+				hp += hpDelta
+			}
+			oldMaxHP = winner.MaxHP
+			leveled = true
+			bs.offerLevelUpMoves(ctx, c, winner, level, res)
+		}
+		winner.Exp, winner.Level = exp, level
+		winner.RecalculateStats(bs.cat)
+		if leveled {
+			winner.HP = min(winner.MaxHP, max(1, hp))
+			res.Events = append(res.Events, battle.Event{Kind: "level_up", Side: "player", Text: fmt.Sprintf("¡%s subió al nivel %d!", winner.EffectiveName(), level)})
+		}
+		_ = bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs)
+		bs.checkPostExpEvolution(ctx, c, room, ch, b, winner, level, leveled, res)
+	}
+}
+
+func (bs *BattleService) checkPostExpEvolution(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, b *realtime.ActiveBattle, winner *battle.Combatant, level int, leveled bool, res *BattleTurnResult) {
+	knownMoveIDs := make([]string, 0, len(winner.Moves))
+	for _, mv := range winner.Moves {
+		knownMoveIDs = append(knownMoveIDs, mv.MoveID)
+	}
+	flagsMap, _ := bs.repo.ListFlags(ctx, ch.ID)
+	frKey := "friendship:" + winner.ID
+	friendship := flagsMap[frKey]
+	if friendship == 0 {
+		friendship = 70
+	}
+	if leveled {
+		friendship = min(255, friendship+15)
+		_ = bs.repo.SetFlag(ctx, ch.ID, frKey, friendship)
+	}
+	evolved := battle.CheckLevelEvolutionFull(bs.cat, winner.Species, level, winner.Gender, winner.HeldItemID, knownMoveIDs, friendship, world.DayPhase(time.Now()))
+	if evolved == nil {
+		return
+	}
+	oldSp := winner.Species
+	oldName := winner.Nickname
+	prevMaxHP := winner.MaxHP
+	newAbility := battle.EvolvedAbility(oldSp, evolved, winner.AbilityID)
+	winner.Species = evolved
+	winner.AbilityID = newAbility
+	if winner.Nickname == oldSp.Name {
+		winner.Nickname = evolved.Name
+	}
+	winner.RecalculateStats(bs.cat)
+	winner.HP = min(winner.MaxHP, max(1, winner.HP+(winner.MaxHP-prevMaxHP)))
+	_ = bs.repo.EvolvePokemon(ctx, ch.ID, winner.ID, oldSp.Name, evolved.SpeciesID, evolved.Name, newAbility, winner.IsShiny, winner.MaxHP, winner.HP)
+	res.Events = append(res.Events, battle.Event{Kind: "evolve", Side: "player", Text: fmt.Sprintf("¡%s evolucionó en %s!", oldName, evolved.Name)})
+	res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: fmt.Sprintf("¡El %s de %s evolucionó en %s!", oldName, c.Username, evolved.Name)})
+	bs.offerLevelUpMoves(ctx, c, winner, level, res)
+
+	if oldSp.SpeciesID == 290 && evolved.SpeciesID == 291 {
+		if shedSp := bs.cat.SpeciesByID[292]; shedSp != nil {
+			curParty, _ := bs.repo.ListParty(ctx, ch.ID)
+			if len(curParty) < 6 {
+				if okBall, _ := bs.repo.ConsumeItem(ctx, ch.ID, "ITEM_POKE_BALL", 1); okBall {
+					shedMon := &model.PokemonInstance{
+						SpeciesID: 292, Nickname: shedSp.Name, Level: level, HP: 1, MaxHP: 1,
+						IVHP: winner.IVs.HP, IVAtk: winner.IVs.Atk, IVDef: winner.IVs.Def,
+						IVSpAtk: winner.IVs.SpAtk, IVSpDef: winner.IVs.SpDef, IVSpd: winner.IVs.Spd,
+						AbilityID: battle.FirstAbility(shedSp.Abilities), Nature: winner.Nature,
+						Gender: "genderless", IsShiny: winner.IsShiny, Status: "none",
+					}
+					for _, mv := range winner.Moves {
+						shedMon.Moves = append(shedMon.Moves, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
+					}
+					if err := bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, shedMon); err == nil {
+						res.Events = append(res.Events, battle.Event{Kind: "evolve", Side: "player", Text: "¡Un Shedinja apareció en una Poké Ball vacía de tu equipo!"})
+					}
+				}
+			}
+		}
+	}
+}
+
+func (bs *BattleService) offerLevelUpMoves(ctx context.Context, c *realtime.Client, winner *battle.Combatant, level int, res *BattleTurnResult) {
+	for _, mvID := range battle.MovesLearnedAtLevel(bs.cat, winner.Species, level) {
+		mv := bs.cat.Moves[mvID]
+		alreadyKnows := false
+		for _, cur := range winner.Moves {
+			if cur.MoveID == mvID {
+				alreadyKnows = true
+				break
+			}
+		}
+		if alreadyKnows {
+			continue
+		}
+		if learned, _ := bs.repo.LearnMove(ctx, winner.ID, mvID, mv.PP); learned {
+			res.Events = append(res.Events, battle.Event{Kind: "learn_move", Side: "player", Text: fmt.Sprintf("¡%s aprendió %s!", winner.EffectiveName(), mv.Name)})
+			winner.Moves = append(winner.Moves, battle.MoveSlot{Slot: len(winner.Moves), MoveID: mvID, PP: mv.PP, MaxPP: mv.PP})
+		} else if len(winner.Moves) >= 4 {
+			c.PendingMoves = append(c.PendingMoves, realtime.PendingMoveLearn{PokemonID: winner.ID, MoveID: mvID})
+			curMoves := make([]model.PokemonMove, 0, len(winner.Moves))
+			for _, cm := range winner.Moves {
+				curMoves = append(curMoves, model.PokemonMove{Slot: cm.Slot, MoveID: cm.MoveID, PP: cm.PP, MaxPP: cm.MaxPP})
+			}
+			res.MovePrompts = append(res.MovePrompts, MoveLearnOffer{
+				PokemonID: winner.ID, PokemonName: winner.EffectiveName(), MoveID: mvID, CurrentMoves: curMoves,
+			})
+		}
+	}
+}

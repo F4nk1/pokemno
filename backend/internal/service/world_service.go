@@ -1,0 +1,335 @@
+package service
+
+import (
+	"context"
+	"fmt"
+	"math/rand"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/F4nk1/pokemno/backend/internal/common"
+	"github.com/F4nk1/pokemno/backend/internal/gamedata"
+	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/realtime"
+	"github.com/F4nk1/pokemno/backend/internal/world"
+)
+
+const (
+	MinWalkStep = 155 * time.Millisecond
+	MinRunStep  = 80 * time.Millisecond
+	MinBikeStep = 48 * time.Millisecond
+)
+
+// ServiceError carries an application error code and user-facing Spanish message.
+type ServiceError struct {
+	Code    int
+	Message string
+}
+
+func (e *ServiceError) Error() string { return e.Message }
+
+// DialogNotice represents a dialog/FX prompt returned by a domain service.
+type DialogNotice struct {
+	Speaker string
+	Text    string
+	FxKind  string
+	FxX     int
+	FxY     int
+	NpcID   string
+}
+
+// FerryOffer represents an interactive ferry boarding prompt.
+type FerryOffer struct {
+	NpcID       string
+	CaptainName string
+	DestMapID   string
+	DestName    string
+	Vessel      string
+}
+
+// FeedNotice represents a room-wide feed announcement.
+type FeedNotice struct {
+	RoomID      string
+	CharacterID string
+	Kind        string
+	Message     string
+}
+
+// MoveStepResult captures all outcomes of processing a player's movement step.
+type MoveStepResult struct {
+	Accepted       bool
+	Warped         bool
+	MapChanged     bool
+	Jumped         bool
+	RouteLocked    bool
+	OldMapID       string
+	Dialog         *DialogNotice
+	SpottedTrainer *gamedata.MapNPC
+	WildKind       string // "" | "land" | "water"
+}
+
+// MapTransferResult captures the outcome of a ferry or Fly map transition.
+type MapTransferResult struct {
+	OldMapID    string
+	Transferred bool
+	Dialog      *DialogNotice
+	Err         *ServiceError
+}
+
+// FieldActionResult captures the outcome of bike, fish, surf, or unstuck actions.
+type FieldActionResult struct {
+	SendMoveAck     bool
+	MapChanged      bool
+	Warped          bool
+	Jumped          bool
+	RouteLocked     bool
+	OldMapID        string
+	Dialog          *DialogNotice
+	SpecialWildKind string
+	Err             *ServiceError
+}
+
+// WorldService encapsulates overworld movement, collision/warp validation, ferry, Fly, field actions, and NPC interaction.
+type WorldService struct {
+	repo Service
+	cat  *gamedata.Catalog
+	hub  *realtime.Hub
+}
+
+func NewWorldService(repo Service, cat *gamedata.Catalog, hub *realtime.Hub) *WorldService {
+	return &WorldService{repo: repo, cat: cat, hub: hub}
+}
+
+func (w *WorldService) CollectedFlags(ctx context.Context, charID string) map[string]bool {
+	raw, _ := w.repo.ListFlags(ctx, charID)
+	out := make(map[string]bool, len(raw))
+	for k, v := range raw {
+		if v > 0 {
+			out[k] = true
+		}
+	}
+	return out
+}
+
+func (w *WorldService) HiddenItemFlags(ctx context.Context, charID string) []string {
+	raw, _ := w.repo.ListFlags(ctx, charID)
+	out := make([]string, 0, len(raw))
+	for k, v := range raw {
+		if v > 0 && !strings.HasPrefix(k, "trainer:") {
+			out = append(out, k)
+		}
+	}
+	return out
+}
+
+func (w *WorldService) VisitedMaps(ctx context.Context, charID string) []string {
+	raw, _ := w.repo.ListFlags(ctx, charID)
+	out := []string{"MAP_LITTLEROOT_TOWN"}
+	seen := map[string]bool{"MAP_LITTLEROOT_TOWN": true}
+	for k, v := range raw {
+		if v > 0 && strings.HasPrefix(k, "visited:") {
+			mid := strings.TrimPrefix(k, "visited:")
+			if !seen[mid] {
+				seen[mid] = true
+				out = append(out, mid)
+			}
+		}
+	}
+	return out
+}
+
+func (w *WorldService) ProcessMoveStep(
+	ctx context.Context,
+	c *realtime.Client,
+	ch *model.Character,
+	dx, dy int,
+	facing string,
+	running bool,
+	now time.Time,
+	rng *rand.Rand,
+) MoveStepResult {
+	locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
+	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+		return MoveStepResult{RouteLocked: locked}
+	}
+
+	minDelay := MinWalkStep
+	if c.Biking {
+		minDelay = MinBikeStep
+	} else if running || c.Surfing {
+		minDelay = MinRunStep
+	}
+	if !c.LastStepAt.IsZero() && now.Sub(c.LastStepAt) < minDelay {
+		return MoveStepResult{RouteLocked: locked}
+	}
+
+	ch.Facing = facing
+	oldMap := ch.MapID
+	collectedFlags := w.CollectedFlags(ctx, ch.ID)
+
+	badgeCount := 0
+	if warp := w.cat.WarpAt(ch.MapID, ch.X+dx, ch.Y+dy); warp != nil && w.cat.RequiredBadgesForMap(warp.DestMap) > 0 {
+		badges, _ := w.repo.ListBadges(ctx, ch.ID)
+		badgeCount = len(badges)
+	}
+
+	res := world.ResolveStep(w.cat, world.StepInput{
+		MapID: ch.MapID, X: ch.X, Y: ch.Y, DX: dx, DY: dy, Facing: facing,
+		Surfing: c.Surfing, Biking: c.Biking, BadgeCount: badgeCount, CollectedFlags: collectedFlags,
+	})
+	if res.RequiredBadges > 0 {
+		return MoveStepResult{
+			RouteLocked: locked,
+			Dialog: &DialogNotice{
+				Speaker: "Liga Pokémon",
+				Text:    fmt.Sprintf("Necesitas las %d medallas de Hoenn para desafiar al Alto Mando (tienes %d).", res.RequiredBadges, badgeCount),
+			},
+		}
+	}
+
+	ch.MapID, ch.X, ch.Y, ch.Facing = res.MapID, res.X, res.Y, res.Facing
+	c.MapID, c.X, c.Y, c.Facing = res.MapID, res.X, res.Y, res.Facing
+	c.Surfing, c.Biking = res.Surfing, res.Biking
+	c.Running = running && res.Accepted && !c.Surfing && !c.Biking
+
+	if res.Accepted {
+		c.LastStepAt = now
+		c.StepNonce++
+		_ = w.repo.SaveCharacterPosition(ctx, ch)
+		if res.MapChanged {
+			if md, ok := w.cat.Maps[ch.MapID]; ok && md.FlySpot != nil {
+				_ = w.repo.SetFlag(ctx, ch.ID, "visited:"+ch.MapID, 1)
+			}
+			locked, _ = w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
+		}
+	}
+
+	out := MoveStepResult{
+		Accepted:    res.Accepted,
+		Warped:      res.Warped,
+		MapChanged:  res.MapChanged,
+		Jumped:      res.Jumped,
+		RouteLocked: locked,
+		OldMapID:    oldMap,
+	}
+	if !res.Accepted || res.MapChanged || !ch.HasStarter {
+		return out
+	}
+
+	if spotted := world.FindSpottingTrainer(w.cat, ch.MapID, ch.X, ch.Y, collectedFlags); spotted != nil {
+		out.SpottedTrainer = spotted
+		return out
+	}
+
+	if c.Surfing && w.cat.IsSurfWater(ch.MapID, ch.X, ch.Y) {
+		if rng.Intn(100) < 8 {
+			out.WildKind = "water"
+		}
+		return out
+	}
+	wm := w.cat.World.Maps[ch.MapID]
+	if wm.HasWild && w.cat.IsTallGrass(ch.MapID, ch.X, ch.Y) {
+		chancePct := wm.EncounterRate
+		if chancePct <= 0 {
+			chancePct = 15
+		}
+		chancePct = max(6, min(22, (chancePct*4)/5))
+		if rng.Intn(100) < chancePct {
+			out.WildKind = "land"
+		}
+	}
+	return out
+}
+
+func (w *WorldService) ConfirmFerry(ctx context.Context, c *realtime.Client, ch *model.Character, npcID string) MapTransferResult {
+	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+		return MapTransferResult{}
+	}
+	md, ok := w.cat.Maps[ch.MapID]
+	if !ok {
+		return MapTransferResult{}
+	}
+	var target *gamedata.MapNPC
+	for i := range md.NPCs {
+		n := &md.NPCs[i]
+		if n.Action == "ferry" && n.ID == npcID {
+			dx, dy := ch.X-n.X, ch.Y-n.Y
+			if dx < 0 {
+				dx = -dx
+			}
+			if dy < 0 {
+				dy = -dy
+			}
+			if dx+dy <= 3 {
+				target = n
+				break
+			}
+		}
+	}
+	if target == nil {
+		return MapTransferResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "Acércate al marinero para embarcar."}}
+	}
+	parts := strings.Split(target.Dialog, ":")
+	if len(parts) < 3 {
+		return MapTransferResult{}
+	}
+	destID := parts[0]
+	tx, _ := strconv.Atoi(parts[1])
+	ty, _ := strconv.Atoi(parts[2])
+	dest, ok := w.cat.World.Maps[destID]
+	if !ok {
+		return MapTransferResult{}
+	}
+	destName := dest.Name
+	if len(parts) >= 5 && parts[4] != "" {
+		destName = parts[4]
+	}
+	oldMap := ch.MapID
+	c.Surfing, c.Biking = false, false
+	ch.MapID = destID
+	ch.X = max(0, min(dest.Width-1, tx))
+	ch.Y = max(0, min(dest.Height-1, ty))
+	ch.Facing = "down"
+	c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+	_ = w.repo.SaveCharacterPosition(ctx, ch)
+	if destMD, exists := w.cat.Maps[destID]; exists && destMD.FlySpot != nil {
+		_ = w.repo.SetFlag(ctx, ch.ID, "visited:"+destID, 1)
+	}
+	return MapTransferResult{
+		OldMapID:    oldMap,
+		Transferred: true,
+		Dialog: &DialogNotice{
+			Speaker: target.Name,
+			Text:    fmt.Sprintf("¡Hemos llegado a %s! ¡Disfruta tu aventura en tierra firme!", destName),
+		},
+	}
+}
+
+func (w *WorldService) FlyToMap(ctx context.Context, c *realtime.Client, ch *model.Character, destMapID string) MapTransferResult {
+	if w.hub.GetBattle(ch.ID) != nil || w.hub.GetPvpMatch(ch.ID) != nil {
+		return MapTransferResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "No puedes usar Vuelo durante un combate."}}
+	}
+	if src, ok := w.cat.Maps[ch.MapID]; ok && src.IsInterior {
+		return MapTransferResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Sal al exterior para usar Vuelo."}}
+	}
+	if !w.HasFieldHM(ctx, ch.ID, "fly") {
+		return MapTransferResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas un Pokémon con Vuelo o la MO02."}}
+	}
+	destMD, ok := w.cat.Maps[destMapID]
+	if !ok || destMD.FlySpot == nil {
+		return MapTransferResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Destino de Vuelo no válido."}}
+	}
+	if destMapID != "MAP_LITTLEROOT_TOWN" {
+		visited, _ := w.repo.HasFlag(ctx, ch.ID, "visited:"+destMapID)
+		if !visited {
+			return MapTransferResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Aún no has visitado " + destMD.Name + "."}}
+		}
+	}
+	oldMap := ch.MapID
+	c.Surfing, c.Biking = false, false
+	ch.MapID, ch.X, ch.Y, ch.Facing = destMD.MapID, destMD.FlySpot.X, destMD.FlySpot.Y, "down"
+	c.MapID, c.X, c.Y, c.Facing = ch.MapID, ch.X, ch.Y, ch.Facing
+	_ = w.repo.SaveCharacterPosition(ctx, ch)
+	return MapTransferResult{OldMapID: oldMap, Transferred: true}
+}

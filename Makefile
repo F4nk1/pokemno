@@ -46,7 +46,7 @@ assets:
 proto:
 	@PATH="$$HOME/go/bin:$$PATH" protoc \
 		-I proto \
-		--go_out=backend/source/proto --go_opt=paths=source_relative \
+		--go_out=backend/internal/proto --go_opt=paths=source_relative \
 		proto/pokemno.proto
 	@JAVA_HOME=$(JAVA21_HOME) ./$(CLIENT_DIR)/gradlew -p $(CLIENT_DIR) :core:generateProto --no-daemon
 
@@ -66,13 +66,13 @@ db-migrate:
 	@./database/migrate.sh
 
 run:
-	@cd $(BACKEND_DIR) && go run .
+	@cd $(BACKEND_DIR) && go run ./cmd/server
 
 test:
 	@cd $(BACKEND_DIR) && go test -v -count=1 ./...
 
 build:
-	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-api .
+	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-api ./cmd/server
 
 test-client:
 	@JAVA_HOME=$(JAVA21_HOME) ./$(CLIENT_DIR)/gradlew -p $(CLIENT_DIR) :core:test :lwjgl3:compileKotlin --no-daemon

@@ -7,7 +7,7 @@ Juego multijugador de Pokémon ambientado en la región de **Hoenn** (con soport
 ```mermaid
 flowchart LR
     PBH["vendor/Pokeemerald-Base-Hispana"] -->|Python tools| Data["backend/data/*.json\nclient/assets/pack/*"]
-    Proto["proto/pokemno.proto"] -->|protoc-gen-go| GoPB["backend/source/proto/pokemno.pb.go"]
+    Proto["proto/pokemno.proto"] -->|protoc-gen-go| GoPB["backend/internal/proto/pokemno.pb.go"]
     Proto -->|Gradle protobuf plugin| JavaPB["client/core/build/generated/source/proto"]
     Client["Cliente Kotlin / LibGDX\n(Desktop LWJGL3 + Android)"] <-->|REST + WebSocket Protobuf| Backend["Backend Go\n(HTTP + WS Hub + Battle Engine)"]
     Backend <--> DB[("PostgreSQL 17")]
@@ -15,7 +15,7 @@ flowchart LR
     Data --> Client
 ```
 
-- **Backend (`backend/`)**: Servidor en **Go** con API REST (`gorilla/mux`), autenticación JWT, WebSocket en tiempo real (`coder/websocket` + Protobuf binario), motor de combate (`source/battle`), aleatorizador determinista por semilla (`source/randomizer`) y persistencia en **PostgreSQL** (`pgx/v5`).
+- **Backend (`backend/`)**: Servidor en **Go** con layout idiomático (`cmd/server` + `internal/*`), API REST (`gorilla/mux`), autenticación JWT, WebSocket en tiempo real (`coder/websocket` + Protobuf binario), motor de combate (`internal/battle`), servicios de casos de uso (`internal/service`), aleatorizador determinista por semilla (`internal/randomizer`) y persistencia en **PostgreSQL** (`pgx/v5`).
 - **Cliente (`client/`)**: Aplicación multiplataforma en **Kotlin + LibGDX** con módulo compartido (`:core`), lanzador Desktop (`:lwjgl3`) y lanzador móvil (`:android`). Genera los bindings Java de Protobuf en tiempo de compilación mediante el plugin `com.google.protobuf` de Gradle.
 - **Contrato (`proto/pokemno.proto`)**: Esquema Protobuf v3 único para toda la mensajería WebSocket en tiempo real.
 - **Base de datos (`database/`)**: Esquema SQL modular (`database/tables/*.sql`), script consolidador (`PokeData.sh`) y migraciones idempotentes (`database/migrations/`).
@@ -78,7 +78,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./client/gradlew -p client :lwjgl3:run --
 ```
 
 ### 6. Comandos útiles del `Makefile`
-- `make proto`: regenera `backend/source/proto/pokemno.pb.go` y ejecuta `:core:generateProto` en Gradle.
+- `make proto`: regenera `backend/internal/proto/pokemno.pb.go` y ejecuta `:core:generateProto` en Gradle.
 - `make test`: ejecuta los tests unitarios y E2E del backend Go.
 - `make test-client`: ejecuta `:core:test` y `:lwjgl3:compileKotlin`.
 - `make test-all`: ejecuta `verify-data`, tests/build de Go y tests/compilación del cliente.
@@ -92,11 +92,11 @@ pokemno/
 ├── proto/
 │   └── pokemno.proto           # Contrato Protobuf v3 cliente <-> servidor
 ├── backend/
-│   ├── main.go                 # Entrypoint del servidor Go
+│   ├── cmd/server/main.go      # Entrypoint del servidor Go
 │   ├── data/                   # Catálogos JSON inmutables (especies, moves, mapas, etc.)
-│   └── source/
+│   └── internal/
 │       ├── auth/               # JWT y hashing de contraseñas
-│       ├── battle/             # Motor de combate (combatant, damage, effects, capture, field, factory, stats)
+│       ├── battle/             # Motor de combate (engine, damage, status, effects, ai, combatant, capture, field, factory, stats)
 │       ├── common/             # Constantes y códigos de error
 │       ├── config/             # Carga de configuración desde entorno
 │       ├── database/           # Pool PostgreSQL (pgx/v5)
@@ -106,8 +106,8 @@ pokemno/
 │       ├── proto/              # Bindings Go generados desde proto/pokemno.proto
 │       ├── randomizer/         # Generador determinista para modo Randomlocke
 │       ├── realtime/           # Hub WebSocket por sala y resolución de turnos PvP
-│       ├── server/             # Capa de transporte HTTP y WebSocket (ws_conn, ws_world, ws_battle, ws_pvp, ws_trade, ws_social, ws_views)
-│       ├── service/            # Casos de uso y reglas de negocio (pokemon, pokemon_pc, starters, inventory, world_social, room, user)
+│       ├── server/             # Capa pura de transporte HTTP/WS y mapeo Protobuf (ws_conn, ws_world_handlers, ws_battle_handlers, ws_views)
+│       ├── service/            # Casos de uso y persistencia (world, battle, pvp, trade, social, item_use, pokemon, inventory, room, user)
 │       ├── tracer/             # Logging estructurado (zap)
 │       └── world/              # Lógica pura de dominio de movimiento, fases del día, PC y línea de visión de entrenadores
 ├── client/

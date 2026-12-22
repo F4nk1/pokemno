@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package pokemno.v1;
 
-option go_package = "github.com/F4nk1/pokemno/backend/source/proto;pb";
+option go_package = "github.com/F4nk1/pokemno/backend/internal/proto;pb";
 
 enum Direction {
   DIRECTION_UNSPECIFIED = 0;
