@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from .paths import BACKEND_DATA, PACK, WATER_SURF_BEHAVIORS
 
@@ -18,20 +19,68 @@ REQUIRED_HOENN_GYMS = [
     "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
 ]
 
+REQUIRED_BACKEND_FILES = [
+    "species_es.json",
+    "moves_es.json",
+    "items_es.json",
+    "natures_es.json",
+    "experience_tables.json",
+    "trainers_es.json",
+    "maps_collision.json",
+]
 
-def run_verify() -> None:
+REQUIRED_PACK_FILES = [
+    "maps/maps_meta.json",
+    "sprites/sprites_manifest.json",
+    "audio/audio_manifest.json",
+]
+
+
+def _check_preconditions(
+    backend_data_dir: Path,
+    pack_dir: Path,
+    backend_only: bool,
+) -> None:
+    missing_backend = [f for f in REQUIRED_BACKEND_FILES if not (backend_data_dir / f).is_file()]
+    if missing_backend:
+        print(
+            "VERIFICATION ERROR: Faltan archivos requeridos en backend/data/:\n"
+            + "\n".join(f"  - {backend_data_dir / f}" for f in missing_backend)
+            + "\nEjecuta: ./tools/sync_vendor.sh && make extract",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    if not backend_only:
+        missing_pack = [f for f in REQUIRED_PACK_FILES if not (pack_dir / f).is_file()]
+        if missing_pack:
+            print(
+                "VERIFICATION ERROR: Faltan assets generados del cliente en client/assets/pack/:\n"
+                + "\n".join(f"  - {pack_dir / f}" for f in missing_pack)
+                + "\nPara generar el pack completo ejecuta:\n"
+                + "  ./tools/sync_vendor.sh && make assets\n"
+                + "O usa --backend-only para validar únicamente backend/data/:\n"
+                + "  python3 tools/verify_gamedata.py --backend-only",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
+
+def run_verify(
+    backend_only: bool = False,
+    backend_data_dir: Path = BACKEND_DATA,
+    pack_dir: Path = PACK,
+) -> None:
+    _check_preconditions(backend_data_dir, pack_dir, backend_only)
     errors: list[str] = []
 
-    species = json.loads((BACKEND_DATA / "species_es.json").read_text(encoding="utf-8"))
-    moves = json.loads((BACKEND_DATA / "moves_es.json").read_text(encoding="utf-8"))
-    items = json.loads((BACKEND_DATA / "items_es.json").read_text(encoding="utf-8"))
-    natures = json.loads((BACKEND_DATA / "natures_es.json").read_text(encoding="utf-8"))
-    exp_tbls = json.loads((BACKEND_DATA / "experience_tables.json").read_text(encoding="utf-8"))
-    trainers = json.loads((BACKEND_DATA / "trainers_es.json").read_text(encoding="utf-8"))
-    mcoll = json.loads((BACKEND_DATA / "maps_collision.json").read_text(encoding="utf-8"))
-    mmeta = json.loads((PACK / "maps/maps_meta.json").read_text(encoding="utf-8"))
-    smanifest = json.loads((PACK / "sprites/sprites_manifest.json").read_text(encoding="utf-8"))
-    amanifest = json.loads((PACK / "audio/audio_manifest.json").read_text(encoding="utf-8"))
+    species = json.loads((backend_data_dir / "species_es.json").read_text(encoding="utf-8"))
+    moves = json.loads((backend_data_dir / "moves_es.json").read_text(encoding="utf-8"))
+    items = json.loads((backend_data_dir / "items_es.json").read_text(encoding="utf-8"))
+    natures = json.loads((backend_data_dir / "natures_es.json").read_text(encoding="utf-8"))
+    exp_tbls = json.loads((backend_data_dir / "experience_tables.json").read_text(encoding="utf-8"))
+    trainers = json.loads((backend_data_dir / "trainers_es.json").read_text(encoding="utf-8"))
+    mcoll = json.loads((backend_data_dir / "maps_collision.json").read_text(encoding="utf-8"))
 
     dex_ids = {sp["speciesId"] for sp in species}
     if len(dex_ids) != 1025:
@@ -88,33 +137,49 @@ def run_verify() -> None:
     if hidden_items_total < 80:
         errors.append(f"Expected >=80 Hoenn hidden items, got {hidden_items_total}")
 
-    if set(mcoll.keys()) != set(mmeta.keys()):
-        errors.append("maps_collision.json and maps_meta.json keys differ!")
-    missing_mus = sorted({md.get("music") for md in mmeta.values() if md.get("music") not in amanifest})
-    if missing_mus:
-        errors.append(f"{len(missing_mus)} map music IDs missing from audio_manifest.json: {missing_mus[:8]}")
+    amanifest_count = 0
+    if not backend_only:
+        mmeta = json.loads((pack_dir / "maps/maps_meta.json").read_text(encoding="utf-8"))
+        smanifest = json.loads((pack_dir / "sprites/sprites_manifest.json").read_text(encoding="utf-8"))
+        amanifest = json.loads((pack_dir / "audio/audio_manifest.json").read_text(encoding="utf-8"))
+        amanifest_count = len(amanifest)
 
-    for sub in ("front", "back", "icon", "shiny_front", "shiny_back", "followers"):
-        cnt = len(list((PACK / "sprites" / sub).glob("*.png")))
-        if cnt < 1020:
-            errors.append(f"sprites/{sub} has only {cnt}/1025 PNGs")
-    for ic in ("sound_on.png", "sound_off.png", "pokeball.png", "bag.png"):
-        if not (PACK / "ui/icons" / ic).exists():
-            errors.append(f"Missing required UI icon: {ic}")
-    if len(smanifest.get("followers", {})) < 1020:
-        errors.append(f"sprites_manifest followers has only {len(smanifest.get('followers', {}))} entries")
-    if len(smanifest.get("npcs", {})) < 40:
-        errors.append(f"sprites_manifest npcs has only {len(smanifest.get('npcs', {}))} entries")
+        if set(mcoll.keys()) != set(mmeta.keys()):
+            errors.append("maps_collision.json and maps_meta.json keys differ!")
+        missing_mus = sorted({md.get("music") for md in mmeta.values() if md.get("music") not in amanifest})
+        if missing_mus:
+            errors.append(f"{len(missing_mus)} map music IDs missing from audio_manifest.json: {missing_mus[:8]}")
+
+        for sub in ("front", "back", "icon", "shiny_front", "shiny_back", "followers"):
+            cnt = len(list((pack_dir / "sprites" / sub).glob("*.png")))
+            if cnt < 1020:
+                errors.append(f"sprites/{sub} has only {cnt}/1025 PNGs")
+        for ic in ("sound_on.png", "sound_off.png", "pokeball.png", "bag.png"):
+            if not (pack_dir / "ui/icons" / ic).exists():
+                errors.append(f"Missing required UI icon: {ic}")
+        if len(smanifest.get("followers", {})) < 1020:
+            errors.append(f"sprites_manifest followers has only {len(smanifest.get('followers', {}))} entries")
+        if len(smanifest.get("npcs", {})) < 40:
+            errors.append(f"sprites_manifest npcs has only {len(smanifest.get('npcs', {}))} entries")
 
     if errors:
-        print("VERIFICATION FAILED:")
+        print("VERIFICATION FAILED:", file=sys.stderr)
         for e in errors:
-            print(f"  - {e}")
+            print(f"  - {e}", file=sys.stderr)
         sys.exit(1)
-    print(
-        f"VERIFICATION PASSED: 1025/1025 species, {len(moves)} moves (0 missing, 0 empty desc), "
-        f"{len(items)} items, {len(natures)} natures, {len(leaders)} gym leaders, "
-        f"{len(mcoll)} Hoenn maps (8/8 Gyms + E4, 0 walkable ocean tiles, 0 dangling warps), "
-        f"{item_balls_total} item_balls, {hidden_items_total} hidden_items, "
-        f"{len(amanifest)} music tracks, all sprites verified."
-    )
+
+    if backend_only:
+        print(
+            f"VERIFICATION PASSED (backend-only): 1025/1025 species, {len(moves)} moves (0 missing, 0 empty desc), "
+            f"{len(items)} items, {len(natures)} natures, {len(leaders)} gym leaders, "
+            f"{len(mcoll)} Hoenn maps (8/8 Gyms + E4, 0 walkable ocean tiles, 0 dangling warps), "
+            f"{item_balls_total} item_balls, {hidden_items_total} hidden_items."
+        )
+    else:
+        print(
+            f"VERIFICATION PASSED: 1025/1025 species, {len(moves)} moves (0 missing, 0 empty desc), "
+            f"{len(items)} items, {len(natures)} natures, {len(leaders)} gym leaders, "
+            f"{len(mcoll)} Hoenn maps (8/8 Gyms + E4, 0 walkable ocean tiles, 0 dangling warps), "
+            f"{item_balls_total} item_balls, {hidden_items_total} hidden_items, "
+            f"{amanifest_count} music tracks, all sprites verified."
+        )

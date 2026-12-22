@@ -86,7 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_assets.add_argument("--audio-only", action="store_true", help="Export only OGG music, SFX WAVs, and cries")
     p_assets.add_argument("--sfx-only", action="store_true", help="Generate only SFX WAVs")
 
-    sub.add_parser("verify", help="Verify backend/data and client/assets/pack integrity")
+    p_ver = sub.add_parser("verify", help="Verify backend/data and client/assets/pack integrity")
+    p_ver.add_argument(
+        "--backend-only",
+        action="store_true",
+        help="Validate only backend/data/*.json without requiring client/assets/pack/",
+    )
     return parser
 
 
@@ -112,7 +117,7 @@ def main(argv: list[str] | None = None) -> None:
             export_world_assets()
             export_audio()
     elif args.command == "verify":
-        run_verify()
+        run_verify(backend_only=args.backend_only)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ JAVA21_HOME?=/usr/lib/jvm/java-21-openjdk
 
 .DEFAULT_GOAL := help
 .PHONY: help sync-vendor db-setup db-migrate db-status db-reset run test build test-client test-all \
-        extract assets proto verify-data \
+        extract assets proto verify-data verify-backend-data \
         docker-up docker-down docker-reset docker-logs
 
 help:
@@ -17,7 +17,8 @@ help:
 	@echo "  extract      - Compile all JSON game data from vendor/Pokeemerald-Base-Hispana"
 	@echo "  assets       - Export sprites, maps, manifests, and OGG/WAV audio from vendor/"
 	@echo "  proto        - Regenerate Go bindings and run Gradle :core:generateProto for Java"
-	@echo "  verify-data  - Run data & asset integrity checks (pokemno_pipeline verify)"
+	@echo "  verify-data         - Run full data & client asset integrity checks"
+	@echo "  verify-backend-data - Validate only backend/data/*.json (works on clean clones)"
 	@echo "  db-setup     - Apply all versioned goose migrations safely (alias of db-migrate)"
 	@echo "  db-migrate   - Apply pending PostgreSQL migrations via goose (goose_db_version)"
 	@echo "  db-status    - Show PostgreSQL migration status via goose"
@@ -51,6 +52,9 @@ proto:
 
 verify-data:
 	@$(PIPELINE) verify
+
+verify-backend-data:
+	@$(PYTHON) tools/verify_gamedata.py --backend-only
 
 db-setup: db-migrate
 
