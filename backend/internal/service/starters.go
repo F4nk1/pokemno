@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"math/rand"
 	"time"
 
@@ -19,7 +20,7 @@ func (s *service) GetOrCreateStarters(ctx context.Context, room *model.Room, cha
 		ORDER BY slot ASC
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 
@@ -55,11 +56,11 @@ func (s *service) GetOrCreateStarters(ctx context.Context, room *model.Room, cha
 			VALUES ($1, $2, $3, $4, FALSE)
 			ON CONFLICT (character_id, slot) DO NOTHING
 		`, characterId, opt.Slot, opt.SpeciesID, opt.Level); err != nil {
-			return nil, classifyError(err, false)
+			return nil, classifyDBError(err)
 		}
 	}
 	if err := tx.Commit(); err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	return generated, nil
 }
@@ -90,63 +91,41 @@ func (s *service) ChooseStarter(ctx context.Context, room *model.Room, ch *model
 	moves := battle.BuildStartingMoves(s.cat, sp, opt.Level)
 	ability := battle.FirstAbility(sp.Abilities)
 
-	tx, err := s.conn.Db.BeginTx(ctx, nil)
+	moveDTOs := make([]model.PokemonMove, 0, len(moves))
+	for _, mv := range moves {
+		moveDTOs = append(moveDTOs, model.PokemonMove{
+			Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP,
+		})
+	}
+	movesJSON, err := json.Marshal(moveDTOs)
 	if err != nil {
 		return nil, err
 	}
-	defer tx.Rollback()
 
-	row := tx.QueryRowContext(ctx, `
-		INSERT INTO pokemon_instances (
-			character_id, species_id, nickname, level, hp, max_hp,
-			iv_hp, iv_atk, iv_def, iv_sp_atk, iv_sp_def, iv_spd,
-			ability_id, nature, gender, is_shiny, status,
-			location, box_index, slot_index, caught_map_id
-		) VALUES ($1, $2, $3, $4, $5, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, FALSE, 'none', 'party', 0, 0, $15)
-		RETURNING `+pokemonSelectCols,
-		ch.ID, sp.SpeciesID, sp.Name, opt.Level, stats.MaxHP,
+	var monID string
+	err = s.conn.Db.QueryRowContext(ctx, `
+		SELECT fn_starter_elegir(
+			$1, $2::smallint, $3, $4, $5::smallint, $6::smallint,
+			ARRAY[$7::smallint,$8::smallint,$9::smallint,$10::smallint,$11::smallint,$12::smallint],
+			$13, $14, $15, $16, $17::jsonb
+		)
+	`, ch.ID, slot, sp.SpeciesID, sp.Name, opt.Level, stats.MaxHP,
 		ivs.HP, ivs.Atk, ivs.Def, ivs.SpAtk, ivs.SpDef, ivs.Spd,
-		ability, natureName, gender, ch.MapID,
-	)
+		ability, natureName, gender, ch.MapID, string(movesJSON),
+	).Scan(&monID)
+	if err != nil {
+		return nil, classifyDBError(err)
+	}
+
+	row := s.conn.Db.QueryRowContext(ctx, `SELECT `+pokemonSelectCols+` FROM pokemon_instances WHERE id = $1`, monID)
 	monVal, err := scanPokemon(row)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
-	mon := &monVal
-
-	for _, mv := range moves {
-		if _, err := tx.ExecContext(ctx, `
-			INSERT INTO pokemon_moves (pokemon_id, slot, move_id, pp, max_pp)
-			VALUES ($1, $2, $3, $4, $5)
-		`, mon.ID, mv.Slot, mv.MoveID, mv.PP, mv.MaxPP); err != nil {
-			return nil, classifyError(err, false)
-		}
-		mon.Moves = append(mon.Moves, model.PokemonMove{
-			PokemonID: mon.ID, Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP,
-		})
-	}
-
-	if _, err := tx.ExecContext(ctx, `
-		UPDATE character_starters SET chosen = TRUE WHERE character_id = $1 AND slot = $2
-	`, ch.ID, slot); err != nil {
-		return nil, classifyError(err, false)
-	}
-	if _, err := tx.ExecContext(ctx, `
-		UPDATE characters SET has_starter = TRUE, updated_at = NOW() WHERE id = $1
-	`, ch.ID); err != nil {
-		return nil, classifyError(err, false)
-	}
-	if _, err := tx.ExecContext(ctx, `
-		INSERT INTO character_pokedex (character_id, species_id, seen, caught, shiny_caught)
-		VALUES ($1, $2, TRUE, TRUE, FALSE)
-		ON CONFLICT (character_id, species_id) DO UPDATE SET seen = TRUE, caught = TRUE, updated_at = NOW()
-	`, ch.ID, sp.SpeciesID); err != nil {
-		return nil, classifyError(err, false)
-	}
-
-	if err := tx.Commit(); err != nil {
-		return nil, classifyError(err, false)
+	list := []model.PokemonInstance{monVal}
+	if err := s.attachMovesBatch(ctx, list); err != nil {
+		return nil, err
 	}
 	ch.HasStarter = true
-	return mon, nil
+	return &list[0], nil
 }

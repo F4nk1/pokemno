@@ -2,9 +2,12 @@ package service
 
 import (
 	"context"
+	"errors"
 	"math/rand"
 	"testing"
 	"time"
+
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
@@ -234,5 +237,31 @@ func TestBattleServiceStartWildAndExecuteActionWithStubSession(t *testing.T) {
 		if repo.savedStates == 0 {
 			t.Fatalf("expected combatant state persisted after battle end")
 		}
+	}
+}
+
+func TestClassifyDBErrorAndEncounterZones(t *testing.T) {
+	if err := classifyDBError(&pgconn.PgError{Code: "P0001", Message: "Equipo lleno"}); !errors.Is(err, ErrConflict) || err.Error() != "Equipo lleno" {
+		t.Fatalf("expected BusinessError wrapping ErrConflict for P0001, got %v", err)
+	}
+	if err := classifyDBError(&pgconn.PgError{Code: "P0002"}); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("expected ErrNotFound for P0002, got %v", err)
+	}
+	if err := classifyDBError(&pgconn.PgError{Code: "23505"}); !errors.Is(err, ErrAlreadyExists) {
+		t.Fatalf("expected ErrAlreadyExists for 23505, got %v", err)
+	}
+	if err := classifyDBError(&pgconn.PgError{Code: "23514"}); !errors.Is(err, ErrInvalidInput) {
+		t.Fatalf("expected ErrInvalidInput for 23514, got %v", err)
+	}
+
+	cat := &gamedata.Catalog{}
+	if got := cat.EncounterZone("MAP_GRANITE_CAVE_B2F"); got != "MAP_GRANITE_CAVE" {
+		t.Fatalf("expected MAP_GRANITE_CAVE, got %q", got)
+	}
+	if got := cat.EncounterZone("MAP_VICTORY_ROAD_1F"); got != "MAP_VICTORY_ROAD" {
+		t.Fatalf("expected MAP_VICTORY_ROAD, got %q", got)
+	}
+	if got := cat.EncounterZone("MAP_ROUTE101"); got != "MAP_ROUTE101" {
+		t.Fatalf("expected MAP_ROUTE101, got %q", got)
 	}
 }

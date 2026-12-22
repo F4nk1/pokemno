@@ -1,14 +1,27 @@
-# Modelo relacional y migraciones — `pokemno` (PostgreSQL + Goose)
+# Modelo relacional y flujo declarativo — `pokemno` (PostgreSQL)
 
-Diseño normalizado pensado para crecer con cambios mínimos:
+Esquema SQL declarativo modular (estilo `educca`) compuesto por tablas (`database/tables/`) y funciones PL/pgSQL atómicas (`database/functions/`), consolidadas en `database/PokeData.sql` mediante `database/PokeData.sh`.
+
+## Principios de diseño y paridad con `Pokeemerald-Base-Hispana` (PBH)
 
 - **Multi-run Randomlocke nativo:** un mismo usuario (`users`) puede tener un personaje independiente (`characters`) por cada sala/temporada (`rooms`).
-- **Reglas Locke en BD:**
-  - `pokemon_instances.location = 'graveyard'` requiere `dead_at IS NOT NULL` (y viceversa) para el cementerio.
-  - `character_route_encounters` tiene `PRIMARY KEY (character_id, map_id)` para garantizar el 1er encuentro por ruta.
-  - Índices únicos parciales (`uq_pokemon_party_slot`, `uq_pokemon_pc_slot`) impiden slots duplicados en equipo (`0..5`) o PC.
-- **Sin blobs JSON para datos relacionales críticos:** los movimientos viven en `pokemon_moves` y los intercambios en `trades` usan FKs reales a `pokemon_instances`.
-- **Catálogos estáticos fuera de SQL:** `species`, `moves`, `abilities`, `items` y `type_chart` (Gen 1–9 + Megas) se cargan desde JSON inmutables en memoria en Go (`backend/data/`) para evitar JOINs innecesarios y facilitar traducciones (`es`/`en`).
+- **Paridad de estado PBH:**
+  - `characters` persiste `surfing`, `biking`, `repel_steps`, `repel_item_id`, `escape_map_id/x/y`, `registered_item_id` y `play_time_seconds` (sin `avatar_id` redundante).
+  - `pokemon_instances` incluye `friendship`, `ot_character_id`, `ot_name`, `ability_slot`, `ball_item_id`, `met_level`, `death_map_id` y `death_cause`.
+  - `pokemon_moves` incluye `pp_ups` (`0..3`) y unicidad `UNIQUE (pokemon_id, move_id)`.
+- **Reglas Locke e integridad en PostgreSQL:**
+  - `pokemon_instances.location = 'graveyard'` requiere `dead_at IS NOT NULL` (y viceversa).
+  - `character_route_encounters` usa `PRIMARY KEY (character_id, encounter_zone)` agrupando pisos de una misma cueva; los encuentros bajo *Shiny Clause* nunca queman la zona.
+  - Índices únicos parciales en equipo (`uq_pokemon_party_slot`), PC (`uq_pokemon_pc_slot`), inicial elegido (`uq_char_starters_chosen`) y Pokémon ofrecidos en intercambios activos (`uq_trades_active_initiator_mon`, `uq_trades_active_partner_mon`).
+  - `character_flags` usa `idx_character_flags_key_prefix` con `text_pattern_ops` para prefijos (`LIKE 'visited:%'`) sin duplicar la PK.
+  - Registros históricos en `hall_of_fame` y `pvp_matches`.
+- **Operaciones críticas en PL/pgSQL (`database/functions/`):**
+  - `01_pokemon_capture.sql`: `fn_pokemon_capturar`, `fn_starter_elegir`
+  - `02_party_pc.sql`: `fn_pokemon_swap_party`, `fn_pokemon_mover_pc`, `fn_pokemon_enviar_cementerio`
+  - `03_items_shop.sql`: `fn_item_consumir`, `fn_item_otorgar`, `fn_shop_comprar`
+  - `04_trades.sql`: `fn_trade_abrir`, `fn_trade_ofrecer`, `fn_trade_completar`
+  - `05_locke_progress.sql`: `fn_ruta_bloquear`, `fn_medalla_otorgar`, `fn_personaje_guardar_estado`
+  - `06_social_hof.sql`: `fn_pvp_registrar_resultado`, `fn_hall_of_fame_registrar`
 
 ```mermaid
 erDiagram
@@ -26,29 +39,19 @@ erDiagram
     rooms ||--o{ trades : "runs"
     rooms ||--o{ chat_messages : "stores"
     rooms ||--o{ feed_events : "emits"
+    rooms ||--o{ hall_of_fame : "inducts"
+    rooms ||--o{ pvp_matches : "logs"
 ```
 
-## Migraciones versionadas (`goose`)
-
-El esquema se gestiona únicamente mediante migraciones versionadas en `database/migrations/` con control de estado en la tabla `goose_db_version` de PostgreSQL (`-- +goose Up` / `-- +goose Down`):
-
-- `00001_initial_schema.sql`: extensiones (`pgcrypto`, `citext`), tablas base, restricciones e índices.
-- `00002_phase7_friendship_and_indexes.sql`: columna `friendship` en `pokemon_instances` e índice compuesto en `character_flags`.
-
-### Comandos
+## Uso
 
 ```bash
-# Aplicar todas las migraciones pendientes (seguro en entornos existentes)
-make db-migrate
+# Consolidar tables/*.sql + functions/*.sql en database/PokeData.sql
+make db-sql
 
-# Consultar estado actual de migraciones en PostgreSQL
-make db-status
-
-# Alias de inicialización segura (aplica migraciones pendientes sin borrar datos)
+# Generar PokeData.sql y recrear la BD PostgreSQL desde cero usando backend/.env
 make db-setup
 
-# SOLO DESARROLLO: borra y recrea la base de datos desde cero y aplica migraciones
-make db-reset
+# En Docker Compose, ./database/PokeData.sql se monta en /docker-entrypoint-initdb.d/01_pokedata.sql
+make docker-up
 ```
-
-`database/migrate.sh` utiliza el binario `goose` del sistema si está instalado, o automáticamente el runner Go embebido (`backend/cmd/migrate`, basado en `github.com/pressly/goose/v3`). En Docker Compose (`docker-compose.yml`), el servicio one-shot `migrate` ejecuta `/app/pokemno-migrate up` antes de arrancar el backend.

@@ -18,7 +18,7 @@ flowchart LR
 - **Backend (`backend/`)**: Servidor en **Go** con layout idiomático (`cmd/server` + `internal/*`), API REST (`gorilla/mux`), autenticación JWT, WebSocket en tiempo real (`coder/websocket` + Protobuf binario), motor de combate (`internal/battle`), servicios de casos de uso (`internal/service`), aleatorizador determinista por semilla (`internal/randomizer`) y persistencia en **PostgreSQL** (`pgx/v5`).
 - **Cliente (`client/`)**: Aplicación Desktop en **Kotlin + LibGDX** con módulo compartido (`:core`) y lanzador Desktop (`:lwjgl3`). Genera los bindings Java de Protobuf en tiempo de compilación mediante el plugin `com.google.protobuf` de Gradle.
 - **Contrato (`proto/pokemno.proto`)**: Esquema Protobuf v3 único para toda la mensajería WebSocket en tiempo real.
-- **Base de datos (`database/`)**: Migraciones SQL versionadas gestionadas con **Goose** (`database/migrations/00001_*.sql`, `00002_*.sql`, tabla de control `goose_db_version`) y runner Go embebido (`backend/cmd/migrate`).
+- **Base de datos (`database/`)**: Esquema SQL declarativo modular (`database/tables/*.sql`), funciones atómicas PL/pgSQL (`database/functions/*.sql`) y consolidador `database/PokeData.sh` -> `database/PokeData.sql`.
 - **Pipeline de datos y assets (`tools/`)**: Paquete modular Python `tools/pokemno_pipeline/` (`parsers/`, `extractors/`, `exporters/`, `verify.py`, `cli.py`) que extrae especies, movimientos, objetos, entrenadores, mapas, sprites y audio desde `vendor/Pokeemerald-Base-Hispana` (PBH).
 
 ## Prerrequisitos
@@ -61,7 +61,7 @@ make docker-up
 ```
 O localmente contra un PostgreSQL existente:
 ```bash
-make db-migrate
+make db-setup
 make run
 ```
 
@@ -92,9 +92,7 @@ pokemno/
 ├── proto/
 │   └── pokemno.proto           # Contrato Protobuf v3 cliente <-> servidor
 ├── backend/
-│   ├── cmd/
-│   │   ├── server/main.go      # Entrypoint del servidor Go
-│   │   └── migrate/main.go     # Runner Goose para migraciones PostgreSQL
+│   ├── cmd/server/main.go      # Entrypoint del servidor Go
 │   ├── data/                   # Catálogos JSON inmutables (especies, moves, mapas, etc.)
 │   └── internal/
 │       ├── auth/               # JWT y hashing de contraseñas
@@ -118,9 +116,11 @@ pokemno/
 │   ├── core/                   # Arquitectura por dominio y feature (app, domain, ui, net, audio, avatar, state, feature/{auth,world,battle,party,social})
 │   └── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
 ├── database/
-│   ├── migrations/             # Migraciones versionadas Goose (00001_initial_schema.sql, 00002_...)
-│   ├── migrate.sh              # Wrapper CLI de migraciones (goose / go run ./cmd/migrate)
-│   └── README.md               # Diagrama ER y guía de migraciones
+│   ├── tables/                 # DDL declarativo por tabla (00_extensions .. 17_pvp_matches)
+│   ├── functions/              # Funciones atómicas PL/pgSQL (01_pokemon_capture .. 06_social_hof)
+│   ├── PokeData.sh             # Consolidador de tables/ + functions/ -> PokeData.sql
+│   ├── PokeData.sql            # Esquema consolidado para init de PostgreSQL / Docker
+│   └── README.md               # Diagrama ER y guía del flujo declarativo
 ├── tools/
 │   ├── sync_vendor.sh          # Sincronización reproducible de Pokeemerald-Base-Hispana
 │   ├── world_scope.json        # Configuración del alcance Hoenn BFS

@@ -30,6 +30,11 @@ func (e *BusinessError) Is(target error) bool {
 	return target == ErrConflict
 }
 
+// classifyDBError maps PostgreSQL SQLSTATE / PL/pgSQL RAISE EXCEPTION codes to domain errors.
+func classifyDBError(err error) error {
+	return classifyError(err, false)
+}
+
 func classifyError(err error, isDelete bool) error {
 	if err == nil {
 		return nil

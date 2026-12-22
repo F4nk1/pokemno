@@ -1,37 +1,35 @@
 BACKEND_DIR=backend
 CLIENT_DIR=client
-MIGRATE_SCRIPT=./database/migrate.sh
+DB_SCRIPT=./database/PokeData.sh
 COMPOSE=docker compose
 PYTHON=python3
 PIPELINE=PYTHONPATH=tools $(PYTHON) -m pokemno_pipeline
 JAVA21_HOME?=/usr/lib/jvm/java-21-openjdk
 
 .DEFAULT_GOAL := help
-.PHONY: help sync-vendor db-setup db-migrate db-status db-reset run test build test-client test-all \
+.PHONY: help sync-vendor db-sql db-setup run test build test-client test-all \
         extract assets proto verify-data verify-backend-data \
         docker-up docker-down docker-reset docker-logs
 
 help:
 	@echo "Targets:"
-	@echo "  sync-vendor  - Clone/checkout pinned vendor/Pokeemerald-Base-Hispana commit"
-	@echo "  extract      - Compile all JSON game data from vendor/Pokeemerald-Base-Hispana"
-	@echo "  assets       - Export sprites, maps, manifests, and OGG/WAV audio from vendor/"
-	@echo "  proto        - Regenerate Go bindings and run Gradle :core:generateProto for Java"
+	@echo "  sync-vendor         - Clone/checkout pinned vendor/Pokeemerald-Base-Hispana commit"
+	@echo "  extract             - Compile all JSON game data from vendor/Pokeemerald-Base-Hispana"
+	@echo "  assets              - Export sprites, maps, manifests, and OGG/WAV audio from vendor/"
+	@echo "  proto               - Regenerate Go bindings and run Gradle :core:generateProto for Java"
 	@echo "  verify-data         - Run full data & client asset integrity checks"
 	@echo "  verify-backend-data - Validate only backend/data/*.json (works on clean clones)"
-	@echo "  db-setup     - Apply all versioned goose migrations safely (alias of db-migrate)"
-	@echo "  db-migrate   - Apply pending PostgreSQL migrations via goose (goose_db_version)"
-	@echo "  db-status    - Show PostgreSQL migration status via goose"
-	@echo "  db-reset     - [DEV ONLY] Drop & recreate PostgreSQL DB from zero and run migrations"
-	@echo "  run          - Run Go backend locally"
-	@echo "  test         - Run Go backend unit & E2E tests"
-	@echo "  test-client  - Run LibGDX Kotlin client tests & compile lwjgl3"
-	@echo "  test-all     - Run verify-data, Go tests/build, and Kotlin client tests/compile"
-	@echo "  build        - Build Go API & migrate binaries"
-	@echo "  docker-up    - Start PostgreSQL, run goose migrations, and start Go API"
-	@echo "  docker-down  - Stop Docker Compose stack"
-	@echo "  docker-reset - [DEV ONLY] Wipe DB volume, run migrations, and start fresh"
-	@echo "  docker-logs  - Follow Docker Compose logs"
+	@echo "  db-sql              - Generate database/PokeData.sql from tables/*.sql + functions/*.sql"
+	@echo "  db-setup            - Generate PokeData.sql and recreate PostgreSQL DB from zero"
+	@echo "  run                 - Run Go backend locally"
+	@echo "  test                - Run Go backend unit & E2E tests"
+	@echo "  test-client         - Run LibGDX Kotlin client tests & compile lwjgl3"
+	@echo "  test-all            - Run verify-data, Go tests/build, and Kotlin client tests/compile"
+	@echo "  build               - Build Go API binary"
+	@echo "  docker-up           - Generate PokeData.sql and start PostgreSQL + Go API"
+	@echo "  docker-down         - Stop Docker Compose stack"
+	@echo "  docker-reset        - [DEV ONLY] Wipe DB volume, regenerate PokeData.sql, and start fresh"
+	@echo "  docker-logs         - Follow Docker Compose logs"
 
 sync-vendor:
 	@chmod +x tools/sync_vendor.sh
@@ -56,19 +54,13 @@ verify-data:
 verify-backend-data:
 	@$(PYTHON) tools/verify_gamedata.py --backend-only
 
-db-setup: db-migrate
+db-sql:
+	@chmod +x $(DB_SCRIPT)
+	@$(DB_SCRIPT)
 
-db-migrate:
-	@chmod +x $(MIGRATE_SCRIPT)
-	@$(MIGRATE_SCRIPT) up
-
-db-status:
-	@chmod +x $(MIGRATE_SCRIPT)
-	@$(MIGRATE_SCRIPT) status
-
-db-reset:
-	@chmod +x $(MIGRATE_SCRIPT)
-	@$(MIGRATE_SCRIPT) --recreate-db
+db-setup:
+	@chmod +x $(DB_SCRIPT)
+	@$(DB_SCRIPT) --apply
 
 run:
 	@cd $(BACKEND_DIR) && go run ./cmd/server
@@ -78,20 +70,19 @@ test:
 
 build:
 	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-api ./cmd/server
-	@cd $(BACKEND_DIR) && CGO_ENABLED=0 go build -o bin/pokemno-migrate ./cmd/migrate
 
 test-client:
 	@JAVA_HOME=$(JAVA21_HOME) ./$(CLIENT_DIR)/gradlew -p $(CLIENT_DIR) :core:test :lwjgl3:compileKotlin --no-daemon
 
 test-all: verify-data test build test-client
 
-docker-up:
+docker-up: db-sql
 	@$(COMPOSE) up -d --build
 
 docker-down:
 	@$(COMPOSE) down
 
-docker-reset:
+docker-reset: db-sql
 	@$(COMPOSE) down -v
 	@$(COMPOSE) up -d --build
 

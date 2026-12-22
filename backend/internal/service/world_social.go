@@ -11,11 +11,9 @@ import (
 
 func (s *service) SaveCharacterPosition(ctx context.Context, ch *model.Character) error {
 	_, err := s.conn.Db.ExecContext(ctx, `
-		UPDATE characters
-		SET map_id = $2, x = $3, y = $4, facing = $5, updated_at = NOW()
-		WHERE id = $1
-	`, ch.ID, ch.MapID, ch.X, ch.Y, ch.Facing)
-	return classifyError(err, false)
+		SELECT fn_personaje_guardar_estado($1, $2, $3::smallint, $4::smallint, $5, $6, $7)
+	`, ch.ID, ch.MapID, ch.X, ch.Y, ch.Facing, ch.Surfing, ch.Biking)
+	return classifyDBError(err)
 }
 
 func (s *service) SaveRespawnPoint(ctx context.Context, ch *model.Character, mapId string, x, y int) error {
@@ -25,7 +23,7 @@ func (s *service) SaveRespawnPoint(ctx context.Context, ch *model.Character, map
 		WHERE id = $1
 	`, ch.ID, mapId, x, y)
 	if err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	ch.RespawnMapID, ch.RespawnX, ch.RespawnY = mapId, x, y
 	return nil
@@ -58,33 +56,33 @@ func (s *service) UpdateAvatarStyle(ctx context.Context, ch *model.Character, st
 		UPDATE characters SET avatar_style = $2::jsonb, updated_at = NOW() WHERE id = $1
 	`, ch.ID, string(raw))
 	if err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	ch.AvatarStyle = style
 	return nil
 }
 
 func (s *service) IsRouteLocked(ctx context.Context, characterId, mapId string) (bool, error) {
+	zone := s.cat.EncounterZone(mapId)
 	var outcome string
 	err := s.conn.Db.QueryRowContext(ctx, `
-		SELECT outcome FROM character_route_encounters WHERE character_id = $1 AND map_id = $2
-	`, characterId, mapId).Scan(&outcome)
+		SELECT outcome FROM character_route_encounters WHERE character_id = $1 AND encounter_zone = $2
+	`, characterId, zone).Scan(&outcome)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
 	if err != nil {
-		return false, classifyError(err, false)
+		return false, classifyDBError(err)
 	}
 	return true, nil
 }
 
 func (s *service) LockRouteEncounter(ctx context.Context, characterId, mapId string, speciesId int, outcome string) error {
+	zone := s.cat.EncounterZone(mapId)
 	_, err := s.conn.Db.ExecContext(ctx, `
-		INSERT INTO character_route_encounters (character_id, map_id, species_id, outcome)
-		VALUES ($1, $2, $3, $4)
-		ON CONFLICT (character_id, map_id) DO NOTHING
-	`, characterId, mapId, speciesId, outcome)
-	return classifyError(err, false)
+		SELECT fn_ruta_bloquear($1, $2, $3, $4, $5)
+	`, characterId, zone, mapId, speciesId, outcome)
+	return classifyDBError(err)
 }
 
 func (s *service) HasFlag(ctx context.Context, characterId, key string) (bool, error) {
@@ -96,7 +94,7 @@ func (s *service) HasFlag(ctx context.Context, characterId, key string) (bool, e
 		return false, nil
 	}
 	if err != nil {
-		return false, classifyError(err, false)
+		return false, classifyDBError(err)
 	}
 	return val > 0, nil
 }
@@ -107,7 +105,7 @@ func (s *service) SetFlag(ctx context.Context, characterId, key string, value in
 		VALUES ($1, $2, $3, NOW())
 		ON CONFLICT (character_id, flag_key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()
 	`, characterId, key, value)
-	return classifyError(err, false)
+	return classifyDBError(err)
 }
 
 func (s *service) ListFlags(ctx context.Context, characterId string) (map[string]int, error) {
@@ -115,7 +113,7 @@ func (s *service) ListFlags(ctx context.Context, characterId string) (map[string
 		SELECT flag_key, value FROM character_flags WHERE character_id = $1 AND value > 0
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make(map[string]int)
@@ -131,16 +129,12 @@ func (s *service) ListFlags(ctx context.Context, characterId string) (map[string
 }
 
 func (s *service) AwardBadge(ctx context.Context, characterId, badgeId string) (bool, error) {
-	res, err := s.conn.Db.ExecContext(ctx, `
-		INSERT INTO character_badges (character_id, badge_id)
-		VALUES ($1, $2)
-		ON CONFLICT (character_id, badge_id) DO NOTHING
-	`, characterId, badgeId)
+	var newly bool
+	err := s.conn.Db.QueryRowContext(ctx, `SELECT fn_medalla_otorgar($1, $2)`, characterId, badgeId).Scan(&newly)
 	if err != nil {
-		return false, classifyError(err, false)
+		return false, classifyDBError(err)
 	}
-	n, _ := res.RowsAffected()
-	return n > 0, nil
+	return newly, nil
 }
 
 func (s *service) ListBadges(ctx context.Context, characterId string) ([]string, error) {
@@ -148,7 +142,7 @@ func (s *service) ListBadges(ctx context.Context, characterId string) ([]string,
 		SELECT badge_id FROM character_badges WHERE character_id = $1 ORDER BY earned_at ASC
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]string, 0)
@@ -170,7 +164,7 @@ func (s *service) GetPokedex(ctx context.Context, characterId string) ([]model.P
 		ORDER BY species_id ASC
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]model.PokedexEntry, 0)
@@ -190,7 +184,7 @@ func (s *service) MarkPokedexSeen(ctx context.Context, characterId string, speci
 		VALUES ($1, $2, TRUE, FALSE, FALSE)
 		ON CONFLICT (character_id, species_id) DO NOTHING
 	`, characterId, speciesId)
-	return classifyError(err, false)
+	return classifyDBError(err)
 }
 
 func (s *service) SaveChatMessage(ctx context.Context, roomId, characterId, channel, mapId, body string) error {
@@ -198,7 +192,7 @@ func (s *service) SaveChatMessage(ctx context.Context, roomId, characterId, chan
 		INSERT INTO chat_messages (room_id, character_id, channel, map_id, body)
 		VALUES ($1, $2, $3, $4, $5)
 	`, roomId, characterId, channel, mapId, body)
-	return classifyError(err, false)
+	return classifyDBError(err)
 }
 
 func (s *service) ListRecentChat(ctx context.Context, roomId string, limit int) ([]model.ChatMessage, error) {
@@ -215,7 +209,7 @@ func (s *service) ListRecentChat(ctx context.Context, roomId string, limit int) 
 		LIMIT $2
 	`, roomId, limit)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]model.ChatMessage, 0, limit)
@@ -237,7 +231,7 @@ func (s *service) SaveFeedEvent(ctx context.Context, roomId, characterId, kind, 
 		INSERT INTO feed_events (room_id, character_id, kind, message)
 		VALUES ($1, $2, $3, $4)
 	`, roomId, characterId, kind, message)
-	return classifyError(err, false)
+	return classifyDBError(err)
 }
 
 func (s *service) ListRecentFeed(ctx context.Context, roomId string, limit int) ([]model.FeedEvent, error) {
@@ -252,7 +246,7 @@ func (s *service) ListRecentFeed(ctx context.Context, roomId string, limit int) 
 		LIMIT $2
 	`, roomId, limit)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]model.FeedEvent, 0, limit)
@@ -267,4 +261,24 @@ func (s *service) ListRecentFeed(ctx context.Context, roomId string, limit int) 
 		out[i], out[j] = out[j], out[i]
 	}
 	return out, rows.Err()
+}
+
+func (s *service) RecordPvpResult(ctx context.Context, roomId, playerACharId, playerBCharId, winnerCharId string, turns int, reason string) (string, error) {
+	var winner any
+	if winnerCharId != "" {
+		winner = winnerCharId
+	}
+	var id string
+	err := s.conn.Db.QueryRowContext(ctx, `
+		SELECT fn_pvp_registrar_resultado($1, $2, $3, $4, $5, $6)
+	`, roomId, playerACharId, playerBCharId, winner, turns, reason).Scan(&id)
+	return id, classifyDBError(err)
+}
+
+func (s *service) RecordHallOfFame(ctx context.Context, roomId, characterId string, partySnapshotJSON string) (string, error) {
+	var id string
+	err := s.conn.Db.QueryRowContext(ctx, `
+		SELECT fn_hall_of_fame_registrar($1, $2, $3::jsonb)
+	`, roomId, characterId, partySnapshotJSON).Scan(&id)
+	return id, classifyDBError(err)
 }

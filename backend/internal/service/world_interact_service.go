@@ -254,6 +254,7 @@ func (w *WorldService) startSurfInteract(ctx context.Context, sess PlayerSession
 	_, _, running := sess.MovementFlags()
 	sess.SetMovementFlags(true, false, running)
 	ch.X, ch.Y = fx, fy
+	ch.Surfing, ch.Biking = true, false
 	sess.SetPosition(ch.MapID, fx, fy, ch.Facing)
 	_ = w.repo.SaveCharacterPosition(ctx, ch)
 	locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
@@ -307,6 +308,7 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSessio
 			}
 			sess.SetMovementFlags(true, false, running)
 			ch.X, ch.Y = fx, fy
+			ch.Surfing, ch.Biking = true, false
 			sess.SetPosition(ch.MapID, fx, fy, ch.Facing)
 			_ = w.repo.SaveCharacterPosition(ctx, ch)
 			locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
@@ -320,6 +322,7 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSessio
 		oldMap := ch.MapID
 		sess.SetMovementFlags(false, false, running)
 		ch.MapID, ch.X, ch.Y, ch.Facing = destMap, destX, destY, "down"
+		ch.Surfing, ch.Biking = false, false
 		sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
 		_ = w.repo.SaveCharacterPosition(ctx, ch)
 		locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)

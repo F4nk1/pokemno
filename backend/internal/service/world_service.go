@@ -11,6 +11,7 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/common"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/tracer"
 	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
@@ -190,16 +191,21 @@ func (w *WorldService) ProcessMoveStep(
 	}
 
 	ch.MapID, ch.X, ch.Y, ch.Facing = res.MapID, res.X, res.Y, res.Facing
+	ch.Surfing, ch.Biking = res.Surfing, res.Biking
 	sess.SetPosition(res.MapID, res.X, res.Y, res.Facing)
 	nextRunning := running && res.Accepted && !res.Surfing && !res.Biking
 	sess.SetMovementFlags(res.Surfing, res.Biking, nextRunning)
 
 	if res.Accepted {
 		sess.RecordStep(now)
-		_ = w.repo.SaveCharacterPosition(ctx, ch)
+		if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
+			tracer.Errorf(ctx, "SaveCharacterPosition failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+		}
 		if res.MapChanged {
 			if md, ok := w.cat.Maps[ch.MapID]; ok && md.FlySpot != nil {
-				_ = w.repo.SetFlag(ctx, ch.ID, "visited:"+ch.MapID, 1)
+				if err := w.repo.SetFlag(ctx, ch.ID, "visited:"+ch.MapID, 1); err != nil {
+					tracer.Errorf(ctx, "SetFlag(visited:%s) failed (char=%s): %v", ch.MapID, ch.ID, err)
+				}
 			}
 			locked, _ = w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 		}
@@ -292,10 +298,15 @@ func (w *WorldService) ConfirmFerry(ctx context.Context, sess PlayerSession, ch 
 	ch.X = max(0, min(dest.Width-1, tx))
 	ch.Y = max(0, min(dest.Height-1, ty))
 	ch.Facing = "down"
+	ch.Surfing, ch.Biking = false, false
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
-	_ = w.repo.SaveCharacterPosition(ctx, ch)
+	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
+		tracer.Errorf(ctx, "SaveCharacterPosition(ferry) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+	}
 	if destMD, exists := w.cat.Maps[destID]; exists && destMD.FlySpot != nil {
-		_ = w.repo.SetFlag(ctx, ch.ID, "visited:"+destID, 1)
+		if err := w.repo.SetFlag(ctx, ch.ID, "visited:"+destID, 1); err != nil {
+			tracer.Errorf(ctx, "SetFlag(visited:%s) failed (char=%s): %v", destID, ch.ID, err)
+		}
 	}
 	return MapTransferResult{
 		OldMapID:    oldMap,
@@ -331,7 +342,10 @@ func (w *WorldService) FlyToMap(ctx context.Context, sess PlayerSession, ch *mod
 	_, _, running := sess.MovementFlags()
 	sess.SetMovementFlags(false, false, running)
 	ch.MapID, ch.X, ch.Y, ch.Facing = destMD.MapID, destMD.FlySpot.X, destMD.FlySpot.Y, "down"
+	ch.Surfing, ch.Biking = false, false
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
-	_ = w.repo.SaveCharacterPosition(ctx, ch)
+	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
+		tracer.Errorf(ctx, "SaveCharacterPosition(fly) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
+	}
 	return MapTransferResult{OldMapID: oldMap, Transferred: true}
 }

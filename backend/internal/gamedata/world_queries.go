@@ -1,5 +1,40 @@
 package gamedata
 
+import "strings"
+
+// EncounterZone maps a concrete mapID (e.g. MAP_GRANITE_CAVE_B1F, MAP_VICTORY_ROAD_B2F)
+// to its shared Randomlocke encounter zone so multi-floor caves count as a single route.
+func (c *Catalog) EncounterZone(mapID string) string {
+	prefixes := []string{
+		"MAP_GRANITE_CAVE",
+		"MAP_VICTORY_ROAD",
+		"MAP_METEOR_FALLS",
+		"MAP_MT_PYRE",
+		"MAP_SHOAL_CAVE",
+		"MAP_CAVE_OF_ORIGIN",
+		"MAP_SKY_PILLAR",
+		"MAP_SEAFLOOR_CAVERN",
+		"MAP_ABANDONED_SHIP",
+		"MAP_NEW_MAUVILLE",
+		"MAP_SAFARI_ZONE",
+		"MAP_SCORCHED_SLAB",
+		"MAP_MAGMA_HIDEOUT",
+		"MAP_AQUA_HIDEOUT",
+		"MAP_MIRAGE_TOWER",
+	}
+	for _, p := range prefixes {
+		if mapID == p || strings.HasPrefix(mapID, p+"_") {
+			return p
+		}
+	}
+	for _, suf := range []string{"_B4F", "_B3F", "_B2F", "_B1F", "_1F", "_2F", "_3F", "_4F", "_5F", "_6F", "_UNDERWATER"} {
+		if strings.HasSuffix(mapID, suf) {
+			return strings.TrimSuffix(mapID, suf)
+		}
+	}
+	return mapID
+}
+
 // Metatile behaviors from vendor/Pokeemerald-Base-Hispana/include/constants/metatile_behaviors.h
 const (
 	MBTallGrass       = 2

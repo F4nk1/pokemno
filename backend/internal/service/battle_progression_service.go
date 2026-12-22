@@ -7,6 +7,7 @@ import (
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/tracer"
 	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
@@ -15,7 +16,9 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerS
 	if playerFainted {
 		bs.persistCombatantState(ctx, b.PlayerMon)
 		if room.Rules.Permadeath && !b.IsPvP {
-			_ = bs.repo.SendToGraveyard(ctx, ch.ID, b.PlayerMon.ID)
+			if err := bs.repo.SendToGraveyard(ctx, ch.ID, b.PlayerMon.ID); err != nil {
+				tracer.Errorf(ctx, "SendToGraveyard failed (char=%s pokemon=%s): %v", ch.ID, b.PlayerMon.ID, err)
+			}
 			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: fmt.Sprintf("¡%s ha caído para siempre (Permadeath)!", b.PlayerMon.EffectiveName())})
 			res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "death", Message: fmt.Sprintf("El %s de %s cayó en combate (Permadeath).", b.PlayerMon.EffectiveName(), sess.SessionUsername())})
 		} else {
@@ -35,7 +38,9 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerS
 			if b.PlayerMon.HP > 0 {
 				b.Participants[b.PlayerMon.ID] = true
 			}
-			_ = bs.repo.MarkPokedexSeen(ctx, ch.ID, b.WildMon.Species.SpeciesID)
+			if err := bs.repo.MarkPokedexSeen(ctx, ch.ID, b.WildMon.Species.SpeciesID); err != nil {
+				tracer.Errorf(ctx, "MarkPokedexSeen failed (char=%s species=%d): %v", ch.ID, b.WildMon.Species.SpeciesID, err)
+			}
 			res.Events = append(res.Events, battle.Event{Kind: "send_out", Side: "opponent", Text: fmt.Sprintf("¡%s sacó a %s!", b.TrainerName, b.WildMon.EffectiveName())})
 			if b.PlayerMon.HP > 0 {
 				res.Events = append(res.Events, battle.ApplySwitchInHazardsAndAbilities(bs.cat, b.Field, b.WildMon, b.PlayerMon, "opponent", "player")...)
@@ -59,17 +64,27 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerS
 
 func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, res *BattleTurnResult) {
 	if b.IsTrainer && !b.IsPvP {
-		_ = bs.repo.SetFlag(ctx, ch.ID, "trainer:"+b.TrainerID, 1)
+		if err := bs.repo.SetFlag(ctx, ch.ID, "trainer:"+b.TrainerID, 1); err != nil {
+			tracer.Errorf(ctx, "SetFlag(trainer:%s) failed (char=%s): %v", b.TrainerID, ch.ID, err)
+		}
 		if b.RewardMoney > 0 {
-			_ = bs.repo.AddMoney(ctx, ch, b.RewardMoney)
-			res.Events = append(res.Events, battle.Event{Kind: "reward", Text: fmt.Sprintf("¡Ganaste $%d por vencer a %s!", b.RewardMoney, b.TrainerName)})
+			if err := bs.repo.AddMoney(ctx, ch, b.RewardMoney); err != nil {
+				tracer.Errorf(ctx, "AddMoney failed (char=%s delta=%d): %v", ch.ID, b.RewardMoney, err)
+			} else {
+				res.Events = append(res.Events, battle.Event{Kind: "reward", Text: fmt.Sprintf("¡Ganaste $%d por vencer a %s!", b.RewardMoney, b.TrainerName)})
+			}
 		}
 		if b.BadgeID != "" {
-			if newly, _ := bs.repo.AwardBadge(ctx, ch.ID, b.BadgeID); newly {
+			newly, err := bs.repo.AwardBadge(ctx, ch.ID, b.BadgeID)
+			if err != nil {
+				tracer.Errorf(ctx, "AwardBadge(%s) failed (char=%s): %v", b.BadgeID, ch.ID, err)
+			} else if newly {
 				res.Events = append(res.Events, battle.Event{Kind: "badge", Text: fmt.Sprintf("¡Obtuviste la %s!", b.BadgeName)})
 				res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "badge", Message: fmt.Sprintf("¡%s obtuvo la %s!", sess.SessionUsername(), b.BadgeName)})
 				if stoneID := battle.PickMegaStoneReward(bs.cat, b.PlayerParty); stoneID != "" {
-					if err := bs.repo.GrantItem(ctx, ch.ID, stoneID, 1); err == nil {
+					if err := bs.repo.GrantItem(ctx, ch.ID, stoneID, 1); err != nil {
+						tracer.Errorf(ctx, "GrantItem(%s) failed (char=%s): %v", stoneID, ch.ID, err)
+					} else {
 						stoneName := stoneID
 						if def, ok := bs.cat.Items[stoneID]; ok && def.Name != "" {
 							stoneName = def.Name
@@ -80,7 +95,9 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess Pla
 			}
 		}
 	} else if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
-		_ = bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "defeated")
+		if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "defeated"); err != nil {
+			tracer.Errorf(ctx, "LockRouteEncounter(defeated) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+		}
 	}
 }
 
@@ -107,7 +124,9 @@ func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, sess Playe
 		if winner.Level >= levelCap {
 			res.Events = append(res.Events, battle.Event{Kind: "exp", Side: "player", Text: fmt.Sprintf("%s alcanzó el tope de nivel (%d) por medallas.", winner.EffectiveName(), levelCap)})
 			winner.RecalculateStats(bs.cat)
-			_ = bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs)
+			if err := bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs); err != nil {
+				tracer.Errorf(ctx, "SavePokemonExpLevelAndEVs failed (pokemon=%s): %v", winner.ID, err)
+			}
 			continue
 		}
 
@@ -137,7 +156,9 @@ func (bs *BattleService) awardBattleExpAndEvolve(ctx context.Context, sess Playe
 			winner.HP = min(winner.MaxHP, max(1, hp))
 			res.Events = append(res.Events, battle.Event{Kind: "level_up", Side: "player", Text: fmt.Sprintf("¡%s subió al nivel %d!", winner.EffectiveName(), level)})
 		}
-		_ = bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs)
+		if err := bs.repo.SavePokemonExpLevelAndEVs(ctx, winner.ID, winner.Exp, winner.Level, winner.MaxHP, winner.HP, winner.EVs); err != nil {
+			tracer.Errorf(ctx, "SavePokemonExpLevelAndEVs failed (pokemon=%s): %v", winner.ID, err)
+		}
 		bs.checkPostExpEvolution(ctx, sess, room, ch, b, winner, level, leveled, res)
 	}
 }
@@ -155,7 +176,9 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, sess PlayerS
 	}
 	if leveled {
 		friendship = min(255, friendship+15)
-		_ = bs.repo.SetFlag(ctx, ch.ID, frKey, friendship)
+		if err := bs.repo.SetFlag(ctx, ch.ID, frKey, friendship); err != nil {
+			tracer.Errorf(ctx, "SetFlag(%s) failed (char=%s): %v", frKey, ch.ID, err)
+		}
 	}
 	evolved := battle.CheckLevelEvolutionFull(bs.cat, winner.Species, level, winner.Gender, winner.HeldItemID, knownMoveIDs, friendship, world.DayPhase(time.Now()))
 	if evolved == nil {
@@ -172,7 +195,9 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, sess PlayerS
 	}
 	winner.RecalculateStats(bs.cat)
 	winner.HP = min(winner.MaxHP, max(1, winner.HP+(winner.MaxHP-prevMaxHP)))
-	_ = bs.repo.EvolvePokemon(ctx, ch.ID, winner.ID, oldSp.Name, evolved.SpeciesID, evolved.Name, newAbility, winner.IsShiny, winner.MaxHP, winner.HP)
+	if err := bs.repo.EvolvePokemon(ctx, ch.ID, winner.ID, oldSp.Name, evolved.SpeciesID, evolved.Name, newAbility, winner.IsShiny, winner.MaxHP, winner.HP); err != nil {
+		tracer.Errorf(ctx, "EvolvePokemon failed (char=%s pokemon=%s): %v", ch.ID, winner.ID, err)
+	}
 	res.Events = append(res.Events, battle.Event{Kind: "evolve", Side: "player", Text: fmt.Sprintf("¡%s evolucionó en %s!", oldName, evolved.Name)})
 	res.Feeds = append(res.Feeds, FeedNotice{RoomID: room.ID, CharacterID: ch.ID, Kind: "evolve", Message: fmt.Sprintf("¡El %s de %s evolucionó en %s!", oldName, sess.SessionUsername(), evolved.Name)})
 	bs.offerLevelUpMoves(ctx, sess, winner, level, res)
@@ -192,7 +217,9 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, sess PlayerS
 					for _, mv := range winner.Moves {
 						shedMon.Moves = append(shedMon.Moves, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
 					}
-					if err := bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, shedMon); err == nil {
+					if err := bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, shedMon); err != nil {
+						tracer.Errorf(ctx, "SaveCaughtPokemon(Shedinja) failed (char=%s): %v", ch.ID, err)
+					} else {
 						res.Events = append(res.Events, battle.Event{Kind: "evolve", Side: "player", Text: "¡Un Shedinja apareció en una Poké Ball vacía de tu equipo!"})
 					}
 				}

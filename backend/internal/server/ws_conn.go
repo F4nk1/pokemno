@@ -62,6 +62,8 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		X:           ch.X,
 		Y:           ch.Y,
 		Facing:      ch.Facing,
+		Surfing:     ch.Surfing,
+		Biking:      ch.Biking,
 		HasStarter:  ch.HasStarter,
 		Avatar:      ch.AvatarStyle,
 		Cancel:      cancel,

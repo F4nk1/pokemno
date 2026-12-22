@@ -82,6 +82,10 @@ type Service interface {
 	UpdateTradeStatus(ctx context.Context, tradeId, status string) error
 	SelectTradeMon(ctx context.Context, tradeId, charId, pokemonId string) (*model.Trade, error)
 	ConfirmTrade(ctx context.Context, tradeId, charId string) (tr *model.Trade, completed bool, evolutions []string, err error)
+
+	// Hall of Fame & PvP Records
+	RecordPvpResult(ctx context.Context, roomId, playerACharId, playerBCharId, winnerCharId string, turns int, reason string) (string, error)
+	RecordHallOfFame(ctx context.Context, roomId, characterId string, partySnapshotJSON string) (string, error)
 }
 
 type service struct {

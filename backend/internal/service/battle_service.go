@@ -12,6 +12,7 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
 	"github.com/F4nk1/pokemno/backend/internal/randomizer"
+	"github.com/F4nk1/pokemno/backend/internal/tracer"
 )
 
 const (
@@ -89,7 +90,9 @@ func (bs *BattleService) StartWildBattle(ctx context.Context, sess PlayerSession
 	}
 	playerC := playerParty[leadIdx]
 	wildC := battle.NewWildCombatant(bs.cat, roll.Species, roll.Level, roll.IsShiny, rng)
-	_ = bs.repo.MarkPokedexSeen(ctx, ch.ID, roll.Species.SpeciesID)
+	if err := bs.repo.MarkPokedexSeen(ctx, ch.ID, roll.Species.SpeciesID); err != nil {
+		tracer.Errorf(ctx, "MarkPokedexSeen failed (char=%s species=%d): %v", ch.ID, roll.Species.SpeciesID, err)
+	}
 
 	introFX := "wild"
 	if kind == "fish" {
@@ -148,7 +151,9 @@ func (bs *BattleService) StartTrainerBattle(ctx context.Context, room *model.Roo
 	if len(oppMons) == 0 {
 		return nil
 	}
-	_ = bs.repo.MarkPokedexSeen(ctx, ch.ID, oppMons[0].Species.SpeciesID)
+	if err := bs.repo.MarkPokedexSeen(ctx, ch.ID, oppMons[0].Species.SpeciesID); err != nil {
+		tracer.Errorf(ctx, "MarkPokedexSeen failed (char=%s species=%d): %v", ch.ID, oppMons[0].Species.SpeciesID, err)
+	}
 
 	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
@@ -211,11 +216,17 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 		res.OldMapID = ch.MapID
 		if res.Outcome == OutcomeLost && !b.IsPvP {
 			if !room.Rules.Permadeath {
-				_ = bs.repo.HealParty(ctx, ch.ID)
+				if err := bs.repo.HealParty(ctx, ch.ID); err != nil {
+					tracer.Errorf(ctx, "HealParty after blackout failed (char=%s): %v", ch.ID, err)
+				}
 			}
 			ch.MapID, ch.X, ch.Y, ch.Facing = ch.RespawnMapID, ch.RespawnX, ch.RespawnY, "down"
+			ch.Surfing, ch.Biking = false, false
 			sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
-			_ = bs.repo.SaveCharacterPosition(ctx, ch)
+			sess.SetMovementFlags(false, false, false)
+			if err := bs.repo.SaveCharacterPosition(ctx, ch); err != nil {
+				tracer.Errorf(ctx, "SaveCharacterPosition after blackout failed (char=%s): %v", ch.ID, err)
+			}
 			res.Respawned = true
 		} else if !b.IsPvP {
 			for _, pm := range b.PlayerParty {
@@ -235,7 +246,9 @@ func (bs *BattleService) actionRun(ctx context.Context, room *model.Room, ch *mo
 		return
 	}
 	if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
-		_ = bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "fled")
+		if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "fled"); err != nil {
+			tracer.Errorf(ctx, "LockRouteEncounter(fled) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+		}
 	}
 	res.Outcome = OutcomeFled
 	res.Events = []battle.Event{{Kind: "flee", Text: "¡Escapaste sin problemas!"}}
@@ -330,14 +343,21 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession
 			IVHP: b.WildMon.IVs.HP, IVAtk: b.WildMon.IVs.Atk, IVDef: b.WildMon.IVs.Def,
 			IVSpAtk: b.WildMon.IVs.SpAtk, IVSpDef: b.WildMon.IVs.SpDef, IVSpd: b.WildMon.IVs.Spd,
 			AbilityID: b.WildMon.AbilityID, Nature: b.WildMon.Nature, Gender: b.WildMon.Gender,
-			IsShiny: b.WildMon.IsShiny, Status: b.WildMon.Status,
+			IsShiny: b.WildMon.IsShiny, Status: b.WildMon.Status, BallItemID: itemID,
 		}
 		for _, mv := range b.WildMon.Moves {
 			caught.Moves = append(caught.Moves, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
 		}
-		_ = bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, caught)
-		if room.Rules.FirstEncounterOnly && !b.RouteLocked {
-			_ = bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "caught")
+		if err := bs.repo.SaveCaughtPokemon(ctx, ch.ID, b.MapID, caught); err != nil {
+			tracer.Errorf(ctx, "SaveCaughtPokemon failed (char=%s map=%s species=%d): %v", ch.ID, b.MapID, caught.SpeciesID, err)
+			res.Err = &ServiceError{Code: common.DATABASE_ERROR, Message: "No se pudo guardar el Pokémon capturado."}
+			return
+		}
+		// Shiny Clause: never burn a free encounter zone when catching via Shiny Clause.
+		if room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
+			if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "caught"); err != nil {
+				tracer.Errorf(ctx, "LockRouteEncounter(caught) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
+			}
 		}
 		wm := bs.cat.World.Maps[b.MapID]
 		if b.WildMon.IsShiny {
@@ -443,5 +463,7 @@ func (bs *BattleService) persistCombatantState(ctx context.Context, c *battle.Co
 	for _, mv := range c.Moves {
 		mvModels = append(mvModels, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
 	}
-	_ = bs.repo.SavePokemonBattleState(ctx, c.ID, c.HP, c.Status, mvModels)
+	if err := bs.repo.SavePokemonBattleState(ctx, c.ID, c.HP, c.Status, mvModels); err != nil {
+		tracer.Errorf(ctx, "SavePokemonBattleState failed (pokemon=%s): %v", c.ID, err)
+	}
 }

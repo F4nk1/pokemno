@@ -16,7 +16,7 @@ func (s *service) ListPC(ctx context.Context, characterId string) ([]model.Pokem
 		ORDER BY box_index ASC, slot_index ASC
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]model.PokemonInstance, 0)
@@ -44,7 +44,7 @@ func (s *service) ListGraveyard(ctx context.Context, characterId string) ([]mode
 		ORDER BY dead_at DESC NULLS LAST, updated_at DESC
 	`, characterId)
 	if err != nil {
-		return nil, classifyError(err, false)
+		return nil, classifyDBError(err)
 	}
 	defer rows.Close()
 	out := make([]model.PokemonInstance, 0)
@@ -65,100 +65,18 @@ func (s *service) ListGraveyard(ctx context.Context, characterId string) ([]mode
 }
 
 func (s *service) DepositToPC(ctx context.Context, characterId, pokemonId string) error {
-	tx, err := s.conn.Db.BeginTx(ctx, nil)
-	if err != nil {
-		return err
-	}
-	defer tx.Rollback()
-
-	var partyCount int
-	if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM pokemon_instances WHERE character_id = $1 AND location = 'party'`, characterId).Scan(&partyCount); err != nil {
-		return classifyError(err, false)
-	}
-	if partyCount <= 1 {
-		return &BusinessError{Message: "Necesitas llevar al menos 1 Pokémon en tu equipo."}
-	}
-	boxIdx, slotIdx, err := findFreePCSlot(ctx, tx, characterId)
-	if err != nil {
-		return err
-	}
-	res, err := tx.ExecContext(ctx, `
-		UPDATE pokemon_instances
-		SET location = 'pc', box_index = $3, slot_index = $4, updated_at = NOW()
-		WHERE id = $1 AND character_id = $2 AND location = 'party'
-	`, pokemonId, characterId, boxIdx, slotIdx)
-	if err != nil {
-		return classifyError(err, false)
-	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrNotFound
-	}
-	if err := compactPartySlotsTx(ctx, tx, characterId); err != nil {
-		return err
-	}
-	return classifyError(tx.Commit(), false)
+	_, err := s.conn.Db.ExecContext(ctx, `SELECT fn_pokemon_mover_pc($1, $2, 'deposit')`, characterId, pokemonId)
+	return classifyDBError(err)
 }
 
 func (s *service) WithdrawFromPC(ctx context.Context, characterId, pokemonId string) error {
-	tx, err := s.conn.Db.BeginTx(ctx, nil)
-	if err != nil {
-		return err
-	}
-	defer tx.Rollback()
-
-	slotIdx, err := findFreePartySlot(ctx, tx, characterId)
-	if err != nil {
-		return err
-	}
-	if slotIdx < 0 {
-		return &BusinessError{Message: "Tu equipo ya tiene 6 Pokémon."}
-	}
-	res, err := tx.ExecContext(ctx, `
-		UPDATE pokemon_instances
-		SET location = 'party', box_index = 0, slot_index = $3, updated_at = NOW()
-		WHERE id = $1 AND character_id = $2 AND location = 'pc'
-	`, pokemonId, characterId, slotIdx)
-	if err != nil {
-		return classifyError(err, false)
-	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrNotFound
-	}
-	return classifyError(tx.Commit(), false)
+	_, err := s.conn.Db.ExecContext(ctx, `SELECT fn_pokemon_mover_pc($1, $2, 'withdraw')`, characterId, pokemonId)
+	return classifyDBError(err)
 }
 
 func (s *service) SwapPartySlots(ctx context.Context, characterId string, fromSlot, toSlot int) error {
-	if fromSlot < 0 || fromSlot > 5 || toSlot < 0 || toSlot > 5 || fromSlot == toSlot {
-		return ErrInvalidInput
-	}
-	tx, err := s.conn.Db.BeginTx(ctx, nil)
-	if err != nil {
-		return err
-	}
-	defer tx.Rollback()
-
-	var idA, idB string
-	if err := tx.QueryRowContext(ctx, `
-		SELECT id FROM pokemon_instances WHERE character_id = $1 AND location = 'party' AND slot_index = $2 FOR UPDATE
-	`, characterId, fromSlot).Scan(&idA); err != nil {
-		return classifyError(err, false)
-	}
-	if err := tx.QueryRowContext(ctx, `
-		SELECT id FROM pokemon_instances WHERE character_id = $1 AND location = 'party' AND slot_index = $2 FOR UPDATE
-	`, characterId, toSlot).Scan(&idB); err != nil {
-		return classifyError(err, false)
-	}
-
-	if _, err := tx.ExecContext(ctx, `UPDATE pokemon_instances SET location = 'daycare' WHERE id = $1`, idA); err != nil {
-		return classifyError(err, false)
-	}
-	if _, err := tx.ExecContext(ctx, `UPDATE pokemon_instances SET slot_index = $2, updated_at = NOW() WHERE id = $1`, idB, fromSlot); err != nil {
-		return classifyError(err, false)
-	}
-	if _, err := tx.ExecContext(ctx, `UPDATE pokemon_instances SET location = 'party', slot_index = $2, updated_at = NOW() WHERE id = $1`, idA, toSlot); err != nil {
-		return classifyError(err, false)
-	}
-	return classifyError(tx.Commit(), false)
+	_, err := s.conn.Db.ExecContext(ctx, `SELECT fn_pokemon_swap_party($1, $2::smallint, $3::smallint)`, characterId, fromSlot, toSlot)
+	return classifyDBError(err)
 }
 
 func (s *service) RenamePokemon(ctx context.Context, characterId, pokemonId, nickname string) error {
@@ -170,7 +88,7 @@ func (s *service) RenamePokemon(ctx context.Context, characterId, pokemonId, nic
 		WHERE id = $1 AND character_id = $2 AND location IN ('party', 'pc')
 	`, pokemonId, characterId, nickname)
 	if err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	n, _ := res.RowsAffected()
 	if n == 0 {
@@ -195,28 +113,28 @@ func (s *service) ReleasePokemon(ctx context.Context, characterId, pokemonId str
 		if errors.Is(err, sql.ErrNoRows) {
 			return ErrNotFound
 		}
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	if loc == "party" {
 		var partyCount int
 		if err := tx.QueryRowContext(ctx, `
 			SELECT COUNT(*) FROM pokemon_instances WHERE character_id = $1 AND location = 'party'
 		`, characterId).Scan(&partyCount); err != nil {
-			return classifyError(err, false)
+			return classifyDBError(err)
 		}
 		if partyCount <= 1 {
 			return &BusinessError{Message: "No puedes liberar a tu último Pokémon del equipo."}
 		}
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM pokemon_instances WHERE id = $1 AND character_id = $2`, pokemonId, characterId); err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	if loc == "party" {
-		if err := compactPartySlotsTx(ctx, tx, characterId); err != nil {
-			return err
+		if _, err := tx.ExecContext(ctx, `SELECT fn_party_compactar($1)`, characterId); err != nil {
+			return classifyDBError(err)
 		}
 	}
-	return classifyError(tx.Commit(), false)
+	return classifyDBError(tx.Commit())
 }
 
 func (s *service) EvolvePokemon(
@@ -247,7 +165,7 @@ func (s *service) EvolvePokemon(
 		    updated_at = NOW()
 		WHERE id = $1 AND character_id = $8
 	`, pokemonId, newSpeciesId, oldSpeciesName, newName, newAbility, newMaxHP, newHP, characterId); err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO character_pokedex (character_id, species_id, seen, caught, shiny_caught)
@@ -255,15 +173,15 @@ func (s *service) EvolvePokemon(
 		ON CONFLICT (character_id, species_id)
 		DO UPDATE SET seen = TRUE, caught = TRUE, shiny_caught = (character_pokedex.shiny_caught OR EXCLUDED.shiny_caught), updated_at = NOW()
 	`, characterId, newSpeciesId, isShiny); err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
-	return classifyError(tx.Commit(), false)
+	return classifyDBError(tx.Commit())
 }
 
 func (s *service) LearnMove(ctx context.Context, pokemonId, moveId string, pp int) (bool, error) {
 	rows, err := s.conn.Db.QueryContext(ctx, `SELECT slot, move_id FROM pokemon_moves WHERE pokemon_id = $1 ORDER BY slot ASC`, pokemonId)
 	if err != nil {
-		return false, classifyError(err, false)
+		return false, classifyDBError(err)
 	}
 	defer rows.Close()
 	count := 0
@@ -286,7 +204,7 @@ func (s *service) LearnMove(ctx context.Context, pokemonId, moveId string, pp in
 		VALUES ($1, $2, $3, $4, $4)
 		ON CONFLICT (pokemon_id, slot) DO NOTHING
 	`, pokemonId, count, moveId, pp)
-	return err == nil, classifyError(err, false)
+	return err == nil, classifyDBError(err)
 }
 
 func (s *service) ReplaceMove(ctx context.Context, characterId, pokemonId string, slot int, moveId string, pp int) error {
@@ -295,7 +213,7 @@ func (s *service) ReplaceMove(ctx context.Context, characterId, pokemonId string
 	}
 	var ownerID string
 	if err := s.conn.Db.QueryRowContext(ctx, `SELECT character_id FROM pokemon_instances WHERE id = $1`, pokemonId).Scan(&ownerID); err != nil {
-		return classifyError(err, false)
+		return classifyDBError(err)
 	}
 	if ownerID != characterId {
 		return ErrInvalidInput
@@ -303,7 +221,7 @@ func (s *service) ReplaceMove(ctx context.Context, characterId, pokemonId string
 	_, err := s.conn.Db.ExecContext(ctx, `
 		INSERT INTO pokemon_moves (pokemon_id, slot, move_id, pp, max_pp)
 		VALUES ($1, $2, $3, $4, $4)
-		ON CONFLICT (pokemon_id, slot) DO UPDATE SET move_id = EXCLUDED.move_id, pp = EXCLUDED.pp, max_pp = EXCLUDED.max_pp
+		ON CONFLICT (pokemon_id, slot) DO UPDATE SET move_id = EXCLUDED.move_id, pp = EXCLUDED.pp, max_pp = EXCLUDED.max_pp, pp_ups = 0
 	`, pokemonId, slot, moveId, pp)
-	return classifyError(err, false)
+	return classifyDBError(err)
 }

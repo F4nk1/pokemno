@@ -111,14 +111,18 @@ func (s *service) JoinRoom(ctx context.Context, userId, roomId string) (*model.R
 		INSERT INTO characters (user_id, room_id)
 		VALUES ($1, $2)
 		ON CONFLICT (user_id, room_id) DO UPDATE SET updated_at = NOW()
-		RETURNING id, user_id, room_id, avatar_id, avatar_style, map_id, x, y, facing, money, has_starter,
-		          respawn_map_id, respawn_x, respawn_y, updated_at
+		RETURNING id, user_id, room_id, avatar_style, map_id, x, y, facing,
+		          surfing, biking, repel_steps, repel_item_id,
+		          escape_map_id, escape_x, escape_y, registered_item_id, play_time_seconds,
+		          money, has_starter, respawn_map_id, respawn_x, respawn_y, updated_at
 	`, userId, roomId).Scan(
-		&ch.ID, &ch.UserID, &ch.RoomID, &ch.AvatarID, &rawAvatar, &ch.MapID, &ch.X, &ch.Y, &ch.Facing,
+		&ch.ID, &ch.UserID, &ch.RoomID, &rawAvatar, &ch.MapID, &ch.X, &ch.Y, &ch.Facing,
+		&ch.Surfing, &ch.Biking, &ch.RepelSteps, &ch.RepelItemID,
+		&ch.EscapeMapID, &ch.EscapeX, &ch.EscapeY, &ch.RegisteredItemID, &ch.PlayTimeSeconds,
 		&ch.Money, &ch.HasStarter, &ch.RespawnMapID, &ch.RespawnX, &ch.RespawnY, &ch.UpdatedAt,
 	)
 	if err != nil {
-		return nil, nil, classifyError(err, false)
+		return nil, nil, classifyDBError(err)
 	}
 	ch.AvatarStyle = model.DefaultAvatarStyle()
 	if len(rawAvatar) > 0 {
@@ -127,13 +131,14 @@ func (s *service) JoinRoom(ctx context.Context, userId, roomId string) (*model.R
 	if ch.AvatarStyle.Base != "brendan" && ch.AvatarStyle.Base != "may" {
 		ch.AvatarStyle.Base = "brendan"
 	}
-	// Seed starter supplies once for new characters so bag & Poké Ball consumption work immediately.
+	// Seed starter supplies once for new characters via fn_item_otorgar.
 	if !exists {
-		_, _ = s.conn.Db.ExecContext(ctx, `
-			INSERT INTO character_items (character_id, item_id, quantity)
-			VALUES ($1, 'ITEM_POKE_BALL', 10), ($1, 'ITEM_POTION', 5)
-			ON CONFLICT (character_id, item_id) DO NOTHING
-		`, ch.ID)
+		if _, err := s.conn.Db.ExecContext(ctx, `SELECT fn_item_otorgar($1, 'ITEM_POKE_BALL', 10)`, ch.ID); err != nil {
+			return nil, nil, classifyDBError(err)
+		}
+		if _, err := s.conn.Db.ExecContext(ctx, `SELECT fn_item_otorgar($1, 'ITEM_POTION', 5)`, ch.ID); err != nil {
+			return nil, nil, classifyDBError(err)
+		}
 	}
 	return room, ch, nil
 }

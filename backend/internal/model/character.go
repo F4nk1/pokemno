@@ -46,19 +46,27 @@ type FeedEvent struct {
 }
 
 type Character struct {
-	ID           string      `json:"id"`
-	UserID       string      `json:"userId"`
-	RoomID       string      `json:"roomId"`
-	AvatarID     int         `json:"avatarId"`
-	AvatarStyle  AvatarStyle `json:"avatarStyle"`
-	MapID        string      `json:"mapId"`
-	X            int         `json:"x"`
-	Y            int         `json:"y"`
-	Facing       string      `json:"facing"`
-	Money        int         `json:"money"`
-	HasStarter   bool        `json:"hasStarter"`
-	RespawnMapID string      `json:"respawnMapId"`
-	RespawnX     int         `json:"respawnX"`
-	RespawnY     int         `json:"respawnY"`
-	UpdatedAt    time.Time   `json:"updatedAt"`
+	ID               string      `json:"id"`
+	UserID           string      `json:"userId"`
+	RoomID           string      `json:"roomId"`
+	AvatarStyle      AvatarStyle `json:"avatarStyle"`
+	MapID            string      `json:"mapId"`
+	X                int         `json:"x"`
+	Y                int         `json:"y"`
+	Facing           string      `json:"facing"`
+	Surfing          bool        `json:"surfing"`
+	Biking           bool        `json:"biking"`
+	RepelSteps       int         `json:"repelSteps"`
+	RepelItemID      *string     `json:"repelItemId,omitempty"`
+	EscapeMapID      *string     `json:"escapeMapId,omitempty"`
+	EscapeX          *int        `json:"escapeX,omitempty"`
+	EscapeY          *int        `json:"escapeY,omitempty"`
+	RegisteredItemID *string     `json:"registeredItemId,omitempty"`
+	PlayTimeSeconds  int         `json:"playTimeSeconds"`
+	Money            int         `json:"money"`
+	HasStarter       bool        `json:"hasStarter"`
+	RespawnMapID     string      `json:"respawnMapId"`
+	RespawnX         int         `json:"respawnX"`
+	RespawnY         int         `json:"respawnY"`
+	UpdatedAt        time.Time   `json:"updatedAt"`
 }
