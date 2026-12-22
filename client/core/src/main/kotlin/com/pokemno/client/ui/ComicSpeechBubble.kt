@@ -5,21 +5,20 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
-import com.pokemno.client.PokemnoGame
 import kotlin.math.sin
 
 /**
- * PokeMMO-inspired comic-book white speech bubble with:
- * - Dynamic triangular pointer tail aimed directly at the speaking NPC's screen position.
- * - Paginated typewriter text synced to `game.state.textSpeed`.
- * - Animated bouncing black ▼ caret in the bottom-right corner.
- * - Optional compact dark choice menu below the bubble (e.g. Ferry Sail/Cancel).
+ * Pure UI comic-book white speech bubble with dynamic triangular pointer tail,
+ * paginated typewriter text, and optional choice menu.
  */
 class ComicSpeechBubble(
-    private val game: PokemnoGame,
+    private val uiSkin: Skin,
+    private val textSpeedProvider: () -> String,
+    private val onBlip: () -> Unit,
     speaker: String,
     fullText: String,
     private val speakerScreenProvider: () -> Pair<Float, Float>?,
@@ -44,7 +43,7 @@ class ComicSpeechBubble(
         touchable = Touchable.enabled
 
         bubbleCard = Table().apply {
-            background = game.skin.getDrawable("comic-bubble")
+            background = uiSkin.getDrawable("comic-bubble")
             pad(16f, 24f, 14f, 24f)
             touchable = Touchable.enabled
         }
@@ -52,25 +51,23 @@ class ComicSpeechBubble(
         val header = Table()
         if (speaker.isNotBlank()) {
             val tag = Table().apply {
-                background = game.skin.getDrawable("steel-header")
+                background = uiSkin.getDrawable("steel-header")
                 pad(2f, 10f, 2f, 10f)
-                add(Label(speaker, game.skin, "tiny").apply { color = Color.WHITE })
+                add(Label(speaker, uiSkin, "tiny").apply { color = Color.WHITE })
             }
             header.add(tag).left()
         }
         header.add().expandX()
-        pageBadge = Label("", game.skin, "paper-muted")
+        pageBadge = Label("", uiSkin, "paper-muted")
         header.add(pageBadge).right()
         bubbleCard.add(header).expandX().fillX().padBottom(8f).row()
 
-        bodyLabel = Label("", game.skin, "comic").apply {
-            setWrap(true)
-        }
+        bodyLabel = Label("", uiSkin, "comic").apply { setWrap(true) }
         bubbleCard.add(bodyLabel).width(640f).minHeight(48f).left().top().padBottom(4f).row()
 
         val footer = Table()
-        footer.add(Label("E / Espacio / Clic", game.skin, "paper-muted")).left().expandX()
-        promptLabel = Label("▼", game.skin, "paper-bold").apply {
+        footer.add(Label("E / Espacio / Clic", uiSkin, "paper-muted")).left().expandX()
+        promptLabel = Label("▼", uiSkin, "paper-bold").apply {
             color = UiTheme.paperText
             isVisible = false
         }
@@ -82,16 +79,16 @@ class ComicSpeechBubble(
 
         if (choices.isNotEmpty()) {
             choicesBox.apply {
-                background = game.skin.getDrawable("popover-bg")
+                background = uiSkin.getDrawable("popover-bg")
                 pad(8f)
                 isVisible = false
             }
             choices.forEach { (label, action) ->
-                val btn = TextButton(label, game.skin, "popover-row")
+                val btn = TextButton(label, uiSkin, "popover-row")
                 btn.addListener(object : ClickListener() {
                     override fun clicked(event: InputEvent?, x: Float, y: Float) {
                         event?.stop()
-                        game.audio.playSfx("blip", 0.75f)
+                        onBlip()
                         action()
                     }
                 })
@@ -114,7 +111,7 @@ class ComicSpeechBubble(
         pageIndex = idx
         charTimer = 0f
         val cur = currentPageText()
-        visibleChars = if (game.state.textSpeed == "instant") cur.length else 0
+        visibleChars = if (textSpeedProvider() == "instant") cur.length else 0
         bodyLabel.setText(cur.substring(0, visibleChars))
         val done = visibleChars >= cur.length
         promptLabel.isVisible = done && choices.isEmpty()
@@ -126,7 +123,7 @@ class ComicSpeechBubble(
 
     private fun currentPageText(): String = pages.getOrElse(pageIndex) { "" }
 
-    private fun charsPerSecond(): Float = when (game.state.textSpeed) {
+    private fun charsPerSecond(): Float = when (textSpeedProvider()) {
         "medium" -> 32f
         "instant" -> 9999f
         else -> 72f
@@ -171,18 +168,14 @@ class ComicSpeechBubble(
             return
         }
         if (pageIndex + 1 < pages.size) {
-            game.audio.playSfx("blip", 0.7f)
+            onBlip()
             startPage(pageIndex + 1)
         } else if (choices.isEmpty()) {
-            game.audio.playSfx("blip", 0.7f)
+            onBlip()
             onFinished()
         }
     }
 
-    /**
-     * Draws the dynamic comic speech tail triangle connecting the bottom of `bubbleCard`
-     * straight down toward the speaking NPC's projected HUD screen coordinates.
-     */
     fun renderTail(shapeRenderer: ShapeRenderer) {
         val target = speakerScreenProvider() ?: return
         val bx = bubbleCard.x
@@ -191,7 +184,6 @@ class ComicSpeechBubble(
         if (bw <= 10f) return
 
         val (txRaw, tyRaw) = target
-        // Only draw tail if speaker is below the bubble
         if (tyRaw >= by - 4f) return
         val tipX = txRaw.coerceIn(bx + 28f, bx + bw - 28f)
         val tipY = tyRaw.coerceIn(40f, by - 14f)
@@ -201,10 +193,8 @@ class ComicSpeechBubble(
         val baseY = by + 4f
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
-        // Subtle dark border outline behind tail
         shapeRenderer.color = Color(0.15f, 0.18f, 0.22f, 0.35f)
         shapeRenderer.triangle(baseLeftX - 2f, baseY, baseRightX + 2f, baseY, tipX, tipY - 3f)
-        // Crisp pure white comic tail fill
         shapeRenderer.color = Color(0.99f, 0.99f, 1f, 0.98f)
         shapeRenderer.triangle(baseLeftX, baseY, baseRightX, baseY, tipX, tipY)
         shapeRenderer.end()

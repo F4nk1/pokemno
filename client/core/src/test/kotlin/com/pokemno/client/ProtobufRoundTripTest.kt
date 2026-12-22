@@ -1,7 +1,7 @@
 package com.pokemno.client
 
+import com.pokemno.client.domain.GameState
 import com.pokemno.client.net.WsProtobufClient
-import com.pokemno.client.state.GameState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

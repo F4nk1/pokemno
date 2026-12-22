@@ -113,7 +113,7 @@ pokemno/
 ├── client/
 │   ├── gradle/libs.versions.toml  # Catálogo único de versiones y dependencias Gradle
 │   ├── assets/                 # Fuentes y pack de recursos exportado localmente
-│   ├── core/                   # Pantallas modulares (World*, Battle*, AuthRoom*), UI/modales, estado, red y audio
+│   ├── core/                   # Arquitectura por dominio y feature (app, domain, ui, net, audio, avatar, state, feature/{auth,world,battle,party,social})
 │   ├── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
 │   └── android/                # Lanzador Android (nativos extraídos en build-time)
 ├── database/

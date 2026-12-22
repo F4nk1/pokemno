@@ -2,8 +2,8 @@ package com.pokemno.client.desktop
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
-import com.pokemno.client.AutoLaunchConfig
-import com.pokemno.client.PokemnoGame
+import com.pokemno.client.app.AutoLaunchConfig
+import com.pokemno.client.app.PokemnoGame
 
 fun main(args: Array<String>) {
     fun arg(name: String): String? =

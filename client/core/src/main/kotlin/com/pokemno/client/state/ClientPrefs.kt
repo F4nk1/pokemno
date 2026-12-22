@@ -2,6 +2,8 @@ package com.pokemno.client.state
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Preferences
+import com.pokemno.client.audio.AudioManager
+import com.pokemno.client.domain.GameState
 
 /**
  * Persistent user preferences stored in LibGDX Preferences (`pokemno_prefs`),

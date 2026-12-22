@@ -1,7 +1,7 @@
 package com.pokemno.client.net
 
-import com.pokemno.client.state.RoomInfo
-import com.pokemno.client.state.UserSession
+import com.pokemno.client.domain.RoomInfo
+import com.pokemno.client.domain.UserSession
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request

@@ -1,7 +1,7 @@
 package com.pokemno.client.net
 
-import com.pokemno.client.state.GameEvent
-import com.pokemno.client.state.GameState
+import com.pokemno.client.domain.GameEvent
+import com.pokemno.client.domain.GameState
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response

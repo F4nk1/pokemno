@@ -1,0 +1,246 @@
+package com.pokemno.client.feature.world
+
+import com.badlogic.gdx.Gdx
+import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.g2d.TextureRegion
+import org.json.JSONObject
+
+data class NpcInfo(
+    val id: String,
+    val sprite: String,
+    val name: String,
+    val x: Int,
+    val y: Int,
+    val facing: String,
+    val movementType: String = "",
+    val action: String,
+    val flagKey: String = "",
+)
+
+data class WarpInfo(
+    val x: Int,
+    val y: Int,
+    val destMap: String,
+)
+
+data class ConnectionInfo(
+    val map: String,
+    val offset: Int,
+    val direction: String,
+)
+
+data class FlySpotInfo(
+    val x: Int,
+    val y: Int,
+)
+
+data class SpriteMetrics(
+    val frameWidth: Int,
+    val frameHeight: Int,
+    val frameCount: Int,
+)
+
+data class MapMeta(
+    val mapId: String,
+    val name: String,
+    val music: String,
+    val mapType: String,
+    val width: Int,
+    val height: Int,
+    val hasWild: Boolean,
+    val hasWater: Boolean,
+    val isInterior: Boolean,
+    val battleEnv: String,
+    val connections: List<ConnectionInfo>,
+    val npcs: List<NpcInfo>,
+    val warps: List<WarpInfo>,
+    val flySpot: FlySpotInfo? = null,
+)
+
+data class LoadedMapVisuals(
+    val meta: MapMeta,
+    val ground: Texture,
+    val groundFrames: List<Texture>,
+    val overhead: Texture,
+    val border: Texture?,
+)
+
+class MapPack {
+    val metas = HashMap<String, MapMeta>()
+    val npcMetrics = HashMap<String, SpriteMetrics>()
+    val followerMetrics = HashMap<Int, SpriteMetrics>()
+    private val mapTextures = LinkedHashMap<String, LoadedMapVisuals>(24, 0.75f, true)
+    private val maxLoadedMaps = 18
+    private val npcTextures = HashMap<String, Texture>()
+    private val npcFrames = HashMap<String, TextureRegion>()
+
+    init {
+        loadMeta()
+        loadSpriteManifest()
+    }
+
+    private fun loadMeta() {
+        val f = Gdx.files.internal("pack/maps/maps_meta.json")
+        if (!f.exists()) return
+        val root = JSONObject(f.readString("UTF-8"))
+        root.keys().forEach { mapId ->
+            val obj = root.getJSONObject(mapId)
+            val npcsArr = obj.optJSONArray("npcs")
+            val npcs = mutableListOf<NpcInfo>()
+            if (npcsArr != null) {
+                for (i in 0 until npcsArr.length()) {
+                    val n = npcsArr.getJSONObject(i)
+                    npcs.add(
+                        NpcInfo(
+                            id = n.optString("id", "npc_$i"),
+                            sprite = n.optString("sprite", "boy_1"),
+                            name = n.optString("name", "Aldeano"),
+                            x = n.optInt("x", 0),
+                            y = n.optInt("y", 0),
+                            facing = n.optString("facing", "down"),
+                            movementType = n.optString("movementType", ""),
+                            action = n.optString("action", "dialog"),
+                            flagKey = n.optString("flagKey", ""),
+                        ),
+                    )
+                }
+            }
+            val warpsArr = obj.optJSONArray("warps")
+            val warps = mutableListOf<WarpInfo>()
+            if (warpsArr != null) {
+                for (i in 0 until warpsArr.length()) {
+                    val w = warpsArr.getJSONObject(i)
+                    warps.add(WarpInfo(w.optInt("x", 0), w.optInt("y", 0), w.optString("destMap", "")))
+                }
+            }
+            val connArr = obj.optJSONArray("connections")
+            val conns = mutableListOf<ConnectionInfo>()
+            if (connArr != null) {
+                for (i in 0 until connArr.length()) {
+                    val c = connArr.getJSONObject(i)
+                    conns.add(ConnectionInfo(c.optString("map", ""), c.optInt("offset", 0), c.optString("direction", "")))
+                }
+            }
+            val flyObj = obj.optJSONObject("flySpot")
+            val flySpot = if (flyObj != null) FlySpotInfo(flyObj.optInt("x", 0), flyObj.optInt("y", 0)) else null
+            metas[mapId] = MapMeta(
+                mapId = mapId,
+                name = obj.optString("name", mapId),
+                music = obj.optString("music", ""),
+                mapType = obj.optString("mapType", "MAP_TYPE_TOWN"),
+                width = obj.optInt("width", 20),
+                height = obj.optInt("height", 20),
+                hasWild = obj.optBoolean("hasWild", false),
+                hasWater = obj.optBoolean("hasWater", false),
+                isInterior = obj.optBoolean("isInterior", false),
+                battleEnv = obj.optString("battleEnv", "tall_grass"),
+                connections = conns,
+                npcs = npcs,
+                warps = warps,
+                flySpot = flySpot,
+            )
+        }
+    }
+
+    private fun loadSpriteManifest() {
+        val f = Gdx.files.internal("pack/sprites/sprites_manifest.json")
+        if (!f.exists()) return
+        val root = JSONObject(f.readString("UTF-8"))
+        root.optJSONObject("npcs")?.let { npcsObj ->
+            npcsObj.keys().forEach { stem ->
+                val m = npcsObj.getJSONObject(stem)
+                npcMetrics[stem] = SpriteMetrics(m.optInt("frameWidth", 16), m.optInt("frameHeight", 32), m.optInt("frameCount", 1))
+            }
+        }
+        root.optJSONObject("followers")?.let { folObj ->
+            folObj.keys().forEach { key ->
+                val dexId = key.toIntOrNull() ?: return@forEach
+                val m = folObj.getJSONObject(key)
+                followerMetrics[dexId] = SpriteMetrics(m.optInt("frameWidth", 32), m.optInt("frameHeight", 32), m.optInt("frameCount", 6))
+            }
+        }
+    }
+
+    fun getVisuals(mapId: String): LoadedMapVisuals? {
+        mapTextures[mapId]?.let { return it }
+        val meta = metas[mapId] ?: return null
+        val gFile = Gdx.files.internal("pack/maps/$mapId/ground.png")
+        val oFile = Gdx.files.internal("pack/maps/$mapId/overhead.png")
+        if (!gFile.exists() || !oFile.exists()) return null
+
+        val ground = Texture(gFile).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        val frames = mutableListOf(ground)
+        for (fi in 1..3) {
+            val af = Gdx.files.internal("pack/maps/$mapId/ground_f$fi.png")
+            if (af.exists()) {
+                frames.add(Texture(af).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) })
+            }
+        }
+        val overhead = Texture(oFile).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        val bFile = Gdx.files.internal("pack/maps/$mapId/border.png")
+        val border = if (bFile.exists()) {
+            Texture(bFile).apply {
+                setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+                setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat)
+            }
+        } else null
+
+        val loaded = LoadedMapVisuals(meta, ground, frames, overhead, border)
+        mapTextures[mapId] = loaded
+        trimMapCache(mapId)
+        return loaded
+    }
+
+    private fun trimMapCache(keepMapId: String) {
+        while (mapTextures.size > maxLoadedMaps) {
+            val it = mapTextures.entries.iterator()
+            if (!it.hasNext()) break
+            val entry = it.next()
+            if (entry.key == keepMapId) break
+            entry.value.groundFrames.forEach { t -> t.dispose() }
+            entry.value.overhead.dispose()
+            entry.value.border?.dispose()
+            it.remove()
+        }
+    }
+
+    fun getNpcTexture(spriteName: String): Texture? {
+        npcTextures[spriteName]?.let { return it }
+        val f = Gdx.files.internal("pack/sprites/npcs/$spriteName.png")
+        if (!f.exists()) return null
+        val tex = Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        npcTextures[spriteName] = tex
+        return tex
+    }
+
+    fun getNpcFrame(spriteName: String, facing: String): TextureRegion? {
+        val key = "$spriteName:$facing"
+        npcFrames[key]?.let { return it }
+        val tex = getNpcTexture(spriteName) ?: return null
+        val metrics = npcMetrics[spriteName]
+        val frameW = (metrics?.frameWidth ?: 16).coerceIn(1, tex.width)
+        val frameH = (metrics?.frameHeight ?: tex.height.coerceAtMost(32)).coerceIn(1, tex.height)
+        val count = (tex.width / frameW).coerceAtLeast(1)
+        val idx = when (facing) {
+            "up" -> if (count > 1) 1 else 0
+            "left", "right" -> if (count > 2) 2 else 0
+            else -> 0
+        }
+        val region = TextureRegion(tex, idx * frameW, 0, frameW, frameH)
+        if (facing == "right" && count > 2) region.flip(true, false)
+        npcFrames[key] = region
+        return region
+    }
+
+    fun dispose() {
+        mapTextures.values.forEach { mv ->
+            mv.groundFrames.forEach { it.dispose() }
+            mv.overhead.dispose()
+            mv.border?.dispose()
+        }
+        mapTextures.clear()
+        npcFrames.clear()
+        npcTextures.values.forEach { it.dispose() }
+        npcTextures.clear()
+    }
+}

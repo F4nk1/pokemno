@@ -11,9 +11,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
-import org.json.JSONArray
-import org.json.JSONObject
-import java.util.Locale
+import com.pokemno.client.domain.EffectivenessTier
+import com.pokemno.client.domain.TypeChart
 
 /**
  * PokeMMO signature HUD container: rests pale & unobtrusive at `restOpacityProvider()` (~40%),
@@ -47,7 +46,6 @@ class FadeOnHoverContainer(
 
     override fun act(delta: Float) {
         super.act(delta)
-        // Robust bounds hit-check prevents flicker when crossing between child actors
         val st = stage
         if (st != null && isVisible) {
             tmpVec.set(Gdx.input.x.toFloat(), Gdx.input.y.toFloat())
@@ -67,9 +65,7 @@ class FadeOnHoverContainer(
 }
 
 /**
- * Stage-level floating tooltip manager supporting both:
- * - White Paper Tooltips (Item specs, Move specs, PC/Pokédex hover details)
- * - Dark Keybind Pills (Dock / Hotbar icons)
+ * Stage-level floating tooltip manager supporting White Paper Tooltips and Dark Keybind Pills.
  * Automatically clamps within the live Stage viewport bounds.
  */
 class FloatingTooltipOverlay(private val stage: Stage) {
@@ -188,128 +184,19 @@ class FloatingTooltipOverlay(private val stage: Stage) {
     }
 }
 
-/**
- * Dynamic client-side type effectiveness calculator loaded directly from `pack/types_es.json`
- * (mirrored from vendor/Pokeemerald-Base-Hispana) — zero hardcoded type tables.
- */
-object TypeChartClient {
-    private val esToConst = HashMap<String, String>()
-    private val chart = HashMap<String, Map<String, Float>>()
-    private var loaded = false
-
-    fun ensureLoaded() {
-        if (loaded) return
-        loaded = true
-        try {
-            val f = Gdx.files?.internal("pack/types_es.json") ?: return
-            if (f.exists()) loadFromJson(f.readString("UTF-8"))
-        } catch (_: Exception) {
+/** Pure visual effectiveness badge mapping domain [EffectivenessTier] to label + tint. */
+data class EffBadge(val label: String, val color: Color) {
+    companion object {
+        fun fromTier(tier: EffectivenessTier): EffBadge = when (tier) {
+            EffectivenessTier.STATUS -> EffBadge("Estado", Color.valueOf("60A5FA"))
+            EffectivenessTier.IMMUNE -> EffBadge("Inmune", UiTheme.crimson)
+            EffectivenessTier.NOT_VERY_EFFECTIVE -> EffBadge("Poco eficaz", Color.valueOf("FB923C"))
+            EffectivenessTier.ULTRA_EFFECTIVE -> EffBadge("Súper eficaz ×4", Color.valueOf("4ADE80"))
+            EffectivenessTier.SUPER_EFFECTIVE -> EffBadge("Muy eficaz", Color.valueOf("4ADE80"))
+            EffectivenessTier.NEUTRAL -> EffBadge("Eficaz", Color(0.80f, 0.85f, 0.90f, 0.90f))
         }
-    }
 
-    fun loadFromJson(raw: String) {
-        esToConst.clear()
-        chart.clear()
-        val root = JSONObject(raw)
-        val names = root.optJSONObject("names")
-        if (names != null) {
-            names.keys().forEach { constKey ->
-                val esName = names.getString(constKey)
-                esToConst[esName.lowercase(Locale.ROOT)] = constKey
-                esToConst[constKey.lowercase(Locale.ROOT)] = constKey
-                esToConst[constKey.removePrefix("TYPE_").lowercase(Locale.ROOT)] = constKey
-            }
-        }
-        val ch = root.optJSONObject("chart")
-        if (ch != null) {
-            ch.keys().forEach { atk ->
-                val sub = ch.getJSONObject(atk)
-                val map = HashMap<String, Float>()
-                sub.keys().forEach { def ->
-                    map[def] = sub.getDouble(def).toFloat()
-                }
-                chart[atk] = map
-            }
-        }
-        loaded = true
-    }
-
-    fun effectiveness(moveTypeEsOrConst: String, defenderTypesEsOrConst: List<String>): Float {
-        ensureLoaded()
-        val atk = esToConst[moveTypeEsOrConst.trim().lowercase(Locale.ROOT)] ?: return 1f
-        val row = chart[atk] ?: return 1f
-        var mult = 1f
-        for (defRaw in defenderTypesEsOrConst) {
-            val def = esToConst[defRaw.trim().lowercase(Locale.ROOT)] ?: continue
-            mult *= (row[def] ?: 1f)
-        }
-        return mult
-    }
-
-    data class EffBadge(val label: String, val color: Color)
-
-    fun badgeFor(category: String, moveType: String, defenderTypes: List<String>): EffBadge {
-        if (category.equals("status", ignoreCase = true)) {
-            return EffBadge("Estado", Color.valueOf("60A5FA"))
-        }
-        val mult = effectiveness(moveType, defenderTypes)
-        return when {
-            mult == 0f -> EffBadge("Inmune", UiTheme.crimson)
-            mult < 1f -> EffBadge("Poco eficaz", Color.valueOf("FB923C"))
-            mult >= 2f -> EffBadge(if (mult >= 4f) "Súper eficaz ×4" else "Muy eficaz", Color.valueOf("4ADE80"))
-            else -> EffBadge("Eficaz", Color(0.80f, 0.85f, 0.90f, 0.90f))
-        }
-    }
-}
-
-/**
- * Dynamic client-side nature modifier lookup loaded from `pack/natures_es.json`
- * so the compact Pokémon hover card shows `+Def` (green) / `-Vel` (red) accurately.
- */
-object NatureTableClient {
-    data class NatureInfo(val displayName: String, val statUp: String, val statDown: String)
-
-    private val byKey = HashMap<String, NatureInfo>()
-    private var loaded = false
-
-    fun ensureLoaded() {
-        if (loaded) return
-        loaded = true
-        try {
-            val f = Gdx.files?.internal("pack/natures_es.json") ?: return
-            if (f.exists()) loadFromJson(f.readString("UTF-8"))
-        } catch (_: Exception) {
-        }
-    }
-
-    fun loadFromJson(raw: String) {
-        byKey.clear()
-        val arr = JSONArray(raw)
-        for (i in 0 until arr.length()) {
-            val o = arr.getJSONObject(i)
-            val id = o.optString("id", "")
-            val name = o.optString("name", id)
-            val up = shortStat(o.optString("statUp", ""))
-            val down = shortStat(o.optString("statDown", ""))
-            val info = NatureInfo(name, up, down)
-            if (id.isNotBlank()) byKey[id.lowercase(Locale.ROOT)] = info
-            if (name.isNotBlank()) byKey[name.lowercase(Locale.ROOT)] = info
-        }
-        loaded = true
-    }
-
-    private fun shortStat(code: String): String = when (code) {
-        "atk" -> "Atq"
-        "def" -> "Def"
-        "spAtk" -> "AtE"
-        "spDef" -> "DfE"
-        "spd" -> "Vel"
-        else -> ""
-    }
-
-    fun lookup(natureIdOrName: String): NatureInfo {
-        ensureLoaded()
-        return byKey[natureIdOrName.trim().lowercase(Locale.ROOT)]
-            ?: NatureInfo(natureIdOrName.removePrefix("NATURE_").lowercase().replaceFirstChar { it.uppercase() }, "", "")
+        fun forMove(category: String, moveType: String, defenderTypes: List<String>): EffBadge =
+            fromTier(TypeChart.tierFor(category, moveType, defenderTypes))
     }
 }

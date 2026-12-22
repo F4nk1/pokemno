@@ -4,20 +4,18 @@ import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
-import com.pokemno.client.PokemnoGame
 import kotlin.math.sin
 
 /**
- * Classic Pokémon Emerald-style paginated typewriter dialog box.
- * - Speeds match `game.state.textSpeed`: "medium" (~32 cps), "fast" (~68 cps), "instant".
- * - Splits long text into comfortable pages at word boundaries.
- * - Animated bouncing "▼" prompt when waiting for confirmation.
- * - First press while typing reveals the full current page; next press advances page or closes.
+ * Pure UI paginated typewriter dialog box with word-boundary pagination and pulsing caret.
  */
 class TypewriterDialogBox(
-    private val game: PokemnoGame,
+    private val uiSkin: Skin,
+    private val textSpeedProvider: () -> String,
+    private val onBlip: () -> Unit,
     speaker: String,
     fullText: String,
     isMobile: Boolean,
@@ -39,29 +37,27 @@ class TypewriterDialogBox(
         touchable = Touchable.enabled
 
         val box = Table().apply {
-            background = game.skin.getDrawable("panel")
+            background = uiSkin.getDrawable("panel")
             pad(16f, 22f, 14f, 22f)
             touchable = Touchable.enabled
         }
 
         val top = Table()
-        top.add(Label(speaker.ifBlank { "Aviso" }, game.skin, "medium").apply {
+        top.add(Label(speaker.ifBlank { "Aviso" }, uiSkin, "medium").apply {
             color = UiTheme.accentHover
         }).left().expandX()
-        pageBadge = Label("", game.skin, "tiny").apply { color = UiTheme.textMuted }
+        pageBadge = Label("", uiSkin, "tiny").apply { color = UiTheme.textMuted }
         top.add(pageBadge).right()
         box.add(top).expandX().fillX().padBottom(8f).row()
 
-        bodyLabel = Label("", game.skin).apply {
-            setWrap(true)
-        }
+        bodyLabel = Label("", uiSkin).apply { setWrap(true) }
         box.add(bodyLabel).width(620f).minHeight(52f).left().top().padBottom(6f).row()
 
         val footer = Table()
-        footer.add(Label("E / Espacio / Clic para continuar", game.skin, "tiny").apply {
+        footer.add(Label("E / Espacio / Clic para continuar", uiSkin, "tiny").apply {
             color = Color(0.65f, 0.72f, 0.80f, 0.75f)
         }).left().expandX()
-        promptLabel = Label("▼", game.skin, "medium").apply {
+        promptLabel = Label("▼", uiSkin, "medium").apply {
             color = UiTheme.gold
             isVisible = false
         }
@@ -83,7 +79,7 @@ class TypewriterDialogBox(
         pageIndex = idx
         charTimer = 0f
         val cur = currentPageText()
-        visibleChars = if (game.state.textSpeed == "instant") cur.length else 0
+        visibleChars = if (textSpeedProvider() == "instant") cur.length else 0
         bodyLabel.setText(cur.substring(0, visibleChars))
         promptLabel.isVisible = visibleChars >= cur.length
         pageBadge.setText(if (pages.size > 1) "${pageIndex + 1} / ${pages.size}" else "")
@@ -91,7 +87,7 @@ class TypewriterDialogBox(
 
     private fun currentPageText(): String = pages.getOrElse(pageIndex) { "" }
 
-    private fun charsPerSecond(): Float = when (game.state.textSpeed) {
+    private fun charsPerSecond(): Float = when (textSpeedProvider()) {
         "medium" -> 32f
         "instant" -> 9999f
         else -> 68f
@@ -102,21 +98,17 @@ class TypewriterDialogBox(
         arrowAnim += delta
         val cur = currentPageText()
         if (visibleChars < cur.length) {
-            val cps = charsPerSecond()
-            charTimer += delta * cps
+            charTimer += delta * charsPerSecond()
             val add = charTimer.toInt()
             if (add > 0) {
                 charTimer -= add
                 visibleChars = (visibleChars + add).coerceAtMost(cur.length)
                 bodyLabel.setText(cur.substring(0, visibleChars))
-                if (visibleChars >= cur.length) {
-                    promptLabel.isVisible = true
-                }
+                if (visibleChars >= cur.length) promptLabel.isVisible = true
             }
         } else {
             promptLabel.isVisible = true
             val bob = sin(arrowAnim * 7.5f) * 3.5f
-            promptLabel.setPosition(promptLabel.x, promptLabel.y) // keep layout; tint pulse for crisp visibility
             promptLabel.color = Color(UiTheme.gold.r, UiTheme.gold.g, UiTheme.gold.b, 0.65f + 0.35f * ((bob + 3.5f) / 7f))
         }
     }
@@ -129,12 +121,8 @@ class TypewriterDialogBox(
             promptLabel.isVisible = true
             return
         }
-        game.audio.playSfx("blip", 0.7f)
-        if (pageIndex + 1 < pages.size) {
-            startPage(pageIndex + 1)
-        } else {
-            onFinished()
-        }
+        onBlip()
+        if (pageIndex + 1 < pages.size) startPage(pageIndex + 1) else onFinished()
     }
 
     companion object {

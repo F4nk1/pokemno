@@ -1,8 +1,8 @@
 package com.pokemno.client
 
+import com.pokemno.client.feature.world.MovementTimings
+import com.pokemno.client.feature.world.StepInterpolator
 import com.pokemno.client.ui.TypewriterDialogBox
-import com.pokemno.client.world.MovementTimings
-import com.pokemno.client.world.StepInterpolator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
