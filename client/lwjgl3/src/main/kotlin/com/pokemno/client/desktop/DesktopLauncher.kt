@@ -46,7 +46,6 @@ fun main(args: Array<String>) {
     Lwjgl3Application(
         PokemnoGame(
             defaultServerUrl = serverUrl,
-            isMobile = false,
             initialMuted = startMuted,
             autoLaunch = autoLaunch,
         ),

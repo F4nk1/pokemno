@@ -33,7 +33,6 @@ class WorldScreen(
     assets: AssetStore,
     audio: AudioManager,
     ioExecutor: ExecutorService,
-    isMobile: Boolean,
     autoLaunch: AutoLaunchConfig?,
     demoPlayed: Boolean,
     onMarkDemoPlayed: () -> Unit,
@@ -65,7 +64,7 @@ class WorldScreen(
 
     private val modals = WorldModalRouter(
         skin = skin, state = state, api = api, ws = ws, maps = maps, avatars = avatars,
-        assets = assets, audio = audio, ioExecutor = ioExecutor, isMobile = isMobile,
+        assets = assets, audio = audio, ioExecutor = ioExecutor,
         rt = rt, cutscenes = cutscenes, hudStage = hudStage, worldViewport = worldViewport,
         tileSize = renderer.tileSize, tooltips = tooltips,
         onClosePopover = { hudRef?.closePopover() },
@@ -81,10 +80,8 @@ class WorldScreen(
         Gdx.input.inputProcessor = hudStage
         hud = WorldHud(
             skin = skin, state = state, maps = maps, assets = assets, audio = audio, ws = ws,
-            isMobile = isMobile, rt = rt, cutscenes = cutscenes, hudStage = hudStage,
+            rt = rt, cutscenes = cutscenes, hudStage = hudStage,
             tooltips = tooltips, modals = modals,
-            canMoveNow = { inputRef?.canMoveNow() == true },
-            onSendStep = { dir -> inputRef?.sendStep(dir) },
         )
         hudRef = hud
         input = WorldInputController(state, ws, rt, cutscenes, hud, modals, autoLaunch, demoPlayed, onMarkDemoPlayed)

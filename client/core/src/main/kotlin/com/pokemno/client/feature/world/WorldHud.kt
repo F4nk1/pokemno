@@ -8,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
-import com.badlogic.gdx.scenes.scene2d.ui.ImageButton
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
@@ -30,7 +29,7 @@ import com.pokemno.client.ui.ModalChrome
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
 
-/** Manages the overworld HUD: top-left info, fading hotbar 1-5, party strip, toasts, chat, touch pad, and dock. */
+/** Manages the overworld HUD: top-left info, fading hotbar 1-5, party strip, toasts, chat, and dock. */
 internal class WorldHud(
     private val skin: Skin,
     private val state: GameState,
@@ -38,14 +37,11 @@ internal class WorldHud(
     private val assets: AssetStore,
     private val audio: AudioManager,
     private val ws: WsProtobufClient,
-    private val isMobile: Boolean,
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
     private val hudStage: Stage,
     private val tooltips: FloatingTooltipOverlay,
     private val modals: WorldModalRouter,
-    private val canMoveNow: () -> Boolean,
-    private val onSendStep: (Pokemno.Direction) -> Unit,
 ) {
     private val mapNameLabel = Label("", skin, "outlined")
     private val subInfoLabel = Label("", skin, "outlined-small")
@@ -141,57 +137,37 @@ internal class WorldHud(
 
     private fun buildBottomBar(): Table {
         val bottomBar = Table().apply { pad(0f, 16f, 12f, 14f) }
-        if (isMobile) {
-            bottomBar.add(buildTouchPad()).left().bottom().expandX()
-            val rightPad = Table()
-            val chatMobBtn = TextButton("CHAT", skin, "ghost")
-            chatMobBtn.addListener(click { toggleChatBox() })
-            val runBtn = TextButton("RUN", skin, "ghost")
-            runBtn.addListener(click {
-                rt.isRunning = !rt.isRunning
-                runBtn.style = skin.get(if (rt.isRunning) "primary" else "ghost", TextButton.TextButtonStyle::class.java)
-            })
-            val aBtn = UiTheme.transparentIconButton(skin, "pokeball", UiTheme.accentHover).apply {
-                style.up = skin.getDrawable("hud-pill")
-            }
-            aBtn.addListener(click { ws.sendInteract(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN) })
-            rightPad.add(chatMobBtn).width(64f).height(36f).padRight(8f)
-            rightPad.add(runBtn).width(60f).height(36f).padRight(10f)
-            rightPad.add(aBtn).size(64f)
-            bottomBar.add(rightPad).right().bottom().pad(6f)
-        } else {
-            val chatFade = FadeOnHoverContainer(
-                restOpacityProvider = { state.hudRestOpacity },
-                forceActive = { chatOpen },
-            ).apply {
-                background = skin.getDrawable("hud-pill")
-                pad(4f, 10f, 4f, 10f)
-                touchable = Touchable.enabled
-                UiTheme.iconImage("chat", UiTheme.textPrimary)?.let { add(it).size(16f).padRight(6f) }
-                add(Label("Chat [T]", skin, "tiny").apply { color = Color.WHITE })
-            }
-            chatFade.addListener(object : ClickListener() {
-                override fun clicked(event: InputEvent?, x: Float, y: Float) {
-                    audio.playSfx("blip", 0.6f)
-                    toggleChatBox()
-                }
-            })
-            bottomBar.add(chatFade).left().bottom().expandX()
-
-            val dockFade = FadeOnHoverContainer(
-                restOpacityProvider = { state.hudRestOpacity },
-                forceActive = { popovers.activePopoverKind == "social" || popovers.activePopoverKind == "menu" },
-            ).apply {
-                background = skin.getDrawable("hud-pill")
-                pad(4f, 6f, 4f, 6f)
-            }
-            dockFade.add(dockIcon("bag", Color.WHITE, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
-            dockFade.add(dockIcon("sparkle", UiTheme.gold, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
-            dockFade.add(dockIcon("users", UiTheme.blue, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
-            dockFade.add(dockIcon("pokeball", UiTheme.amber, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
-            dockFade.add(dockIcon("settings", UiTheme.textPrimary, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
-            bottomBar.add(dockFade).right().bottom()
+        val chatFade = FadeOnHoverContainer(
+            restOpacityProvider = { state.hudRestOpacity },
+            forceActive = { chatOpen },
+        ).apply {
+            background = skin.getDrawable("hud-pill")
+            pad(4f, 10f, 4f, 10f)
+            touchable = Touchable.enabled
+            UiTheme.iconImage("chat", UiTheme.textPrimary)?.let { add(it).size(16f).padRight(6f) }
+            add(Label("Chat [T]", skin, "tiny").apply { color = Color.WHITE })
         }
+        chatFade.addListener(object : ClickListener() {
+            override fun clicked(event: InputEvent?, x: Float, y: Float) {
+                audio.playSfx("blip", 0.6f)
+                toggleChatBox()
+            }
+        })
+        bottomBar.add(chatFade).left().bottom().expandX()
+
+        val dockFade = FadeOnHoverContainer(
+            restOpacityProvider = { state.hudRestOpacity },
+            forceActive = { popovers.activePopoverKind == "social" || popovers.activePopoverKind == "menu" },
+        ).apply {
+            background = skin.getDrawable("hud-pill")
+            pad(4f, 6f, 4f, 6f)
+        }
+        dockFade.add(dockIcon("bag", Color.WHITE, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("sparkle", UiTheme.gold, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("users", UiTheme.blue, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("pokeball", UiTheme.amber, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("settings", UiTheme.textPrimary, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
+        bottomBar.add(dockFade).right().bottom()
         return bottomBar
     }
 
@@ -433,29 +409,6 @@ internal class WorldHud(
             partyStripContent.add(cell).size(44f, 44f).padBottom(if (idx < 5) 4f else 0f).row()
         }
     }
-
-    private fun buildTouchPad(): Table {
-        val pad = Table()
-        pad.add().size(52f); pad.add(makeTouchArrow("arrow_up", Pokemno.Direction.DIRECTION_UP)).size(52f).pad(3f); pad.add().size(52f).row()
-        pad.add(makeTouchArrow("arrow_left", Pokemno.Direction.DIRECTION_LEFT)).size(52f).pad(3f); pad.add().size(52f)
-        pad.add(makeTouchArrow("arrow_right", Pokemno.Direction.DIRECTION_RIGHT)).size(52f).pad(3f).row()
-        pad.add().size(52f); pad.add(makeTouchArrow("arrow_down", Pokemno.Direction.DIRECTION_DOWN)).size(52f).pad(3f); pad.add().size(52f)
-        return pad
-    }
-
-    private fun makeTouchArrow(iconName: String, dir: Pokemno.Direction): ImageButton =
-        UiTheme.transparentIconButton(skin, iconName, Color(1f, 1f, 1f, 0.85f)).apply {
-            addListener(object : InputListener() {
-                override fun touchDown(event: InputEvent?, x: Float, y: Float, pointer: Int, button: Int): Boolean {
-                    rt.heldTouchDir = dir
-                    if (canMoveNow()) onSendStep(dir)
-                    return true
-                }
-                override fun touchUp(event: InputEvent?, x: Float, y: Float, pointer: Int, button: Int) {
-                    if (rt.heldTouchDir == dir) rt.heldTouchDir = null
-                }
-            })
-        }
 
     private fun click(action: () -> Unit) = object : ChangeListener() {
         override fun changed(event: ChangeEvent?, actor: Actor?) = action()

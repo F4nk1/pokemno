@@ -34,7 +34,6 @@ data class AutoLaunchConfig(
  */
 class PokemnoGame(
     private val defaultServerUrl: String,
-    private val isMobile: Boolean,
     private val initialMuted: Boolean = false,
     private val autoLaunch: AutoLaunchConfig? = null,
 ) : Game() {
@@ -104,7 +103,6 @@ class PokemnoGame(
                 assets = assets,
                 audio = audio,
                 ioExecutor = ioExecutor,
-                isMobile = isMobile,
                 autoLaunch = autoLaunch,
                 demoPlayed = demoPlayed,
                 onMarkDemoPlayed = { demoPlayed = true },

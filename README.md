@@ -9,14 +9,14 @@ flowchart LR
     PBH["vendor/Pokeemerald-Base-Hispana"] -->|Python tools| Data["backend/data/*.json\nclient/assets/pack/*"]
     Proto["proto/pokemno.proto"] -->|protoc-gen-go| GoPB["backend/internal/proto/pokemno.pb.go"]
     Proto -->|Gradle protobuf plugin| JavaPB["client/core/build/generated/source/proto"]
-    Client["Cliente Kotlin / LibGDX\n(Desktop LWJGL3 + Android)"] <-->|REST + WebSocket Protobuf| Backend["Backend Go\n(HTTP + WS Hub + Battle Engine)"]
+    Client["Cliente Kotlin / LibGDX\n(Desktop LWJGL3)"] <-->|REST + WebSocket Protobuf| Backend["Backend Go\n(HTTP + WS Hub + Battle Engine)"]
     Backend <--> DB[("PostgreSQL 17")]
     Data --> Backend
     Data --> Client
 ```
 
 - **Backend (`backend/`)**: Servidor en **Go** con layout idiomático (`cmd/server` + `internal/*`), API REST (`gorilla/mux`), autenticación JWT, WebSocket en tiempo real (`coder/websocket` + Protobuf binario), motor de combate (`internal/battle`), servicios de casos de uso (`internal/service`), aleatorizador determinista por semilla (`internal/randomizer`) y persistencia en **PostgreSQL** (`pgx/v5`).
-- **Cliente (`client/`)**: Aplicación multiplataforma en **Kotlin + LibGDX** con módulo compartido (`:core`), lanzador Desktop (`:lwjgl3`) y lanzador móvil (`:android`). Genera los bindings Java de Protobuf en tiempo de compilación mediante el plugin `com.google.protobuf` de Gradle.
+- **Cliente (`client/`)**: Aplicación Desktop en **Kotlin + LibGDX** con módulo compartido (`:core`) y lanzador Desktop (`:lwjgl3`). Genera los bindings Java de Protobuf en tiempo de compilación mediante el plugin `com.google.protobuf` de Gradle.
 - **Contrato (`proto/pokemno.proto`)**: Esquema Protobuf v3 único para toda la mensajería WebSocket en tiempo real.
 - **Base de datos (`database/`)**: Migraciones SQL versionadas gestionadas con **Goose** (`database/migrations/00001_*.sql`, `00002_*.sql`, tabla de control `goose_db_version`) y runner Go embebido (`backend/cmd/migrate`).
 - **Pipeline de datos y assets (`tools/`)**: Paquete modular Python `tools/pokemno_pipeline/` (`parsers/`, `extractors/`, `exporters/`, `verify.py`, `cli.py`) que extrae especies, movimientos, objetos, entrenadores, mapas, sprites y audio desde `vendor/Pokeemerald-Base-Hispana` (PBH).
@@ -116,8 +116,7 @@ pokemno/
 │   ├── gradle/libs.versions.toml  # Catálogo único de versiones y dependencias Gradle
 │   ├── assets/                 # Fuentes y pack de recursos exportado localmente
 │   ├── core/                   # Arquitectura por dominio y feature (app, domain, ui, net, audio, avatar, state, feature/{auth,world,battle,party,social})
-│   ├── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
-│   └── android/                # Lanzador Android (nativos extraídos en build-time)
+│   └── lwjgl3/                 # Lanzador Desktop (Linux/Windows/macOS)
 ├── database/
 │   ├── migrations/             # Migraciones versionadas Goose (00001_initial_schema.sql, 00002_...)
 │   ├── migrate.sh              # Wrapper CLI de migraciones (goose / go run ./cmd/migrate)

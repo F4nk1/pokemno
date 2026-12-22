@@ -128,7 +128,6 @@ object SettingsModal {
         skin: Skin,
         state: GameState,
         audio: AudioManager,
-        isMobile: Boolean,
         onUnstuck: () -> Unit = {},
         onClose: () -> Unit,
     ): Table {
@@ -212,15 +211,13 @@ object SettingsModal {
                     col.add(settingRow("Opacidad HUD en reposo", percentControl(listOf(0.25f, 0.42f, 0.65f, 0.85f, 1.0f), { state.hudRestOpacity }) { state.hudRestOpacity = it })).row()
                     col.add(settingRow("Mostrar nombres en mapa", toggleControl({ state.showNames }) { state.showNames = it })).row()
                     col.add(settingRow("Mostrar tu propio nombre", toggleControl({ state.showOwnName }) { state.showOwnName = it })).row()
-                    if (!isMobile) {
-                        val fsBtn = TextButton(if (Gdx.graphics.isFullscreen) "Modo Ventana" else "Pantalla Completa", skin, "accent")
-                        fsBtn.addListener(ModalChrome.click {
-                            if (Gdx.graphics.isFullscreen) Gdx.graphics.setWindowedMode(1280, 720)
-                            else Gdx.graphics.setFullscreenMode(Gdx.graphics.displayMode)
-                            fsBtn.setText(if (Gdx.graphics.isFullscreen) "Modo Ventana" else "Pantalla Completa")
-                        })
-                        col.add(settingRow("Modo de Pantalla", fsBtn)).row()
-                    }
+                    val fsBtn = TextButton(if (Gdx.graphics.isFullscreen) "Modo Ventana" else "Pantalla Completa", skin, "accent")
+                    fsBtn.addListener(ModalChrome.click {
+                        if (Gdx.graphics.isFullscreen) Gdx.graphics.setWindowedMode(1280, 720)
+                        else Gdx.graphics.setFullscreenMode(Gdx.graphics.displayMode)
+                        fsBtn.setText(if (Gdx.graphics.isFullscreen) "Modo Ventana" else "Pantalla Completa")
+                    })
+                    col.add(settingRow("Modo de Pantalla", fsBtn)).row()
                 }
                 "gameplay" -> {
                     col.add(settingRow("Velocidad de Texto", choiceControl(listOf("medium" to "Media", "fast" to "Rápida", "instant" to "Inst."), { state.textSpeed }) { state.textSpeed = it })).row()

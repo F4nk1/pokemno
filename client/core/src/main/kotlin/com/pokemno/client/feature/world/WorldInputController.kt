@@ -7,7 +7,7 @@ import com.pokemno.client.domain.GameState
 import com.pokemno.client.net.WsProtobufClient
 import pokemno.v1.Pokemno
 
-/** Handles keyboard shortcuts, touch/directional movement, turn-in-place delay, and demo autopilot. */
+/** Handles keyboard shortcuts, directional movement, turn-in-place delay, and demo autopilot. */
 internal class WorldInputController(
     private val state: GameState,
     private val ws: WsProtobufClient,
@@ -148,7 +148,7 @@ internal class WorldInputController(
             return
         }
         if (!canMoveNow()) return
-        val dir = rt.heldTouchDir ?: when {
+        val dir = when {
             Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP) -> Pokemno.Direction.DIRECTION_UP
             Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN) -> Pokemno.Direction.DIRECTION_DOWN
             Gdx.input.isKeyPressed(Input.Keys.A) || Gdx.input.isKeyPressed(Input.Keys.LEFT) -> Pokemno.Direction.DIRECTION_LEFT

@@ -41,7 +41,6 @@ internal class WorldModalRouter(
     private val assets: AssetStore,
     private val audio: AudioManager,
     private val ioExecutor: ExecutorService,
-    private val isMobile: Boolean,
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
     private val hudStage: Stage,
@@ -234,7 +233,7 @@ internal class WorldModalRouter(
     fun toggleSettingsModal() {
         if (activeModalKind == "settings") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("settings", SettingsModal.build(skin, state, audio, isMobile, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
+        showModal("settings", SettingsModal.build(skin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
     }
 
     fun toggleBagModal() {

@@ -18,7 +18,6 @@ class TypewriterDialogBox(
     private val onBlip: () -> Unit,
     speaker: String,
     fullText: String,
-    isMobile: Boolean,
     private val onFinished: () -> Unit,
 ) : Table() {
 
@@ -64,7 +63,7 @@ class TypewriterDialogBox(
         footer.add(promptLabel).right().padRight(4f)
         box.add(footer).expandX().fillX()
 
-        add(box).bottom().padBottom(if (isMobile) 24f else 46f)
+        add(box).bottom().padBottom(46f)
 
         addListener(object : ClickListener() {
             override fun clicked(event: InputEvent?, x: Float, y: Float) {

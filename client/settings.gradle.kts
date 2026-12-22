@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "pokemno-client"
-include(":core", ":lwjgl3", ":android")
+include(":core", ":lwjgl3")

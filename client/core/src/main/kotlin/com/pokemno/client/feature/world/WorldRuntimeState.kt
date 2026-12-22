@@ -18,7 +18,6 @@ internal class WorldRuntimeState(private val state: GameState) {
     var turnDelayTimer = 0f
     var isRunning = false
     var tileAnimTime = 0f
-    var heldTouchDir: Pokemno.Direction? = null
     var prevAckX = 10
     var prevAckY = 9
 
