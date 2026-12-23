@@ -28,35 +28,40 @@ import java.util.Locale
  * - Un único pixel blanco compartido para todos los fondos sólidos tintados.
  */
 object UiTheme {
-    val bgDeep: Color = Color.valueOf("0A0E14")
-    val panelGlass: Color = Color(0.06f, 0.08f, 0.11f, 0.88f)
-    val panelSolid: Color = Color.valueOf("11161F")
-    val panelElevated: Color = Color(0.10f, 0.13f, 0.18f, 0.92f)
-    val borderSubtle: Color = Color(1f, 1f, 1f, 0.12f)
-    val borderStrong: Color = Color(1f, 1f, 1f, 0.24f)
+    private fun hex(rgb: String, alpha: Float = 1f): Color = Color.valueOf(rgb).also { it.a = alpha }
 
-    val accent: Color = Color.valueOf("10B981")
-    val accentHover: Color = Color.valueOf("34D399")
-    val accentDim: Color = Color(0.06f, 0.72f, 0.50f, 0.18f)
-    val blue: Color = Color.valueOf("38BDF8")
-    val amber: Color = Color.valueOf("F59E0B")
-    val crimson: Color = Color.valueOf("EF4444")
+    // Two-color palette: matte slate charcoal + sober steel-teal accent. Green/amber/red are reserved for HP, status and danger.
+    val bgDeep: Color = hex("161A1E")
+    val panelGlass: Color = hex("1B2024", 0.94f)
+    val panelSolid: Color = hex("232B30")
+    val panelElevated: Color = hex("2B3238", 0.96f)
+    val borderSubtle: Color = hex("4A5258", 0.70f)
+    val borderStrong: Color = hex("68737C", 0.90f)
+
+    val accent: Color = hex("478787")
+    val accentHover: Color = hex("7FCECE")
+    val accentDim: Color = hex("285767", 0.95f)
+    val blue: Color = hex("478787")
+    val amber: Color = hex("D49B38")
+    val crimson: Color = hex("C94A4A")
     val violet: Color = Color.valueOf("A78BFA")
-    val gold: Color = Color.valueOf("FACC15")
+    val gold: Color = hex("DFC25A")
 
-    val textPrimary: Color = Color.valueOf("F1F5F9")
-    val textSecondary: Color = Color.valueOf("CBD5E1")
-    val textMuted: Color = Color.valueOf("7D8B9E")
+    val textPrimary: Color = hex("FDFDFD")
+    val textSecondary: Color = hex("C8D1D8")
+    val textMuted: Color = hex("8D99A4")
+    val iconIdle: Color = Color.valueOf("C8D1D8")
+    val iconActive: Color = Color.valueOf("FDFDFD")
 
     // PokeMMO-inspired dual visual language: cool matte slate chrome + crisp white paper tooltips + warm amber hover
-    val slateWindow: Color = Color(0.204f, 0.227f, 0.251f, 0.96f)   // #343A40
-    val slateSlot: Color = Color(0.165f, 0.188f, 0.212f, 0.95f)     // #2A3036
-    val steelHeader: Color = Color(0.247f, 0.322f, 0.392f, 0.98f)   // #3F5264
-    val hudDark: Color = Color(0.102f, 0.122f, 0.169f, 0.95f)       // #1A1F2B
-    val hudBorder: Color = Color(0.32f, 0.38f, 0.48f, 0.55f)
-    val amberFocus: Color = Color.valueOf("EAB844")
+    val slateWindow: Color = hex("3A3F42", 0.98f)
+    val slateSlot: Color = hex("232B30", 0.96f)
+    val steelHeader: Color = hex("285767", 0.98f)
+    val hudDark: Color = hex("1B2024", 0.94f)
+    val hudBorder: Color = hex("4E555B", 0.85f)
+    val amberFocus: Color = hex("478787")
     val paperWhite: Color = Color(0.973f, 0.980f, 0.988f, 0.98f)    // #F8FAFC
-    val paperBorder: Color = Color.valueOf("4B749F")
+    val paperBorder: Color = hex("285767")
     val paperText: Color = Color.valueOf("1E242B")
     val paperMuted: Color = Color.valueOf("52606D")
 
@@ -90,43 +95,43 @@ object UiTheme {
         skin.add("outlined-font", fontOutlined)
         skin.add("outlined-small-font", fontOutlinedSmall)
 
-        skin.add("panel", roundedPanel(panelGlass, borderSubtle, 12, 1), Drawable::class.java)
-        skin.add("card", roundedPanel(panelElevated, borderSubtle, 10, 1), Drawable::class.java)
-        skin.add("card-hover", roundedPanel(Color(0.14f, 0.18f, 0.25f, 0.94f), borderStrong, 10, 1), Drawable::class.java)
-        skin.add("card-accent", roundedPanel(panelElevated, Color(0.06f, 0.72f, 0.50f, 0.65f), 10, 1), Drawable::class.java)
-        skin.add("card-gold", roundedPanel(Color(0.16f, 0.14f, 0.08f, 0.92f), Color(0.98f, 0.80f, 0.08f, 0.75f), 10, 1), Drawable::class.java)
-        skin.add("card-crimson", roundedPanel(Color(0.18f, 0.08f, 0.09f, 0.92f), Color(0.94f, 0.27f, 0.27f, 0.55f), 10, 1), Drawable::class.java)
+        skin.add("panel", roundedPanel(panelGlass, borderSubtle, 6, 1), Drawable::class.java)
+        skin.add("card", roundedPanel(panelElevated, borderSubtle, 6, 1), Drawable::class.java)
+        skin.add("card-hover", roundedPanel(hex("2F3A42", 0.96f), borderStrong, 6, 1), Drawable::class.java)
+        skin.add("card-accent", roundedPanel(panelElevated, hex("478787", 0.85f), 6, 1), Drawable::class.java)
+        skin.add("card-gold", roundedPanel(hex("3A3426", 0.94f), hex("8A723A", 0.85f), 6, 1), Drawable::class.java)
+        skin.add("card-crimson", roundedPanel(hex("3D2426", 0.94f), hex("8F4448", 0.85f), 6, 1), Drawable::class.java)
 
         // PokeMMO Dual-Theme Drawables
-        skin.add("slate-window", roundedPanel(slateWindow, Color(0.10f, 0.12f, 0.15f, 0.95f), 8, 1), Drawable::class.java)
-        skin.add("slate-slot", roundedPanel(slateSlot, Color(1f, 1f, 1f, 0.10f), 6, 1), Drawable::class.java)
-        skin.add("slate-slot-hover", roundedPanel(Color(0.24f, 0.28f, 0.33f, 0.98f), Color(0.42f, 0.62f, 0.85f, 0.85f), 6, 1), Drawable::class.java)
-        skin.add("steel-header", roundedPanel(steelHeader, Color(0.12f, 0.15f, 0.19f, 0.95f), 6, 1), Drawable::class.java)
-        skin.add("hud-pill", roundedPanel(hudDark, hudBorder, 14, 1), Drawable::class.java)
-        skin.add("hud-slot", roundedPanel(Color(0.13f, 0.16f, 0.22f, 0.88f), Color(1f, 1f, 1f, 0.12f), 8, 1), Drawable::class.java)
-        skin.add("hud-slot-hover", roundedPanel(Color(0.26f, 0.31f, 0.40f, 0.95f), Color(0.75f, 0.82f, 0.92f, 0.65f), 8, 1), Drawable::class.java)
-        skin.add("popover-bg", roundedPanel(hudDark, Color(0.30f, 0.36f, 0.46f, 0.70f), 12, 1), Drawable::class.java)
+        skin.add("slate-window", roundedPanel(slateWindow, hex("161A1E", 0.95f), 6, 1), Drawable::class.java)
+        skin.add("slate-slot", roundedPanel(slateSlot, hex("4A5258", 0.60f), 4, 1), Drawable::class.java)
+        skin.add("slate-slot-hover", roundedPanel(hex("2F3A42"), hex("478787"), 4, 1), Drawable::class.java)
+        skin.add("steel-header", roundedPanel(steelHeader, hex("161A1E", 0.95f), 4, 1), Drawable::class.java)
+        skin.add("hud-pill", roundedPanel(hudDark, hudBorder, 6, 1), Drawable::class.java)
+        skin.add("hud-slot", roundedPanel(hex("232B30", 0.90f), hex("4A5258", 0.60f), 5, 1), Drawable::class.java)
+        skin.add("hud-slot-hover", roundedPanel(hex("2F3A42"), hex("478787"), 5, 1), Drawable::class.java)
+        skin.add("popover-bg", roundedPanel(hudDark, hex("4E555B", 0.85f), 6, 1), Drawable::class.java)
         skin.add("paper-tooltip", roundedPanel(paperWhite, paperBorder, 6, 2), Drawable::class.java)
-        skin.add("dark-tooltip", roundedPanel(Color(0.09f, 0.11f, 0.15f, 0.96f), Color(0.32f, 0.38f, 0.48f, 0.70f), 10, 1), Drawable::class.java)
+        skin.add("dark-tooltip", roundedPanel(hex("1B2024", 0.96f), hex("4E555B", 0.85f), 6, 1), Drawable::class.java)
         skin.add("comic-bubble", roundedPanel(Color(0.99f, 0.99f, 1f, 0.98f), Color(0.15f, 0.18f, 0.22f, 0.35f), 18, 2), Drawable::class.java)
         skin.add("dex-caught", roundedPanel(slateSlot, Color.valueOf("4ADE80"), 6, 2), Drawable::class.java)
         skin.add("dex-shiny", roundedPanel(Color(0.20f, 0.17f, 0.10f, 0.95f), gold, 6, 2), Drawable::class.java)
         skin.add("dex-seen", roundedPanel(slateSlot, Color(1f, 1f, 1f, 0.18f), 6, 1), Drawable::class.java)
-        skin.add("tab-active", roundedPanel(steelHeader, Color(0.45f, 0.62f, 0.78f, 0.70f), 6, 1), Drawable::class.java)
-        skin.add("tab-idle", roundedPanel(Color(0.15f, 0.17f, 0.20f, 0.92f), Color(0.10f, 0.12f, 0.15f, 0.95f), 6, 1), Drawable::class.java)
-        skin.add("battle-btn", roundedPanel(Color(0.12f, 0.15f, 0.20f, 0.78f), Color(1f, 1f, 1f, 0.22f), 6, 1), Drawable::class.java)
-        skin.add("battle-btn-hover", roundedPanel(Color(0.18f, 0.22f, 0.30f, 0.94f), amberFocus, 6, 2), Drawable::class.java)
-        skin.add("keycap", roundedPanel(Color(0.22f, 0.26f, 0.34f, 0.95f), Color(1f, 1f, 1f, 0.16f), 5, 1), Drawable::class.java)
+        skin.add("tab-active", roundedPanel(steelHeader, accent, 4, 1), Drawable::class.java)
+        skin.add("tab-idle", roundedPanel(hex("232B30", 0.92f), hex("4A5258", 0.70f), 4, 1), Drawable::class.java)
+        skin.add("battle-btn", roundedPanel(hex("232B30", 0.92f), hex("4A5258"), 6, 1), Drawable::class.java)
+        skin.add("battle-btn-hover", roundedPanel(hex("285767", 0.96f), hex("7FCECE"), 6, 1), Drawable::class.java)
+        skin.add("keycap", roundedPanel(hex("2B3238", 0.95f), hex("4E555B", 0.85f), 4, 1), Drawable::class.java)
 
-        skin.add("input-bg", roundedPanel(Color(0.04f, 0.06f, 0.09f, 0.95f), borderSubtle, 8, 1), Drawable::class.java)
-        skin.add("input-focus", roundedPanel(Color(0.05f, 0.07f, 0.11f, 0.98f), Color(0.20f, 0.83f, 0.60f, 0.85f), 8, 1), Drawable::class.java)
-        skin.add("cursor", solidDrawable(accentHover), Drawable::class.java)
-        skin.add("selection", solidDrawable(Color(0.06f, 0.72f, 0.50f, 0.28f)), Drawable::class.java)
+        skin.add("input-bg", roundedPanel(hex("161A1E", 0.95f), borderSubtle, 6, 1), Drawable::class.java)
+        skin.add("input-focus", roundedPanel(hex("161A1E", 0.98f), hex("478787"), 6, 1), Drawable::class.java)
+        skin.add("cursor", solidDrawable(hex("7FCECE")), Drawable::class.java)
+        skin.add("selection", solidDrawable(hex("285767", 0.55f)), Drawable::class.java)
         skin.add("scroll-bg", solidDrawable(Color(0f, 0f, 0f, 0f)), Drawable::class.java)
         skin.add("scroll-knob", roundedPanel(Color(1f, 1f, 1f, 0.18f), Color(0f, 0f, 0f, 0f), 4, 0), Drawable::class.java)
         skin.add("divider", solidDrawable(borderSubtle), Drawable::class.java)
-        skin.add("ghost-hover", roundedPanel(Color(1f, 1f, 1f, 0.09f), borderSubtle, 8, 1), Drawable::class.java)
-        skin.add("ghost-down", roundedPanel(Color(1f, 1f, 1f, 0.15f), borderStrong, 8, 1), Drawable::class.java)
+        skin.add("ghost-hover", roundedPanel(Color(1f, 1f, 1f, 0.09f), borderSubtle, 5, 1), Drawable::class.java)
+        skin.add("ghost-down", roundedPanel(Color(1f, 1f, 1f, 0.15f), borderStrong, 5, 1), Drawable::class.java)
         skin.add("transparent", solidDrawable(Color(0f, 0f, 0f, 0f)), Drawable::class.java)
 
         skin.add("default", Label.LabelStyle(fontRegular, textPrimary))
@@ -147,21 +152,21 @@ object UiTheme {
         skin.add("outlined", Label.LabelStyle(fontOutlined, Color.WHITE))
         skin.add("outlined-small", Label.LabelStyle(fontOutlinedSmall, Color.WHITE))
 
-        skin.add("default", textButtonStyle(fontMedium, Color(1f, 1f, 1f, 0.05f), Color(1f, 1f, 1f, 0.11f), Color(1f, 1f, 1f, 0.18f), borderSubtle, textPrimary))
+        skin.add("default", textButtonStyle(fontMedium, hex("2B3238"), hex("353E46"), hex("1F252A"), hex("4E555B"), textPrimary))
         skin.add("ghost", textButtonStyle(fontMedium, Color(0f, 0f, 0f, 0f), Color(1f, 1f, 1f, 0.08f), Color(1f, 1f, 1f, 0.14f), Color(0f, 0f, 0f, 0f), textPrimary))
         skin.add("popover-row", TextButton.TextButtonStyle().apply {
             font = fontMedium
             fontColor = textPrimary
-            overFontColor = paperText
-            downFontColor = paperText
+            overFontColor = textPrimary
+            downFontColor = textPrimary
             up = skin.getDrawable("transparent")
-            over = roundedPanel(amberFocus, amberFocus, 8, 0)
-            down = roundedPanel(amber, amber, 8, 0)
+            over = roundedPanel(hex("285767"), hex("285767"), 4, 0)
+            down = roundedPanel(hex("478787"), hex("478787"), 4, 0)
         })
-        skin.add("primary", textButtonStyle(fontMedium, accentDim, Color(0.06f, 0.72f, 0.50f, 0.30f), Color(0.06f, 0.72f, 0.50f, 0.42f), Color(0.20f, 0.83f, 0.60f, 0.70f), accentHover))
-        skin.add("accent", textButtonStyle(fontMedium, Color(0.22f, 0.74f, 0.97f, 0.14f), Color(0.22f, 0.74f, 0.97f, 0.25f), Color(0.22f, 0.74f, 0.97f, 0.36f), Color(0.22f, 0.74f, 0.97f, 0.55f), blue))
-        skin.add("warning", textButtonStyle(fontMedium, Color(0.96f, 0.62f, 0.04f, 0.14f), Color(0.96f, 0.62f, 0.04f, 0.26f), Color(0.96f, 0.62f, 0.04f, 0.38f), Color(0.96f, 0.62f, 0.04f, 0.65f), amber))
-        skin.add("danger", textButtonStyle(fontMedium, Color(0.94f, 0.27f, 0.27f, 0.12f), Color(0.94f, 0.27f, 0.27f, 0.24f), Color(0.94f, 0.27f, 0.27f, 0.36f), Color(0.94f, 0.27f, 0.27f, 0.55f), Color.valueOf("FCA5A5")))
+        skin.add("primary", textButtonStyle(fontMedium, hex("285767"), hex("356F82"), hex("1F4552"), hex("478787"), textPrimary))
+        skin.add("accent", textButtonStyle(fontMedium, hex("285767"), hex("356F82"), hex("1F4552"), hex("478787"), textPrimary))
+        skin.add("warning", textButtonStyle(fontMedium, hex("3A3426"), hex("4D4430"), hex("2E2A1F"), hex("8A723A"), hex("E8D29B")))
+        skin.add("danger", textButtonStyle(fontMedium, hex("3D2426"), hex("522D30"), hex("2F1C1E"), hex("8F4448"), hex("F2C6C6")))
         skin.add("mega", textButtonStyle(fontMedium, Color(0.65f, 0.55f, 0.98f, 0.16f), Color(0.65f, 0.55f, 0.98f, 0.30f), Color(0.65f, 0.55f, 0.98f, 0.44f), Color(0.65f, 0.55f, 0.98f, 0.75f), violet))
 
         skin.add(
@@ -246,10 +251,10 @@ object UiTheme {
         overFontColor = Color.WHITE
         downFontColor = Color.WHITE
         disabledFontColor = Color(0.49f, 0.55f, 0.62f, 0.45f)
-        up = roundedPanel(upCol, borderCol, 8, 1)
-        over = roundedPanel(overCol, borderCol, 8, 1)
-        down = roundedPanel(downCol, borderCol, 8, 1)
-        disabled = roundedPanel(Color(1f, 1f, 1f, 0.02f), Color(1f, 1f, 1f, 0.05f), 8, 1)
+        up = roundedPanel(upCol, borderCol, 5, 1)
+        over = roundedPanel(overCol, borderCol, 5, 1)
+        down = roundedPanel(downCol, borderCol, 5, 1)
+        disabled = roundedPanel(Color(1f, 1f, 1f, 0.02f), Color(1f, 1f, 1f, 0.05f), 5, 1)
     }
 
     fun transparentIconButton(skin: Skin, iconName: String, tint: Color = textSecondary): ImageButton {

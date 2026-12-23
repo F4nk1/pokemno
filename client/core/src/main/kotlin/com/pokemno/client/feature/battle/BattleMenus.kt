@@ -84,9 +84,10 @@ internal class BattleMenus(
         val isPvp = battleState.kind == Pokemno.BattleKind.BATTLE_KIND_PVP
         val isWild = battleState.kind == Pokemno.BattleKind.BATTLE_KIND_WILD
 
-        fun rootCmd(title: String, iconName: String, tint: Color, subtitle: String = "", disabled: Boolean = false, onTap: () -> Unit): Table {
+        fun rootCmd(title: String, iconName: String, tint: Color, subtitle: String = "", disabled: Boolean = false, primary: Boolean = false, onTap: () -> Unit): Table {
+            val idleBg = if (primary) "card-accent" else "battle-btn"
             val cell = Table().apply {
-                background = uiSkin.getDrawable("battle-btn")
+                background = uiSkin.getDrawable(idleBg)
                 pad(8f, 14f, 8f, 14f)
                 touchable = if (disabled) Touchable.disabled else Touchable.enabled
             }
@@ -96,7 +97,7 @@ internal class BattleMenus(
                 color = if (disabled) UiTheme.textMuted else Color.WHITE
             }).left().row()
             if (subtitle.isNotBlank()) {
-                textCol.add(Label(subtitle, uiSkin, "tiny").apply { color = if (disabled) UiTheme.textMuted else tint }).left()
+                textCol.add(Label(subtitle, uiSkin, "tiny").apply { color = if (disabled) UiTheme.textMuted else UiTheme.textSecondary }).left()
             }
             cell.add(textCol).expandX().left()
             if (!disabled) {
@@ -106,7 +107,7 @@ internal class BattleMenus(
                     }
                     override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                         if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                            cell.background = uiSkin.getDrawable("battle-btn")
+                            cell.background = uiSkin.getDrawable(idleBg)
                         }
                     }
                     override fun clicked(event: InputEvent?, x: Float, y: Float) {
@@ -119,7 +120,7 @@ internal class BattleMenus(
         }
 
         val grid = Table()
-        val fightBtn = rootCmd("LUCHAR", "sword", UiTheme.accentHover, "Elegir movimiento") {
+        val fightBtn = rootCmd("LUCHAR", "sword", UiTheme.iconActive, "Elegir movimiento", primary = true) {
             subMenu = "moves"
             onRefreshMenu()
         }
@@ -128,16 +129,16 @@ internal class BattleMenus(
             isWild -> "Balls x$totalBalls · Meds x$totalMeds"
             else -> "Medicina x$totalMeds"
         }
-        val bagBtn = rootCmd("MOCHILA", "bag", UiTheme.amber, bagSub, disabled = isPvp) {
+        val bagBtn = rootCmd("MOCHILA", "bag", UiTheme.iconActive, bagSub, disabled = isPvp) {
             battleBagTab = if (isWild && totalBalls > 0 && battleState.canCatch) "balls" else "medicine"
             subMenu = "bag"
             onRefreshMenu()
         }
-        val partyBtn = rootCmd("POKÉMON", "party", UiTheme.blue, "${state.party.count { it.hp > 0 }}/${state.party.size} activos") {
+        val partyBtn = rootCmd("POKÉMON", "party", UiTheme.iconActive, "${state.party.count { it.hp > 0 }}/${state.party.size} activos") {
             subMenu = "party"
             onRefreshMenu()
         }
-        val runBtn = rootCmd(if (isPvp) "RENDIRSE" else "HUIR", "run", UiTheme.crimson, if (isPvp) "Terminar duelo" else "Escapar") {
+        val runBtn = rootCmd(if (isPvp) "RENDIRSE" else "HUIR", "run", if (isPvp) Color.valueOf("D98888") else UiTheme.iconIdle, if (isPvp) "Terminar duelo" else "Escapar") {
             if (actionPending) return@rootCmd
             actionPending = true
             ws.sendRun(battleState.battleId)

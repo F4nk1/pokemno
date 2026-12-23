@@ -26,7 +26,7 @@ internal object ModalChrome {
         val uiSkin = skin
         val overlay = Table().apply {
             setFillParent(true)
-            background = UiTheme.solidDrawable(Color(0.02f, 0.03f, 0.05f, 0.65f))
+            background = UiTheme.solidDrawable(Color(0.06f, 0.08f, 0.10f, 0.58f))
         }
         val win = Table().apply {
             background = uiSkin.getDrawable("slate-window")
@@ -34,7 +34,7 @@ internal object ModalChrome {
         }
         val header = Table().apply {
             background = uiSkin.getDrawable("steel-header")
-            pad(8f, 14f, 8f, 10f)
+            pad(6f, 12f, 6f, 8f)
         }
         UiTheme.iconImage(iconName, Color.WHITE)?.let { header.add(it).size(18f).padRight(8f) }
         header.add(Label(title, uiSkin, "medium").apply { color = Color.WHITE }).expandX().left()

@@ -150,11 +150,11 @@ internal class WorldHud(
             background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
         }
-        dockFade.add(dockIcon("bag", Color.WHITE, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("sparkle", UiTheme.gold, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("users", UiTheme.blue, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("pokeball", UiTheme.amber, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("settings", UiTheme.textPrimary, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
+        dockFade.add(dockIcon("bag", UiTheme.iconIdle, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("sparkle", UiTheme.iconIdle, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("users", UiTheme.iconIdle, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("pokeball", UiTheme.iconIdle, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("settings", UiTheme.iconIdle, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
         bottomBar.add(dockFade).right().bottom()
         return bottomBar
     }
@@ -165,17 +165,20 @@ internal class WorldHud(
             pad(6f)
             touchable = Touchable.enabled
         }
-        UiTheme.iconImage(iconName, tint)?.let { cell.add(it).size(22f) }
+        val iconImg = UiTheme.iconImage(iconName, tint)
+        iconImg?.let { cell.add(it).size(22f) }
         cell.addListener(object : ClickListener() {
             override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                 if (pointer == -1) {
                     cell.background = uiSkin.getDrawable("hud-slot-hover")
+                    iconImg?.color = UiTheme.iconActive
                     tooltips.showAbove(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, tipTitle, keycap))
                 }
             }
             override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                 if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
                     cell.background = uiSkin.getDrawable("transparent")
+                    iconImg?.color = tint
                     tooltips.hideIfAnchor(cell)
                 }
             }
