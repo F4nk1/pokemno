@@ -7,6 +7,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 
+/** Builds a [Table] with [skin] without shadowing `Table.getSkin()` inside the block. */
+inline fun uiTable(skin: Skin, block: Table.() -> Unit): Table = Table(skin).apply(block)
+
 /** Shared chrome helpers for PokeMMO-style slate and overlay modals. */
 internal object ModalChrome {
     fun click(action: () -> Unit) = object : ChangeListener() {

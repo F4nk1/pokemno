@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS pokemon_instances (
     ),
     CONSTRAINT chk_pokemon_gender CHECK (gender IN ('male', 'female', 'genderless')),
     CONSTRAINT chk_pokemon_status CHECK (status IN ('none', 'psn', 'tox', 'brn', 'par', 'slp', 'frz')),
-    CONSTRAINT chk_pokemon_location CHECK (location IN ('party', 'pc', 'graveyard', 'daycare')),
+    CONSTRAINT chk_pokemon_location CHECK (location IN ('party', 'pc', 'graveyard', 'daycare', 'transit')),
     CONSTRAINT chk_pokemon_slot CHECK (box_index >= 0 AND slot_index >= 0),
     CONSTRAINT chk_pokemon_party_slot CHECK (location <> 'party' OR slot_index BETWEEN 0 AND 5),
     CONSTRAINT chk_pokemon_dead_state CHECK ((location = 'graveyard') = (dead_at IS NOT NULL))
@@ -641,6 +641,9 @@ $$;
 
 -- --- 02_party_pc.sql ---
 -- Atomic party ordering, PC storage transfer, and Permadeath graveyard functions.
+--
+-- LOCK ORDER (all PL/pgSQL functions): characters -> trades -> pokemon_instances,
+-- always ascending by id or slot_index within each table.
 
 CREATE OR REPLACE FUNCTION fn_party_compactar(p_character_id UUID)
 RETURNS VOID
@@ -663,7 +666,7 @@ BEGIN
     END IF;
 
     FOREACH v_id IN ARRAY v_ids LOOP
-        UPDATE pokemon_instances SET location = 'daycare' WHERE id = v_id;
+        UPDATE pokemon_instances SET location = 'transit' WHERE id = v_id;
     END LOOP;
 
     FOREACH v_id IN ARRAY v_ids LOOP
@@ -685,30 +688,45 @@ AS $$
 DECLARE
     v_id_a UUID;
     v_id_b UUID;
+    v_first_slot  SMALLINT;
+    v_second_slot SMALLINT;
+    v_id_first    UUID;
+    v_id_second   UUID;
 BEGIN
     IF p_from_slot < 0 OR p_from_slot > 5 OR p_to_slot < 0 OR p_to_slot > 5 OR p_from_slot = p_to_slot THEN
         RAISE EXCEPTION 'Slots de equipo inválidos.' USING ERRCODE = 'P0001';
     END IF;
 
-    SELECT id INTO v_id_a
+    v_first_slot  := LEAST(p_from_slot, p_to_slot);
+    v_second_slot := GREATEST(p_from_slot, p_to_slot);
+
+    SELECT id INTO v_id_first
     FROM pokemon_instances
-    WHERE character_id = p_character_id AND location = 'party' AND slot_index = p_from_slot
+    WHERE character_id = p_character_id AND location = 'party' AND slot_index = v_first_slot
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon origen no encontrado en el equipo.' USING ERRCODE = 'P0002';
+        RAISE EXCEPTION 'Pokémon no encontrado en el equipo.' USING ERRCODE = 'P0002';
     END IF;
 
-    SELECT id INTO v_id_b
+    SELECT id INTO v_id_second
     FROM pokemon_instances
-    WHERE character_id = p_character_id AND location = 'party' AND slot_index = p_to_slot
+    WHERE character_id = p_character_id AND location = 'party' AND slot_index = v_second_slot
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon destino no encontrado en el equipo.' USING ERRCODE = 'P0002';
+        RAISE EXCEPTION 'Pokémon no encontrado en el equipo.' USING ERRCODE = 'P0002';
     END IF;
 
-    UPDATE pokemon_instances SET location = 'daycare' WHERE id = v_id_a;
+    IF p_from_slot < p_to_slot THEN
+        v_id_a := v_id_first;
+        v_id_b := v_id_second;
+    ELSE
+        v_id_a := v_id_second;
+        v_id_b := v_id_first;
+    END IF;
+
+    UPDATE pokemon_instances SET location = 'transit' WHERE id = v_id_a;
     UPDATE pokemon_instances SET slot_index = p_from_slot, updated_at = NOW() WHERE id = v_id_b;
     UPDATE pokemon_instances SET location = 'party', slot_index = p_to_slot, updated_at = NOW() WHERE id = v_id_a;
 END;
@@ -922,14 +940,14 @@ CREATE OR REPLACE FUNCTION fn_shop_comprar(
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_total INTEGER;
+    v_total BIGINT;
     v_money INTEGER;
 BEGIN
     IF p_qty <= 0 OR p_unit_price <= 0 THEN
         RAISE EXCEPTION 'Cantidad o precio inválido.' USING ERRCODE = 'P0001';
     END IF;
 
-    v_total := p_qty * p_unit_price;
+    v_total := p_qty::BIGINT * p_unit_price::BIGINT;
 
     SELECT money INTO v_money
     FROM characters
@@ -958,6 +976,9 @@ $$;
 
 -- --- 04_trades.sql ---
 -- Atomic player-to-player trade opening, offering, and completion functions.
+--
+-- LOCK ORDER (all PL/pgSQL functions): characters -> trades -> pokemon_instances,
+-- always ascending by id or slot_index within each table.
 
 CREATE OR REPLACE FUNCTION fn_trade_abrir(
     p_room_id           UUID,
@@ -992,19 +1013,6 @@ DECLARE
     v_owner_id UUID;
     v_trade    trades%ROWTYPE;
 BEGIN
-    SELECT character_id INTO v_owner_id
-    FROM pokemon_instances
-    WHERE id = p_pokemon_id AND location = 'party' AND dead_at IS NULL
-    FOR UPDATE;
-
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon no disponible en tu equipo.' USING ERRCODE = 'P0002';
-    END IF;
-
-    IF v_owner_id <> p_char_id THEN
-        RAISE EXCEPTION 'Ese Pokémon no pertenece a tu equipo.' USING ERRCODE = 'P0001';
-    END IF;
-
     SELECT * INTO v_trade
     FROM trades
     WHERE id = p_trade_id
@@ -1016,6 +1024,23 @@ BEGIN
 
     IF v_trade.status <> 'open' THEN
         RAISE EXCEPTION 'El intercambio ya no está abierto.' USING ERRCODE = 'P0001';
+    END IF;
+
+    IF p_char_id <> v_trade.initiator_char_id AND p_char_id <> v_trade.partner_char_id THEN
+        RAISE EXCEPTION 'No formas parte de este intercambio.' USING ERRCODE = 'P0001';
+    END IF;
+
+    SELECT character_id INTO v_owner_id
+    FROM pokemon_instances
+    WHERE id = p_pokemon_id AND location = 'party' AND dead_at IS NULL
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Pokémon no disponible en tu equipo.' USING ERRCODE = 'P0002';
+    END IF;
+
+    IF v_owner_id <> p_char_id THEN
+        RAISE EXCEPTION 'Ese Pokémon no pertenece a tu equipo.' USING ERRCODE = 'P0001';
     END IF;
 
     -- Prevent offering a Pokemon already locked in another active trade.
@@ -1120,9 +1145,9 @@ BEGIN
             RAISE EXCEPTION 'Uno de los Pokémon ya no está disponible en el equipo.' USING ERRCODE = 'P0001';
         END IF;
 
-        -- Swap atomically via temporary daycare location to avoid unique slot collision.
+        -- Swap atomically via temporary transit location to avoid unique slot collision.
         UPDATE pokemon_instances
-        SET location = 'daycare', box_index = 0, slot_index = 0, updated_at = NOW()
+        SET location = 'transit', box_index = 0, slot_index = 0, updated_at = NOW()
         WHERE pokemon_instances.id = v_i_mon.id;
 
         UPDATE pokemon_instances

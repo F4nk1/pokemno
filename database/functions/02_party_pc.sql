@@ -1,4 +1,7 @@
 -- Atomic party ordering, PC storage transfer, and Permadeath graveyard functions.
+--
+-- LOCK ORDER (all PL/pgSQL functions): characters -> trades -> pokemon_instances,
+-- always ascending by id or slot_index within each table.
 
 CREATE OR REPLACE FUNCTION fn_party_compactar(p_character_id UUID)
 RETURNS VOID
@@ -21,7 +24,7 @@ BEGIN
     END IF;
 
     FOREACH v_id IN ARRAY v_ids LOOP
-        UPDATE pokemon_instances SET location = 'daycare' WHERE id = v_id;
+        UPDATE pokemon_instances SET location = 'transit' WHERE id = v_id;
     END LOOP;
 
     FOREACH v_id IN ARRAY v_ids LOOP
@@ -43,30 +46,45 @@ AS $$
 DECLARE
     v_id_a UUID;
     v_id_b UUID;
+    v_first_slot  SMALLINT;
+    v_second_slot SMALLINT;
+    v_id_first    UUID;
+    v_id_second   UUID;
 BEGIN
     IF p_from_slot < 0 OR p_from_slot > 5 OR p_to_slot < 0 OR p_to_slot > 5 OR p_from_slot = p_to_slot THEN
         RAISE EXCEPTION 'Slots de equipo inválidos.' USING ERRCODE = 'P0001';
     END IF;
 
-    SELECT id INTO v_id_a
+    v_first_slot  := LEAST(p_from_slot, p_to_slot);
+    v_second_slot := GREATEST(p_from_slot, p_to_slot);
+
+    SELECT id INTO v_id_first
     FROM pokemon_instances
-    WHERE character_id = p_character_id AND location = 'party' AND slot_index = p_from_slot
+    WHERE character_id = p_character_id AND location = 'party' AND slot_index = v_first_slot
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon origen no encontrado en el equipo.' USING ERRCODE = 'P0002';
+        RAISE EXCEPTION 'Pokémon no encontrado en el equipo.' USING ERRCODE = 'P0002';
     END IF;
 
-    SELECT id INTO v_id_b
+    SELECT id INTO v_id_second
     FROM pokemon_instances
-    WHERE character_id = p_character_id AND location = 'party' AND slot_index = p_to_slot
+    WHERE character_id = p_character_id AND location = 'party' AND slot_index = v_second_slot
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon destino no encontrado en el equipo.' USING ERRCODE = 'P0002';
+        RAISE EXCEPTION 'Pokémon no encontrado en el equipo.' USING ERRCODE = 'P0002';
     END IF;
 
-    UPDATE pokemon_instances SET location = 'daycare' WHERE id = v_id_a;
+    IF p_from_slot < p_to_slot THEN
+        v_id_a := v_id_first;
+        v_id_b := v_id_second;
+    ELSE
+        v_id_a := v_id_second;
+        v_id_b := v_id_first;
+    END IF;
+
+    UPDATE pokemon_instances SET location = 'transit' WHERE id = v_id_a;
     UPDATE pokemon_instances SET slot_index = p_from_slot, updated_at = NOW() WHERE id = v_id_b;
     UPDATE pokemon_instances SET location = 'party', slot_index = p_to_slot, updated_at = NOW() WHERE id = v_id_a;
 END;

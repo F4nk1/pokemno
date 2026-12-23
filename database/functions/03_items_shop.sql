@@ -69,14 +69,14 @@ CREATE OR REPLACE FUNCTION fn_shop_comprar(
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_total INTEGER;
+    v_total BIGINT;
     v_money INTEGER;
 BEGIN
     IF p_qty <= 0 OR p_unit_price <= 0 THEN
         RAISE EXCEPTION 'Cantidad o precio inválido.' USING ERRCODE = 'P0001';
     END IF;
 
-    v_total := p_qty * p_unit_price;
+    v_total := p_qty::BIGINT * p_unit_price::BIGINT;
 
     SELECT money INTO v_money
     FROM characters

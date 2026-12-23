@@ -1,4 +1,7 @@
 -- Atomic player-to-player trade opening, offering, and completion functions.
+--
+-- LOCK ORDER (all PL/pgSQL functions): characters -> trades -> pokemon_instances,
+-- always ascending by id or slot_index within each table.
 
 CREATE OR REPLACE FUNCTION fn_trade_abrir(
     p_room_id           UUID,
@@ -33,19 +36,6 @@ DECLARE
     v_owner_id UUID;
     v_trade    trades%ROWTYPE;
 BEGIN
-    SELECT character_id INTO v_owner_id
-    FROM pokemon_instances
-    WHERE id = p_pokemon_id AND location = 'party' AND dead_at IS NULL
-    FOR UPDATE;
-
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'Pokémon no disponible en tu equipo.' USING ERRCODE = 'P0002';
-    END IF;
-
-    IF v_owner_id <> p_char_id THEN
-        RAISE EXCEPTION 'Ese Pokémon no pertenece a tu equipo.' USING ERRCODE = 'P0001';
-    END IF;
-
     SELECT * INTO v_trade
     FROM trades
     WHERE id = p_trade_id
@@ -57,6 +47,23 @@ BEGIN
 
     IF v_trade.status <> 'open' THEN
         RAISE EXCEPTION 'El intercambio ya no está abierto.' USING ERRCODE = 'P0001';
+    END IF;
+
+    IF p_char_id <> v_trade.initiator_char_id AND p_char_id <> v_trade.partner_char_id THEN
+        RAISE EXCEPTION 'No formas parte de este intercambio.' USING ERRCODE = 'P0001';
+    END IF;
+
+    SELECT character_id INTO v_owner_id
+    FROM pokemon_instances
+    WHERE id = p_pokemon_id AND location = 'party' AND dead_at IS NULL
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Pokémon no disponible en tu equipo.' USING ERRCODE = 'P0002';
+    END IF;
+
+    IF v_owner_id <> p_char_id THEN
+        RAISE EXCEPTION 'Ese Pokémon no pertenece a tu equipo.' USING ERRCODE = 'P0001';
     END IF;
 
     -- Prevent offering a Pokemon already locked in another active trade.
@@ -161,9 +168,9 @@ BEGIN
             RAISE EXCEPTION 'Uno de los Pokémon ya no está disponible en el equipo.' USING ERRCODE = 'P0001';
         END IF;
 
-        -- Swap atomically via temporary daycare location to avoid unique slot collision.
+        -- Swap atomically via temporary transit location to avoid unique slot collision.
         UPDATE pokemon_instances
-        SET location = 'daycare', box_index = 0, slot_index = 0, updated_at = NOW()
+        SET location = 'transit', box_index = 0, slot_index = 0, updated_at = NOW()
         WHERE pokemon_instances.id = v_i_mon.id;
 
         UPDATE pokemon_instances

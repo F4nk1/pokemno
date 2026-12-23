@@ -35,7 +35,7 @@ internal class WorldModalRouter(
     private val overlay: WorldOverlaySink,
     private val onLogoutToAuth: () -> Unit,
 ) {
-    private val skin = services.skin
+    private val uiSkin = services.skin
     private val state = services.state
     private val api = services.api
     private val ws = services.ws
@@ -72,7 +72,7 @@ internal class WorldModalRouter(
 
     fun openPokemonSummary(mon: Pokemno.PokemonView) {
         showModal("summary", PokemonSummaryModal.build(
-            skin = skin,
+            skin = uiSkin,
             assets = assets,
             audio = audio,
             mon = mon,
@@ -83,7 +83,7 @@ internal class WorldModalRouter(
 
     fun openPlayersModal() {
         showModal("players", PlayersModal.buildOnlineList(
-            skin = skin,
+            skin = uiSkin,
             state = state,
             avatars = avatars,
             onChallengePvp = { uid -> ws.sendChallengePvp(uid); closeModal() },
@@ -94,7 +94,7 @@ internal class WorldModalRouter(
 
     fun openShopModal(shop: Pokemno.ShopOpened) {
         showModal("shop", ShopModal.build(
-            skin = skin,
+            skin = uiSkin,
             state = state,
             shop = shop,
             onBuy = { id, qty -> ws.sendBuyItem(id, qty) },
@@ -105,7 +105,7 @@ internal class WorldModalRouter(
 
     fun openPcModal(pc: Pokemno.PcState) {
         showModal("pc", PcModal.build(
-            skin = skin,
+            skin = uiSkin,
             assets = assets,
             audio = audio,
             pc = pc,
@@ -119,16 +119,16 @@ internal class WorldModalRouter(
     }
 
     fun openPokedexModal(dex: Pokemno.PokedexState) {
-        showModal("dex", PokedexProfileModals.buildPokedexModal(skin, assets, dex, tooltips, ::closeModal))
+        showModal("dex", PokedexProfileModals.buildPokedexModal(uiSkin, assets, dex, tooltips, ::closeModal))
     }
 
     fun openProfileModal(profile: Pokemno.TrainerProfile) {
-        showModal("profile", PokedexProfileModals.buildProfileModal(skin, avatars, profile, ::closeModal))
+        showModal("profile", PokedexProfileModals.buildProfileModal(uiSkin, avatars, profile, ::closeModal))
     }
 
     fun openPvpChallengeModal(chal: Pokemno.PvpChallenge) {
         showModal("pvp", PlayersModal.buildPvpChallenge(
-            skin = skin,
+            skin = uiSkin,
             chal = chal,
             onAccept = { ws.sendRespondPvp(chal.challengeId, true); closeModal() },
             onDecline = { ws.sendRespondPvp(chal.challengeId, false); closeModal() },
@@ -136,7 +136,7 @@ internal class WorldModalRouter(
     }
 
     fun openMoveLearnModal(prompt: Pokemno.MoveLearnPrompt) {
-        showModal("movelearn", PokemonSummaryModal.buildMoveLearnModal(skin, prompt) { slot ->
+        showModal("movelearn", PokemonSummaryModal.buildMoveLearnModal(uiSkin, prompt) { slot ->
             ws.sendLearnMoveChoice(prompt.pokemonId, prompt.moveId, slot)
             closeModal()
         })
@@ -144,7 +144,7 @@ internal class WorldModalRouter(
 
     fun openTradeInviteModal(inv: Pokemno.TradeInvite) {
         showModal("trade_inv", TradeModal.buildInvite(
-            skin = skin,
+            skin = uiSkin,
             inv = inv,
             onAccept = { ws.sendTradeRespond(inv.tradeId, true); closeModal() },
             onDecline = { ws.sendTradeRespond(inv.tradeId, false); closeModal() },
@@ -153,7 +153,7 @@ internal class WorldModalRouter(
 
     fun openTradeModal(trade: Pokemno.TradeState) {
         showModal("trade", TradeModal.build(
-            skin = skin,
+            skin = uiSkin,
             assets = assets,
             tr = trade,
             onSelectMon = { ws.sendTradeSelectMon(trade.tradeId, it) },
@@ -175,7 +175,7 @@ internal class WorldModalRouter(
         if (activeModalKind == "escape") return closeModal()
         if (activeModalKind == "starters") return
         showModal("escape", SettingsModal.buildEscapeMenu(
-            skin = skin,
+            skin = uiSkin,
             state = state,
             audio = audio,
             onParty = { closeModal(); togglePartyModal() },
@@ -194,7 +194,7 @@ internal class WorldModalRouter(
     }
 
     fun showStarterModal(choices: List<Pokemno.StarterChoice>) {
-        showModal("starters", StarterModal.build(skin, assets, choices) { slot ->
+        showModal("starters", StarterModal.build(uiSkin, assets, choices) { slot ->
             ws.sendChooseStarter(slot)
             closeModal()
         })
@@ -204,7 +204,7 @@ internal class WorldModalRouter(
         if (activeModalKind == "party") return closeModal()
         if (activeModalKind == "starters") return
         showModal("party", PartyModal.build(
-            skin = skin,
+            skin = uiSkin,
             state = state,
             assets = assets,
             audio = audio,
@@ -220,20 +220,20 @@ internal class WorldModalRouter(
     fun togglePokenavModal() {
         if (activeModalKind == "pokenav") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("pokenav", PokenavModal.build(skin, state, maps, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
+        showModal("pokenav", PokenavModal.build(uiSkin, state, maps, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
     }
 
     fun toggleSettingsModal() {
         if (activeModalKind == "settings") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("settings", SettingsModal.build(skin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
+        showModal("settings", SettingsModal.build(uiSkin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
     }
 
     fun toggleBagModal() {
         if (activeModalKind == "bag") return closeModal()
         if (activeModalKind == "starters") return
         showModal("bag", BagModal.build(
-            skin = skin,
+            skin = uiSkin,
             state = state,
             audio = audio,
             tooltips = tooltips,
@@ -243,7 +243,7 @@ internal class WorldModalRouter(
                 } else {
                     val verb = when { it.isTm || it.category == "tm" -> "Enseñar"; it.isEvoStone -> "Evoluc."; else -> "Usar" }
                     showModal("picker", PartyModal.buildPicker(
-                        skin = skin, party = state.party, assets = assets, title = "$verb ${it.name}", actionLabel = verb,
+                        skin = uiSkin, party = state.party, assets = assets, title = "$verb ${it.name}", actionLabel = verb,
                         onPick = { mon -> ws.sendUseOverworldItem(it.itemId, mon.id); closeModal() },
                         onClose = ::closeModal,
                     ))
@@ -251,7 +251,7 @@ internal class WorldModalRouter(
             },
             onEquipItem = { it ->
                 showModal("picker", PartyModal.buildPicker(
-                    skin = skin, party = state.party, assets = assets, title = "Equipar ${it.name}", actionLabel = "Equipar",
+                    skin = uiSkin, party = state.party, assets = assets, title = "Equipar ${it.name}", actionLabel = "Equipar",
                     onPick = { mon -> ws.sendEquipItem(it.itemId, mon.id); closeModal() },
                     onClose = ::closeModal,
                 ))
@@ -264,7 +264,7 @@ internal class WorldModalRouter(
         if (activeModalKind == "avatar") return closeModal()
         if (activeModalKind == "starters") return
         showModal("avatar", AvatarModal(
-            uiSkin = skin, renderer = avatars, initialStyle = state.selfAvatar,
+            uiSkin = uiSkin, renderer = avatars, initialStyle = state.selfAvatar,
             onSave = { style ->
                 state.selfAvatar = style
                 ws.sendUpdateAvatar(style)
@@ -281,7 +281,7 @@ internal class WorldModalRouter(
             rt.talkingNpcFacing = WorldRuntimeState.oppositeFacingString(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
         }
         val bubble = ComicSpeechBubble(
-            uiSkin = skin,
+            uiSkin = uiSkin,
             textSpeedProvider = { state.textSpeed },
             onBlip = { audio.playSfx("blip", 0.7f) },
             speaker = speaker,
@@ -304,7 +304,7 @@ internal class WorldModalRouter(
             "¡Ahoy, marinero! ¡Viento en popa hacia ${prompt.destName}! ¿Listo para zarpar?"
         }
         val bubble = ComicSpeechBubble(
-            uiSkin = skin,
+            uiSkin = uiSkin,
             textSpeedProvider = { state.textSpeed },
             onBlip = { audio.playSfx("blip", 0.75f) },
             speaker = prompt.captainName.ifBlank { "Sr. Arenque" },

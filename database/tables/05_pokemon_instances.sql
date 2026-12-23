@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS pokemon_instances (
     ),
     CONSTRAINT chk_pokemon_gender CHECK (gender IN ('male', 'female', 'genderless')),
     CONSTRAINT chk_pokemon_status CHECK (status IN ('none', 'psn', 'tox', 'brn', 'par', 'slp', 'frz')),
-    CONSTRAINT chk_pokemon_location CHECK (location IN ('party', 'pc', 'graveyard', 'daycare')),
+    CONSTRAINT chk_pokemon_location CHECK (location IN ('party', 'pc', 'graveyard', 'daycare', 'transit')),
     CONSTRAINT chk_pokemon_slot CHECK (box_index >= 0 AND slot_index >= 0),
     CONSTRAINT chk_pokemon_party_slot CHECK (location <> 'party' OR slot_index BETWEEN 0 AND 5),
     CONSTRAINT chk_pokemon_dead_state CHECK ((location = 'graveyard') = (dead_at IS NOT NULL))
