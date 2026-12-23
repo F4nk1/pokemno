@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
+import com.badlogic.gdx.scenes.scene2d.ui.Stack
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.ui.TextField
@@ -18,12 +19,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Scaling
 import com.pokemno.client.app.AppServices
+import com.pokemno.client.feature.party.BagModal
 import com.pokemno.client.feature.party.PartyModal
 import com.pokemno.client.ui.FadeOnHoverContainer
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.ModalChrome
 import com.pokemno.client.ui.UiTheme
-import pokemno.v1.Pokemno
 
 /** Manages the overworld HUD: top-left info, fading hotbar 1-5, party strip, toasts, chat, and dock. */
 internal class WorldHud(
@@ -274,73 +275,118 @@ internal class WorldHud(
 
     fun refreshHotbar() {
         hotbarContent.clear()
-        val bestRod = listOf("ITEM_SUPER_ROD", "ITEM_GOOD_ROD", "ITEM_OLD_ROD").firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
-        val bikeItem = listOf("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE").firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
-        val bestHeal = state.bag.filter { it.usableOverworld && !it.isEvoStone && !it.isRevive && it.quantity > 0 }.maxByOrNull { it.buyPrice }
+        for (slotIndex in 0 until 5) {
+            val slotItemId = state.hotbarSlots.getOrNull(slotIndex).orEmpty()
+            val bagItem = if (slotItemId.isNotBlank()) state.bag.firstOrNull { it.itemId == slotItemId } else null
+            val available = bagItem != null && bagItem.quantity > 0
+            val isKeyItem = slotItemId in BagModal.FIELD_KEY_ITEMS ||
+                bagItem?.category == "key" ||
+                bagItem?.pocket == "POCKET_KEY_ITEMS"
+            val isActive = state.biking && (slotItemId == "ITEM_MACH_BIKE" || slotItemId == "ITEM_ACRO_BIKE")
+            val idleBg = if (isActive) "hud-slot-hover" else "hud-slot"
 
-        data class Spec(val num: Int, val title: String, val sub: String, val itemId: String?, val icon: String, val tint: Color, val count: Int = 0, val active: Boolean = false)
-        val slots = listOf(
-            Spec(1, if (state.biking) "Bajar de la Bici" else "Bicicleta", "Alternar bici", bikeItem, "run", UiTheme.accentHover, active = state.biking),
-            Spec(2, "Mapa / Vuelo", "PokéNav de Hoenn", null, "map", UiTheme.blue),
-            Spec(3, "Pescar", if (bestRod != null) "Usar caña" else "Caña de pescar", bestRod, "pokeball", UiTheme.blue),
-            Spec(4, bestHeal?.name ?: "Curación Rápida", if (bestHeal != null) "Curar Pokémon herido" else "Abrir Mochila", bestHeal?.itemId, "heal", UiTheme.accentHover, count = bestHeal?.quantity ?: 0),
-            Spec(5, "Interactuar / Surf", "Hablar o usar Surf", null, "sparkle", UiTheme.gold),
-        )
-        slots.forEach { spec ->
-            val cell = Table().apply {
-                background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
-                pad(3f)
-                touchable = Touchable.enabled
+            val slotStack = Stack().apply { touchable = Touchable.enabled }
+
+            // Capa 1: fondo + sprite pixel-art nativo centrado (nunca íconos vectoriales)
+            val bgLayer = Table().apply {
+                background = uiSkin.getDrawable(idleBg)
+                center()
+                touchable = Touchable.disabled
             }
-            cell.add(Label("${spec.num}", uiSkin, "tiny").apply { color = UiTheme.textMuted }).left().expandX().row()
-            val itemTex = spec.itemId?.let { UiTheme.itemIcon(it) }
-            if (itemTex != null) cell.add(Image(itemTex).apply { setScaling(Scaling.fit) }).size(22f).center().row()
-            else UiTheme.iconImage(spec.icon, spec.tint)?.let { cell.add(it).size(20f).center().row() }
-            if (spec.count > 0) cell.add(Label("x${spec.count}", uiSkin, "tiny").apply { color = Color.WHITE }).right()
-            cell.addListener(object : ClickListener() {
+            if (slotItemId.isNotBlank()) {
+                UiTheme.itemIcon(slotItemId)?.let { tex ->
+                    bgLayer.add(Image(tex).apply {
+                        setScaling(Scaling.fit)
+                        if (!available) color = Color(1f, 1f, 1f, 0.35f)
+                    }).size(28f)
+                }
+            }
+            slotStack.add(bgLayer)
+
+            // Capa 2: número de tecla 1..5 en esquina superior izquierda
+            val keyLayer = Table().apply {
+                top().left()
+                padTop(2f).padLeft(4f)
+                touchable = Touchable.disabled
+            }
+            keyLayer.add(Label("${slotIndex + 1}", uiSkin, "tiny").apply { color = UiTheme.textMuted })
+            slotStack.add(keyLayer)
+
+            // Capa 3: badge de cantidad solo para consumibles con stock > 0
+            if (slotItemId.isNotBlank() && available && !isKeyItem) {
+                val qtyLayer = Table().apply {
+                    bottom().right()
+                    padBottom(2f).padRight(4f)
+                    touchable = Touchable.disabled
+                }
+                qtyLayer.add(Label("x${bagItem.quantity}", uiSkin, "tiny").apply { color = Color.WHITE })
+                slotStack.add(qtyLayer)
+            }
+
+            val tipTitle = when {
+                slotItemId.isBlank() -> "Acceso rápido ${slotIndex + 1}"
+                bagItem != null -> bagItem.name
+                else -> formatItemIdFallback(slotItemId)
+            }
+            val tipSub = when {
+                slotItemId.isBlank() -> "Registra un objeto desde la Mochila"
+                available -> "Clic o tecla ${slotIndex + 1} para usar"
+                else -> "Agotado"
+            }
+
+            slotStack.addListener(object : ClickListener() {
                 override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                     if (pointer == -1) {
-                        cell.background = uiSkin.getDrawable("hud-slot-hover")
-                        tooltips.showBelow(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, spec.title, "${spec.num}", spec.sub))
+                        bgLayer.background = uiSkin.getDrawable("hud-slot-hover")
+                        tooltips.showBelow(slotStack, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, tipTitle, "${slotIndex + 1}", tipSub))
                     }
                 }
                 override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
-                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                        cell.background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
-                        tooltips.hideIfAnchor(cell)
+                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(slotStack))) {
+                        bgLayer.background = uiSkin.getDrawable(idleBg)
+                        tooltips.hideIfAnchor(slotStack)
                     }
                 }
                 override fun clicked(event: InputEvent?, x: Float, y: Float) {
                     tooltips.hide()
-                    triggerHotbarSlot(spec.num)
+                    triggerHotbarSlot(slotIndex + 1)
                 }
             })
-            hotbarContent.add(cell).size(42f, 44f).padRight(4f)
+            hotbarContent.add(slotStack).size(44f, 44f).padRight(if (slotIndex < 4) 4f else 0f)
         }
     }
 
     fun triggerHotbarSlot(slot: Int) {
         if (modals.activeModal != null || chatOpen || cutscenes.isRunning()) return
+        val itemId = state.hotbarSlots.getOrNull(slot - 1).orEmpty()
+        if (itemId.isBlank()) {
+            showToast("Slot $slot vacío. Registra un objeto desde la Mochila.", 2.0f)
+            return
+        }
+        val item = state.bag.firstOrNull { it.itemId == itemId && it.quantity > 0 }
+        if (item == null) {
+            showToast("No tienes más unidades de ese objeto.", 2.0f)
+            return
+        }
         audio.playSfx("blip", 0.7f)
-        when (slot) {
-            1 -> ws.sendFieldAction("bike")
-            2 -> modals.togglePokenavModal()
-            3 -> ws.sendFieldAction("fish")
-            4 -> {
-                val injured = state.party.filter { it.hp in 1 until it.maxHp }.minByOrNull { it.hp.toFloat() / it.maxHp.coerceAtLeast(1) }
-                val heal = state.bag.filter { it.usableOverworld && !it.isEvoStone && !it.isRevive && it.quantity > 0 }.maxByOrNull { it.buyPrice }
-                if (injured != null && heal != null) {
-                    ws.sendUseOverworldItem(heal.itemId, injured.id)
-                    showToast("Usando ${heal.name} en ${injured.nickname.ifBlank { injured.name }}...", 2.0f)
-                } else if (injured == null) {
-                    showToast("¡Todo tu equipo tiene los PS al máximo!", 2.0f)
-                } else {
-                    modals.toggleBagModal()
-                }
+        when {
+            item.itemId == "ITEM_MACH_BIKE" || item.itemId == "ITEM_ACRO_BIKE" -> ws.sendFieldAction("bike")
+            item.itemId == "ITEM_OLD_ROD" || item.itemId == "ITEM_GOOD_ROD" || item.itemId == "ITEM_SUPER_ROD" ->
+                ws.sendUseOverworldItem(item.itemId, "")
+            item.itemId == "ITEM_TOWN_MAP" -> modals.togglePokenavModal()
+            item.category == "medicine" || item.category == "berries" || item.isEvoStone || item.isRevive -> {
+                if (state.party.isEmpty()) showToast("No tienes Pokémon en tu equipo.", 2.0f)
+                else modals.openItemTargetPicker(item)
             }
-            5 -> ws.sendInteract(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
+            else -> ws.sendUseOverworldItem(item.itemId, "")
         }
     }
+
+    private fun formatItemIdFallback(itemId: String): String =
+        itemId.removePrefix("ITEM_")
+            .split('_')
+            .filter { it.isNotBlank() }
+            .joinToString(" ") { part -> part.lowercase().replaceFirstChar { it.uppercase() } }
 
     fun refreshPartyStrip() {
         partyStripContent.clear()

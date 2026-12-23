@@ -33,6 +33,9 @@ object ClientPrefs {
         state.autoDeclineTrade = p.getBoolean("autoDeclineTrade", false)
         audio.musicVolume = p.getFloat("musicVolume", 0.32f).coerceIn(0f, 1f)
         audio.sfxVolume = p.getFloat("sfxVolume", 0.55f).coerceIn(0f, 1f)
+        for (i in state.hotbarSlots.indices) {
+            state.hotbarSlots[i] = p.getString("hotbar_slot_$i", "").trim()
+        }
     }
 
     fun saveFrom(state: GameState, audio: com.pokemno.client.audio.AudioManager) {
@@ -50,6 +53,9 @@ object ClientPrefs {
         p.putBoolean("autoDeclineTrade", state.autoDeclineTrade)
         p.putFloat("musicVolume", audio.musicVolume)
         p.putFloat("sfxVolume", audio.sfxVolume)
+        for (i in state.hotbarSlots.indices) {
+            p.putString("hotbar_slot_$i", state.hotbarSlots[i])
+        }
         p.flush()
     }
 }

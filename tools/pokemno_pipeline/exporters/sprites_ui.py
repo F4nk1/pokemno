@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import struct
 from pathlib import Path
@@ -10,13 +11,14 @@ from typing import Any
 
 from PIL import Image, ImageDraw
 
+from ..extractors.items import parse_items
 from ..parsers.tilesets import (
     draw_8x8_tile,
     indexed_to_transparent_rgba,
     load_indexed_tiles,
     parse_jasc_pal,
 )
-from ..paths import AVATAR_ANIM_SPECS, PACK, REPO, ROOT
+from ..paths import AVATAR_ANIM_SPECS, BACKEND_DATA, PACK, REPO, ROOT
 
 
 def export_field_effects() -> dict[str, dict[str, int]]:
@@ -145,7 +147,44 @@ def export_battle_environments() -> None:
         img.save(out_dir / f"{env_name}.png")
 
 
-def export_type_and_item_icons() -> None:
+def _render_indexed_png_with_jasc_pal(src_png: Path, pal_path: Path, dst_png: Path) -> None:
+    """Applies a JASC-PAL 16-color palette to an indexed PBH item icon PNG (index 0 transparent)."""
+    im = Image.open(src_png)
+    if im.mode != "P" or not pal_path.exists():
+        indexed_to_transparent_rgba(src_png, dst_png)
+        return
+    pal = parse_jasc_pal(pal_path)
+    w, h = im.size
+    idx_px = im.load()
+    rgba = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out_px = rgba.load()
+    for y in range(h):
+        for x in range(w):
+            idx = int(idx_px[x, y]) % 16
+            if idx == 0:
+                continue
+            r, g, b = pal[idx]
+            out_px[x, y] = (r, g, b, 255)
+    dst_png.parent.mkdir(parents=True, exist_ok=True)
+    rgba.save(dst_png)
+
+
+def _load_item_graphics_maps() -> tuple[dict[str, Path], dict[str, Path]]:
+    """Parses src/data/graphics/items.h mapping gItemIcon_* -> PNG and gItemIconPalette_* -> PAL."""
+    gfx_h = REPO / "src/data/graphics/items.h"
+    if not gfx_h.exists():
+        return {}, {}
+    raw = gfx_h.read_text(encoding="utf-8", errors="ignore")
+    pic_map: dict[str, Path] = {}
+    pal_map: dict[str, Path] = {}
+    for sym, rel in re.findall(r"(gItemIcon_[A-Za-z0-9_]+)\s*\[\]\s*=\s*INCBIN_U\d+\(\"([^\"]+)\"", raw):
+        pic_map[sym] = REPO / re.sub(r"\.4bpp(?:\.smol|\.lz)?$", ".png", rel)
+    for sym, rel in re.findall(r"(gItemIconPalette_[A-Za-z0-9_]+)\s*\[\]\s*=\s*INCBIN_U\d+\(\"([^\"]+)\"", raw):
+        pal_map[sym] = REPO / re.sub(r"\.gbapal(?:\.lz)?$", ".pal", rel)
+    return pic_map, pal_map
+
+
+def export_type_and_item_icons(items: dict[str, dict[str, Any]] | None = None) -> None:
     t_out = PACK / "ui/types"
     t_out.mkdir(parents=True, exist_ok=True)
     for p in (REPO / "graphics/types").glob("*.png"):
@@ -155,8 +194,49 @@ def export_type_and_item_icons() -> None:
 
     i_out = PACK / "ui/items"
     i_out.mkdir(parents=True, exist_ok=True)
+    # 1. Base copy of raw item icon PNGs as fallback
     for p in (REPO / "graphics/items/icons").glob("*.png"):
         indexed_to_transparent_rgba(p, i_out / p.name)
+
+    # 2. Exact per-ITEM_* iconPic + iconPalette mapping from PBH items.h & graphics/items.h
+    pic_map, pal_map = _load_item_graphics_maps()
+    parsed_items = items if items is not None else parse_items()
+
+    # Optional move-type lookup for TM/HM disc palette coloring
+    tm_to_move: dict[str, str] = {}
+    move_to_type: dict[str, str] = {}
+    teach_path = BACKEND_DATA / "teachable_learnsets.json"
+    moves_path = BACKEND_DATA / "moves_es.json"
+    if teach_path.exists() and moves_path.exists():
+        try:
+            tm_to_move = json.loads(teach_path.read_text(encoding="utf-8")).get("tms", {})
+            moves_db = json.loads(moves_path.read_text(encoding="utf-8"))
+            move_to_type = {mid: str(mv.get("type", "TYPE_NORMAL")) for mid, mv in moves_db.items()}
+        except Exception:
+            pass
+
+    for item_id, meta in parsed_items.items():
+        stem = item_id.removeprefix("ITEM_").lower()
+        dst = i_out / f"{stem}.png"
+        icon_sym = str(meta.get("iconPic", "")).strip()
+        pal_sym = str(meta.get("iconPalette", "")).strip()
+        if icon_sym in pic_map:
+            src_png = pic_map[icon_sym]
+            pal_path = pal_map.get(pal_sym)
+            if src_png.exists():
+                if pal_path is not None and pal_path.exists():
+                    _render_indexed_png_with_jasc_pal(src_png, pal_path, dst)
+                else:
+                    indexed_to_transparent_rgba(src_png, dst)
+        elif meta.get("category") == "tm":
+            src_png = REPO / ("graphics/items/icons/hm.png" if item_id.startswith("ITEM_HM") else "graphics/items/icons/tm.png")
+            mv_id = tm_to_move.get(item_id, "")
+            type_slug = move_to_type.get(mv_id, "TYPE_NORMAL").removeprefix("TYPE_").lower()
+            pal_path = REPO / f"graphics/items/icon_palettes/{type_slug}_tm_hm.pal"
+            if not pal_path.exists():
+                pal_path = REPO / "graphics/items/icon_palettes/normal_tm_hm.pal"
+            if src_png.exists():
+                _render_indexed_png_with_jasc_pal(src_png, pal_path, dst)
 
 
 def export_minimalist_ui_icons() -> None:
