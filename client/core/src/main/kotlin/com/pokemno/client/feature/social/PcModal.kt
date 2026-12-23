@@ -228,7 +228,7 @@ object PcModal {
                     if ((idx + 1) % 6 == 0) grid.row()
                 }
             }
-            centerHolder.add(ScrollPane(grid, skin).apply { setScrollingDisabled(true, false) }).size(406f, 310f)
+            centerHolder.add(ModalChrome.scrollable(grid, skin)).size(406f, 310f)
         }
 
         fun renderPartyCol() {

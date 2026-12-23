@@ -19,6 +19,7 @@ import com.pokemno.client.feature.social.PlayersModal
 import com.pokemno.client.feature.social.PokedexProfileModals
 import com.pokemno.client.feature.social.ShopModal
 import com.pokemno.client.feature.social.TradeModal
+import com.pokemno.client.state.ClientPrefs
 import com.pokemno.client.ui.ComicSpeechBubble
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import pokemno.v1.Pokemno
@@ -50,6 +51,7 @@ internal class WorldModalRouter(
         private set
     var activeComicBubble: ComicSpeechBubble? = null
         private set
+    var onHotbarChanged: () -> Unit = {}
 
     private val tmpVec3 = Vector3()
     private val tmpVec2 = Vector2()
@@ -220,13 +222,30 @@ internal class WorldModalRouter(
     fun togglePokenavModal() {
         if (activeModalKind == "pokenav") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("pokenav", PokenavModal.build(uiSkin, state, maps, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
+        showModal("pokenav", PokenavModal.build(uiSkin, state, maps, tooltips = tooltips, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
     }
 
     fun toggleSettingsModal() {
         if (activeModalKind == "settings") return closeModal()
         if (activeModalKind == "starters") return
         showModal("settings", SettingsModal.build(uiSkin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
+    }
+
+    fun openItemTargetPicker(item: Pokemno.ItemView) {
+        val verb = when {
+            item.isTm || item.category == "tm" -> "Enseñar"
+            item.isEvoStone -> "Evoluc."
+            else -> "Usar"
+        }
+        showModal("picker", PartyModal.buildPicker(
+            skin = uiSkin,
+            party = state.party,
+            assets = assets,
+            title = "$verb ${item.name}",
+            actionLabel = verb,
+            onPick = { mon -> ws.sendUseOverworldItem(item.itemId, mon.id); closeModal() },
+            onClose = ::closeModal,
+        ))
     }
 
     fun toggleBagModal() {
@@ -238,15 +257,12 @@ internal class WorldModalRouter(
             audio = audio,
             tooltips = tooltips,
             onUseItem = { it ->
-                if (it.itemId in setOf("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD", "ITEM_MACH_BIKE", "ITEM_ACRO_BIKE")) {
-                    ws.sendUseOverworldItem(it.itemId, ""); closeModal()
-                } else {
-                    val verb = when { it.isTm || it.category == "tm" -> "Enseñar"; it.isEvoStone -> "Evoluc."; else -> "Usar" }
-                    showModal("picker", PartyModal.buildPicker(
-                        skin = uiSkin, party = state.party, assets = assets, title = "$verb ${it.name}", actionLabel = verb,
-                        onPick = { mon -> ws.sendUseOverworldItem(it.itemId, mon.id); closeModal() },
-                        onClose = ::closeModal,
-                    ))
+                when {
+                    it.itemId == "ITEM_TOWN_MAP" -> { closeModal(); togglePokenavModal() }
+                    it.itemId in setOf("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD", "ITEM_MACH_BIKE", "ITEM_ACRO_BIKE") -> {
+                        ws.sendUseOverworldItem(it.itemId, ""); closeModal()
+                    }
+                    else -> openItemTargetPicker(it)
                 }
             },
             onEquipItem = { it ->
@@ -255,6 +271,27 @@ internal class WorldModalRouter(
                     onPick = { mon -> ws.sendEquipItem(it.itemId, mon.id); closeModal() },
                     onClose = ::closeModal,
                 ))
+            },
+            onRegisterHotbar = { itemId, slotIdx ->
+                if (slotIdx in state.hotbarSlots.indices) {
+                    for (i in state.hotbarSlots.indices) {
+                        if (state.hotbarSlots[i] == itemId) state.hotbarSlots[i] = ""
+                    }
+                    state.hotbarSlots[slotIdx] = itemId
+                    state.hotbarInitialized = true
+                    ClientPrefs.saveFrom(state, audio)
+                    onHotbarChanged()
+                    overlay.showToast("Objeto registrado en acceso rápido [${slotIdx + 1}].", 2.0f)
+                }
+            },
+            onUnregisterHotbar = { slotIdx ->
+                if (slotIdx in state.hotbarSlots.indices) {
+                    state.hotbarSlots[slotIdx] = ""
+                    state.hotbarInitialized = true
+                    ClientPrefs.saveFrom(state, audio)
+                    onHotbarChanged()
+                    overlay.showToast("Acceso rápido [${slotIdx + 1}] liberado.", 1.8f)
+                }
             },
             onClose = ::closeModal,
         ))

@@ -51,15 +51,23 @@ class WorldLightingRenderer : Disposable {
     }
 
     fun resize(width: Int, height: Int) {
-        if (width <= 0 || height <= 0) return
+        val bbW = Gdx.graphics.backBufferWidth.takeIf { it > 0 } ?: width
+        val bbH = Gdx.graphics.backBufferHeight.takeIf { it > 0 } ?: height
+        if (bbW <= 0 || bbH <= 0) return
+        val fboW = (bbW / 2).coerceAtLeast(1)
+        val fboH = (bbH / 2).coerceAtLeast(1)
+        if (fbo?.width == fboW && fbo?.height == fboH) return
         fbo?.dispose()
-        fbo = FrameBuffer(Pixmap.Format.RGBA8888, (width / 2).coerceAtLeast(1), (height / 2).coerceAtLeast(1), false).also {
+        fbo = FrameBuffer(Pixmap.Format.RGBA8888, fboW, fboH, false).also {
             it.colorBufferTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear)
         }
     }
 
     /** Renders ambient + point lights into the FBO. The batch must not be drawing when called. */
     fun renderLightmap(batch: SpriteBatch, worldCamera: OrthographicCamera, ambientColor: Color, lights: List<WorldLight>) {
+        if (fbo == null) {
+            resize(Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+        }
         val buffer = fbo ?: return
         buffer.begin()
         Gdx.gl.glClearColor(ambientColor.r, ambientColor.g, ambientColor.b, 1f)

@@ -118,6 +118,7 @@ def parse_items() -> dict[str, dict[str, Any]]:
         secondary_id = eval_symbol_ternary(extract_field_expr(body, "secondaryId"), "BALL_")
         eff_sym = extract_field_expr(body, "effect").strip()
         icon_sym = extract_field_expr(body, "iconPic").strip()
+        icon_pal_sym = extract_field_expr(body, "iconPalette").strip()
 
         is_ball = pocket == "POCKET_POKE_BALLS" or battle_usage == "EFFECT_ITEM_THROW_BALL"
         is_mega_stone = hold_eff == "HOLD_EFFECT_MEGA_STONE" or sort_type == "ITEM_TYPE_MEGA_STONE"
@@ -180,5 +181,6 @@ def parse_items() -> dict[str, dict[str, Any]]:
             "usableOverworld": usable_overworld,
             "equippable": equippable,
             "iconPic": icon_sym,
+            "iconPalette": icon_pal_sym,
         }
     return out

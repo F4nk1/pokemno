@@ -2,7 +2,10 @@ package com.pokemno.client.ui
 
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.scenes.scene2d.Actor
+import com.badlogic.gdx.scenes.scene2d.InputEvent
+import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
@@ -16,6 +19,24 @@ internal object ModalChrome {
         override fun changed(event: ChangeEvent?, actor: Actor?) = action()
     }
 
+    /** ScrollPane that automatically claims stage scrollFocus on pointer hover (no prior click required). */
+    fun scrollable(content: Actor, skin: Skin, disableX: Boolean = true, disableY: Boolean = false): ScrollPane =
+        ScrollPane(content, skin).apply {
+            setScrollingDisabled(disableX, disableY)
+            setFadeScrollBars(false)
+            addListener(object : InputListener() {
+                override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
+                    if (pointer == -1) stage?.scrollFocus = this@apply
+                }
+
+                override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
+                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(this@apply))) {
+                        if (stage?.scrollFocus === this@apply) stage?.scrollFocus = null
+                    }
+                }
+            })
+        }
+
     fun slateWindow(
         skin: Skin,
         title: String,
@@ -26,7 +47,7 @@ internal object ModalChrome {
         val uiSkin = skin
         val overlay = Table().apply {
             setFillParent(true)
-            background = UiTheme.solidDrawable(Color(0.02f, 0.03f, 0.05f, 0.65f))
+            background = UiTheme.solidDrawable(Color(0.06f, 0.08f, 0.10f, 0.58f))
         }
         val win = Table().apply {
             background = uiSkin.getDrawable("slate-window")
@@ -34,7 +55,7 @@ internal object ModalChrome {
         }
         val header = Table().apply {
             background = uiSkin.getDrawable("steel-header")
-            pad(8f, 14f, 8f, 10f)
+            pad(6f, 12f, 6f, 8f)
         }
         UiTheme.iconImage(iconName, Color.WHITE)?.let { header.add(it).size(18f).padRight(8f) }
         header.add(Label(title, uiSkin, "medium").apply { color = Color.WHITE }).expandX().left()

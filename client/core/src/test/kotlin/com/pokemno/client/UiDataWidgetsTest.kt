@@ -1,13 +1,17 @@
 package com.pokemno.client
 
 import com.pokemno.client.domain.EffectivenessTier
+import com.pokemno.client.domain.GameState
 import com.pokemno.client.domain.NatureTable
 import com.pokemno.client.domain.TypeChart
+import com.pokemno.client.feature.party.BagModal
 import com.pokemno.client.ui.EffBadge
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import pokemno.v1.Pokemno
 import java.io.File
 
 class UiDataWidgetsTest {
@@ -83,5 +87,28 @@ class UiDataWidgetsTest {
         assertEquals("Custom", fallback.displayName)
         assertEquals("", fallback.statUp)
         assertEquals("", fallback.statDown)
+    }
+
+    @Test
+    fun hotbarSlotsDefaultEmptyAndBagRegistrabilityMatchesRules() {
+        val state = GameState("http://localhost:8080")
+        assertEquals(5, state.hotbarSlots.size)
+        assertTrue(state.hotbarSlots.all { it.isEmpty() })
+
+        val bike = Pokemno.ItemView.newBuilder().setItemId("ITEM_MACH_BIKE").setCategory("key").build()
+        val townMap = Pokemno.ItemView.newBuilder().setItemId("ITEM_TOWN_MAP").setCategory("key").build()
+        val superRod = Pokemno.ItemView.newBuilder().setItemId("ITEM_SUPER_ROD").setCategory("key").setUsableOverworld(true).build()
+        val fullRestore = Pokemno.ItemView.newBuilder().setItemId("ITEM_FULL_RESTORE").setCategory("medicine").setUsableOverworld(true).build()
+        val tm = Pokemno.ItemView.newBuilder().setItemId("ITEM_TM_SURF").setCategory("tm").setIsTm(true).setUsableOverworld(true).build()
+        val ball = Pokemno.ItemView.newBuilder().setItemId("ITEM_ULTRA_BALL").setCategory("ball").setIsBall(true).build()
+        val held = Pokemno.ItemView.newBuilder().setItemId("ITEM_LEFTOVERS").setCategory("held").setEquippable(true).build()
+
+        assertTrue(BagModal.isHotbarRegistrable(bike))
+        assertTrue(BagModal.isHotbarRegistrable(townMap))
+        assertTrue(BagModal.isHotbarRegistrable(superRod))
+        assertTrue(BagModal.isHotbarRegistrable(fullRestore))
+        assertFalse(BagModal.isHotbarRegistrable(tm))
+        assertFalse(BagModal.isHotbarRegistrable(ball))
+        assertFalse(BagModal.isHotbarRegistrable(held))
     }
 }

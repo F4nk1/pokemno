@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.Stack
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.utils.Align
@@ -172,16 +173,18 @@ class BattleScreen(
         topRow.add(routeBadgeHolder).right().top()
         root.add(topRow).expandX().fillX().padBottom(2f).row()
 
-        val arena = Table()
-        arena.add(playerSpriteHolder).size(220f).left().bottom().padLeft(130f).padBottom(2f)
-        arena.add().expandX()
-        arena.add(opponentSpriteHolder).size(200f).right().top().padRight(135f).padTop(2f)
-        root.add(arena).expand().fill().row()
+        val battleStage = Stack()
+        val spritesLayer = Table()
+        spritesLayer.add(playerSpriteHolder).size(220f).left().bottom().padLeft(125f).padBottom(-8f)
+        spritesLayer.add().expandX()
+        spritesLayer.add(opponentSpriteHolder).size(195f).right().top().padRight(135f).padTop(22f)
+        battleStage.add(spritesLayer)
 
-        val playerInfoRow = Table()
-        playerInfoRow.add().expandX()
-        playerInfoRow.add(playerCardHolder).width(385f).right().bottom().padBottom(8f)
-        root.add(playerInfoRow).expandX().fillX().row()
+        val playerCardLayer = Table().apply { right().bottom() }
+        playerCardLayer.add(playerCardHolder).width(385f).right().bottom().padBottom(8f)
+        battleStage.add(playerCardLayer)
+
+        root.add(battleStage).expand().fill().row()
 
         val bottomBar = Table().apply { background = uiSkin.getDrawable("hud-pill"); pad(10f, 16f, 10f, 16f) }
         val logBox = Table().apply {

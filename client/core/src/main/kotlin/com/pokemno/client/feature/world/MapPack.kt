@@ -59,6 +59,8 @@ data class MapMeta(
     val weather: String = "WEATHER_NONE",
     /** Exterior door tiles leading to MAP_TYPE_INDOOR maps; warm night lights are placed here. */
     val doorLights: List<GridPoint2> = emptyList(),
+    val regionMapX: Int = -1,
+    val regionMapY: Int = -1,
 ) {
     /** Real building maps (no borders/connections). Underground/underwater maps keep connection rendering. */
     val isBuilding: Boolean get() = mapType == "MAP_TYPE_INDOOR" || mapType == "MAP_TYPE_SECRET_BASE"
@@ -156,6 +158,8 @@ class MapPack {
                 flySpot = flySpot,
                 weather = obj.optString("weather", "WEATHER_NONE"),
                 doorLights = doorLights,
+                regionMapX = obj.optInt("regionMapX", -1),
+                regionMapY = obj.optInt("regionMapY", -1),
             )
         }
     }

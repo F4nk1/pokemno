@@ -66,6 +66,7 @@ class WorldScreen(
             rt.prevAckY = self.y
             rt.snapFollowerBehind(self.x, self.y, self.facing)
         }
+        modals.onHotbarChanged = { hud.refreshHotbar() }
         hud.build()
         hud.refreshHud()
         services.audio.playMusicForMap(state.mapId, services.maps, state.musicId)

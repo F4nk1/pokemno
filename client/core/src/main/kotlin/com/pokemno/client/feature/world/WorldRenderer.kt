@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.viewport.Viewport
 import com.pokemno.client.app.AppServices
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
+import java.time.LocalTime
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
@@ -49,6 +50,7 @@ internal class WorldRenderer(
     private val nameplates = ArrayList<PendingNameplate>()
     private val ambient = Color(1f, 1f, 1f, 1f)
     private var ambientReady = false
+    private var lastMapId: String = ""
     private var doorGlow = 0f
     private val lights = ArrayList<WorldLight>()
     private val lightPool = ArrayList<WorldLight>()
@@ -109,20 +111,49 @@ internal class WorldRenderer(
         return lightPool[i]
     }
 
+    private fun phaseProgress(dayPhase: String): Float {
+        val now = LocalTime.now()
+        val hour = now.hour + now.minute / 60f + now.second / 3600f
+        return when (dayPhase) {
+            "dawn" -> if (hour in 5f..7f) (hour - 5f) / 2f else 0f
+            "day" -> if (hour in 7f..18f) (hour - 7f) / 11f else 0f
+            "dusk" -> if (hour in 18f..20f) (hour - 18f) / 2f else 0f
+            "night" -> when {
+                hour >= 20f -> ((hour - 20f) / 9f).coerceIn(0f, 1f)
+                hour < 5f -> ((hour + 4f) / 9f).coerceIn(0f, 1f)
+                else -> 0f
+            }
+            else -> 0f
+        }
+    }
+
     /** Resolves the ambient color/lights for the current map and runs lightmap + multiplicative composite. */
     fun renderLighting(mapH: Int, delta: Float) {
         val vis = maps.getVisuals(state.mapId)
         val meta = vis?.meta
         val mapType = meta?.mapType ?: "MAP_TYPE_TOWN"
         val weatherName = meta?.weather ?: "WEATHER_NONE"
-        val target = LightingProfile.resolveAmbientColor(mapType, state.dayPhase, 0f, LightingProfile.isDarkCave(state.mapId))
+        val outdoors = LightingProfile.isOutdoors(mapType)
+        val target = LightingProfile.resolveAmbientColor(
+            mapType,
+            state.dayPhase,
+            phaseProgress(state.dayPhase),
+            LightingProfile.isDarkCave(state.mapId),
+        )
         val shade = weather.ambientScale(weatherName)
         target.r *= shade; target.g *= shade; target.b *= shade
-        if (!ambientReady) { ambient.set(target); ambientReady = true } else LightingProfile.smooth(ambient, target, delta)
 
-        val outdoors = LightingProfile.isOutdoors(mapType)
         val glowTarget = if (outdoors) when (state.dayPhase) { "night" -> 1f; "dusk" -> 0.7f; else -> 0f } else 0f
-        doorGlow += (glowTarget - doorGlow) * (1f - kotlin.math.exp(-3f * delta.coerceAtLeast(0f)))
+        val mapChanged = state.mapId != lastMapId
+        if (!ambientReady || mapChanged) {
+            lastMapId = state.mapId
+            ambient.set(target)
+            doorGlow = glowTarget
+            ambientReady = true
+        } else {
+            LightingProfile.smooth(ambient, target, delta)
+            doorGlow += (glowTarget - doorGlow) * (1f - kotlin.math.exp(-3f * delta.coerceAtLeast(0f)))
+        }
 
         lights.clear()
         var n = 0
@@ -149,6 +180,7 @@ internal class WorldRenderer(
             lights.add(l)
         }
 
+        if (!outdoors && mapType != "MAP_TYPE_UNDERGROUND" && mapType != "MAP_TYPE_UNDERWATER" && lights.isEmpty()) return
         if (lights.isEmpty() && ambient.r > 0.99f && ambient.g > 0.99f && ambient.b > 0.99f) return
         lighting.renderLightmap(batch, worldCamera, ambient, lights)
         lighting.composite(batch, worldViewport)

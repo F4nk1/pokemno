@@ -134,7 +134,7 @@ object PartyModal {
                 list.add(card).expandX().fillX().padBottom(8f).row()
             }
         }
-        window.add(ScrollPane(list, skin).apply { setScrollingDisabled(true, false) }).size(680f, 380f)
+        window.add(ModalChrome.scrollable(list, skin)).size(680f, 380f)
         overlay.add(window).center()
         return overlay
     }
@@ -251,7 +251,7 @@ object PartyModal {
             row.add(pick).width(92f).height(30f)
             list.add(row).expandX().fillX().padBottom(6f).row()
         }
-        win.add(ScrollPane(list, skin).apply { setScrollingDisabled(true, false) }).size(460f, 260f)
+        win.add(ModalChrome.scrollable(list, skin)).size(460f, 260f)
         return root
     }
 }

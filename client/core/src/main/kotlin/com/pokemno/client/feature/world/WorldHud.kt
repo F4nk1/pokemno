@@ -10,20 +10,23 @@ import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
+import com.badlogic.gdx.scenes.scene2d.ui.Stack
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.ui.TextField
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
+import com.badlogic.gdx.scenes.scene2d.utils.DragAndDrop
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Scaling
 import com.pokemno.client.app.AppServices
+import com.pokemno.client.feature.party.BagModal
 import com.pokemno.client.feature.party.PartyModal
+import com.pokemno.client.state.ClientPrefs
 import com.pokemno.client.ui.FadeOnHoverContainer
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.ModalChrome
 import com.pokemno.client.ui.UiTheme
-import pokemno.v1.Pokemno
 
 /** Manages the overworld HUD: top-left info, fading hotbar 1-5, party strip, toasts, chat, and dock. */
 internal class WorldHud(
@@ -48,6 +51,7 @@ internal class WorldHud(
     private val routeTooltipLabel = Label("", uiSkin, "outlined-small")
 
     private val hotbarContent = Table()
+    private val hotbarDnd = DragAndDrop().apply { dragTime = 120 }
     private val partyStripContent = Table()
     private val popovers = WorldPopovers(services, hudStage, tooltips, overlay, modals, ::refreshPartyStrip)
 
@@ -89,7 +93,7 @@ internal class WorldHud(
 
         val hotbarFade = FadeOnHoverContainer(
             restOpacityProvider = { state.hudRestOpacity },
-            forceActive = { popovers.activePopoverKind.startsWith("hotbar") },
+            forceActive = { popovers.activePopoverKind.startsWith("hotbar") || hotbarDnd.isDragging },
         ).apply {
             background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
@@ -150,11 +154,11 @@ internal class WorldHud(
             background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
         }
-        dockFade.add(dockIcon("bag", Color.WHITE, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("sparkle", UiTheme.gold, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("users", UiTheme.blue, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("pokeball", UiTheme.amber, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
-        dockFade.add(dockIcon("settings", UiTheme.textPrimary, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
+        dockFade.add(dockIcon("bag", UiTheme.iconIdle, "Mochila", "B") { modals.toggleBagModal() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("sparkle", UiTheme.iconIdle, "Tarjeta de Entrenador", "C") { ws.sendRequestProfile() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("users", UiTheme.iconIdle, "Comunidad y Seguidor", "U") { popovers.toggleSocial(it) }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("pokeball", UiTheme.iconIdle, "Pokédex", "N") { ws.sendRequestPokedex() }).size(38f).padRight(2f)
+        dockFade.add(dockIcon("settings", UiTheme.iconIdle, "Menú", "Esc") { popovers.toggleMenu(it) }).size(38f)
         bottomBar.add(dockFade).right().bottom()
         return bottomBar
     }
@@ -165,17 +169,20 @@ internal class WorldHud(
             pad(6f)
             touchable = Touchable.enabled
         }
-        UiTheme.iconImage(iconName, tint)?.let { cell.add(it).size(22f) }
+        val iconImg = UiTheme.iconImage(iconName, tint)
+        iconImg?.let { cell.add(it).size(22f) }
         cell.addListener(object : ClickListener() {
             override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                 if (pointer == -1) {
                     cell.background = uiSkin.getDrawable("hud-slot-hover")
+                    iconImg?.color = UiTheme.iconActive
                     tooltips.showAbove(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, tipTitle, keycap))
                 }
             }
             override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
                 if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
                     cell.background = uiSkin.getDrawable("transparent")
+                    iconImg?.color = tint
                     tooltips.hideIfAnchor(cell)
                 }
             }
@@ -207,7 +214,7 @@ internal class WorldHud(
                 inputField.text = ""
             }
         })
-        chatFeedBox.add(ScrollPane(chatLinesTable, uiSkin).apply { setScrollingDisabled(true, false) }).colspan(2).size(356f, 126f).padBottom(6f).row()
+        chatFeedBox.add(ModalChrome.scrollable(chatLinesTable, uiSkin)).colspan(2).size(356f, 126f).padBottom(6f).row()
         chatFeedBox.add(inputField).expandX().fillX().height(32f).padRight(6f)
         chatFeedBox.add(sendBtn).width(72f).height(32f)
         hudStage.addActor(chatFeedBox)
@@ -270,74 +277,199 @@ internal class WorldHud(
     }
 
     fun refreshHotbar() {
-        hotbarContent.clear()
-        val bestRod = listOf("ITEM_SUPER_ROD", "ITEM_GOOD_ROD", "ITEM_OLD_ROD").firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
-        val bikeItem = listOf("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE").firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
-        val bestHeal = state.bag.filter { it.usableOverworld && !it.isEvoStone && !it.isRevive && it.quantity > 0 }.maxByOrNull { it.buyPrice }
-
-        data class Spec(val num: Int, val title: String, val sub: String, val itemId: String?, val icon: String, val tint: Color, val count: Int = 0, val active: Boolean = false)
-        val slots = listOf(
-            Spec(1, if (state.biking) "Bajar de la Bici" else "Bicicleta", "Alternar bici", bikeItem, "run", UiTheme.accentHover, active = state.biking),
-            Spec(2, "Mapa / Vuelo", "PokéNav de Hoenn", null, "map", UiTheme.blue),
-            Spec(3, "Pescar", if (bestRod != null) "Usar caña" else "Caña de pescar", bestRod, "pokeball", UiTheme.blue),
-            Spec(4, bestHeal?.name ?: "Curación Rápida", if (bestHeal != null) "Curar Pokémon herido" else "Abrir Mochila", bestHeal?.itemId, "heal", UiTheme.accentHover, count = bestHeal?.quantity ?: 0),
-            Spec(5, "Interactuar / Surf", "Hablar o usar Surf", null, "sparkle", UiTheme.gold),
-        )
-        slots.forEach { spec ->
-            val cell = Table().apply {
-                background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
-                pad(3f)
-                touchable = Touchable.enabled
+        if (!state.hotbarInitialized && state.bag.isNotEmpty() && state.hotbarSlots.all { it.isBlank() }) {
+            val defaults = mutableListOf<String>()
+            listOf("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE")
+                .firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
+                ?.let { defaults.add(it) }
+            if (state.bag.any { it.itemId == "ITEM_TOWN_MAP" && it.quantity > 0 }) {
+                defaults.add("ITEM_TOWN_MAP")
             }
-            cell.add(Label("${spec.num}", uiSkin, "tiny").apply { color = UiTheme.textMuted }).left().expandX().row()
-            val itemTex = spec.itemId?.let { UiTheme.itemIcon(it) }
-            if (itemTex != null) cell.add(Image(itemTex).apply { setScaling(Scaling.fit) }).size(22f).center().row()
-            else UiTheme.iconImage(spec.icon, spec.tint)?.let { cell.add(it).size(20f).center().row() }
-            if (spec.count > 0) cell.add(Label("x${spec.count}", uiSkin, "tiny").apply { color = Color.WHITE }).right()
-            cell.addListener(object : ClickListener() {
+            listOf("ITEM_SUPER_ROD", "ITEM_GOOD_ROD", "ITEM_OLD_ROD")
+                .firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
+                ?.let { defaults.add(it) }
+            defaults.take(state.hotbarSlots.size).forEachIndexed { idx, id ->
+                state.hotbarSlots[idx] = id
+            }
+            state.hotbarInitialized = true
+            ClientPrefs.saveFrom(state, audio)
+        }
+
+        hotbarDnd.clear()
+        hotbarContent.clear()
+        for (slotIndex in 0 until 5) {
+            val slotItemId = state.hotbarSlots.getOrNull(slotIndex).orEmpty()
+            val bagItem = if (slotItemId.isNotBlank()) state.bag.firstOrNull { it.itemId == slotItemId } else null
+            val available = bagItem != null && bagItem.quantity > 0
+            val isKeyItem = slotItemId in BagModal.FIELD_KEY_ITEMS ||
+                bagItem?.category == "key" ||
+                bagItem?.pocket == "POCKET_KEY_ITEMS"
+            val isActive = state.biking && (slotItemId == "ITEM_MACH_BIKE" || slotItemId == "ITEM_ACRO_BIKE")
+            val idleBg = if (isActive) "hud-slot-hover" else "hud-slot"
+
+            val slotStack = Stack().apply { touchable = Touchable.enabled }
+
+            // Capa 1: fondo + sprite pixel-art nativo centrado (nunca íconos vectoriales)
+            val bgLayer = Table().apply {
+                background = uiSkin.getDrawable(idleBg)
+                center()
+                touchable = Touchable.disabled
+            }
+            if (slotItemId.isNotBlank()) {
+                UiTheme.itemIcon(slotItemId)?.let { tex ->
+                    bgLayer.add(Image(tex).apply {
+                        setScaling(Scaling.fit)
+                        if (!available) color = Color(1f, 1f, 1f, 0.35f)
+                    }).size(28f)
+                }
+            }
+            slotStack.add(bgLayer)
+
+            // Capa 2: número de tecla 1..5 en esquina superior izquierda
+            val keyLayer = Table().apply {
+                top().left()
+                padTop(2f).padLeft(4f)
+                touchable = Touchable.disabled
+            }
+            keyLayer.add(Label("${slotIndex + 1}", uiSkin, "tiny").apply { color = UiTheme.textMuted })
+            slotStack.add(keyLayer)
+
+            // Capa 3: badge de cantidad solo para consumibles con stock > 0
+            if (slotItemId.isNotBlank() && available && !isKeyItem) {
+                val qtyLayer = Table().apply {
+                    bottom().right()
+                    padBottom(2f).padRight(4f)
+                    touchable = Touchable.disabled
+                }
+                qtyLayer.add(Label("x${bagItem.quantity}", uiSkin, "tiny").apply { color = Color.WHITE })
+                slotStack.add(qtyLayer)
+            }
+
+            val tipTitle = when {
+                slotItemId.isBlank() -> "Acceso rápido ${slotIndex + 1}"
+                bagItem != null -> bagItem.name
+                else -> formatItemIdFallback(slotItemId)
+            }
+            val tipSub = when {
+                slotItemId.isBlank() -> "Registra un objeto desde la Mochila"
+                available -> "Clic o tecla ${slotIndex + 1} para usar"
+                else -> "Agotado"
+            }
+
+            slotStack.addListener(object : ClickListener() {
                 override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
                     if (pointer == -1) {
-                        cell.background = uiSkin.getDrawable("hud-slot-hover")
-                        tooltips.showBelow(cell, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, spec.title, "${spec.num}", spec.sub))
+                        bgLayer.background = uiSkin.getDrawable("hud-slot-hover")
+                        tooltips.showBelow(slotStack, FloatingTooltipOverlay.buildDarkKeybindPill(uiSkin, tipTitle, "${slotIndex + 1}", tipSub))
                     }
                 }
                 override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
-                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(cell))) {
-                        cell.background = uiSkin.getDrawable(if (spec.active) "hud-slot-hover" else "hud-slot")
-                        tooltips.hideIfAnchor(cell)
+                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(slotStack))) {
+                        bgLayer.background = uiSkin.getDrawable(idleBg)
+                        tooltips.hideIfAnchor(slotStack)
                     }
                 }
                 override fun clicked(event: InputEvent?, x: Float, y: Float) {
+                    if (hotbarDnd.isDragging) return
                     tooltips.hide()
-                    triggerHotbarSlot(spec.num)
+                    triggerHotbarSlot(slotIndex + 1)
                 }
             })
-            hotbarContent.add(cell).size(42f, 44f).padRight(4f)
+
+            if (slotItemId.isNotBlank()) {
+                hotbarDnd.addSource(object : DragAndDrop.Source(slotStack) {
+                    override fun dragStart(event: InputEvent, x: Float, y: Float, pointer: Int): DragAndDrop.Payload {
+                        tooltips.hide()
+                        return DragAndDrop.Payload().apply {
+                            `object` = slotIndex
+                            val tex = UiTheme.itemIcon(slotItemId)
+                            dragActor = if (tex != null) {
+                                Image(tex).apply {
+                                    setScaling(Scaling.fit)
+                                    setSize(32f, 32f)
+                                }
+                            } else {
+                                Table().apply {
+                                    background = uiSkin.getDrawable("hud-slot-hover")
+                                    setSize(32f, 32f)
+                                }
+                            }
+                        }
+                    }
+                })
+            }
+
+            hotbarDnd.addTarget(object : DragAndDrop.Target(slotStack) {
+                override fun drag(
+                    source: DragAndDrop.Source,
+                    payload: DragAndDrop.Payload,
+                    x: Float,
+                    y: Float,
+                    pointer: Int,
+                ): Boolean {
+                    val srcIdx = payload.`object` as? Int ?: return false
+                    if (srcIdx != slotIndex) bgLayer.background = uiSkin.getDrawable("hud-slot-hover")
+                    return true
+                }
+
+                override fun reset(source: DragAndDrop.Source, payload: DragAndDrop.Payload) {
+                    bgLayer.background = uiSkin.getDrawable(idleBg)
+                }
+
+                override fun drop(
+                    source: DragAndDrop.Source,
+                    payload: DragAndDrop.Payload,
+                    x: Float,
+                    y: Float,
+                    pointer: Int,
+                ) {
+                    val srcIdx = payload.`object` as? Int ?: return
+                    if (srcIdx == slotIndex || srcIdx !in state.hotbarSlots.indices) return
+                    val tmp = state.hotbarSlots[slotIndex]
+                    state.hotbarSlots[slotIndex] = state.hotbarSlots[srcIdx]
+                    state.hotbarSlots[srcIdx] = tmp
+                    state.hotbarInitialized = true
+                    ClientPrefs.saveFrom(state, audio)
+                    audio.playSfx("click")
+                    refreshHotbar()
+                }
+            })
+
+            hotbarContent.add(slotStack).size(44f, 44f).padRight(if (slotIndex < 4) 4f else 0f)
         }
     }
 
     fun triggerHotbarSlot(slot: Int) {
         if (modals.activeModal != null || chatOpen || cutscenes.isRunning()) return
+        val itemId = state.hotbarSlots.getOrNull(slot - 1).orEmpty()
+        if (itemId.isBlank()) {
+            showToast("Slot $slot vacío. Registra un objeto desde la Mochila.", 2.0f)
+            return
+        }
+        val item = state.bag.firstOrNull { it.itemId == itemId && it.quantity > 0 }
+        if (item == null) {
+            showToast("No tienes más unidades de ese objeto.", 2.0f)
+            return
+        }
         audio.playSfx("blip", 0.7f)
-        when (slot) {
-            1 -> ws.sendFieldAction("bike")
-            2 -> modals.togglePokenavModal()
-            3 -> ws.sendFieldAction("fish")
-            4 -> {
-                val injured = state.party.filter { it.hp in 1 until it.maxHp }.minByOrNull { it.hp.toFloat() / it.maxHp.coerceAtLeast(1) }
-                val heal = state.bag.filter { it.usableOverworld && !it.isEvoStone && !it.isRevive && it.quantity > 0 }.maxByOrNull { it.buyPrice }
-                if (injured != null && heal != null) {
-                    ws.sendUseOverworldItem(heal.itemId, injured.id)
-                    showToast("Usando ${heal.name} en ${injured.nickname.ifBlank { injured.name }}...", 2.0f)
-                } else if (injured == null) {
-                    showToast("¡Todo tu equipo tiene los PS al máximo!", 2.0f)
-                } else {
-                    modals.toggleBagModal()
-                }
+        when {
+            item.itemId == "ITEM_MACH_BIKE" || item.itemId == "ITEM_ACRO_BIKE" -> ws.sendFieldAction("bike")
+            item.itemId == "ITEM_OLD_ROD" || item.itemId == "ITEM_GOOD_ROD" || item.itemId == "ITEM_SUPER_ROD" ->
+                ws.sendUseOverworldItem(item.itemId, "")
+            item.itemId == "ITEM_TOWN_MAP" -> modals.togglePokenavModal()
+            item.category == "medicine" || item.category == "berries" || item.isEvoStone || item.isRevive -> {
+                if (state.party.isEmpty()) showToast("No tienes Pokémon en tu equipo.", 2.0f)
+                else modals.openItemTargetPicker(item)
             }
-            5 -> ws.sendInteract(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
+            else -> ws.sendUseOverworldItem(item.itemId, "")
         }
     }
+
+    private fun formatItemIdFallback(itemId: String): String =
+        itemId.removePrefix("ITEM_")
+            .split('_')
+            .filter { it.isNotBlank() }
+            .joinToString(" ") { part -> part.lowercase().replaceFirstChar { it.uppercase() } }
 
     fun refreshPartyStrip() {
         partyStripContent.clear()

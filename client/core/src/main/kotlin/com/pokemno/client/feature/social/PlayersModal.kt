@@ -47,7 +47,7 @@ object PlayersModal {
                 list.add(row).expandX().fillX().padBottom(8f).row()
             }
         }
-        win.add(ScrollPane(list, skin).apply { setScrollingDisabled(true, false) }).size(480f, 260f)
+        win.add(ModalChrome.scrollable(list, skin)).size(480f, 260f)
         return root
     }
 
