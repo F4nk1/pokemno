@@ -16,11 +16,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.ui.TextField
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
+import com.badlogic.gdx.scenes.scene2d.utils.DragAndDrop
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Scaling
 import com.pokemno.client.app.AppServices
 import com.pokemno.client.feature.party.BagModal
 import com.pokemno.client.feature.party.PartyModal
+import com.pokemno.client.state.ClientPrefs
 import com.pokemno.client.ui.FadeOnHoverContainer
 import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.ModalChrome
@@ -49,6 +51,7 @@ internal class WorldHud(
     private val routeTooltipLabel = Label("", uiSkin, "outlined-small")
 
     private val hotbarContent = Table()
+    private val hotbarDnd = DragAndDrop().apply { dragTime = 120 }
     private val partyStripContent = Table()
     private val popovers = WorldPopovers(services, hudStage, tooltips, overlay, modals, ::refreshPartyStrip)
 
@@ -90,7 +93,7 @@ internal class WorldHud(
 
         val hotbarFade = FadeOnHoverContainer(
             restOpacityProvider = { state.hudRestOpacity },
-            forceActive = { popovers.activePopoverKind.startsWith("hotbar") },
+            forceActive = { popovers.activePopoverKind.startsWith("hotbar") || hotbarDnd.isDragging },
         ).apply {
             background = uiSkin.getDrawable("hud-pill")
             pad(4f, 6f, 4f, 6f)
@@ -211,7 +214,7 @@ internal class WorldHud(
                 inputField.text = ""
             }
         })
-        chatFeedBox.add(ScrollPane(chatLinesTable, uiSkin).apply { setScrollingDisabled(true, false) }).colspan(2).size(356f, 126f).padBottom(6f).row()
+        chatFeedBox.add(ModalChrome.scrollable(chatLinesTable, uiSkin)).colspan(2).size(356f, 126f).padBottom(6f).row()
         chatFeedBox.add(inputField).expandX().fillX().height(32f).padRight(6f)
         chatFeedBox.add(sendBtn).width(72f).height(32f)
         hudStage.addActor(chatFeedBox)
@@ -274,6 +277,25 @@ internal class WorldHud(
     }
 
     fun refreshHotbar() {
+        if (!state.hotbarInitialized && state.bag.isNotEmpty() && state.hotbarSlots.all { it.isBlank() }) {
+            val defaults = mutableListOf<String>()
+            listOf("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE")
+                .firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
+                ?.let { defaults.add(it) }
+            if (state.bag.any { it.itemId == "ITEM_TOWN_MAP" && it.quantity > 0 }) {
+                defaults.add("ITEM_TOWN_MAP")
+            }
+            listOf("ITEM_SUPER_ROD", "ITEM_GOOD_ROD", "ITEM_OLD_ROD")
+                .firstOrNull { id -> state.bag.any { it.itemId == id && it.quantity > 0 } }
+                ?.let { defaults.add(it) }
+            defaults.take(state.hotbarSlots.size).forEachIndexed { idx, id ->
+                state.hotbarSlots[idx] = id
+            }
+            state.hotbarInitialized = true
+            ClientPrefs.saveFrom(state, audio)
+        }
+
+        hotbarDnd.clear()
         hotbarContent.clear()
         for (slotIndex in 0 until 5) {
             val slotItemId = state.hotbarSlots.getOrNull(slotIndex).orEmpty()
@@ -348,10 +370,71 @@ internal class WorldHud(
                     }
                 }
                 override fun clicked(event: InputEvent?, x: Float, y: Float) {
+                    if (hotbarDnd.isDragging) return
                     tooltips.hide()
                     triggerHotbarSlot(slotIndex + 1)
                 }
             })
+
+            if (slotItemId.isNotBlank()) {
+                hotbarDnd.addSource(object : DragAndDrop.Source(slotStack) {
+                    override fun dragStart(event: InputEvent, x: Float, y: Float, pointer: Int): DragAndDrop.Payload {
+                        tooltips.hide()
+                        return DragAndDrop.Payload().apply {
+                            `object` = slotIndex
+                            val tex = UiTheme.itemIcon(slotItemId)
+                            dragActor = if (tex != null) {
+                                Image(tex).apply {
+                                    setScaling(Scaling.fit)
+                                    setSize(32f, 32f)
+                                }
+                            } else {
+                                Table().apply {
+                                    background = uiSkin.getDrawable("hud-slot-hover")
+                                    setSize(32f, 32f)
+                                }
+                            }
+                        }
+                    }
+                })
+            }
+
+            hotbarDnd.addTarget(object : DragAndDrop.Target(slotStack) {
+                override fun drag(
+                    source: DragAndDrop.Source,
+                    payload: DragAndDrop.Payload,
+                    x: Float,
+                    y: Float,
+                    pointer: Int,
+                ): Boolean {
+                    val srcIdx = payload.`object` as? Int ?: return false
+                    if (srcIdx != slotIndex) bgLayer.background = uiSkin.getDrawable("hud-slot-hover")
+                    return true
+                }
+
+                override fun reset(source: DragAndDrop.Source, payload: DragAndDrop.Payload) {
+                    bgLayer.background = uiSkin.getDrawable(idleBg)
+                }
+
+                override fun drop(
+                    source: DragAndDrop.Source,
+                    payload: DragAndDrop.Payload,
+                    x: Float,
+                    y: Float,
+                    pointer: Int,
+                ) {
+                    val srcIdx = payload.`object` as? Int ?: return
+                    if (srcIdx == slotIndex || srcIdx !in state.hotbarSlots.indices) return
+                    val tmp = state.hotbarSlots[slotIndex]
+                    state.hotbarSlots[slotIndex] = state.hotbarSlots[srcIdx]
+                    state.hotbarSlots[srcIdx] = tmp
+                    state.hotbarInitialized = true
+                    ClientPrefs.saveFrom(state, audio)
+                    audio.playSfx("click")
+                    refreshHotbar()
+                }
+            })
+
             hotbarContent.add(slotStack).size(44f, 44f).padRight(if (slotIndex < 4) 4f else 0f)
         }
     }

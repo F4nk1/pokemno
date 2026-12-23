@@ -19,6 +19,7 @@ import com.pokemno.client.app.AutoLaunchConfig
 import com.pokemno.client.domain.GameEvent
 import com.pokemno.client.domain.RoomInfo
 import com.pokemno.client.net.RoomRulesInput
+import com.pokemno.client.ui.ModalChrome
 import com.pokemno.client.ui.UiTheme
 
 class AuthRoomScreen(
@@ -213,10 +214,7 @@ class AuthRoomScreen(
         rulesRow.add(makeRuleToggle({ "Gen 1–$ruleMaxGen" }, { ruleMaxGen == 9 }) { ruleMaxGen = if (ruleMaxGen == 9) 3 else 9 }).height(26f)
         roomsBody.add(rulesRow).padBottom(12f).row()
 
-        val scroll = ScrollPane(roomsListTable, uiSkin).apply {
-            setFadeScrollBars(false)
-            setScrollingDisabled(true, false)
-        }
+        val scroll = ModalChrome.scrollable(roomsListTable, uiSkin)
         roomsBody.add(scroll).expand().fill().minHeight(240f).row()
         roomsCard.add(roomsBody).expand().fill()
         return roomsCard

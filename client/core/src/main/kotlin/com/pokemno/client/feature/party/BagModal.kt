@@ -64,70 +64,78 @@ object BagModal {
         val gridHolder = Table()
         val actionBar = Table().apply {
             background = uiSkin.getDrawable("slate-slot")
-            pad(8f, 12f, 8f, 12f)
+            pad(5f, 12f, 5f, 12f)
+            isVisible = false
         }
+
+        val gridCell = win.add(tabsRow).left().padBottom(10f).row().let {
+            win.add(gridHolder).padBottom(0f)
+        }
+        win.row()
+        val actionCell = win.add(actionBar).expandX().fillX().height(0f)
 
         lateinit var renderGridFn: () -> Unit
 
         fun updateActionBar() {
             actionBar.clear()
             val it = selectedItem
-            if (it == null) {
-                actionBar.add(Label("Pasa el ratón para ver detalles · Haz clic en un objeto para usarlo, equiparlo o registrarlo.", uiSkin, "tiny").apply {
-                    color = UiTheme.textMuted
-                }).left().expandX()
+            val isFieldKey = it != null && it.itemId in FIELD_KEY_ITEMS
+            val canTeach = it != null && state.party.isNotEmpty() && (it.isTm || it.category == "tm")
+            val canEvolve = it != null && state.party.isNotEmpty() && it.isEvoStone
+            val canUse = it != null && (isFieldKey || (state.party.isNotEmpty() && it.usableOverworld))
+            val canEquip = it != null && state.party.isNotEmpty() && (it.equippable || it.isMegaStone)
+            val canRegister = it != null && isHotbarRegistrable(it)
+            if (it == null || (!canUse && !canTeach && !canEvolve && !canEquip && !canRegister)) {
+                actionBar.isVisible = false
+                gridCell.padBottom(0f)
+                actionCell.height(0f)
+                win.invalidateHierarchy()
                 return
             }
-            UiTheme.itemIcon(it.itemId)?.let { tex ->
-                actionBar.add(Image(tex).apply { setScaling(Scaling.fit) }).size(28f).padRight(8f)
-            }
-            val regSlot = state.hotbarSlots.indexOf(it.itemId)
-            val slotTag = if (regSlot >= 0) "  [${regSlot + 1}]" else ""
-            val info = Table()
-            val titleRow = Table().apply { left() }
-            titleRow.add(Label("${it.name}  (x${it.quantity})", uiSkin, "medium")).left()
-            if (slotTag.isNotEmpty()) {
-                titleRow.add(Label(slotTag, uiSkin, "tiny").apply { color = UiTheme.accentHover }).padLeft(4f)
-            }
-            info.add(titleRow).left().row()
-            val maxDesc = if (pickingHotbarSlot) 34 else 52
-            val cleanDesc = it.description.replace('\n', ' ')
-            val descTxt = if (cleanDesc.length > maxDesc) cleanDesc.take(maxDesc - 1) + "…" else cleanDesc
-            info.add(Label(descTxt, uiSkin, "tiny").apply { color = UiTheme.textMuted }).left()
-            actionBar.add(info).expandX().left().padRight(8f)
 
-            val isFieldKey = it.itemId in FIELD_KEY_ITEMS
+            actionBar.isVisible = true
+            gridCell.padBottom(8f)
+            actionCell.height(40f)
+
+            val regSlot = state.hotbarSlots.indexOf(it.itemId)
+            val titleRow = Table().apply { left() }
+            titleRow.add(Label(it.name, uiSkin, "medium")).left()
+            if (regSlot >= 0) {
+                titleRow.add(Label("[${regSlot + 1}]", uiSkin, "tiny").apply { color = UiTheme.accentHover }).padLeft(6f)
+            }
+            actionBar.add(titleRow).expandX().left().padRight(8f)
+
             if (!pickingHotbarSlot) {
                 when {
                     isFieldKey -> {
                         val b = TextButton("Usar", uiSkin, "primary")
                         b.addListener(ModalChrome.click { tooltips.hide(); onUseItem(it) })
-                        actionBar.add(b).width(78f).height(30f)
+                        actionBar.add(b).width(78f).height(28f)
                     }
-                    state.party.isNotEmpty() && (it.isTm || it.category == "tm") -> {
+                    canTeach -> {
                         val b = TextButton("Enseñar", uiSkin, "accent")
                         b.addListener(ModalChrome.click { tooltips.hide(); onUseItem(it) })
-                        actionBar.add(b).width(88f).height(30f)
+                        actionBar.add(b).width(88f).height(28f)
                     }
-                    state.party.isNotEmpty() && it.isEvoStone -> {
+                    canEvolve -> {
                         val b = TextButton("Evolucionar", uiSkin, "warning")
                         b.addListener(ModalChrome.click { tooltips.hide(); onUseItem(it) })
-                        actionBar.add(b).width(98f).height(30f)
+                        actionBar.add(b).width(98f).height(28f)
                     }
-                    state.party.isNotEmpty() && it.usableOverworld -> {
+                    canUse -> {
                         val b = TextButton("Usar", uiSkin, "primary")
                         b.addListener(ModalChrome.click { tooltips.hide(); onUseItem(it) })
-                        actionBar.add(b).width(78f).height(30f)
+                        actionBar.add(b).width(78f).height(28f)
                     }
-                    state.party.isNotEmpty() && (it.equippable || it.isMegaStone) -> {
+                    canEquip -> {
                         val b = TextButton("Equipar", uiSkin, if (it.isMegaStone) "mega" else "accent")
                         b.addListener(ModalChrome.click { tooltips.hide(); onEquipItem(it) })
-                        actionBar.add(b).width(88f).height(30f)
+                        actionBar.add(b).width(88f).height(28f)
                     }
                 }
             }
 
-            if (isHotbarRegistrable(it)) {
+            if (canRegister) {
                 if (regSlot >= 0) {
                     val unregBtn = TextButton("Quitar [ ${regSlot + 1} ]", uiSkin, "default")
                     unregBtn.addListener(ModalChrome.click {
@@ -137,7 +145,7 @@ object BagModal {
                         renderGridFn()
                         updateActionBar()
                     })
-                    actionBar.add(unregBtn).width(102f).height(30f).padLeft(6f)
+                    actionBar.add(unregBtn).width(102f).height(28f).padLeft(6f)
                 } else if (!pickingHotbarSlot) {
                     val regBtn = TextButton("Registrar", uiSkin, "default")
                     regBtn.addListener(ModalChrome.click {
@@ -145,7 +153,7 @@ object BagModal {
                         pickingHotbarSlot = true
                         updateActionBar()
                     })
-                    actionBar.add(regBtn).width(88f).height(30f).padLeft(6f)
+                    actionBar.add(regBtn).width(88f).height(28f).padLeft(6f)
                 } else {
                     actionBar.add(Label("Slot:", uiSkin, "tiny").apply { color = UiTheme.textSecondary }).padRight(4f)
                     for (s in 0 until 5) {
@@ -168,6 +176,7 @@ object BagModal {
                     actionBar.add(cancelBtn).width(26f).height(28f)
                 }
             }
+            win.invalidateHierarchy()
         }
 
         fun buildItemTooltip(it: Pokemno.ItemView): Table = FloatingTooltipOverlay.buildPaperCard(uiSkin, 250f) { inner ->
@@ -320,7 +329,7 @@ object BagModal {
                     content.add(grid).left().padBottom(8f).row()
                 }
             }
-            val sp = ScrollPane(content, uiSkin).apply { setScrollingDisabled(true, false) }
+            val sp = ModalChrome.scrollable(content, uiSkin)
             gridHolder.add(sp).size(580f, 305f)
             sp.layout()
             sp.scrollY = savedScrollY
@@ -356,9 +365,6 @@ object BagModal {
             renderGrid()
         }
 
-        win.add(tabsRow).left().padBottom(10f).row()
-        win.add(gridHolder).padBottom(10f).row()
-        win.add(actionBar).expandX().fillX().height(48f)
         renderGrid()
         updateActionBar()
         return root

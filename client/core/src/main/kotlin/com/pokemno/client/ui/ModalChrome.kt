@@ -2,7 +2,10 @@ package com.pokemno.client.ui
 
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.scenes.scene2d.Actor
+import com.badlogic.gdx.scenes.scene2d.InputEvent
+import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
@@ -15,6 +18,24 @@ internal object ModalChrome {
     fun click(action: () -> Unit) = object : ChangeListener() {
         override fun changed(event: ChangeEvent?, actor: Actor?) = action()
     }
+
+    /** ScrollPane that automatically claims stage scrollFocus on pointer hover (no prior click required). */
+    fun scrollable(content: Actor, skin: Skin, disableX: Boolean = true, disableY: Boolean = false): ScrollPane =
+        ScrollPane(content, skin).apply {
+            setScrollingDisabled(disableX, disableY)
+            setFadeScrollBars(false)
+            addListener(object : InputListener() {
+                override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
+                    if (pointer == -1) stage?.scrollFocus = this@apply
+                }
+
+                override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
+                    if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(this@apply))) {
+                        if (stage?.scrollFocus === this@apply) stage?.scrollFocus = null
+                    }
+                }
+            })
+        }
 
     fun slateWindow(
         skin: Skin,

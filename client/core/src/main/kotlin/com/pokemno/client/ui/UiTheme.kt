@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.NinePatch
+import com.badlogic.gdx.graphics.g2d.TextureRegion
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton
@@ -71,6 +72,8 @@ object UiTheme {
     private val iconCache = HashMap<String, Texture>()
     private val typeIconCache = HashMap<String, Texture>()
     private val itemIconCache = HashMap<String, Texture>()
+    private val badgeIconCache = HashMap<Int, TextureRegion>()
+    private var hoennMapTexture: Texture? = null
 
     private const val SPANISH_CHARS = FreeTypeFontGenerator.DEFAULT_CHARS + "áéíóúüñÁÉÍÓÚÜÑ¡¿—·°ºª♂♀▼▸★×"
 
@@ -114,9 +117,9 @@ object UiTheme {
         skin.add("paper-tooltip", roundedPanel(paperWhite, paperBorder, 6, 2), Drawable::class.java)
         skin.add("dark-tooltip", roundedPanel(hex("1B2024", 0.96f), hex("4E555B", 0.85f), 6, 1), Drawable::class.java)
         skin.add("comic-bubble", roundedPanel(Color(0.99f, 0.99f, 1f, 0.98f), Color(0.15f, 0.18f, 0.22f, 0.35f), 18, 2), Drawable::class.java)
-        skin.add("dex-caught", roundedPanel(slateSlot, Color.valueOf("4ADE80"), 6, 2), Drawable::class.java)
-        skin.add("dex-shiny", roundedPanel(Color(0.20f, 0.17f, 0.10f, 0.95f), gold, 6, 2), Drawable::class.java)
-        skin.add("dex-seen", roundedPanel(slateSlot, Color(1f, 1f, 1f, 0.18f), 6, 1), Drawable::class.java)
+        skin.add("dex-caught", roundedPanel(slateSlot, hex("478787", 0.85f), 5, 1), Drawable::class.java)
+        skin.add("dex-shiny", roundedPanel(hex("3A3426", 0.95f), gold, 5, 1), Drawable::class.java)
+        skin.add("dex-seen", roundedPanel(slateSlot, hex("68737C", 0.65f), 5, 1), Drawable::class.java)
         skin.add("tab-active", roundedPanel(steelHeader, accent, 4, 1), Drawable::class.java)
         skin.add("tab-idle", roundedPanel(hex("232B30", 0.92f), hex("4A5258", 0.70f), 4, 1), Drawable::class.java)
         skin.add("battle-btn", roundedPanel(hex("232B30", 0.92f), hex("4A5258"), 6, 1), Drawable::class.java)
@@ -326,6 +329,26 @@ object UiTheme {
         return tex
     }
 
+    fun badgeIcon(badgeIndex: Int): TextureRegion? {
+        if (badgeIndex !in 1..8) return null
+        badgeIconCache[badgeIndex]?.let { return it }
+        val f = Gdx.files.internal("pack/ui/badges/badge_$badgeIndex.png")
+        if (!f.exists()) return null
+        val tex = Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        val reg = TextureRegion(tex)
+        badgeIconCache[badgeIndex] = reg
+        return reg
+    }
+
+    fun hoennRegionMap(): Texture? {
+        hoennMapTexture?.let { return it }
+        val f = Gdx.files.internal("pack/ui/region_map/hoenn.png")
+        if (!f.exists()) return null
+        val tex = Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        hoennMapTexture = tex
+        return tex
+    }
+
     /** Dibuja y cachea un rectángulo redondeado anti-aliased en NinePatch sin fugas de VRAM. */
     fun roundedPanel(fill: Color, border: Color, radius: Int, borderPx: Int): Drawable {
         val key = "${fill.toIntBits()}:${border.toIntBits()}:$radius:$borderPx"
@@ -446,5 +469,9 @@ object UiTheme {
         typeIconCache.clear()
         itemIconCache.values.forEach { it.dispose() }
         itemIconCache.clear()
+        badgeIconCache.values.forEach { it.texture.dispose() }
+        badgeIconCache.clear()
+        hoennMapTexture?.dispose()
+        hoennMapTexture = null
     }
 }

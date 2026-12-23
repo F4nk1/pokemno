@@ -78,7 +78,7 @@ object ShopModal {
                     }
                 }
             }
-            contentHolder.add(ScrollPane(list, uiSkin).apply { setScrollingDisabled(true, false) }).size(520f, 320f)
+            contentHolder.add(ModalChrome.scrollable(list, uiSkin)).size(520f, 320f)
         }
 
         val buyTab = TextButton("Comprar", uiSkin, "primary")

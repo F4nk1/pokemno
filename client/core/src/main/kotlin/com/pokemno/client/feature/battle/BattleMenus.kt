@@ -381,7 +381,7 @@ internal class BattleMenus(
                 if (idx % 3 == 2) grid.row()
             }
         }
-        container.add(ScrollPane(grid, uiSkin).apply { setScrollingDisabled(true, false) }).expand().fill()
+        container.add(ModalChrome.scrollable(grid, uiSkin)).expand().fill()
     }
 
     private fun buildPartySwitchMenu(battleState: Pokemno.BattleState, forced: Boolean) {

@@ -222,7 +222,7 @@ internal class WorldModalRouter(
     fun togglePokenavModal() {
         if (activeModalKind == "pokenav") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("pokenav", PokenavModal.build(uiSkin, state, maps, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
+        showModal("pokenav", PokenavModal.build(uiSkin, state, maps, tooltips = tooltips, onFly = { cutscenes.startFlySequence(it) }, onClose = ::closeModal))
     }
 
     fun toggleSettingsModal() {
@@ -278,6 +278,7 @@ internal class WorldModalRouter(
                         if (state.hotbarSlots[i] == itemId) state.hotbarSlots[i] = ""
                     }
                     state.hotbarSlots[slotIdx] = itemId
+                    state.hotbarInitialized = true
                     ClientPrefs.saveFrom(state, audio)
                     onHotbarChanged()
                     overlay.showToast("Objeto registrado en acceso rápido [${slotIdx + 1}].", 2.0f)
@@ -286,6 +287,7 @@ internal class WorldModalRouter(
             onUnregisterHotbar = { slotIdx ->
                 if (slotIdx in state.hotbarSlots.indices) {
                     state.hotbarSlots[slotIdx] = ""
+                    state.hotbarInitialized = true
                     ClientPrefs.saveFrom(state, audio)
                     onHotbarChanged()
                     overlay.showToast("Acceso rápido [${slotIdx + 1}] liberado.", 1.8f)

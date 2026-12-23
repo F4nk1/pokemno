@@ -52,6 +52,7 @@ class GameState(var serverUrl: String) {
     val hiddenFlags: MutableSet<String> = ConcurrentHashMap.newKeySet()
     val visitedMaps: MutableSet<String> = ConcurrentHashMap.newKeySet()
     val hotbarSlots: MutableList<String> = MutableList(5) { "" }
+    @Volatile var hotbarInitialized: Boolean = false
     val chatLog = CopyOnWriteArrayList<Pokemno.ChatBroadcast>()
     val feedLog = CopyOnWriteArrayList<Pokemno.FeedBroadcast>()
 

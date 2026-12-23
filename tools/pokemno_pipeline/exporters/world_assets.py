@@ -9,6 +9,7 @@ from ..extractors.maps import export_world
 from ..paths import BACKEND_DATA, MANIFEST_PATH, PACK, REPO, SCOPE_PATH
 from .sprites_ui import (
     export_avatars_and_npcs,
+    export_badges_and_region_map,
     export_battle_environments,
     export_field_effects,
     export_fonts,
@@ -69,6 +70,7 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
             shutil.copy2(src_data, PACK / fn)
     export_battle_environments()
     export_type_and_item_icons()
+    export_badges_and_region_map()
     export_minimalist_ui_icons()
     export_fonts()
     print("Done.")

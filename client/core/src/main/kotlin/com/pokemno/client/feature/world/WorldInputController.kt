@@ -100,6 +100,13 @@ internal class WorldInputController(
             }
             return
         }
+        val kbFocus = modals.activeModal?.stage?.keyboardFocus
+        if (kbFocus is com.badlogic.gdx.scenes.scene2d.ui.TextField) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+                kbFocus.stage?.keyboardFocus = null
+            }
+            return
+        }
         if (cutscenes.isRunning()) return
         if (state.toggleRun && (Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_RIGHT))) {
             rt.isRunning = !rt.isRunning

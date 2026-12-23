@@ -239,6 +239,51 @@ def export_type_and_item_icons(items: dict[str, dict[str, Any]] | None = None) -
                 _render_indexed_png_with_jasc_pal(src_png, pal_path, dst)
 
 
+def export_badges_and_region_map() -> None:
+    """Exports the 8 Hoenn badges (badge_1..8.png) and the official 28x15 Hoenn region map (hoenn.png)."""
+    badges_src = REPO / "graphics/trainer_card/badges.png"
+    if badges_src.exists():
+        b_out = PACK / "ui/badges"
+        b_out.mkdir(parents=True, exist_ok=True)
+        im = Image.open(badges_src)
+        rgba = im.convert("RGBA")
+        idx_px = im.load() if im.mode == "P" else None
+        for i in range(8):
+            x0 = i * 16
+            if x0 + 16 > im.width or im.height < 16:
+                break
+            patch = rgba.crop((x0, 0, x0 + 16, 16))
+            if idx_px is not None:
+                p_px = patch.load()
+                for y in range(16):
+                    for x in range(16):
+                        if idx_px[x0 + x, y] == 0:
+                            p_px[x, y] = (0, 0, 0, 0)
+            patch.save(b_out / f"badge_{i + 1}.png")
+
+    map_png = REPO / "graphics/pokenav/region_map/map.png"
+    map_bin = REPO / "graphics/pokenav/region_map/map.bin"
+    if map_png.exists() and map_bin.exists():
+        r_out = PACK / "ui/region_map"
+        r_out.mkdir(parents=True, exist_ok=True)
+        tileset = Image.open(map_png).convert("RGBA")
+        tilemap = map_bin.read_bytes()
+        tiles_per_row = max(1, tileset.width // 8)
+        # Matches MAP_WIDTH=28, MAP_HEIGHT=15, MAPCURSOR_X_MIN=1, MAPCURSOR_Y_MIN=2 in src/region_map.c
+        hoenn = Image.new("RGBA", (28 * 8, 15 * 8), (0, 0, 0, 255))
+        for gy in range(15):
+            for gx in range(28):
+                off = (gy + 2) * 64 + (gx + 1)
+                if off >= len(tilemap):
+                    continue
+                tid = tilemap[off]
+                tx = (tid % tiles_per_row) * 8
+                ty = (tid // tiles_per_row) * 8
+                if ty + 8 <= tileset.height and tx + 8 <= tileset.width:
+                    hoenn.paste(tileset.crop((tx, ty, tx + 8, ty + 8)), (gx * 8, gy * 8))
+        hoenn.save(r_out / "hoenn.png")
+
+
 def export_minimalist_ui_icons() -> None:
     out = PACK / "ui/icons"
     out.mkdir(parents=True, exist_ok=True)

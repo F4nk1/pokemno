@@ -361,6 +361,13 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
     layout_by_id = {l["id"]: l for l in layouts_json.get("layouts", [])}
     ts_sym_to_dir = build_tileset_symbol_to_dir()
     mapsec_names = build_region_map_names()
+    mapsec_coords: dict[str, tuple[int, int]] = {}
+    rms_path = REPO / "src/data/region_map/region_map_sections.json"
+    if rms_path.exists():
+        rms_data = json.loads(rms_path.read_text(encoding="utf-8"))
+        for sec in rms_data.get("map_sections", []):
+            if "id" in sec and "x" in sec and "y" in sec:
+                mapsec_coords[sec["id"]] = (int(sec["x"]), int(sec["y"]))
     gfx_registry = build_object_event_gfx_registry()
     global_item_balls = parse_global_item_ball_scripts()
     wild_enc = json.loads((BACKEND_DATA / "wild_encounters_es.json").read_text(encoding="utf-8"))
@@ -477,7 +484,11 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
             global_item_balls, gfx_registry, trainers_db, items_db, used_npcs_gfx,
         )
 
-        base_sec_name = mapsec_names.get(mj.get("region_map_section", ""), folder)
+        mapsec_id = mj.get("region_map_section", "")
+        base_sec_name = mapsec_names.get(mapsec_id, folder)
+        rm_xy = mapsec_coords.get(mapsec_id)
+        if rm_xy is None and mapsec_id.startswith("MAPSEC_UNDERWATER_"):
+            rm_xy = mapsec_coords.get(mapsec_id.replace("MAPSEC_UNDERWATER_", "MAPSEC_ROUTE_"))
         display_name = spec.get("nameOverride") or format_interior_name(base_sec_name, folder)
         enc = wild_enc.get(map_id)
         has_wild = bool(enc and (len(enc.get("landMons", [])) > 0 or len(enc.get("waterMons", [])) > 0))
@@ -541,6 +552,9 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
                 for n in npcs
             ],
         }
+        if rm_xy is not None:
+            client_entry["regionMapX"] = rm_xy[0]
+            client_entry["regionMapY"] = rm_xy[1]
         if fly_spot is not None:
             server_entry["flySpot"] = fly_spot
             client_entry["flySpot"] = fly_spot
