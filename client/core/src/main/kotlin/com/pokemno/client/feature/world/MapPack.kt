@@ -3,6 +3,7 @@ package com.pokemno.client.feature.world
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.TextureRegion
+import com.badlogic.gdx.math.GridPoint2
 import org.json.JSONObject
 
 data class NpcInfo(
@@ -55,7 +56,13 @@ data class MapMeta(
     val npcs: List<NpcInfo>,
     val warps: List<WarpInfo>,
     val flySpot: FlySpotInfo? = null,
-)
+    val weather: String = "WEATHER_NONE",
+    /** Exterior door tiles leading to MAP_TYPE_INDOOR maps; warm night lights are placed here. */
+    val doorLights: List<GridPoint2> = emptyList(),
+) {
+    /** Real building maps (no borders/connections). Underground/underwater maps keep connection rendering. */
+    val isBuilding: Boolean get() = mapType == "MAP_TYPE_INDOOR" || mapType == "MAP_TYPE_SECRET_BASE"
+}
 
 data class LoadedMapVisuals(
     val meta: MapMeta,
@@ -123,11 +130,20 @@ class MapPack {
             }
             val flyObj = obj.optJSONObject("flySpot")
             val flySpot = if (flyObj != null) FlySpotInfo(flyObj.optInt("x", 0), flyObj.optInt("y", 0)) else null
+            val interiorFlag = obj.optBoolean("isInterior", false)
+            val doorArr = obj.optJSONArray("doorLights")
+            val doorLights = mutableListOf<GridPoint2>()
+            if (doorArr != null) {
+                for (i in 0 until doorArr.length()) {
+                    val d = doorArr.getJSONObject(i)
+                    doorLights.add(GridPoint2(d.optInt("x", 0), d.optInt("y", 0)))
+                }
+            }
             metas[mapId] = MapMeta(
                 mapId = mapId,
                 name = obj.optString("name", mapId),
                 music = obj.optString("music", ""),
-                mapType = obj.optString("mapType", "MAP_TYPE_TOWN"),
+                mapType = obj.optString("mapType", if (interiorFlag) "MAP_TYPE_INDOOR" else "MAP_TYPE_TOWN"),
                 width = obj.optInt("width", 20),
                 height = obj.optInt("height", 20),
                 hasWild = obj.optBoolean("hasWild", false),
@@ -138,6 +154,8 @@ class MapPack {
                 npcs = npcs,
                 warps = warps,
                 flySpot = flySpot,
+                weather = obj.optString("weather", "WEATHER_NONE"),
+                doorLights = doorLights,
             )
         }
     }

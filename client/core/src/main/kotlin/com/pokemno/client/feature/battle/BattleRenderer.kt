@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.pokemno.client.app.AssetStore
 import com.pokemno.client.audio.AudioManager
 import com.pokemno.client.domain.GameState
+import com.pokemno.client.feature.world.LightingProfile
 import com.pokemno.client.feature.world.MapPack
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
@@ -168,6 +169,14 @@ internal class BattleRenderer(
         }
     }
 
+    /** Overworld ambient (LightingProfile) softened to ~45% so battle sprites stay readable; outdoor maps only. */
+    private fun outdoorBattleTint(): Color {
+        val mapType = maps.metas[state.mapId]?.mapType ?: return Color.WHITE
+        if (!LightingProfile.isOutdoors(mapType)) return Color.WHITE
+        val ambient = LightingProfile.resolveAmbientColor(mapType, state.dayPhase, 0f)
+        return Color(Color.WHITE).lerp(ambient, 0.45f)
+    }
+
     fun renderBackdrop(shapeRenderer: ShapeRenderer, projection: Matrix4) {
         val bgTex = assets.loadBattleBackground(state.battleEnv)
         val framed = state.showOverworldInBattle
@@ -192,7 +201,8 @@ internal class BattleRenderer(
             }
         }
         if (bgTex != null) {
-            batch.color = Color(0.92f, 0.95f, 0.97f, 1f)
+            val tint = outdoorBattleTint()
+            batch.color = Color(0.92f * tint.r, 0.95f * tint.g, 0.97f * tint.b, 1f)
             batch.draw(bgTex, bx, by, bw, bh)
             batch.color = Color.WHITE
         }

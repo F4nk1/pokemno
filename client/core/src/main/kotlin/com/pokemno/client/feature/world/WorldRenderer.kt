@@ -1,6 +1,5 @@
 package com.pokemno.client.feature.world
 
-import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.OrthographicCamera
@@ -8,8 +7,7 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.GlyphLayout
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer
-import com.badlogic.gdx.math.Matrix4
+import com.badlogic.gdx.utils.viewport.Viewport
 import com.pokemno.client.app.AppServices
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
@@ -23,7 +21,9 @@ internal class WorldRenderer(
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
     private val worldCamera: OrthographicCamera,
-    private val shapeRenderer: ShapeRenderer,
+    private val worldViewport: Viewport,
+    private val lighting: WorldLightingRenderer,
+    private val weather: WorldWeatherRenderer,
 ) {
     private val batch = services.batch
     private val state = services.state
@@ -46,8 +46,19 @@ internal class WorldRenderer(
     private data class DrawableEntity(val sortY: Float, val draw: () -> Unit)
     private data class PendingNameplate(val text: String, val cx: Float, val y: Float, val color: Color)
 
-    fun renderWorld(mapW: Int, mapH: Int, hudProjection: Matrix4, hudW: Float, hudH: Float) {
+    private val nameplates = ArrayList<PendingNameplate>()
+    private val ambient = Color(1f, 1f, 1f, 1f)
+    private var ambientReady = false
+    private var doorGlow = 0f
+    private val lights = ArrayList<WorldLight>()
+    private val lightPool = ArrayList<WorldLight>()
+
+    /** Draws ground, entities, followers and overhead. Nameplates are deferred to [renderNameplates]. */
+    fun renderWorld(mapW: Int, mapH: Int) {
         val vis = maps.getVisuals(state.mapId)
+        worldViewport.apply()
+        batch.color = Color.WHITE
+        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         batch.projectionMatrix = worldCamera.combined
         batch.begin()
 
@@ -63,7 +74,7 @@ internal class WorldRenderer(
         renderGroundDecals(mapH)
 
         val entities = mutableListOf<DrawableEntity>()
-        val nameplates = mutableListOf<PendingNameplate>()
+        nameplates.clear()
         collectNpcEntities(vis, mapH, entities, nameplates)
         collectRemotePlayerEntities(mapH, entities, nameplates)
         collectSelfAndFollowerEntities(mapH, entities, nameplates)
@@ -73,7 +84,7 @@ internal class WorldRenderer(
         entities.forEach { it.draw() }
 
         if (vis != null) {
-            if (!vis.meta.isInterior) {
+            if (!vis.meta.isBuilding) {
                 vis.meta.connections.forEach { conn ->
                     val adj = maps.getVisuals(conn.map) ?: return@forEach
                     val aw = adj.meta.width * tileSize
@@ -90,23 +101,78 @@ internal class WorldRenderer(
             }
             batch.draw(vis.overhead, 0f, 0f, worldPxW, worldPxH)
         }
+        batch.end()
+    }
 
+    private fun obtainLight(i: Int): WorldLight {
+        while (lightPool.size <= i) lightPool.add(WorldLight())
+        return lightPool[i]
+    }
+
+    /** Resolves the ambient color/lights for the current map and runs lightmap + multiplicative composite. */
+    fun renderLighting(mapH: Int, delta: Float) {
+        val vis = maps.getVisuals(state.mapId)
+        val meta = vis?.meta
+        val mapType = meta?.mapType ?: "MAP_TYPE_TOWN"
+        val weatherName = meta?.weather ?: "WEATHER_NONE"
+        val target = LightingProfile.resolveAmbientColor(mapType, state.dayPhase, 0f, LightingProfile.isDarkCave(state.mapId))
+        val shade = weather.ambientScale(weatherName)
+        target.r *= shade; target.g *= shade; target.b *= shade
+        if (!ambientReady) { ambient.set(target); ambientReady = true } else LightingProfile.smooth(ambient, target, delta)
+
+        val outdoors = LightingProfile.isOutdoors(mapType)
+        val glowTarget = if (outdoors) when (state.dayPhase) { "night" -> 1f; "dusk" -> 0.7f; else -> 0f } else 0f
+        doorGlow += (glowTarget - doorGlow) * (1f - kotlin.math.exp(-3f * delta.coerceAtLeast(0f)))
+
+        lights.clear()
+        var n = 0
+        if (meta != null && doorGlow > 0.02f) {
+            val halfW = worldCamera.viewportWidth / 2f + tileSize * 4f
+            val halfH = worldCamera.viewportHeight / 2f + tileSize * 4f
+            for (p in meta.doorLights) {
+                val lx = p.x * tileSize + tileSize / 2f
+                val ly = (mapH - 1 - p.y) * tileSize + tileSize / 2f
+                if (kotlin.math.abs(lx - worldCamera.position.x) > halfW || kotlin.math.abs(ly - worldCamera.position.y) > halfH) continue
+                val l = obtainLight(n++)
+                l.x = lx; l.y = ly; l.radius = tileSize * 3.2f
+                l.r = 1f; l.g = 0.82f; l.b = 0.52f; l.intensity = 0.85f * doorGlow
+                lights.add(l)
+            }
+        }
+        if (mapType == "MAP_TYPE_UNDERGROUND") {
+            val dark = LightingProfile.isDarkCave(state.mapId)
+            val l = obtainLight(n++)
+            l.x = rt.playerStep.renderX * tileSize + tileSize / 2f
+            l.y = (mapH - 1 - rt.playerStep.renderY) * tileSize + tileSize / 2f
+            l.radius = tileSize * (if (dark) 4.2f else 5.5f)
+            l.r = 1f; l.g = 0.95f; l.b = 0.80f; l.intensity = if (dark) 0.95f else 0.6f
+            lights.add(l)
+        }
+
+        if (lights.isEmpty() && ambient.r > 0.99f && ambient.g > 0.99f && ambient.b > 0.99f) return
+        lighting.renderLightmap(batch, worldCamera, ambient, lights)
+        lighting.composite(batch, worldViewport)
+    }
+
+    /** Weather particles; drawn after the lightmap so rain/ash/fog are not darkened. */
+    fun renderWeather(delta: Float) {
+        val w = maps.getVisuals(state.mapId)?.meta?.weather ?: "WEATHER_NONE"
+        weather.render(batch, worldViewport, w, delta)
+    }
+
+    /** Nameplates are drawn after lighting so they are immune to darkness. */
+    fun renderNameplates() {
+        if (nameplates.isEmpty()) return
+        worldViewport.apply()
+        batch.projectionMatrix = worldCamera.combined
+        batch.color = Color.WHITE
+        batch.begin()
         nameplates.forEach { np -> drawNameplate(np.text, np.cx, np.y, np.color) }
         batch.end()
-
-        if (vis != null && !vis.meta.isInterior && state.dayPhase != "day") {
-            Gdx.gl.glEnable(GL20.GL_BLEND)
-            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
-            shapeRenderer.projectionMatrix = hudProjection
-            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
-            shapeRenderer.color = if (state.dayPhase == "night") Color(0.04f, 0.08f, 0.20f, 0.28f) else Color(0.32f, 0.14f, 0.06f, 0.14f)
-            shapeRenderer.rect(0f, 0f, hudW, hudH)
-            shapeRenderer.end()
-        }
     }
 
     private fun renderBordersAndConnections(vis: LoadedMapVisuals, worldPxW: Float, worldPxH: Float, animFrame: Int) {
-        if (!vis.meta.isInterior && vis.border != null) {
+        if (!vis.meta.isBuilding && vis.border != null) {
             val bw = vis.border.width * mapScale
             val bh = vis.border.height * mapScale
             val tx0 = kotlin.math.floor((worldCamera.position.x - 800f) / bw).toInt()
@@ -119,7 +185,7 @@ internal class WorldRenderer(
                 }
             }
         }
-        if (!vis.meta.isInterior) {
+        if (!vis.meta.isBuilding) {
             vis.meta.connections.forEach { conn ->
                 val adj = maps.getVisuals(conn.map) ?: return@forEach
                 val aw = adj.meta.width * tileSize

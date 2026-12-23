@@ -31,12 +31,14 @@ class WorldScreen(
     private var exited = false
 
     private val rt = WorldRuntimeState(state)
+    private val lightingRenderer = WorldLightingRenderer()
+    private val weatherRenderer = WorldWeatherRenderer()
     private val cutscenes = WorldCutscenes(
         services = services,
         rt = rt,
         onEnterBattle = { exited = true; onEnterBattle() },
     )
-    private val renderer = WorldRenderer(services, rt, cutscenes, worldCamera, shapeRenderer)
+    private val renderer = WorldRenderer(services, rt, cutscenes, worldCamera, worldViewport, lightingRenderer, weatherRenderer)
     private val modals = WorldModalRouter(
         services = services,
         rt = rt,
@@ -96,8 +98,12 @@ class WorldScreen(
 
         val hudW = hudStage.viewport.worldWidth
         val hudH = hudStage.viewport.worldHeight
-        renderer.renderWorld(mapW, mapH, hudStage.camera.combined, hudW, hudH)
+        renderer.renderWorld(mapW, mapH)
+        renderer.renderLighting(mapH, delta)
+        renderer.renderWeather(delta)
+        renderer.renderNameplates()
 
+        hudStage.viewport.apply()
         hudStage.act(delta)
         hudStage.draw()
 
@@ -113,10 +119,13 @@ class WorldScreen(
     override fun resize(width: Int, height: Int) {
         worldViewport.update(width, height, true)
         hudStage.viewport.update(width, height, true)
+        lightingRenderer.resize(width, height)
     }
 
     override fun dispose() {
         renderer.dispose()
+        lightingRenderer.dispose()
+        weatherRenderer.dispose()
         cutscenes.dispose()
         shapeRenderer.dispose()
         hudStage.dispose()

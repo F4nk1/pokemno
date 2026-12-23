@@ -28,6 +28,7 @@ from ..paths import (
     BACKEND_DATA,
     ELEVATION_SURF,
     HM_OBSTACLE_GFX,
+    NUM_TILES_IN_PRIMARY,
     MB_LONG_GRASS,
     MB_LONG_GRASS_SOUTH_EDGE,
     MB_SHALLOW_WATER,
@@ -40,6 +41,65 @@ from ..paths import (
 )
 
 
+# pokeemerald IsMapTypeOutdoors().
+OUTDOOR_MAP_TYPES = ("MAP_TYPE_TOWN", "MAP_TYPE_CITY", "MAP_TYPE_ROUTE", "MAP_TYPE_OCEAN_ROUTE")
+
+# Weather that vanilla maps start with via scripts/coord events rather than map.json.
+WEATHER_OVERRIDES: dict[str, str] = {
+    "MAP_ROUTE119": "WEATHER_RAIN",
+    "MAP_ROUTE111": "WEATHER_SANDSTORM",
+}
+
+# Secondary tileset animations (pokeemerald src/tileset_anims.c).
+# Each entry: (first tile inside the secondary tileset, anim dir under data/tilesets/secondary,
+# source frame index for exported ground_f0..f3, tile count). Tile ids are offset by NUM_TILES_IN_PRIMARY.
+# Mossdeep/Lilycove have no vanilla secondary animations; Meteor Falls uses the cave lava set.
+SECONDARY_ANIMS: dict[str, list[tuple[int, str, tuple[int, int, int, int], int]]] = {
+    "secondary/cave": [(416, "cave/anim/lava", (0, 1, 2, 3), 4)],
+    "secondary/lavaridge": [
+        (160, "cave/anim/lava", (0, 1, 2, 3), 4),
+        (288, "lavaridge/anim/steam", (0, 1, 2, 3), 4),
+        (292, "lavaridge/anim/steam", (2, 3, 0, 1), 4),
+    ],
+    "secondary/dewford": [(170, "dewford/anim/flag", (0, 1, 2, 3), 6)],
+    "secondary/pacifidlog": [
+        (464, "pacifidlog/anim/log_bridges", (0, 1, 2, 1), 30),
+        (496, "pacifidlog/anim/water_currents", (0, 2, 4, 6), 8),
+    ],
+    "secondary/rustboro": [(448, "rustboro/anim/fountain", (0, 1, 0, 1), 4)],
+    "secondary/sootopolis_gym": [
+        (496, "sootopolis_gym/anim/side_waterfall", (0, 1, 2, 1), 12),
+        (464, "sootopolis_gym/anim/front_waterfall", (0, 1, 2, 1), 20),
+    ],
+    "secondary/battle_pyramid": [(151, "battle_pyramid/anim/torch", (0, 1, 2, 1), 8)],
+}
+
+
+def build_secondary_anim_patches(secondary_rel: str) -> tuple[set[int], list[dict[int, list[int]]]] | None:
+    """Returns (animated tile ids, [patch for ground_f1, f2, f3]) where each patch maps tile id -> pixels."""
+    specs = SECONDARY_ANIMS.get(secondary_rel)
+    if not specs:
+        return None
+    base = REPO / "data/tilesets/secondary"
+    ids: set[int] = set()
+    patches: list[dict[int, list[int]]] = [{}, {}, {}]
+    cache: dict[Path, list[list[int]]] = {}
+    for start, rel, seq, count in specs:
+        d = base / rel
+        if not all((d / f"{n}.png").exists() for n in set(seq)):
+            continue
+        first = NUM_TILES_IN_PRIMARY + start
+        ids.update(range(first, first + count))
+        for fi in range(1, 4):
+            png = d / f"{seq[fi]}.png"
+            tiles = cache.get(png)
+            if tiles is None:
+                tiles = cache[png] = load_indexed_tiles(png)
+            for i, blob in enumerate(tiles[:count]):
+                patches[fi - 1][first + i] = blob
+    return (ids, patches) if ids else None
+
+
 def _export_animated_frames(
     map_dir: Path,
     ground: Image.Image,
@@ -48,17 +108,22 @@ def _export_animated_frames(
     h: int,
     raw: bytes,
     ts: dict[str, Any],
-    anim_flower_frames: list[list[list[int]]],
-    anim_water_frames: list[list[list[int]]],
+    anim_flower_frames: list[list[list[int]]] | None,
+    anim_water_frames: list[list[list[int]]] | None,
+    secondary: tuple[set[int], list[dict[int, list[int]]]] | None = None,
 ) -> None:
+    """Exports ground_f1..f3 for primary/general (flowers, water) and/or secondary tileset animations."""
+    anim_ids: set[int] = set(secondary[0]) if secondary else set()
+    if anim_flower_frames and anim_water_frames:
+        anim_ids.update(range(432, 462))
+        anim_ids.update(range(508, 512))
     anim_positions: list[tuple[int, int, int]] = []
     for y in range(h):
         for x in range(w):
             mt_id = struct.unpack_from("<H", raw, (y * w + x) * 2)[0] & 0x03FF
             if mt_id < len(ts["metatiles"]):
                 for tv in ts["metatiles"][mt_id]:
-                    tid = tv & 0x03FF
-                    if (432 <= tid <= 461) or (508 <= tid <= 511):
+                    if (tv & 0x03FF) in anim_ids:
                         anim_positions.append((x, y, mt_id))
                         break
     if not anim_positions:
@@ -67,10 +132,15 @@ def _export_animated_frames(
     orig_cache = ts["mt_cache"]
     for fi in range(1, 4):
         patched = list(orig_tiles)
-        for i, b in enumerate(anim_flower_frames[fi][:4]):
-            patched[508 + i] = b
-        for i, b in enumerate(anim_water_frames[fi][:30]):
-            patched[432 + i] = b
+        if anim_flower_frames and anim_water_frames:
+            for i, b in enumerate(anim_flower_frames[fi][:4]):
+                patched[508 + i] = b
+            for i, b in enumerate(anim_water_frames[fi][:30]):
+                patched[432 + i] = b
+        if secondary:
+            for tid, blob in secondary[1][fi - 1].items():
+                if tid < len(patched):
+                    patched[tid] = blob
         ts["tiles"] = patched
         ts["mt_cache"] = {}
         ag = ground.copy()
@@ -312,6 +382,7 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
     has_anim_assets = flower_dir.exists() and water_dir.exists()
     anim_flower_frames = [load_indexed_tiles(flower_dir / f"{s}.png") for s in (0, 1, 0, 2)] if has_anim_assets else []
     anim_water_frames = [load_indexed_tiles(water_dir / f"{(fi * 2) % 8}.png") for fi in range(4)] if has_anim_assets else []
+    secondary_anim_cache: dict[str, tuple[set[int], list[dict[int, list[int]]]] | None] = {}
 
     for item in scope_maps:
         spec, mj, folder, map_id = item["spec"], item["mj"], item["folder"], item["mapId"]
@@ -325,9 +396,13 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
         ts = ts_cache[key]
 
         map_type = mj.get("map_type", "MAP_TYPE_TOWN")
-        is_interior = map_type in ("MAP_TYPE_INDOOR", "MAP_TYPE_SECRET_BASE")
+        # Parity with pokeemerald IsMapTypeOutdoors: everything else counts as interior.
+        is_interior = map_type not in OUTDOOR_MAP_TYPES
+        # Legacy building-only flag: keeps battle env, fly spots, and backdrop color unchanged.
+        is_building = map_type in ("MAP_TYPE_INDOOR", "MAP_TYPE_SECRET_BASE")
+        weather = WEATHER_OVERRIDES.get(map_id, mj.get("weather", "WEATHER_NONE"))
         p0 = ts["palettes"][0][0] if ts["palettes"] else (12, 16, 22)
-        base_bg = (p0[0], p0[1], p0[2], 255) if not is_interior else (12, 16, 22, 255)
+        base_bg = (p0[0], p0[1], p0[2], 255) if not is_building else (12, 16, 22, 255)
         ground = Image.new("RGBA", (w * 16, h * 16), base_bg)
         overhead = Image.new("RGBA", (w * 16, h * 16), (0, 0, 0, 0))
 
@@ -373,11 +448,28 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
         overhead.save(map_dir / "overhead.png")
         border_g.save(map_dir / "border.png")
 
-        if primary_rel == "primary/general" and has_anim_assets:
-            _export_animated_frames(map_dir, ground, base_bg, w, h, raw, ts, anim_flower_frames, anim_water_frames)
+        general_anim = primary_rel == "primary/general" and has_anim_assets
+        if secondary_rel not in secondary_anim_cache:
+            secondary_anim_cache[secondary_rel] = build_secondary_anim_patches(secondary_rel)
+        secondary_anim = secondary_anim_cache[secondary_rel]
+        if general_anim or secondary_anim:
+            _export_animated_frames(
+                map_dir, ground, base_bg, w, h, raw, ts,
+                anim_flower_frames if general_anim else None,
+                anim_water_frames if general_anim else None,
+                secondary_anim,
+            )
 
         connections = [c for c in (mj.get("connections") or []) if c.get("map") in allowed_maps]
-        warps, fly_spot = _extract_warps_and_fly_spot(map_id, mj, w, h, is_interior, behaviors, allowed_maps, mj_by_map_id)
+        warps, fly_spot = _extract_warps_and_fly_spot(map_id, mj, w, h, is_building, behaviors, allowed_maps, mj_by_map_id)
+        door_lights: list[dict[str, int]] = []
+        if not is_interior:
+            seen_doors: set[tuple[int, int]] = set()
+            for wp in warps:
+                dest_type = mj_by_map_id[wp["destMap"]].get("map_type", "")
+                if dest_type == "MAP_TYPE_INDOOR" and (wp["x"], wp["y"]) not in seen_doors:
+                    seen_doors.add((wp["x"], wp["y"]))
+                    door_lights.append({"x": wp["x"], "y": wp["y"]})
         parsed_scripts = parse_map_scripts(REPO / "data/maps" / folder / "scripts.inc")
         signs, hidden_items = _extract_bg_events(map_id, mj, parsed_scripts, items_db)
         npcs, trainer_levels = _extract_npcs(
@@ -389,7 +481,7 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
         display_name = spec.get("nameOverride") or format_interior_name(base_sec_name, folder)
         enc = wild_enc.get(map_id)
         has_wild = bool(enc and (len(enc.get("landMons", [])) > 0 or len(enc.get("waterMons", [])) > 0))
-        battle_env = infer_battle_env(map_type, mj.get("battle_scene", ""), behaviors, is_interior)
+        battle_env = infer_battle_env(map_type, mj.get("battle_scene", ""), behaviors, is_building)
         music_id = mj.get("music", "MUS_LITTLEROOT")
         tier = int(spec["tier"]) if "tier" in spec else infer_tier(enc, trainer_levels, folder)
 
@@ -424,6 +516,8 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
             "name": display_name,
             "music": music_id,
             "mapType": map_type,
+            "weather": weather,
+            "doorLights": door_lights,
             "width": w,
             "height": h,
             "hasWild": has_wild,
