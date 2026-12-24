@@ -547,6 +547,7 @@ message BattleEvent {
   string move_category = 8;
   int32 effectiveness = 9;
   int32 max_hp = 10;
+  string item_id = 11;
 }
 
 message BattleState {

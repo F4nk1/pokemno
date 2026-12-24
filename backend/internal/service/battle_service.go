@@ -110,6 +110,7 @@ func (bs *BattleService) StartWildBattle(ctx context.Context, sess PlayerSession
 	}
 	b := &battle.ActiveBattle{
 		ID: uuid.NewString(), RoomID: room.ID, CharacterID: ch.ID, MapID: ch.MapID,
+		EncounterKind:  kind,
 		LastActivityAt: time.Now(),
 		RouteLocked:    locked, ShinyClauseActive: room.Rules.ShinyClause && roll.IsShiny, Turn: 1,
 		Field: battle.NewBattleField(), PlayerParty: playerParty, ActiveIdx: leadIdx,

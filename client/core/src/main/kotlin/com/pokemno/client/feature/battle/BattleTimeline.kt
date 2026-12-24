@@ -15,6 +15,7 @@ data class BattleBeat(
     val effectiveness: Int = 0,
     val caught: Boolean = false,
     val shakes: Int = 0,
+    val itemId: String = "",
     val duration: Float = 0.70f,
     val targetExp: Int = -1,
     val targetExpMax: Int = -1,
@@ -185,7 +186,7 @@ class BattleTimeline(
             "catch_attempt" -> {
                 val shakes = ev.shakes.coerceIn(0, 3)
                 val totalDur = (1.04f + shakes * 0.55f + 0.75f) * sc
-                beatQueue.addLast(BattleBeat(kind = "catch", text = ev.text, side = "opponent", caught = ev.caught, shakes = shakes, duration = totalDur))
+                beatQueue.addLast(BattleBeat(kind = "catch", text = ev.text, side = "opponent", caught = ev.caught, shakes = shakes, itemId = ev.itemId, duration = totalDur))
             }
             "faint" -> beatQueue.addLast(BattleBeat(kind = "faint", text = ev.text, side = ev.side, duration = 0.75f * sc))
             "mega_evolve" -> beatQueue.addLast(BattleBeat(kind = "mega", text = ev.text, side = ev.side, duration = 1.05f * sc))

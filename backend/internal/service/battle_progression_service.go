@@ -329,16 +329,50 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "¡No te quedan " + it.Name + "!"}
 		return
 	}
-	catchRes := battle.ResolvePokeball(bs.cat, b.WildMon, itemID, b.RouteLocked, b.ShinyClauseActive, b.Turn, rng)
+	mapType := ""
+	if md, ok := bs.cat.Maps[b.MapID]; ok {
+		mapType = md.MapType
+	}
+
+	alreadyCaught := false
+	if it.BallID == "BALL_REPEAT" && b.WildMon != nil && b.WildMon.Species != nil {
+		if ownedRoots, err := bs.repo.ListOwnedFamilyRoots(ctx, ch.ID); err == nil {
+			rootID := b.WildMon.Species.FamilyRootID
+			if rootID <= 0 {
+				rootID = b.WildMon.Species.SpeciesID
+			}
+			alreadyCaught = ownedRoots[rootID]
+		}
+	}
+
+	catchCtx := battle.CatchContext{
+		Player:            b.PlayerMon,
+		RouteLocked:       b.RouteLocked,
+		ShinyClauseActive: b.ShinyClauseActive,
+		Turn:              b.Turn,
+		BattleEnv:         bs.cat.BattleEnv(b.MapID),
+		MapType:           mapType,
+		EncounterKind:     b.EncounterKind,
+		DayPhase:          world.DayPhase(time.Now()),
+		AlreadyCaught:     alreadyCaught,
+	}
+
+	catchRes := battle.ResolvePokeballWithContext(bs.cat, b.WildMon, itemID, catchCtx, rng)
 	res.Events = append(res.Events, catchRes.Event)
 	if catchRes.Caught {
+		caughtHP := b.WildMon.HP
+		caughtStatus := b.WildMon.Status
+		if it.BallID == "BALL_HEAL" {
+			caughtHP = b.WildMon.MaxHP
+			caughtStatus = "none"
+		}
 		caught := &model.PokemonInstance{
 			SpeciesID: b.WildMon.Species.SpeciesID, Nickname: b.WildMon.Nickname,
-			Level: b.WildMon.Level, HP: b.WildMon.HP, MaxHP: b.WildMon.MaxHP,
+			Level: b.WildMon.Level, HP: caughtHP, MaxHP: b.WildMon.MaxHP,
 			IVHP: b.WildMon.IVs.HP, IVAtk: b.WildMon.IVs.Atk, IVDef: b.WildMon.IVs.Def,
 			IVSpAtk: b.WildMon.IVs.SpAtk, IVSpDef: b.WildMon.IVs.SpDef, IVSpd: b.WildMon.IVs.Spd,
 			AbilityID: b.WildMon.AbilityID, Nature: b.WildMon.Nature, Gender: b.WildMon.Gender,
-			IsShiny: b.WildMon.IsShiny, Status: b.WildMon.Status, BallItemID: itemID,
+			IsShiny: b.WildMon.IsShiny, Status: caughtStatus, BallItemID: itemID,
 		}
 		for _, mv := range b.WildMon.Moves {
 			caught.Moves = append(caught.Moves, model.PokemonMove{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})

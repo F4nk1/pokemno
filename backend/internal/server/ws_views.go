@@ -313,6 +313,7 @@ func toProtoBattleEvents(events []battle.Event) []*pb.BattleEvent {
 			Caught: e.Caught, Shakes: int32(e.Shakes),
 			MoveType: e.MoveType, MoveCategory: e.MoveCategory,
 			Effectiveness: int32(e.Effectiveness), MaxHp: int32(e.MaxHP),
+			ItemId: e.ItemID,
 		})
 	}
 	return out

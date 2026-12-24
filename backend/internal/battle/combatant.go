@@ -311,6 +311,7 @@ type Event struct {
 	MoveCategory  string
 	Effectiveness int
 	MaxHP         int
+	ItemID        string
 }
 
 func isAbilityImmune(def *Combatant, moveType string) bool {

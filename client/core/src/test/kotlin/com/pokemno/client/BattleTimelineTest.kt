@@ -173,6 +173,7 @@ class BattleTimelineTest {
                 Pokemno.BattleEvent.newBuilder()
                     .setKind("catch_attempt")
                     .setText("¡Lanzaste una Poké Ball!")
+                    .setItemId("ITEM_ULTRA_BALL")
                     .setShakes(2)
                     .setCaught(true)
                     .build(),
@@ -183,6 +184,7 @@ class BattleTimelineTest {
 
         timeline.update(0.10f)
         assertEquals("catch", timeline.currentBeat?.kind)
+        assertEquals("ITEM_ULTRA_BALL", timeline.currentBeat?.itemId)
         val elapsedBefore = timeline.beatElapsed
         timeline.fastForwardCurrentBeat()
         assertEquals("Catch beat must NOT jump to end on fastForward", elapsedBefore, timeline.beatElapsed, 0.001f)

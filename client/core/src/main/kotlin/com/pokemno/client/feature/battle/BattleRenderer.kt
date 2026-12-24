@@ -231,6 +231,54 @@ internal class BattleRenderer(
         shapeRenderer.end()
     }
 
+    private data class CatchBallPose(
+        val x: Float,
+        val y: Float,
+        val tilt: Float,
+        val rotationDeg: Float,
+        val capturedDone: Boolean,
+        val escapedDone: Boolean,
+        val resultStart: Float,
+    )
+
+    private fun computeCatchBallPose(activeCatch: BattleBeat, beatElapsed: Float, sc: Float): CatchBallPose {
+        val throwEnd = 0.48f * sc
+        val absorbEnd = 0.76f * sc
+        val bounceEnd = 1.04f * sc
+        val wobbleStep = 0.55f * sc
+        val resultStart = bounceEnd + activeCatch.shakes * wobbleStep
+
+        var bx = 975f
+        var by = 445f
+        var tilt = 0f
+        var rotationDeg = 0f
+
+        when {
+            beatElapsed < throwEnd -> {
+                val t = (beatElapsed / throwEnd).coerceIn(0f, 1f)
+                bx = 320f + (975f - 320f) * t
+                by = 280f + (505f - 280f) * t + sin(t * PI.toFloat()) * 160f
+                rotationDeg = -t * 720f
+            }
+            beatElapsed < absorbEnd -> by = 505f
+            beatElapsed < bounceEnd -> {
+                val t = ((beatElapsed - absorbEnd) / (bounceEnd - absorbEnd)).coerceIn(0f, 1f)
+                by = 445f + abs(sin(t * PI.toFloat() * 2f)) * 55f * (1f - t * 0.6f)
+            }
+            beatElapsed < resultStart -> {
+                val localT = ((beatElapsed - bounceEnd) % wobbleStep) / wobbleStep
+                val w = if (localT < 0.55f) sin((localT / 0.55f) * PI.toFloat() * 2f) * 14f else 0f
+                bx = 975f + w
+                tilt = w
+                rotationDeg = -w * 1.8f
+            }
+        }
+
+        val capturedDone = beatElapsed >= resultStart && activeCatch.caught
+        val escapedDone = beatElapsed >= resultStart && !activeCatch.caught
+        return CatchBallPose(bx, by, tilt, rotationDeg, capturedDone, escapedDone, resultStart)
+    }
+
     fun renderBattleFx(
         shapeRenderer: ShapeRenderer,
         projection: Matrix4,
@@ -245,6 +293,12 @@ internal class BattleRenderer(
             return
         }
 
+        val catchPose = activeCatch?.let { computeCatchBallPose(it, beatElapsed, speedScale) }
+        val ballTex = activeCatch?.let {
+            val id = it.itemId.ifBlank { "ITEM_POKE_BALL" }
+            UiTheme.itemIcon(id) ?: UiTheme.itemIcon("ITEM_POKE_BALL")
+        }
+
         Gdx.gl.glEnable(GL20.GL_BLEND)
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         shapeRenderer.projectionMatrix = projection
@@ -254,11 +308,45 @@ internal class BattleRenderer(
         if (fx.attackFxTimer > 0f) renderAttackFx(shapeRenderer, fx)
         if (activeMega != null) renderMegaAura(shapeRenderer, activeMega, beatElapsed)
         if (fx.shinySparkleTimer > 0f) renderShinySparkles(shapeRenderer, fx)
-        if (activeCatch != null) renderCatchBall(shapeRenderer, activeCatch, beatElapsed, speedScale)
+        if (catchPose != null) {
+            if (ballTex == null && !catchPose.escapedDone) {
+                renderCatchBallFallback(shapeRenderer, catchPose)
+            }
+            if (catchPose.capturedDone) {
+                renderCatchSparkles(shapeRenderer, catchPose, beatElapsed, speedScale)
+            }
+        }
 
         shapeRenderer.end()
-    }
 
+        if (catchPose != null && !catchPose.escapedDone && ballTex != null) {
+            val size = 44f
+            batch.projectionMatrix = projection
+            batch.begin()
+            batch.color = if (catchPose.capturedDone) Color(0.84f, 0.80f, 0.68f, 1f) else Color.WHITE
+            batch.draw(
+                ballTex,
+                catchPose.x - size / 2f,
+                catchPose.y - size / 2f,
+                size / 2f,
+                size / 2f,
+                size,
+                size,
+                1f,
+                1f,
+                catchPose.rotationDeg,
+                0,
+                0,
+                ballTex.width,
+                ballTex.height,
+                false,
+                false,
+            )
+            batch.color = Color.WHITE
+            batch.end()
+        }
+    }
+    
     fun renderScreenFlashes(shapeRenderer: ShapeRenderer, projection: Matrix4, fx: BattleFxState, delta: Float) {
         if (fx.flashAlpha > 0.01f) {
             fx.flashAlpha = (fx.flashAlpha - delta * 1.6f).coerceAtLeast(0f)
@@ -390,57 +478,25 @@ internal class BattleRenderer(
         }
     }
 
-    private fun renderCatchBall(sr: ShapeRenderer, activeCatch: BattleBeat, beatElapsed: Float, sc: Float) {
-        val throwEnd = 0.48f * sc
-        val absorbEnd = 0.76f * sc
-        val bounceEnd = 1.04f * sc
-        val wobbleStep = 0.55f * sc
-        val resultStart = bounceEnd + activeCatch.shakes * wobbleStep
+    private fun renderCatchBallFallback(sr: ShapeRenderer, pose: CatchBallPose) {
+        sr.color = if (pose.capturedDone) Color.valueOf("D97706") else Color.valueOf("DC2626")
+        sr.circle(pose.x, pose.y, 16f)
+        sr.color = Color.WHITE
+        sr.arc(pose.x, pose.y, 15.5f, 180f, 180f)
+        sr.color = Color(0.08f, 0.10f, 0.14f, 1f)
+        sr.rectLine(pose.x - 16f, pose.y, pose.x + 16f, pose.y, 3.2f)
+        sr.circle(pose.x + pose.tilt * 0.15f, pose.y, 5.5f)
+        sr.color = if (pose.capturedDone) UiTheme.gold else Color.WHITE
+        sr.circle(pose.x + pose.tilt * 0.15f, pose.y, 3.2f)
+    }
 
-        var bx = 975f
-        var by = 445f
-        var tilt = 0f
-
-        when {
-            beatElapsed < throwEnd -> {
-                val t = (beatElapsed / throwEnd).coerceIn(0f, 1f)
-                bx = 320f + (975f - 320f) * t
-                by = 280f + (505f - 280f) * t + sin(t * PI.toFloat()) * 160f
-            }
-            beatElapsed < absorbEnd -> by = 505f
-            beatElapsed < bounceEnd -> {
-                val t = ((beatElapsed - absorbEnd) / (bounceEnd - absorbEnd)).coerceIn(0f, 1f)
-                by = 445f + abs(sin(t * PI.toFloat() * 2f)) * 55f * (1f - t * 0.6f)
-            }
-            beatElapsed < resultStart -> {
-                val localT = ((beatElapsed - bounceEnd) % wobbleStep) / wobbleStep
-                val w = if (localT < 0.55f) sin((localT / 0.55f) * PI.toFloat() * 2f) * 14f else 0f
-                bx = 975f + w
-                tilt = w
-            }
-        }
-
-        val capturedDone = beatElapsed >= resultStart && activeCatch.caught
-        val escapedDone = beatElapsed >= resultStart && !activeCatch.caught
-        if (!escapedDone) {
-            sr.color = if (capturedDone) Color.valueOf("D97706") else Color.valueOf("DC2626")
-            sr.circle(bx, by, 16f)
-            sr.color = Color.WHITE
-            sr.arc(bx, by, 15.5f, 180f, 180f)
-            sr.color = Color(0.08f, 0.10f, 0.14f, 1f)
-            sr.rectLine(bx - 16f, by, bx + 16f, by, 3.2f)
-            sr.circle(bx + tilt * 0.15f, by, 5.5f)
-            sr.color = if (capturedDone) UiTheme.gold else Color.WHITE
-            sr.circle(bx + tilt * 0.15f, by, 3.2f)
-        }
-        if (capturedDone) {
-            val sp = ((beatElapsed - resultStart) / (0.75f * sc)).coerceIn(0f, 1f)
-            for (k in 0 until 6) {
-                val ang = k * (PI.toFloat() / 3f) + 0.4f
-                val dist = 18f + sp * 54f
-                sr.color = Color(UiTheme.gold.r, UiTheme.gold.g, UiTheme.gold.b, 1f - sp)
-                sr.circle(bx + cos(ang) * dist, by + sin(ang) * dist + sp * 18f, 5.5f * (1f - sp * 0.4f))
-            }
+    private fun renderCatchSparkles(sr: ShapeRenderer, pose: CatchBallPose, beatElapsed: Float, sc: Float) {
+        val sp = ((beatElapsed - pose.resultStart) / (0.75f * sc)).coerceIn(0f, 1f)
+        for (k in 0 until 6) {
+            val ang = k * (PI.toFloat() / 3f) + 0.4f
+            val dist = 18f + sp * 54f
+            sr.color = Color(UiTheme.gold.r, UiTheme.gold.g, UiTheme.gold.b, 1f - sp)
+            sr.circle(pose.x + cos(ang) * dist, pose.y + sin(ang) * dist + sp * 18f, 5.5f * (1f - sp * 0.4f))
         }
     }
 }

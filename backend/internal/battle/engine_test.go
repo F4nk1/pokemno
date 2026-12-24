@@ -252,3 +252,114 @@ func TestAbilitiesHeldItemsProtectAndStruggle(t *testing.T) {
 		t.Fatalf("invalid StruggleMove: %+v", str)
 	}
 }
+
+func TestConditionalPokeballsAndEventItemID(t *testing.T) {
+	cat := loadBattleCatalog(t)
+
+	countCatches := func(wild *Combatant, ballItemID string, ctx CatchContext) int {
+		rng := rand.New(rand.NewSource(12345))
+		caught := 0
+		for i := 0; i < 300; i++ {
+			res := ResolvePokeballWithContext(cat, wild, ballItemID, ctx, rng)
+			if res.Event.ItemID != ballItemID {
+				t.Fatalf("expected Event.ItemID=%q, got %q", ballItemID, res.Event.ItemID)
+			}
+			if res.Caught {
+				caught++
+			}
+		}
+		return caught
+	}
+
+	// Base synthetic species with CatchRate=45 so 1x (~6%) vs 3x-8x (~20%-70%) separates cleanly.
+	slowSp := &gamedata.Species{
+		SpeciesID: 143, Name: "Snorlax", CatchRate: 45,
+		Types: []string{"TYPE_NORMAL"}, BaseStats: gamedata.BaseStats{Spd: 30},
+	}
+	fastSp := &gamedata.Species{
+		SpeciesID: 101, Name: "Electrode", CatchRate: 45,
+		Types: []string{"TYPE_ELECTRIC"}, BaseStats: gamedata.BaseStats{Spd: 140},
+	}
+	wildSlow := &Combatant{ID: "w1", Species: slowSp, Nickname: "Snorlax", Level: 10, HP: 100, MaxHP: 100, Gender: "female", Status: "none"}
+	wildFast := &Combatant{ID: "w2", Species: fastSp, Nickname: "Electrode", Level: 10, HP: 100, MaxHP: 100, Gender: "genderless", Status: "none"}
+	playerHigh := &Combatant{ID: "p1", Species: slowSp, Nickname: "Snorlax", Level: 45, HP: 120, MaxHP: 120, Gender: "male"}
+	playerLow := &Combatant{ID: "p2", Species: slowSp, Nickname: "Snorlax", Level: 10, HP: 100, MaxHP: 100, Gender: "female"}
+
+	// Route-locked y Master Ball deben conservar ItemID.
+	lockedRes := ResolvePokeballWithContext(cat, wildSlow, "ITEM_DUSK_BALL", CatchContext{RouteLocked: true}, rand.New(rand.NewSource(1)))
+	if lockedRes.Event.ItemID != "ITEM_DUSK_BALL" {
+		t.Fatalf("locked route event missing ItemID: %q", lockedRes.Event.ItemID)
+	}
+	masterRes := ResolvePokeballWithContext(cat, wildSlow, "ITEM_MASTER_BALL", CatchContext{}, rand.New(rand.NewSource(1)))
+	if !masterRes.Caught || masterRes.Event.ItemID != "ITEM_MASTER_BALL" {
+		t.Fatalf("master ball failed or missing ItemID: caught=%v item=%q", masterRes.Caught, masterRes.Event.ItemID)
+	}
+
+	// Ocaso Ball: día en hierba vs noche / cueva.
+	duskDay := countCatches(wildSlow, "ITEM_DUSK_BALL", CatchContext{DayPhase: "day", BattleEnv: "tall_grass"})
+	duskNight := countCatches(wildSlow, "ITEM_DUSK_BALL", CatchContext{DayPhase: "night", BattleEnv: "tall_grass"})
+	duskCave := countCatches(wildSlow, "ITEM_DUSK_BALL", CatchContext{DayPhase: "day", BattleEnv: "cave"})
+	if duskNight <= duskDay+20 || duskCave <= duskDay+20 {
+		t.Fatalf("Dusk Ball bonus not applied properly: day=%d night=%d cave=%d", duskDay, duskNight, duskCave)
+	}
+
+	// Buceo Ball: tierra vs agua/pesca.
+	diveLand := countCatches(wildSlow, "ITEM_DIVE_BALL", CatchContext{EncounterKind: "land", BattleEnv: "tall_grass"})
+	diveWater := countCatches(wildSlow, "ITEM_DIVE_BALL", CatchContext{EncounterKind: "water", BattleEnv: "pond_water"})
+	if diveWater <= diveLand+25 {
+		t.Fatalf("Dive Ball bonus not applied properly: land=%d water=%d", diveLand, diveWater)
+	}
+
+	// Cebo Ball: tierra vs pesca.
+	lureLand := countCatches(wildSlow, "ITEM_LURE_BALL", CatchContext{EncounterKind: "land"})
+	lureFish := countCatches(wildSlow, "ITEM_LURE_BALL", CatchContext{EncounterKind: "fish"})
+	if lureFish <= lureLand+30 {
+		t.Fatalf("Lure Ball bonus not applied properly: land=%d fish=%d", lureLand, lureFish)
+	}
+
+	// Acopio Ball: nuevo vs ya capturado.
+	repeatNew := countCatches(wildSlow, "ITEM_REPEAT_BALL", CatchContext{AlreadyCaught: false})
+	repeatOwned := countCatches(wildSlow, "ITEM_REPEAT_BALL", CatchContext{AlreadyCaught: true})
+	if repeatOwned <= repeatNew+25 {
+		t.Fatalf("Repeat Ball bonus not applied properly: new=%d owned=%d", repeatNew, repeatOwned)
+	}
+
+	// Ensueño Ball: dormido vs Poké Ball normal sobre objetivo dormido.
+	wildSleep := &Combatant{ID: "ws", Species: slowSp, Nickname: "Snorlax", Level: 10, HP: 100, MaxHP: 100, Status: "slp"}
+	pokeSleep := countCatches(wildSleep, "ITEM_POKE_BALL", CatchContext{})
+	dreamSleep := countCatches(wildSleep, "ITEM_DREAM_BALL", CatchContext{})
+	if dreamSleep <= pokeSleep+40 {
+		t.Fatalf("Dream Ball sleep bonus not applied properly: pokeSleep=%d dreamSleep=%d", pokeSleep, dreamSleep)
+	}
+
+	// Rapid Ball: Spd < 100 vs Spd >= 100.
+	fastOnSlow := countCatches(wildSlow, "ITEM_FAST_BALL", CatchContext{})
+	fastOnFast := countCatches(wildFast, "ITEM_FAST_BALL", CatchContext{})
+	if fastOnFast <= fastOnSlow+30 {
+		t.Fatalf("Fast Ball speed bonus not applied properly: slow=%d fast=%d", fastOnSlow, fastOnFast)
+	}
+
+	// Nivel Ball: mismo nivel vs 4x nivel.
+	levelSame := countCatches(wildSlow, "ITEM_LEVEL_BALL", CatchContext{Player: playerLow})
+	levelHigh := countCatches(wildSlow, "ITEM_LEVEL_BALL", CatchContext{Player: playerHigh})
+	if levelHigh <= levelSame+50 {
+		t.Fatalf("Level Ball level bonus not applied properly: same=%d high=%d", levelSame, levelHigh)
+	}
+
+	// Amor Ball: mismo género vs género opuesto de misma especie.
+	loveSame := countCatches(wildSlow, "ITEM_LOVE_BALL", CatchContext{Player: playerLow})
+	loveOpp := countCatches(wildSlow, "ITEM_LOVE_BALL", CatchContext{Player: playerHigh})
+	if loveOpp <= loveSame+50 {
+		t.Fatalf("Love Ball opposite-gender bonus not applied properly: same=%d opp=%d", loveSame, loveOpp)
+	}
+
+	// Luna Ball: línea evolutiva con Piedra Lunar (Clefairy) vs especie normal.
+	clefairy := *cat.SpeciesByID[35]
+	clefairy.CatchRate = 45
+	wildClefairy := &Combatant{ID: "wc", Species: &clefairy, Nickname: clefairy.Name, Level: 10, HP: 100, MaxHP: 100, Status: "none"}
+	moonNormal := countCatches(wildSlow, "ITEM_MOON_BALL", CatchContext{})
+	moonClefairy := countCatches(wildClefairy, "ITEM_MOON_BALL", CatchContext{})
+	if moonClefairy <= moonNormal+30 {
+		t.Fatalf("Moon Ball evolution-line bonus not applied properly: normal=%d clefairy=%d", moonNormal, moonClefairy)
+	}
+}

@@ -91,14 +91,25 @@ func ComputeBallShakeOdds(maxHP, curHP, catchRate int, ballMult float64, status 
 	return int(1048560.0 / root)
 }
 
+type CatchContext struct {
+	Player            *Combatant
+	RouteLocked       bool
+	ShinyClauseActive bool
+	Turn              int
+	BattleEnv         string // "tall_grass", "long_grass", "cave", "pond_water", "sand", "building"
+	MapType           string // "MAP_TYPE_UNDERGROUND", "MAP_TYPE_UNDERWATER", etc.
+	EncounterKind     string // "land", "water", "fish", "rock_smash"
+	DayPhase          string // "day", "dusk", "night"
+	AlreadyCaught     bool
+}
+
 type CatchResult struct {
 	Caught bool
 	Shakes int
 	Event  Event
 }
 
-// ResolvePokeball evaluates Poké Ball capture dynamically from catalog item BallID/BallMult
-// while strictly enforcing the first-encounter-per-route + Shiny Clause rules.
+// ResolvePokeball preserves backward compatibility for callers/tests without full battle context.
 func ResolvePokeball(
 	cat *gamedata.Catalog,
 	wild *Combatant,
@@ -108,22 +119,43 @@ func ResolvePokeball(
 	turn int,
 	rng *rand.Rand,
 ) CatchResult {
+	return ResolvePokeballWithContext(cat, wild, ballItemID, CatchContext{
+		RouteLocked:       routeLocked,
+		ShinyClauseActive: shinyClauseActive,
+		Turn:              turn,
+	}, rng)
+}
+
+// ResolvePokeballWithContext evaluates Poké Ball capture dynamically from catalog item BallID/BallMult
+// and live battle context while strictly enforcing first-encounter-per-route + Shiny Clause rules.
+func ResolvePokeballWithContext(
+	cat *gamedata.Catalog,
+	wild *Combatant,
+	ballItemID string,
+	ctx CatchContext,
+	rng *rand.Rand,
+) CatchResult {
+	if ballItemID == "" {
+		ballItemID = "ITEM_POKE_BALL"
+	}
 	ballName := "Poké Ball"
 	ballMult := 1.0
 	ballID := "BALL_POKE"
-	if item, ok := cat.Items[ballItemID]; ok {
-		if item.Name != "" {
-			ballName = item.Name
-		}
-		if item.BallMult > 0 {
-			ballMult = item.BallMult
-		}
-		if item.BallID != "" {
-			ballID = item.BallID
+	if cat != nil {
+		if item, ok := cat.Items[ballItemID]; ok {
+			if item.Name != "" {
+				ballName = item.Name
+			}
+			if item.BallMult > 0 {
+				ballMult = item.BallMult
+			}
+			if item.BallID != "" {
+				ballID = item.BallID
+			}
 		}
 	}
 
-	if routeLocked && !shinyClauseActive {
+	if ctx.RouteLocked && !ctx.ShinyClauseActive {
 		return CatchResult{
 			Caught: false,
 			Shakes: 1,
@@ -133,6 +165,7 @@ func ResolvePokeball(
 				Caught:  false,
 				Shakes:  1,
 				HPAfter: wild.HP,
+				ItemID:  ballItemID,
 				Text:    fmt.Sprintf("¡Lanzaste una %s, pero %s escapó! Ya agotaste tu oportunidad en esta ruta.", ballName, wild.EffectiveName()),
 			},
 		}
@@ -149,17 +182,18 @@ func ResolvePokeball(
 				Caught:  true,
 				Shakes:  3,
 				HPAfter: wild.HP,
+				ItemID:  ballItemID,
 				Text:    fmt.Sprintf("¡%s ha sido capturado!", wild.EffectiveName()),
 			},
 		}
 	case "BALL_QUICK":
-		if turn <= 1 {
+		if ctx.Turn <= 1 {
 			ballMult = 5.0
 		} else {
 			ballMult = 1.0
 		}
 	case "BALL_TIMER":
-		ballMult = math.Min(4.0, 1.0+float64(max(0, turn-1))*0.3)
+		ballMult = math.Min(4.0, 1.0+float64(max(0, ctx.Turn-1))*0.3)
 	case "BALL_NET":
 		if hasType(wild, "TYPE_WATER") || hasType(wild, "TYPE_BUG") {
 			ballMult = 3.5
@@ -169,6 +203,69 @@ func ResolvePokeball(
 	case "BALL_NEST":
 		if wild.Level < 30 {
 			ballMult = math.Max(1.0, float64(41-wild.Level)/10.0)
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_DUSK":
+		if ctx.DayPhase == "night" || ctx.BattleEnv == "cave" || ctx.MapType == "MAP_TYPE_UNDERGROUND" {
+			ballMult = 3.0
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_DIVE":
+		if ctx.EncounterKind == "water" || ctx.EncounterKind == "fish" ||
+			ctx.BattleEnv == "pond_water" || ctx.MapType == "MAP_TYPE_UNDERWATER" {
+			ballMult = 3.5
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_LURE":
+		if ctx.EncounterKind == "fish" {
+			ballMult = 4.0
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_REPEAT":
+		if ctx.AlreadyCaught {
+			ballMult = 3.5
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_DREAM":
+		if wild.Status == "slp" {
+			ballMult = 4.0
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_FAST":
+		if wild.Species != nil && wild.Species.BaseStats.Spd >= 100 {
+			ballMult = 4.0
+		} else {
+			ballMult = 1.0
+		}
+	case "BALL_LEVEL":
+		ballMult = 1.0
+		if ctx.Player != nil {
+			switch {
+			case ctx.Player.Level >= wild.Level*4:
+				ballMult = 8.0
+			case ctx.Player.Level >= wild.Level*2:
+				ballMult = 4.0
+			case ctx.Player.Level > wild.Level:
+				ballMult = 2.0
+			}
+		}
+	case "BALL_LOVE":
+		ballMult = 1.0
+		if ctx.Player != nil && ctx.Player.Species != nil && wild.Species != nil &&
+			ctx.Player.Species.SpeciesID == wild.Species.SpeciesID &&
+			((ctx.Player.Gender == "male" && wild.Gender == "female") ||
+				(ctx.Player.Gender == "female" && wild.Gender == "male")) {
+			ballMult = 8.0
+		}
+	case "BALL_MOON":
+		if evolvesWithMoonStone(cat, wild.Species) {
+			ballMult = 4.0
 		} else {
 			ballMult = 1.0
 		}
@@ -192,6 +289,7 @@ func ResolvePokeball(
 				Caught:  true,
 				Shakes:  3,
 				HPAfter: wild.HP,
+				ItemID:  ballItemID,
 				Text:    fmt.Sprintf("¡%s ha sido capturado!", wild.EffectiveName()),
 			},
 		}
@@ -205,9 +303,35 @@ func ResolvePokeball(
 			Caught:  false,
 			Shakes:  checks,
 			HPAfter: wild.HP,
+			ItemID:  ballItemID,
 			Text:    fmt.Sprintf("¡%s se liberó de la %s!", wild.EffectiveName(), ballName),
 		},
 	}
+}
+
+func evolvesWithMoonStone(cat *gamedata.Catalog, sp *gamedata.Species) bool {
+	if sp == nil {
+		return false
+	}
+	for _, ev := range sp.Evolutions {
+		if ev.Item == "ITEM_MOON_STONE" {
+			return true
+		}
+	}
+	if cat == nil || sp.FamilyRootID <= 0 {
+		return false
+	}
+	for _, other := range cat.SpeciesByID {
+		if other == nil || other.FamilyRootID != sp.FamilyRootID {
+			continue
+		}
+		for _, ev := range other.Evolutions {
+			if ev.Item == "ITEM_MOON_STONE" {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // TryEscapeWild evaluates wild battle flee odds using Pokeemerald-Base-Hispana rules:

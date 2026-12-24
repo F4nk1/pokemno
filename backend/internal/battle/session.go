@@ -8,6 +8,7 @@ type ActiveBattle struct {
 	RoomID               string
 	CharacterID          string
 	MapID                string
+	EncounterKind        string // "land" | "water" | "fish" | "rock_smash"
 	LastActivityAt       time.Time
 	IsTrainer            bool
 	IsGymLeader          bool
