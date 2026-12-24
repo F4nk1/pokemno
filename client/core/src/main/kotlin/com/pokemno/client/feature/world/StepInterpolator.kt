@@ -70,6 +70,17 @@ class StepInterpolator(startX: Int = 0, startY: Int = 0) {
         bumping = false
     }
 
+    fun rebase(dx: Int, dy: Int) {
+        val fx = dx.toFloat()
+        val fy = dy.toFloat()
+        fromX += fx
+        fromY += fy
+        toX += fx
+        toY += fy
+        renderX += fx
+        renderY += fy
+    }
+
     fun startStep(
         targetX: Int,
         targetY: Int,

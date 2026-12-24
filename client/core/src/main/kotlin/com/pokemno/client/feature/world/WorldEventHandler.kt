@@ -105,10 +105,36 @@ internal class WorldEventHandler(
             hud.showToast(state.mapName, 2.2f)
         } else if (ack.mapChanged) {
             audio.playMusicForMap(ack.mapId, maps, ack.musicId)
-            rt.groundEffects.clear()
-            rt.playerStep.snapTo(ack.x, ack.y)
-            rt.prevAckX = ack.x; rt.prevAckY = ack.y
-            rt.snapFollowerBehind(ack.x, ack.y, ack.facing)
+            val (stepDx, stepDy) = when (ack.facing) {
+                Pokemno.Direction.DIRECTION_UP -> 0 to -1
+                Pokemno.Direction.DIRECTION_DOWN -> 0 to 1
+                Pokemno.Direction.DIRECTION_LEFT -> -1 to 0
+                Pokemno.Direction.DIRECTION_RIGHT -> 1 to 0
+                else -> 0 to 0
+            }
+            if (stepDx != 0 || stepDy != 0) {
+                val startInNewX = ack.x - stepDx
+                val startInNewY = ack.y - stepDy
+                val shiftX = startInNewX - rt.prevAckX
+                val shiftY = startInNewY - rt.prevAckY
+                rt.rebaseAcrossBorder(shiftX, shiftY)
+                rt.playerStep.startStep(ack.x, ack.y, ack.running, ack.surfing, ack.biking, ack.jumped)
+                rt.followerX = startInNewX
+                rt.followerY = startInNewY
+                rt.followerFacing = ack.facing
+                rt.followerStepInterp.startStep(rt.followerX, rt.followerY, ack.running, false, ack.biking, false)
+                rt.followerVisible = true
+                rt.followerLastPlayerX = ack.x
+                rt.followerLastPlayerY = ack.y
+                rt.prevAckX = ack.x
+                rt.prevAckY = ack.y
+                emitGroundFx(ack, startInNewX, startInNewY)
+            } else {
+                rt.groundEffects.clear()
+                rt.playerStep.snapTo(ack.x, ack.y)
+                rt.prevAckX = ack.x; rt.prevAckY = ack.y
+                rt.snapFollowerBehind(ack.x, ack.y, ack.facing)
+            }
             hud.showToast(state.mapName, 2.2f)
         } else if (!ack.accepted && ack.groundFx == "bump") {
             rt.playerStep.startBump(ack.x, ack.y)
@@ -141,15 +167,19 @@ internal class WorldEventHandler(
                     audio.playSfx(if (ack.surfing) "surf" else "jump")
                     rt.groundEffects.add(ActiveGroundFx("dust", ack.x.toFloat(), ack.y.toFloat(), duration = 0.36f))
                 }
-                when (ack.groundFx) {
-                    "tall_grass" -> { rt.groundEffects.add(ActiveGroundFx("tall_grass", ack.x.toFloat(), ack.y.toFloat(), duration = 0.38f)); audio.playSfx("grass", 0.65f) }
-                    "sand" -> rt.groundEffects.add(ActiveGroundFx("sand", rt.prevAckX.toFloat(), rt.prevAckY.toFloat(), ack.facing, duration = 1.25f))
-                    "bike_sand" -> rt.groundEffects.add(ActiveGroundFx("bike_sand", rt.prevAckX.toFloat(), rt.prevAckY.toFloat(), ack.facing, duration = 1.40f))
-                    "ripple" -> rt.groundEffects.add(ActiveGroundFx("ripple", ack.x.toFloat(), ack.y.toFloat(), duration = 0.45f))
-                }
+                emitGroundFx(ack, rt.prevAckX, rt.prevAckY)
             }
             rt.prevAckX = ack.x; rt.prevAckY = ack.y
             audio.playMusicForMap(ack.mapId, maps, ack.musicId)
+        }
+    }
+
+    private fun emitGroundFx(ack: Pokemno.MoveAck, prevX: Int, prevY: Int) {
+        when (ack.groundFx) {
+            "tall_grass" -> { rt.groundEffects.add(ActiveGroundFx("tall_grass", ack.x.toFloat(), ack.y.toFloat(), duration = 0.38f)); audio.playSfx("grass", 0.65f) }
+            "sand" -> rt.groundEffects.add(ActiveGroundFx("sand", prevX.toFloat(), prevY.toFloat(), ack.facing, duration = 1.25f))
+            "bike_sand" -> rt.groundEffects.add(ActiveGroundFx("bike_sand", prevX.toFloat(), prevY.toFloat(), ack.facing, duration = 1.40f))
+            "ripple" -> rt.groundEffects.add(ActiveGroundFx("ripple", ack.x.toFloat(), ack.y.toFloat(), duration = 0.45f))
         }
     }
 

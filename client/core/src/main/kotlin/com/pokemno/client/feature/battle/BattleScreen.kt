@@ -175,9 +175,9 @@ class BattleScreen(
 
         val battleStage = Stack()
         val spritesLayer = Table()
-        spritesLayer.add(playerSpriteHolder).size(220f).left().bottom().padLeft(125f).padBottom(-8f)
+        spritesLayer.add(playerSpriteHolder).size(220f).expandY().left().bottom().padLeft(150f).padBottom(-22f)
         spritesLayer.add().expandX()
-        spritesLayer.add(opponentSpriteHolder).size(195f).right().top().padRight(135f).padTop(22f)
+        spritesLayer.add(opponentSpriteHolder).size(195f).expandY().right().top().padRight(245f).padTop(76f)
         battleStage.add(spritesLayer)
 
         val playerCardLayer = Table().apply { right().bottom() }

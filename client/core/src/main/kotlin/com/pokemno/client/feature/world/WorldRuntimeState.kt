@@ -35,6 +35,21 @@ internal class WorldRuntimeState(private val state: GameState) {
         followerFacing = facing
     }
 
+    fun rebaseAcrossBorder(shiftX: Int, shiftY: Int) {
+        playerStep.rebase(shiftX, shiftY)
+        followerStepInterp.rebase(shiftX, shiftY)
+        followerX += shiftX
+        followerY += shiftY
+        followerLastPlayerX += shiftX
+        followerLastPlayerY += shiftY
+        prevAckX += shiftX
+        prevAckY += shiftY
+        for (i in groundEffects.indices) {
+            val fx = groundEffects[i]
+            groundEffects[i] = fx.copy(tileX = fx.tileX + shiftX, tileY = fx.tileY + shiftY)
+        }
+    }
+
     fun updateGroundEffects(delta: Float) {
         tileAnimTime += delta
         val fxIt = groundEffects.iterator()

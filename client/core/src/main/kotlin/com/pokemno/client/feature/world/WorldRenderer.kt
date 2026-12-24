@@ -46,38 +46,134 @@ internal class WorldRenderer(
 
     private data class DrawableEntity(val sortY: Float, val draw: () -> Unit)
     private data class PendingNameplate(val text: String, val cx: Float, val y: Float, val color: Color)
+    private data class MapPlacement(
+        val mapId: String,
+        val tileOffX: Int,
+        val tileOffY: Int,
+        val depth: Int,
+    )
+
+    private data class BorderSource(
+        val mapId: String,
+        val border: Texture,
+        val minX: Float,
+        val minY: Float,
+        val maxX: Float,
+        val maxY: Float,
+    )
 
     private val nameplates = ArrayList<PendingNameplate>()
     private val ambient = Color(1f, 1f, 1f, 1f)
     private var ambientReady = false
     private var lastMapId: String = ""
+    private var lastOutdoors: Boolean = true
+    private var cachedNeighborhoodMapId: String = ""
+    private var cachedNeighborhood: List<MapPlacement> = emptyList()
     private var doorGlow = 0f
     private val lights = ArrayList<WorldLight>()
     private val lightPool = ArrayList<WorldLight>()
 
     /** Draws ground, entities, followers and overhead. Nameplates are deferred to [renderNameplates]. */
     fun renderWorld(mapW: Int, mapH: Int) {
-        val vis = maps.getVisuals(state.mapId)
+        maps.pumpPreloaded(1)
+        val neighborhood = getNeighborhood(state.mapId)
+        val camHalfW = worldCamera.viewportWidth / 2f + tileSize * 2f
+        val camHalfH = worldCamera.viewportHeight / 2f + tileSize * 2f
+        val camMinX = worldCamera.position.x - camHalfW
+        val camMaxX = worldCamera.position.x + camHalfW
+        val camMinY = worldCamera.position.y - camHalfH
+        val camMaxY = worldCamera.position.y + camHalfH
+
+        val loaded = ArrayList<Pair<MapPlacement, LoadedMapVisuals>>(neighborhood.size)
+        for (p in neighborhood) {
+            val v = maps.getVisuals(p.mapId) ?: continue
+            loaded.add(p to v)
+        }
+
         worldViewport.apply()
         batch.color = Color.WHITE
         batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         batch.projectionMatrix = worldCamera.combined
         batch.begin()
 
-        val worldPxW = mapW * tileSize
-        val worldPxH = mapH * tileSize
         val animFrame = (rt.tileAnimTime / 0.26f).toInt()
 
-        if (vis != null) {
-            renderBordersAndConnections(vis, worldPxW, worldPxH, animFrame)
-            batch.draw(vis.groundFrames[animFrame % vis.groundFrames.size], 0f, 0f, worldPxW, worldPxH)
+        // 1. Bordes deterministas por mapa más cercano (independiente de state.mapId, sin flips ni overdraw).
+        val borderSources = ArrayList<BorderSource>(loaded.size)
+        for ((p, vis) in loaded) {
+            val bTex = vis.border ?: continue
+            if (vis.meta.isBuilding) continue
+            val pxX = p.tileOffX * tileSize
+            val pxY = (mapH - (p.tileOffY + vis.meta.height)) * tileSize
+            borderSources.add(
+                BorderSource(
+                    mapId = p.mapId,
+                    border = bTex,
+                    minX = pxX,
+                    minY = pxY,
+                    maxX = pxX + vis.meta.width * tileSize,
+                    maxY = pxY + vis.meta.height * tileSize,
+                ),
+            )
+        }
+        if (borderSources.isNotEmpty()) {
+            val bw = borderSources[0].border.width * mapScale
+            val bh = borderSources[0].border.height * mapScale
+            val gx0 = kotlin.math.floor(camMinX / bw).toInt()
+            val gx1 = kotlin.math.ceil(camMaxX / bw).toInt() - 1
+            val gy0 = kotlin.math.floor(camMinY / bh).toInt()
+            val gy1 = kotlin.math.ceil(camMaxY / bh).toInt() - 1
+            for (gy in gy0..gy1) {
+                val cy = gy * bh + bh * 0.5f
+                for (gx in gx0..gx1) {
+                    val cx = gx * bw + bw * 0.5f
+                    var best = borderSources[0]
+                    var bestDistSq = Float.POSITIVE_INFINITY
+                    for (s in borderSources) {
+                        val dx = when {
+                            cx < s.minX -> s.minX - cx
+                            cx > s.maxX -> cx - s.maxX
+                            else -> 0f
+                        }
+                        val dy = when {
+                            cy < s.minY -> s.minY - cy
+                            cy > s.maxY -> cy - s.maxY
+                            else -> 0f
+                        }
+                        val dSq = dx * dx + dy * dy + if (dx > 0f) 1e9f else 0f
+                        if (dSq < bestDistSq - 1f || (kotlin.math.abs(dSq - bestDistSq) <= 1f && s.mapId < best.mapId)) {
+                            bestDistSq = dSq
+                            best = s
+                        }
+                    }
+                    batch.draw(best.border, gx * bw, gy * bh, bw, bh)
+                }
+            }
+        }
+
+        // 2. Capas ground de todos los mapas visibles en cámara.
+        for ((p, vis) in loaded) {
+            val pxX = p.tileOffX * tileSize
+            val pxY = (mapH - (p.tileOffY + vis.meta.height)) * tileSize
+            val mw = vis.meta.width * tileSize
+            val mh = vis.meta.height * tileSize
+            if (pxX + mw < camMinX || pxX > camMaxX || pxY + mh < camMinY || pxY > camMaxY) continue
+            batch.draw(vis.groundFrames[animFrame % vis.groundFrames.size], pxX, pxY, mw, mh)
         }
 
         renderGroundDecals(mapH)
 
+        // 3. Entidades (NPCs de todo el vecindario visible + jugadores + seguidor + efectos).
         val entities = mutableListOf<DrawableEntity>()
         nameplates.clear()
-        collectNpcEntities(vis, mapH, entities, nameplates)
+        for ((p, vis) in loaded) {
+            val pxX = p.tileOffX * tileSize
+            val pxY = (mapH - (p.tileOffY + vis.meta.height)) * tileSize
+            val mw = vis.meta.width * tileSize
+            val mh = vis.meta.height * tileSize
+            if (pxX + mw < camMinX || pxX > camMaxX || pxY + mh < camMinY || pxY > camMaxY) continue
+            collectNpcEntities(vis, mapH, p.tileOffX, p.tileOffY, entities, nameplates)
+        }
         collectRemotePlayerEntities(mapH, entities, nameplates)
         collectSelfAndFollowerEntities(mapH, entities, nameplates)
         collectOverlayGroundEffects(mapH, entities)
@@ -85,23 +181,14 @@ internal class WorldRenderer(
         entities.sortBy { it.sortY }
         entities.forEach { it.draw() }
 
-        if (vis != null) {
-            if (!vis.meta.isBuilding) {
-                vis.meta.connections.forEach { conn ->
-                    val adj = maps.getVisuals(conn.map) ?: return@forEach
-                    val aw = adj.meta.width * tileSize
-                    val ah = adj.meta.height * tileSize
-                    val (ax, ay) = when (conn.direction) {
-                        "up" -> (conn.offset * tileSize) to worldPxH
-                        "down" -> (conn.offset * tileSize) to -ah
-                        "left" -> -aw to (worldPxH - ah - conn.offset * tileSize)
-                        "right" -> worldPxW to (worldPxH - ah - conn.offset * tileSize)
-                        else -> return@forEach
-                    }
-                    batch.draw(adj.overhead, ax, ay, aw, ah)
-                }
-            }
-            batch.draw(vis.overhead, 0f, 0f, worldPxW, worldPxH)
+        // 4. Capas overhead de todos los mapas visibles.
+        for ((p, vis) in loaded) {
+            val pxX = p.tileOffX * tileSize
+            val pxY = (mapH - (p.tileOffY + vis.meta.height)) * tileSize
+            val mw = vis.meta.width * tileSize
+            val mh = vis.meta.height * tileSize
+            if (pxX + mw < camMinX || pxX > camMaxX || pxY + mh < camMinY || pxY > camMaxY) continue
+            batch.draw(vis.overhead, pxX, pxY, mw, mh)
         }
         batch.end()
     }
@@ -145,8 +232,7 @@ internal class WorldRenderer(
 
         val glowTarget = if (outdoors) when (state.dayPhase) { "night" -> 1f; "dusk" -> 0.7f; else -> 0f } else 0f
         val mapChanged = state.mapId != lastMapId
-        if (!ambientReady || mapChanged) {
-            lastMapId = state.mapId
+        if (!ambientReady || (mapChanged && outdoors != lastOutdoors)) {
             ambient.set(target)
             doorGlow = glowTarget
             ambientReady = true
@@ -154,20 +240,25 @@ internal class WorldRenderer(
             LightingProfile.smooth(ambient, target, delta)
             doorGlow += (glowTarget - doorGlow) * (1f - kotlin.math.exp(-3f * delta.coerceAtLeast(0f)))
         }
+        lastMapId = state.mapId
+        lastOutdoors = outdoors
 
         lights.clear()
         var n = 0
-        if (meta != null && doorGlow > 0.02f) {
+        if (doorGlow > 0.02f) {
             val halfW = worldCamera.viewportWidth / 2f + tileSize * 4f
             val halfH = worldCamera.viewportHeight / 2f + tileSize * 4f
-            for (p in meta.doorLights) {
-                val lx = p.x * tileSize + tileSize / 2f
-                val ly = (mapH - 1 - p.y) * tileSize + tileSize / 2f
-                if (kotlin.math.abs(lx - worldCamera.position.x) > halfW || kotlin.math.abs(ly - worldCamera.position.y) > halfH) continue
-                val l = obtainLight(n++)
-                l.x = lx; l.y = ly; l.radius = tileSize * 3.2f
-                l.r = 1f; l.g = 0.82f; l.b = 0.52f; l.intensity = 0.85f * doorGlow
-                lights.add(l)
+            for (p in getNeighborhood(state.mapId)) {
+                val pm = maps.metas[p.mapId] ?: continue
+                for (d in pm.doorLights) {
+                    val lx = (p.tileOffX + d.x) * tileSize + tileSize / 2f
+                    val ly = (mapH - 1 - (p.tileOffY + d.y)) * tileSize + tileSize / 2f
+                    if (kotlin.math.abs(lx - worldCamera.position.x) > halfW || kotlin.math.abs(ly - worldCamera.position.y) > halfH) continue
+                    val l = obtainLight(n++)
+                    l.x = lx; l.y = ly; l.radius = tileSize * 3.2f
+                    l.r = 1f; l.g = 0.82f; l.b = 0.52f; l.intensity = 0.85f * doorGlow
+                    lights.add(l)
+                }
             }
         }
         if (mapType == "MAP_TYPE_UNDERGROUND") {
@@ -201,37 +292,6 @@ internal class WorldRenderer(
         batch.begin()
         nameplates.forEach { np -> drawNameplate(np.text, np.cx, np.y, np.color) }
         batch.end()
-    }
-
-    private fun renderBordersAndConnections(vis: LoadedMapVisuals, worldPxW: Float, worldPxH: Float, animFrame: Int) {
-        if (!vis.meta.isBuilding && vis.border != null) {
-            val bw = vis.border.width * mapScale
-            val bh = vis.border.height * mapScale
-            val tx0 = kotlin.math.floor((worldCamera.position.x - 800f) / bw).toInt()
-            val tx1 = kotlin.math.ceil((worldCamera.position.x + 800f) / bw).toInt()
-            val ty0 = kotlin.math.floor((worldCamera.position.y - 500f) / bh).toInt()
-            val ty1 = kotlin.math.ceil((worldCamera.position.y + 500f) / bh).toInt()
-            for (gy in ty0..ty1) {
-                for (gx in tx0..tx1) {
-                    batch.draw(vis.border, gx * bw, gy * bh, bw, bh)
-                }
-            }
-        }
-        if (!vis.meta.isBuilding) {
-            vis.meta.connections.forEach { conn ->
-                val adj = maps.getVisuals(conn.map) ?: return@forEach
-                val aw = adj.meta.width * tileSize
-                val ah = adj.meta.height * tileSize
-                val (ax, ay) = when (conn.direction) {
-                    "up" -> (conn.offset * tileSize) to worldPxH
-                    "down" -> (conn.offset * tileSize) to -ah
-                    "left" -> -aw to (worldPxH - ah - conn.offset * tileSize)
-                    "right" -> worldPxW to (worldPxH - ah - conn.offset * tileSize)
-                    else -> return@forEach
-                }
-                batch.draw(adj.groundFrames[animFrame % adj.groundFrames.size], ax, ay, aw, ah)
-            }
-        }
     }
 
     private fun renderGroundDecals(mapH: Int) {
@@ -268,14 +328,19 @@ internal class WorldRenderer(
     private fun collectNpcEntities(
         vis: LoadedMapVisuals?,
         mapH: Int,
+        tileOffX: Int,
+        tileOffY: Int,
         entities: MutableList<DrawableEntity>,
         nameplates: MutableList<PendingNameplate>,
     ) {
         val selfTileX = rt.playerStep.renderX
         val selfTileY = rt.playerStep.renderY
+        val isCurrentMap = tileOffX == 0 && tileOffY == 0
         vis?.meta?.npcs?.forEach { npc ->
             if (npc.flagKey.isNotBlank() && state.hiddenFlags.contains(npc.flagKey)) return@forEach
-            val npcFacing = if (rt.talkingNpcId.isNotBlank() && npc.id == rt.talkingNpcId && rt.talkingNpcFacing.isNotBlank()) {
+            val gx = tileOffX + npc.x
+            val gy = tileOffY + npc.y
+            val npcFacing = if (isCurrentMap && rt.talkingNpcId.isNotBlank() && npc.id == rt.talkingNpcId && rt.talkingNpcFacing.isNotBlank()) {
                 rt.talkingNpcFacing
             } else if (npc.movementType.contains("LOOK_AROUND") || npc.movementType.contains("WANDER")) {
                 val hash = abs(npc.id.hashCode() + npc.x * 31 + npc.y * 17)
@@ -285,21 +350,21 @@ internal class WorldRenderer(
             val frame = maps.getNpcFrame(npc.sprite, npcFacing) ?: return@forEach
             val w = frame.regionWidth * mapScale
             val h = frame.regionHeight * mapScale
-            val sx = npc.x * tileSize - (w - tileSize) / 2f
-            val sy = (mapH - 1 - npc.y) * tileSize
+            val sx = gx * tileSize - (w - tileSize) / 2f
+            val sy = (mapH - 1 - gy) * tileSize
             val hasShadow = npc.action != "item_ball" && npc.action != "obstacle"
-            entities.add(DrawableEntity(npc.y.toFloat()) {
-                if (hasShadow) drawShadowAt(npc.x * tileSize, sy, 0.88f, 0.28f)
+            entities.add(DrawableEntity(gy.toFloat()) {
+                if (hasShadow) drawShadowAt(gx * tileSize, sy, 0.88f, 0.28f)
                 batch.draw(frame, sx, sy, w, h)
             })
-            val distToSelf = abs(npc.x - selfTileX) + abs(npc.y - selfTileY)
+            val distToSelf = abs(gx - selfTileX) + abs(gy - selfTileY)
             if (state.showNames && distToSelf <= 6.5f && npc.action in setOf("starter", "heal", "shop", "trainer", "ferry")) {
                 val col = when (npc.action) {
                     "trainer" -> UiTheme.amber
                     "shop", "ferry" -> UiTheme.blue
                     else -> UiTheme.gold
                 }
-                nameplates.add(PendingNameplate(npc.name, npc.x * tileSize + tileSize / 2f, sy + h + 14f, col))
+                nameplates.add(PendingNameplate(npc.name, gx * tileSize + tileSize / 2f, sy + h + 14f, col))
             }
         }
     }
@@ -471,5 +536,56 @@ internal class WorldRenderer(
 
     fun dispose() {
         pixelTex.dispose()
+    }
+
+    private fun getNeighborhood(rootMapId: String): List<MapPlacement> {
+        if (rootMapId == cachedNeighborhoodMapId && cachedNeighborhood.isNotEmpty()) {
+            return cachedNeighborhood
+        }
+        val rootMeta = maps.metas[rootMapId] ?: return emptyList()
+        val result = ArrayList<MapPlacement>()
+        val rootPlacement = MapPlacement(rootMapId, 0, 0, 0)
+        result.add(rootPlacement)
+        if (rootMeta.isBuilding) {
+            cachedNeighborhoodMapId = rootMapId
+            cachedNeighborhood = result
+            return result
+        }
+        val visited = HashSet<String>().apply { add(rootMapId) }
+        val queue = ArrayDeque<MapPlacement>().apply { addLast(rootPlacement) }
+        while (queue.isNotEmpty()) {
+            val cur = queue.removeFirst()
+            if (cur.depth >= 2) continue
+            val curMeta = maps.metas[cur.mapId] ?: continue
+            if (curMeta.isBuilding) continue
+            for (conn in curMeta.connections) {
+                if (conn.map in visited) continue
+                val adjMeta = maps.metas[conn.map] ?: continue
+                if (adjMeta.isBuilding) continue
+                val (nx, ny) = when (conn.direction) {
+                    "up" -> (cur.tileOffX + conn.offset) to (cur.tileOffY - adjMeta.height)
+                    "down" -> (cur.tileOffX + conn.offset) to (cur.tileOffY + curMeta.height)
+                    "left" -> (cur.tileOffX - adjMeta.width) to (cur.tileOffY + conn.offset)
+                    "right" -> (cur.tileOffX + curMeta.width) to (cur.tileOffY + conn.offset)
+                    else -> continue
+                }
+                visited.add(conn.map)
+                val next = MapPlacement(conn.map, nx, ny, cur.depth + 1)
+                result.add(next)
+                queue.addLast(next)
+            }
+        }
+        cachedNeighborhoodMapId = rootMapId
+        cachedNeighborhood = result
+        val prefetchIds = HashSet<String>()
+        for (p in result) {
+            if (p.depth < 2) continue
+            val m = maps.metas[p.mapId] ?: continue
+            for (c in m.connections) {
+                if (c.map !in visited) prefetchIds.add(c.map)
+            }
+        }
+        if (prefetchIds.isNotEmpty()) maps.prefetch(prefetchIds)
+        return result
     }
 }

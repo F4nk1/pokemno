@@ -4,7 +4,10 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.TextureRegion
 import com.badlogic.gdx.math.GridPoint2
+import com.badlogic.gdx.graphics.Pixmap
 import org.json.JSONObject
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 
 data class NpcInfo(
     val id: String,
@@ -75,13 +78,31 @@ data class LoadedMapVisuals(
 )
 
 class MapPack {
+    private data class DecodedMapPixmaps(
+        val groundFrames: List<Pixmap>,
+        val overhead: Pixmap,
+        val border: Pixmap?,
+    ) {
+        fun dispose() {
+            groundFrames.forEach { it.dispose() }
+            overhead.dispose()
+            border?.dispose()
+        }
+    }
+
     val metas = HashMap<String, MapMeta>()
     val npcMetrics = HashMap<String, SpriteMetrics>()
     val followerMetrics = HashMap<Int, SpriteMetrics>()
     private val mapTextures = LinkedHashMap<String, LoadedMapVisuals>(24, 0.75f, true)
-    private val maxLoadedMaps = 18
+    private val maxLoadedMaps = 64
     private val npcTextures = HashMap<String, Texture>()
     private val npcFrames = HashMap<String, TextureRegion>()
+
+    private val decodedQueue = ConcurrentHashMap<String, DecodedMapPixmaps>()
+    private val inflightLoads = ConcurrentHashMap.newKeySet<String>()
+    private val ioExecutor = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "pokemno-map-prefetch").apply { isDaemon = true }
+    }
 
     init {
         loadMeta()
@@ -183,9 +204,78 @@ class MapPack {
         }
     }
 
+    fun prefetch(mapIds: Collection<String>) {
+        for (mapId in mapIds) {
+            if (mapTextures.containsKey(mapId) || decodedQueue.containsKey(mapId)) continue
+            if (!metas.containsKey(mapId)) continue
+            if (!inflightLoads.add(mapId)) continue
+            ioExecutor.submit {
+                try {
+                    val gFile = Gdx.files.internal("pack/maps/$mapId/ground.png")
+                    val oFile = Gdx.files.internal("pack/maps/$mapId/overhead.png")
+                    if (!gFile.exists() || !oFile.exists()) return@submit
+                    val frames = mutableListOf(Pixmap(gFile))
+                    for (fi in 1..3) {
+                        val af = Gdx.files.internal("pack/maps/$mapId/ground_f$fi.png")
+                        if (af.exists()) frames.add(Pixmap(af))
+                    }
+                    val overhead = Pixmap(oFile)
+                    val bFile = Gdx.files.internal("pack/maps/$mapId/border.png")
+                    val border = if (bFile.exists()) Pixmap(bFile) else null
+                    decodedQueue[mapId] = DecodedMapPixmaps(frames, overhead, border)
+                } catch (_: Exception) {
+                } finally {
+                    inflightLoads.remove(mapId)
+                }
+            }
+        }
+    }
+
+    /** Sube a GPU como máximo [maxPerFrame] mapas ya decodificados para evitar picos de frame. */
+    fun pumpPreloaded(maxPerFrame: Int = 1) {
+        var uploaded = 0
+        val it = decodedQueue.keys.iterator()
+        while (uploaded < maxPerFrame && it.hasNext()) {
+            val mapId = it.next()
+            val decoded = decodedQueue.remove(mapId) ?: continue
+            if (mapTextures.containsKey(mapId)) {
+                decoded.dispose()
+                continue
+            }
+            val meta = metas[mapId]
+            if (meta == null) {
+                decoded.dispose()
+                continue
+            }
+            uploadDecoded(mapId, meta, decoded)
+            uploaded++
+        }
+    }
+
+    private fun uploadDecoded(mapId: String, meta: MapMeta, decoded: DecodedMapPixmaps): LoadedMapVisuals {
+        val frames = decoded.groundFrames.map { pm ->
+            Texture(pm).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        }
+        val overhead = Texture(decoded.overhead).apply {
+            setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+        }
+        val border = decoded.border?.let { pm ->
+            Texture(pm).apply {
+                setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+                setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat)
+            }
+        }
+        decoded.dispose()
+        val loaded = LoadedMapVisuals(meta, frames.first(), frames, overhead, border)
+        mapTextures[mapId] = loaded
+        trimMapCache(mapId)
+        return loaded
+    }
+
     fun getVisuals(mapId: String): LoadedMapVisuals? {
         mapTextures[mapId]?.let { return it }
         val meta = metas[mapId] ?: return null
+        decodedQueue.remove(mapId)?.let { return uploadDecoded(mapId, meta, it) }
         val gFile = Gdx.files.internal("pack/maps/$mapId/ground.png")
         val oFile = Gdx.files.internal("pack/maps/$mapId/overhead.png")
         if (!gFile.exists() || !oFile.exists()) return null
@@ -264,5 +354,9 @@ class MapPack {
         npcFrames.clear()
         npcTextures.values.forEach { it.dispose() }
         npcTextures.clear()
+        ioExecutor.shutdownNow()
+        decodedQueue.values.forEach { it.dispose() }
+        decodedQueue.clear()
+        inflightLoads.clear()
     }
 }

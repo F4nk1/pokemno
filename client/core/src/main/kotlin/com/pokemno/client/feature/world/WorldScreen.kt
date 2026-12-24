@@ -80,6 +80,7 @@ class WorldScreen(
     }
 
     override fun render(delta: Float) {
+        val dt = delta.coerceAtMost(0.05f)
         hud.updateToast(delta)
         rt.updateGroundEffects(delta)
         if (cutscenes.update(delta) { msg, sec -> hud.showToast(msg, sec) } || exited) return
