@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24">
+  <defs>
+    <linearGradient id="cpSlotSB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2B3087"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#2B3087"/>
+    </linearGradient>
+    <linearGradient id="cpSlotSF" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A6EFFF"/>
+      <stop offset="50%" stop-color="#E6FAFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="24" fill="url(#cpSlotSB)"/>
+  <rect x="2" y="2" width="60" height="20" fill="url(#cpSlotSF)"/>
+  <rect x="2" y="2" width="4" height="20" fill="#2B3087"/>
+  <rect x="6" y="2" width="1.5" height="20" fill="#00E5FF"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" shape-rendering="crispEdges">
+  <!-- Purple-indigo outlined pixel X matching references/UI.png -->
+  <rect x="5" y="2" width="4" height="2" fill="#1E2058"/>
+  <rect x="15" y="2" width="4" height="2" fill="#1E2058"/>
+  <rect x="4" y="3" width="6" height="4" fill="#1E2058"/>
+  <rect x="14" y="3" width="6" height="4" fill="#1E2058"/>
+  <rect x="6" y="5" width="12" height="10" fill="#1E2058"/>
+  <rect x="4" y="13" width="6" height="4" fill="#1E2058"/>
+  <rect x="14" y="13" width="6" height="4" fill="#1E2058"/>
+  <rect x="5" y="16" width="4" height="2" fill="#1E2058"/>
+  <rect x="15" y="16" width="4" height="2" fill="#1E2058"/>
+  <!-- Clear center notch -->
+  <rect x="10" y="3" width="4" height="2" fill="none"/>
+  <!-- Lavender-indigo inner fill -->
+  <rect x="6" y="3" width="2" height="2" fill="#8D93F0"/>
+  <rect x="16" y="3" width="2" height="2" fill="#8D93F0"/>
+  <rect x="8" y="5" width="2" height="2" fill="#7379E2"/>
+  <rect x="14" y="5" width="2" height="2" fill="#7379E2"/>
+  <rect x="10" y="7" width="4" height="6" fill="#6369D9"/>
+  <rect x="8" y="13" width="2" height="2" fill="#545BC9"/>
+  <rect x="14" y="13" width="2" height="2" fill="#545BC9"/>
+  <rect x="6" y="15" width="2" height="2" fill="#545BC9"/>
+  <rect x="16" y="15" width="2" height="2" fill="#545BC9"/>
+  <!-- Top pixel highlight -->
+  <rect x="6" y="3" width="2" height="1" fill="#C4C8FF"/>
+  <rect x="16" y="3" width="2" height="1" fill="#C4C8FF"/>
+</svg>

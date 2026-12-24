@@ -43,6 +43,7 @@ internal class WorldModalRouter(
     private val maps = services.maps
     private val avatars = services.avatars
     private val assets = services.assets
+    private val uiAssets = services.uiAssets
     private val audio = services.audio
     private val ioExecutor = services.ioExecutor
     var activeModal: Actor? = null
@@ -228,7 +229,24 @@ internal class WorldModalRouter(
     fun toggleSettingsModal() {
         if (activeModalKind == "settings") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("settings", SettingsModal.build(uiSkin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
+        showModal(
+            "settings",
+            SettingsModal.build(
+                uiSkin, state, audio,
+                onUnstuck = { ws.sendFieldAction("unstuck") },
+                onOpenBattleConfig = {
+                    val (modal, _) = com.pokemno.client.feature.battle.BattleConfigModal.build(
+                        skin = uiSkin,
+                        state = state,
+                        audio = audio,
+                        uiAssets = uiAssets,
+                        onClose = ::toggleSettingsModal,
+                    )
+                    showModal("battle_config", modal)
+                },
+                onClose = ::closeModal,
+            ),
+        )
     }
 
     fun openItemTargetPicker(item: Pokemno.ItemView) {

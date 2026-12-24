@@ -287,27 +287,89 @@ func (bs *BattleService) persistCombatantState(ctx context.Context, c *battle.Co
 	}
 }
 
-func (bs *BattleService) actionUseItem(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID string, rng *rand.Rand, res *BattleTurnResult) {
+func (bs *BattleService) actionUseItem(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, b *battle.ActiveBattle, itemID, targetPokemonID string, moveSlot int, rng *rand.Rand, res *BattleTurnResult) {
 	it, exists := bs.cat.Items[itemID]
 	if !exists || !it.UsableInBattle || it.IsBall {
 		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Objeto no válido en combate"}
 		return
 	}
-	newHP, newStatus, msgVerb, canApply := battle.ApplyMedicineEffect(it, b.PlayerMon.HP, b.PlayerMon.MaxHP, b.PlayerMon.Status)
-	if !canApply {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: msgVerb}
+	if room.Rules.Permadeath && it.Revive {
+		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No puedes revivir Pokémon con Permadeath activo."}
 		return
 	}
-	ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
-	if err != nil || !ok {
-		res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto"}
-		return
+
+	target := b.PlayerMon
+	if targetPokemonID != "" {
+		target = nil
+		for _, pm := range b.PlayerParty {
+			if pm != nil && pm.ID == targetPokemonID {
+				target = pm
+				break
+			}
+		}
+		if target == nil {
+			res.Err = &ServiceError{Code: common.NOT_FOUND_ERROR, Message: "Pokémon objetivo no encontrado."}
+			return
+		}
 	}
-	b.PlayerMon.HP, b.PlayerMon.Status = newHP, newStatus
-	res.Events = append(res.Events, battle.Event{
-		Kind: "heal", Side: "player", HPAfter: b.PlayerMon.HP,
-		Text: fmt.Sprintf("¡Usaste %s! %s %s.", it.Name, b.PlayerMon.EffectiveName(), msgVerb),
-	})
+
+	switch {
+	case it.BattleStatBoost != "":
+		var sideCond *battle.SideConditions
+		if b.Field != nil {
+			sideCond = &b.Field.PlayerSide
+		}
+		ev, okApply := battle.ApplyBattleStatItem(it, b.PlayerMon, sideCond)
+		if !okApply {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: ev.Text}
+			return
+		}
+		ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
+		if err != nil || !ok {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto"}
+			return
+		}
+		res.Events = append(res.Events, ev)
+	case it.PPRestore > 0:
+		msgVerb, canApply := battle.ApplyPPRestoreItem(it, target, moveSlot)
+		if !canApply {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: msgVerb}
+			return
+		}
+		ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
+		if err != nil || !ok {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto"}
+			return
+		}
+		bs.persistCombatantState(ctx, target)
+		res.Events = append(res.Events, battle.Event{
+			Kind: "heal", Side: "player", HPAfter: -1,
+			Text: fmt.Sprintf("¡Usaste %s! %s %s.", it.Name, target.EffectiveName(), msgVerb),
+		})
+	default:
+		newHP, newStatus, msgVerb, canApply := battle.ApplyMedicineEffect(it, target.HP, target.MaxHP, target.Status)
+		if !canApply {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: msgVerb}
+			return
+		}
+		ok, err := bs.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
+		if err != nil || !ok {
+			res.Err = &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto"}
+			return
+		}
+		target.HP, target.Status = newHP, newStatus
+		bs.persistCombatantState(ctx, target)
+		hpAfter := -1
+		maxHP := 0
+		if target.ID == b.PlayerMon.ID {
+			hpAfter = target.HP
+			maxHP = target.MaxHP
+		}
+		res.Events = append(res.Events, battle.Event{
+			Kind: "heal", Side: "player", HPAfter: hpAfter, MaxHP: maxHP,
+			Text: fmt.Sprintf("¡Usaste %s! %s %s.", it.Name, target.EffectiveName(), msgVerb),
+		})
+	}
 	bs.performOpponentTurn(ctx, sess, room, ch, b, rng, res)
 }
 

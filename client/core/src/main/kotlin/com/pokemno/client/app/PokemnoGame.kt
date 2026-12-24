@@ -15,6 +15,7 @@ import com.pokemno.client.feature.world.WorldScreen
 import com.pokemno.client.net.ApiClient
 import com.pokemno.client.net.WsProtobufClient
 import com.pokemno.client.state.ClientPrefs
+import com.pokemno.client.ui.UiAssetRegistry
 import com.pokemno.client.ui.UiTheme
 import java.util.concurrent.Executors
 
@@ -50,6 +51,7 @@ class PokemnoGame(
         val maps = MapPack()
         val fieldFx = FieldEffectAssets()
         val assets = AssetStore(maps)
+        val uiAssets = UiAssetRegistry()
         val audio = AudioManager().apply { muted = initialMuted }
         ClientPrefs.loadInto(state, audio)
         if (initialMuted) audio.muted = true
@@ -66,6 +68,7 @@ class PokemnoGame(
             maps = maps,
             fieldFx = fieldFx,
             assets = assets,
+            uiAssets = uiAssets,
             audio = audio,
             ioExecutor = ioExecutor,
         )
@@ -115,6 +118,7 @@ class PokemnoGame(
         services.ioExecutor.shutdownNow()
         screen?.dispose()
         services.assets.dispose()
+        services.uiAssets.dispose()
         services.avatars.dispose()
         services.maps.dispose()
         services.fieldFx.dispose()

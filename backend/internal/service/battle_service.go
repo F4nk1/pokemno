@@ -30,6 +30,8 @@ type BattleActionInput struct {
 	Kind            string // "run" | "switch" | "item" | "ball" | "move"
 	SwitchPokemonID string
 	ItemID          string
+	TargetPokemonID string
+	TargetMoveSlot  int
 	MoveSlot        int
 	MegaEvolve      bool
 }
@@ -213,7 +215,7 @@ func (bs *BattleService) ExecuteAction(ctx context.Context, sess PlayerSession, 
 	case "switch":
 		bs.actionSwitch(ctx, sess, room, ch, b, in.SwitchPokemonID, rng, &res)
 	case "item":
-		bs.actionUseItem(ctx, sess, room, ch, b, in.ItemID, rng, &res)
+		bs.actionUseItem(ctx, sess, room, ch, b, in.ItemID, in.TargetPokemonID, in.TargetMoveSlot, rng, &res)
 	case "ball":
 		bs.actionThrowBall(ctx, sess, room, ch, b, in.ItemID, rng, &res)
 	case "move":

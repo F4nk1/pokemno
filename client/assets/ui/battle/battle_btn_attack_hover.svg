@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" shape-rendering="crispEdges">
+  <!-- Bright luminous hover rim -->
+  <rect x="2" y="0" width="60" height="24" fill="{{TYPE_LIGHT}}"/>
+  <rect x="0" y="2" width="64" height="20" fill="{{TYPE_LIGHT}}"/>
+  <rect x="1" y="1" width="62" height="22" fill="{{TYPE_LIGHT}}"/>
+  <!-- Crisp type outer border -->
+  <rect x="2" y="2" width="60" height="20" fill="{{TYPE_PRIMARY}}"/>
+  <!-- Brightened inner card face -->
+  <rect x="3" y="3" width="58" height="17" fill="#FFFFFF"/>
+  <rect x="3" y="3" width="58" height="3" fill="{{TYPE_LIGHT}}" fill-opacity="0.35"/>
+  <rect x="3" y="18" width="58" height="2" fill="{{TYPE_LIGHT}}" fill-opacity="0.5"/>
+  <!-- Bold glowing left type bar -->
+  <rect x="3" y="3" width="5" height="17" fill="{{TYPE_PRIMARY}}"/>
+  <rect x="3" y="3" width="2" height="17" fill="{{TYPE_LIGHT}}"/>
+  <rect x="58" y="16" width="3" height="4" fill="{{TYPE_PRIMARY}}"/>
+</svg>

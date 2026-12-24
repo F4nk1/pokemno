@@ -88,6 +88,7 @@ type Combatant struct {
 	Flinched       bool
 	LeechSeeded    bool
 	TauntTurns     int
+	CritBoosted    bool
 	Stages         StatStages
 	IsShiny        bool
 	HeldItemID     string
@@ -133,6 +134,7 @@ func (c *Combatant) ClearSwitchVolatiles() {
 	c.Flinched = false
 	c.LeechSeeded = false
 	c.TauntTurns = 0
+	c.CritBoosted = false
 	c.ToxicTurns = 0
 	c.LockedMoveID = ""
 }

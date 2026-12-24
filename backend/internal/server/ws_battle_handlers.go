@@ -358,6 +358,8 @@ func decodeBattleAction(req *pb.BattleAction) service.BattleActionInput {
 	case *pb.BattleAction_UseItem:
 		in.Kind = "item"
 		in.ItemID = act.UseItem.ItemId
+		in.TargetPokemonID = act.UseItem.TargetPokemonId
+		in.TargetMoveSlot = int(act.UseItem.MoveSlot)
 	case *pb.BattleAction_ThrowBall:
 		in.Kind = "ball"
 		in.ItemID = act.ThrowBall.ItemId

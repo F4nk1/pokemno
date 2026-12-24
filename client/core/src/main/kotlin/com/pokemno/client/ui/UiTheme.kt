@@ -89,6 +89,18 @@ object UiTheme {
         val fontOutlined = generateOutlinedFont("fonts/NotoSans-Bold.ttf", 16, 1.5f)
         val fontOutlinedSmall = generateOutlinedFont("fonts/NotoSans-Medium.ttf", 13, 1.3f)
 
+        // Cozy pixel-art typography for Battle UI headers, HUD cards, and command decks (with NotoSans fallback).
+        val pxRegular = generatePixelFont("fonts/PixelifySans-Regular.ttf", 15, "fonts/NotoSans-Regular.ttf")
+        val pxSmall = generatePixelFont("fonts/PixelifySans-Regular.ttf", 13, "fonts/NotoSans-Regular.ttf")
+        val pxTiny = generatePixelFont("fonts/PixelifySans-Regular.ttf", 11, "fonts/NotoSans-Medium.ttf")
+        val pxBold = generatePixelFont("fonts/PixelifySans-Bold.ttf", 16, "fonts/NotoSans-Bold.ttf")
+        val pxTitle = generatePixelFont("fonts/PixelifySans-Bold.ttf", 22, "fonts/NotoSans-Bold.ttf")
+        val pxOutlined = generateOutlinedFont("fonts/PixelifySans-Bold.ttf", 16, 1.5f, nearest = true, fallbackPath = "fonts/NotoSans-Bold.ttf")
+        val pxOutlinedSmall = generateOutlinedFont("fonts/PixelifySans-Bold.ttf", 13, 1.2f, nearest = true, fallbackPath = "fonts/NotoSans-Medium.ttf")
+        val pxOutlinedTiny = generateOutlinedFont("fonts/PixelifySans-Bold.ttf", 12, 1.1f, nearest = true, fallbackPath = "fonts/NotoSans-Medium.ttf")
+        val pxHoloHeader = generateOutlinedFont("fonts/PixelifySans-Bold.ttf", 17, 2.0f, nearest = true, fallbackPath = "fonts/NotoSans-Bold.ttf", outlineCol = Color.valueOf("1E2A78"))
+        val pxHoloLog = generateOutlinedFont("fonts/PixelifySans-Regular.ttf", 12, 1.0f, nearest = true, fallbackPath = "fonts/NotoSans-Regular.ttf", outlineCol = Color.valueOf("1E293B"))
+
         skin.add("default-font", fontRegular)
         skin.add("small-font", fontSmall)
         skin.add("tiny-font", fontTiny)
@@ -97,6 +109,16 @@ object UiTheme {
         skin.add("title-font", fontTitle)
         skin.add("outlined-font", fontOutlined)
         skin.add("outlined-small-font", fontOutlinedSmall)
+        skin.add("pixel-regular-font", pxRegular)
+        skin.add("pixel-small-font", pxSmall)
+        skin.add("pixel-tiny-font", pxTiny)
+        skin.add("pixel-bold-font", pxBold)
+        skin.add("pixel-title-font", pxTitle)
+        skin.add("pixel-outlined-font", pxOutlined)
+        skin.add("pixel-outlined-small-font", pxOutlinedSmall)
+        skin.add("pixel-outlined-tiny-font", pxOutlinedTiny)
+        skin.add("pixel-holo-header-font", pxHoloHeader)
+        skin.add("pixel-holo-log-font", pxHoloLog)
 
         skin.add("panel", roundedPanel(panelGlass, borderSubtle, 6, 1), Drawable::class.java)
         skin.add("card", roundedPanel(panelElevated, borderSubtle, 6, 1), Drawable::class.java)
@@ -154,6 +176,18 @@ object UiTheme {
         skin.add("comic", Label.LabelStyle(fontSubtitle, paperText))
         skin.add("outlined", Label.LabelStyle(fontOutlined, Color.WHITE))
         skin.add("outlined-small", Label.LabelStyle(fontOutlinedSmall, Color.WHITE))
+        skin.add("pixel-title", Label.LabelStyle(pxTitle, textPrimary))
+        skin.add("pixel-medium", Label.LabelStyle(pxBold, textPrimary))
+        skin.add("pixel-small", Label.LabelStyle(pxRegular, textPrimary))
+        skin.add("pixel-tiny", Label.LabelStyle(pxTiny, textSecondary))
+        skin.add("pixel-outlined", Label.LabelStyle(pxOutlined, Color.WHITE))
+        skin.add("pixel-outlined-small", Label.LabelStyle(pxOutlinedSmall, Color.WHITE))
+        skin.add("pixel-outlined-tiny", Label.LabelStyle(pxOutlinedTiny, Color.WHITE))
+        skin.add("pixel-holo-header", Label.LabelStyle(pxHoloHeader, Color.WHITE))
+        skin.add("pixel-holo-log", Label.LabelStyle(pxHoloLog, Color.WHITE))
+        skin.add("pixel-dark", Label.LabelStyle(pxBold, Color.valueOf("1F2421")))
+        skin.add("pixel-dark-small", Label.LabelStyle(pxSmall, Color.valueOf("3A403D")))
+        skin.add("pixel-dark-tiny", Label.LabelStyle(pxTiny, Color.valueOf("4A524E")))
 
         skin.add("default", textButtonStyle(fontMedium, hex("2B3238"), hex("353E46"), hex("1F252A"), hex("4E555B"), textPrimary))
         skin.add("ghost", textButtonStyle(fontMedium, Color(0f, 0f, 0f, 0f), Color(1f, 1f, 1f, 0.08f), Color(1f, 1f, 1f, 0.14f), Color(0f, 0f, 0f, 0f), textPrimary))
@@ -220,25 +254,57 @@ object UiTheme {
         return font
     }
 
-    private fun generateOutlinedFont(path: String, sizePx: Int, borderWidthPx: Float): BitmapFont {
+    private fun generatePixelFont(path: String, sizePx: Int, fallbackPath: String): BitmapFont {
         val file = Gdx.files.internal(path)
-        if (!file.exists()) return generateFont(path, sizePx)
-        val gen = FreeTypeFontGenerator(file)
-        val params = FreeTypeFontGenerator.FreeTypeFontParameter().apply {
-            size = sizePx
-            characters = SPANISH_CHARS
-            borderWidth = borderWidthPx
-            borderColor = Color(0.05f, 0.07f, 0.10f, 0.95f)
-            shadowOffsetX = 1
-            shadowOffsetY = 1
-            shadowColor = Color(0f, 0f, 0f, 0.55f)
-            magFilter = Texture.TextureFilter.Linear
-            minFilter = Texture.TextureFilter.Linear
-            hinting = FreeTypeFontGenerator.Hinting.AutoMedium
+        if (!file.exists()) return generateFont(fallbackPath, sizePx)
+        return try {
+            val gen = FreeTypeFontGenerator(file)
+            val params = FreeTypeFontGenerator.FreeTypeFontParameter().apply {
+                size = sizePx
+                characters = SPANISH_CHARS
+                magFilter = Texture.TextureFilter.Nearest
+                minFilter = Texture.TextureFilter.Nearest
+                hinting = FreeTypeFontGenerator.Hinting.Full
+            }
+            val font = gen.generateFont(params)
+            gen.dispose()
+            font
+        } catch (_: Exception) {
+            generateFont(fallbackPath, sizePx)
         }
-        val font = gen.generateFont(params)
-        gen.dispose()
-        return font
+    }
+
+    private fun generateOutlinedFont(
+        path: String,
+        sizePx: Int,
+        borderWidthPx: Float,
+        nearest: Boolean = false,
+        fallbackPath: String? = null,
+        outlineCol: Color = Color(0.08f, 0.08f, 0.10f, 0.96f),
+    ): BitmapFont {
+        val file = Gdx.files.internal(path)
+        if (!file.exists()) return generateFont(fallbackPath ?: path, sizePx)
+        return try {
+            val gen = FreeTypeFontGenerator(file)
+            val filter = if (nearest) Texture.TextureFilter.Nearest else Texture.TextureFilter.Linear
+            val params = FreeTypeFontGenerator.FreeTypeFontParameter().apply {
+                size = sizePx
+                characters = SPANISH_CHARS
+                borderWidth = borderWidthPx
+                borderColor = outlineCol
+                shadowOffsetX = 1
+                shadowOffsetY = 1
+                shadowColor = Color(0f, 0f, 0f, 0.45f)
+                magFilter = filter
+                minFilter = filter
+                hinting = if (nearest) FreeTypeFontGenerator.Hinting.Full else FreeTypeFontGenerator.Hinting.AutoMedium
+            }
+            val font = gen.generateFont(params)
+            gen.dispose()
+            font
+        } catch (_: Exception) {
+            generateFont(fallbackPath ?: path, sizePx)
+        }
     }
 
     fun textButtonStyle(
@@ -455,6 +521,28 @@ object UiTheme {
         "acero" -> Color.valueOf("64748B")
         "hada" -> Color.valueOf("EC4899")
         else -> Color.valueOf("6B7280")
+    }
+
+    /** Returns (primaryHex, lightHex, darkHex) for pixel-styled SVG attack button templating. */
+    fun typePalette(typeEs: String): Triple<String, String, String> = when (typeEs.lowercase(Locale.ROOT)) {
+        "fuego" -> Triple("#EA580C", "#FDBA74", "#7C2D12")
+        "agua" -> Triple("#2563EB", "#93C5FD", "#1E3A8A")
+        "planta" -> Triple("#16A34A", "#86EFAC", "#14532D")
+        "eléctrico", "electrico" -> Triple("#CA8A04", "#FDE047", "#713F12")
+        "hielo" -> Triple("#0891B2", "#A5F3FC", "#164E63")
+        "lucha" -> Triple("#B91C1C", "#FCA5A5", "#7F1D1D")
+        "veneno" -> Triple("#9333EA", "#D8B4FE", "#581C87")
+        "tierra" -> Triple("#A16207", "#FDE68A", "#713F12")
+        "volador" -> Triple("#6366F1", "#C7D2FE", "#312E81")
+        "psíquico", "psiquico" -> Triple("#DB2777", "#FBCFE8", "#831843")
+        "bicho" -> Triple("#65A30D", "#D9F99D", "#365314")
+        "roca" -> Triple("#78716C", "#D6D3D1", "#44403C")
+        "fantasma" -> Triple("#5B21B6", "#DDD6FE", "#2E1065")
+        "dragón", "dragon" -> Triple("#4F46E5", "#C7D2FE", "#1E1B4B")
+        "siniestro" -> Triple("#334155", "#94A3B8", "#0F172A")
+        "acero" -> Triple("#64748B", "#E2E8F0", "#334155")
+        "hada" -> Triple("#EC4899", "#FBCFE8", "#831843")
+        else -> Triple("#6B7280", "#E5E7EB", "#374151")
     }
 
     fun disposeOwnedTextures() {

@@ -11,6 +11,7 @@ from .sprites_ui import (
     export_avatars_and_npcs,
     export_badges_and_region_map,
     export_battle_environments,
+    export_battle_ui_sprites,
     export_field_effects,
     export_fonts,
     export_minimalist_ui_icons,
@@ -70,6 +71,7 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
             shutil.copy2(src_data, PACK / fn)
     export_battle_environments()
     export_type_and_item_icons()
+    export_battle_ui_sprites()
     export_badges_and_region_map()
     export_minimalist_ui_icons()
     export_fonts()

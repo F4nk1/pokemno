@@ -9,6 +9,7 @@ import com.pokemno.client.feature.world.FieldEffectAssets
 import com.pokemno.client.feature.world.MapPack
 import com.pokemno.client.net.ApiClient
 import com.pokemno.client.net.WsProtobufClient
+import com.pokemno.client.ui.UiAssetRegistry
 import java.util.concurrent.ExecutorService
 
 /** Shared application-scoped services composed once in [PokemnoGame.create] and injected into screens. */
@@ -22,6 +23,7 @@ data class AppServices(
     val maps: MapPack,
     val fieldFx: FieldEffectAssets,
     val assets: AssetStore,
+    val uiAssets: UiAssetRegistry,
     val audio: AudioManager,
     val ioExecutor: ExecutorService,
 )

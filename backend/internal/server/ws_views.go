@@ -106,6 +106,9 @@ func (s *Server) toItemViews(items []model.InventoryItem) []*pb.ItemView {
 			v.BuyPrice = int32(def.Price)
 			v.CatchMult = float32(def.BallMult)
 			v.IsTm = def.Category == "tm"
+			v.PpRestore = int32(def.PPRestore)
+			v.PpAll = def.PPAll
+			v.BattleStatBoost = def.BattleStatBoost
 		}
 		out = append(out, v)
 	}
@@ -292,6 +295,11 @@ func (s *Server) toCombatantView(c *battle.Combatant) *pb.PokemonView {
 		CanMegaEvolve: c.CanMegaEvolve() != nil, IsMega: c.ActiveMega != nil,
 		Exp: int32(c.Exp), ExpToNext: int32(battle.ExpForNextLevelCurve(s.Catalog, growth, c.Level)),
 		AbilityName: s.Catalog.AbilityName(c.EffectiveAbility()), Nature: c.Nature, Gender: c.Gender,
+		StatAtk: int32(c.Atk), StatDef: int32(c.Def), StatSpAtk: int32(c.SpAtk),
+		StatSpDef: int32(c.SpDef), StatSpd: int32(c.Spd),
+		StageAtk: int32(c.Stages.Atk), StageDef: int32(c.Stages.Def),
+		StageSpAtk: int32(c.Stages.SpAtk), StageSpDef: int32(c.Stages.SpDef),
+		StageSpd: int32(c.Stages.Spd), StageAcc: int32(c.Stages.Acc), StageEva: int32(c.Stages.Eva),
 	}
 	for _, mv := range c.Moves {
 		def := s.Catalog.Moves[mv.MoveID]

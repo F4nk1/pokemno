@@ -281,6 +281,9 @@ func TickFieldEndOfTurn(f *BattleField, player, opp *Combatant) []Event {
 		if sc.TailwindTurns > 0 {
 			sc.TailwindTurns--
 		}
+		if sc.MistTurns > 0 {
+			sc.MistTurns--
+		}
 	}
 	decSide(&f.PlayerSide)
 	decSide(&f.OpponentSide)

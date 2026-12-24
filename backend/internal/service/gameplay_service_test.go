@@ -109,17 +109,27 @@ type stubRepo struct {
 	seenSpecies map[int]bool
 	savedPos           int
 	savedStates        int
+	consumedItems      map[string]int
 	listFlagsCalls     int
 	isRouteLockedCalls int
 }
 
 func newStubRepo(party []model.PokemonInstance) *stubRepo {
 	return &stubRepo{
-		party:       party,
-		flags:       map[string]int{},
-		routeLocked: map[string]bool{},
-		seenSpecies: map[int]bool{},
+		party:         party,
+		flags:         map[string]int{},
+		routeLocked:   map[string]bool{},
+		seenSpecies:   map[int]bool{},
+		consumedItems: map[string]int{},
 	}
+}
+
+func (r *stubRepo) ConsumeItem(ctx context.Context, charID, itemID string, qty int) (bool, error) {
+	if r.consumedItems == nil {
+		r.consumedItems = map[string]int{}
+	}
+	r.consumedItems[itemID] += qty
+	return true, nil
 }
 
 func (r *stubRepo) ListFlags(ctx context.Context, charID string) (map[string]int, error) {
@@ -442,5 +452,81 @@ func TestBattleServiceChoiceLockTurnIncrementAndFailedFlee(t *testing.T) {
 	}
 	if b.Turn != 4 {
 		t.Fatalf("expected Turn=4 after voluntary switch opponent turn, got %d", b.Turn)
+	}
+}
+
+func TestBattleServiceTargetedItemsRevivePermadeathAndEther(t *testing.T) {
+	cat, err := gamedata.Load("../../data")
+	if err != nil {
+		t.Fatalf("load catalog: %v", err)
+	}
+	sp := cat.SpeciesByID[252]
+	repo := newStubRepo(nil)
+	reg := newStubBattleRegistry()
+	bs := NewBattleService(repo, cat, reg)
+
+	active := &battle.Combatant{
+		ID: "mon-active", Species: sp, Nickname: "Treecko", Level: 20,
+		HP: 60, MaxHP: 60, Atk: 40, Def: 40, SpAtk: 40, SpDef: 40, Spd: 50, Status: "none",
+		Moves: []battle.MoveSlot{{Slot: 0, MoveID: "MOVE_POUND", PP: 10, MaxPP: 35}},
+	}
+	fainted := &battle.Combatant{
+		ID: "mon-bench", Species: sp, Nickname: "Torchic", Level: 20,
+		HP: 0, MaxHP: 60, Atk: 40, Def: 40, SpAtk: 40, SpDef: 40, Spd: 40, Status: "none",
+		Moves: []battle.MoveSlot{{Slot: 0, MoveID: "MOVE_SCRATCH", PP: 35, MaxPP: 35}},
+	}
+	wild := &battle.Combatant{
+		ID: "wild-1", Species: sp, Nickname: "Zigzagoon", Level: 5,
+		HP: 80, MaxHP: 80, Atk: 5, Def: 40, SpAtk: 5, SpDef: 40, Spd: 10, Status: "none",
+		Moves: []battle.MoveSlot{{Slot: 0, MoveID: "MOVE_SPLASH", PP: 40, MaxPP: 40}},
+	}
+	b := &battle.ActiveBattle{
+		ID: "battle-items", RoomID: "room-1", CharacterID: "char-1", MapID: "MAP_ROUTE101",
+		LastActivityAt: time.Now(), Turn: 1, Field: battle.NewBattleField(),
+		PlayerParty: []*battle.Combatant{active, fainted}, ActiveIdx: 0,
+		Participants: map[string]bool{"mon-active": true},
+		PlayerMon: active, WildMon: wild,
+	}
+	reg.SetBattle(b)
+
+	permaRoom := &model.Room{ID: "room-1", Seed: "SEED", Rules: model.RoomRules{Permadeath: true}}
+	normalRoom := &model.Room{ID: "room-1", Seed: "SEED", Rules: model.RoomRules{Permadeath: false}}
+	ch := &model.Character{ID: "char-1", UserID: "user-1", RoomID: "room-1", MapID: "MAP_ROUTE101"}
+	sess := &stubSession{userID: "user-1", username: "Bruno", charID: "char-1", mapID: ch.MapID}
+	rng := rand.New(rand.NewSource(3))
+
+	// Permadeath strictly blocks Revive.
+	rBlocked := bs.ExecuteAction(context.Background(), sess, permaRoom, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "item", ItemID: "ITEM_REVIVE", TargetPokemonID: "mon-bench",
+	}, rng)
+	if rBlocked.Err == nil {
+		t.Fatal("expected Permadeath to block ITEM_REVIVE")
+	}
+
+	// Normal rules allow Revive on benched fainted mon without touching active HP bar (HPAfter == -1).
+	rRev := bs.ExecuteAction(context.Background(), sess, normalRoom, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "item", ItemID: "ITEM_REVIVE", TargetPokemonID: "mon-bench",
+	}, rng)
+	if rRev.Err != nil || fainted.HP != 30 {
+		t.Fatalf("expected benched Revive to restore 30 HP, got hp=%d err=%v", fainted.HP, rRev.Err)
+	}
+	if rRev.Events[0].HPAfter != -1 {
+		t.Fatalf("expected HPAfter=-1 for benched heal event, got %d", rRev.Events[0].HPAfter)
+	}
+
+	// X Attack boosts active Atk stage by +2.
+	rXAtk := bs.ExecuteAction(context.Background(), sess, normalRoom, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "item", ItemID: "ITEM_X_ATTACK",
+	}, rng)
+	if rXAtk.Err != nil || active.Stages.Atk != 2 {
+		t.Fatalf("expected ITEM_X_ATTACK to raise Atk stage to +2, got %d err=%v", active.Stages.Atk, rXAtk.Err)
+	}
+
+	// Ether restores PP on selected move slot.
+	rEther := bs.ExecuteAction(context.Background(), sess, normalRoom, ch, BattleActionInput{
+		BattleID: b.ID, Kind: "item", ItemID: "ITEM_ETHER", TargetPokemonID: "mon-active", TargetMoveSlot: 0,
+	}, rng)
+	if rEther.Err != nil || active.Moves[0].PP != 20 {
+		t.Fatalf("expected ITEM_ETHER to restore PP 10->20, got %d err=%v", active.Moves[0].PP, rEther.Err)
 	}
 }

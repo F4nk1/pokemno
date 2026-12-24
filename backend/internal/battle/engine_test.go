@@ -252,3 +252,57 @@ func TestAbilitiesHeldItemsProtectAndStruggle(t *testing.T) {
 		t.Fatalf("invalid StruggleMove: %+v", str)
 	}
 }
+
+func TestPPRestoreAndBattleStatItems(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	ether := cat.Items["ITEM_ETHER"]
+	maxEther := cat.Items["ITEM_MAX_ETHER"]
+	elixir := cat.Items["ITEM_ELIXIR"]
+	xAtk := cat.Items["ITEM_X_ATTACK"]
+	direHit := cat.Items["ITEM_DIRE_HIT"]
+	guardSpec := cat.Items["ITEM_GUARD_SPEC"]
+
+	mon := &Combatant{
+		ID: "p1", Species: cat.SpeciesByID[25], Nickname: "Pikachu", Level: 25,
+		HP: 60, MaxHP: 60, Status: "none",
+		Moves: []MoveSlot{
+			{Slot: 0, MoveID: "MOVE_THUNDERSHOCK", PP: 5, MaxPP: 30},
+			{Slot: 1, MoveID: "MOVE_QUICK_ATTACK", PP: 20, MaxPP: 30},
+		},
+	}
+
+	if _, ok := ApplyPPRestoreItem(ether, mon, 0); !ok || mon.Moves[0].PP != 15 {
+		t.Fatalf("expected Ether to restore 10 PP (5->15), got %d ok=%v", mon.Moves[0].PP, ok)
+	}
+	if _, ok := ApplyPPRestoreItem(maxEther, mon, 0); !ok || mon.Moves[0].PP != 30 {
+		t.Fatalf("expected Max Ether to fill PP to 30, got %d ok=%v", mon.Moves[0].PP, ok)
+	}
+	if _, ok := ApplyPPRestoreItem(maxEther, mon, 0); ok {
+		t.Fatal("expected Max Ether to reject already-full move")
+	}
+	mon.Moves[0].PP = 10
+	if _, ok := ApplyPPRestoreItem(elixir, mon, 0); !ok || mon.Moves[0].PP != 20 || mon.Moves[1].PP != 30 {
+		t.Fatalf("expected Elixir to restore both moves, got %d / %d", mon.Moves[0].PP, mon.Moves[1].PP)
+	}
+
+	side := &SideConditions{}
+	if ev, ok := ApplyBattleStatItem(xAtk, mon, side); !ok || mon.Stages.Atk != 2 || ev.Kind != "stat" {
+		t.Fatalf("expected X Attack +2 Atk stage, got stage=%d ok=%v ev=%+v", mon.Stages.Atk, ok, ev)
+	}
+	mon.Stages.Atk = 6
+	if _, ok := ApplyBattleStatItem(xAtk, mon, side); ok {
+		t.Fatal("expected X Attack to reject when Atk stage is already +6")
+	}
+	if _, ok := ApplyBattleStatItem(direHit, mon, side); !ok || !mon.CritBoosted {
+		t.Fatal("expected Dire Hit to enable CritBoosted")
+	}
+	if _, ok := ApplyBattleStatItem(direHit, mon, side); ok {
+		t.Fatal("expected second Dire Hit to be rejected while active")
+	}
+	if _, ok := ApplyBattleStatItem(guardSpec, mon, side); !ok || side.MistTurns != 5 {
+		t.Fatalf("expected Guard Spec to set MistTurns=5, got %d ok=%v", side.MistTurns, ok)
+	}
+	if _, ok := ApplyBattleStatItem(guardSpec, mon, side); ok {
+		t.Fatal("expected second Guard Spec to be rejected while Mist active")
+	}
+}

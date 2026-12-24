@@ -47,7 +47,10 @@ internal class BattleFxState {
     var currentWeather = "none"
 }
 
-/** Renders battle backdrops, sprite animations, weather, type attack FX, Mega/Shiny auras, and Poké Ball captures. */
+/**
+ * R06: Renders battle backdrops, grounded ellipse shadows, live platform-anchored FX
+ * (zero hardcoded coordinates!), weather, Mega/Shiny auras, and Poké Ball captures.
+ */
 internal class BattleRenderer(
     private val batch: SpriteBatch,
     private val state: GameState,
@@ -92,7 +95,7 @@ internal class BattleRenderer(
                 fx.attackFxDuration = 0.46f * speedScale; fx.attackFxTimer = fx.attackFxDuration
                 audio.playSfx("stat_up", 0.75f)
             }
-            "status" -> audio.playSfx(
+            "status", "stat" -> audio.playSfx(
                 when {
                     beat.text.contains("bajó", true) || beat.text.contains("redujo", true) -> "stat_down"
                     beat.text.contains("subió", true) || beat.text.contains("aumentó", true) -> "stat_up"
@@ -169,7 +172,6 @@ internal class BattleRenderer(
         }
     }
 
-    /** Overworld ambient (LightingProfile) softened to ~45% so battle sprites stay readable; outdoor maps only. */
     private fun outdoorBattleTint(): Color {
         val mapType = maps.metas[state.mapId]?.mapType ?: return Color.WHITE
         if (!LightingProfile.isOutdoors(mapType)) return Color.WHITE
@@ -177,17 +179,18 @@ internal class BattleRenderer(
         return Color(Color.WHITE).lerp(ambient, 0.45f)
     }
 
-    fun renderBackdrop(shapeRenderer: ShapeRenderer, projection: Matrix4) {
+    fun renderBackdrop(
+        shapeRenderer: ShapeRenderer,
+        projection: Matrix4,
+        playerPlacement: SpritePlacement,
+        opponentPlacement: SpritePlacement,
+    ) {
         val bgTex = assets.loadBattleBackground(state.battleEnv)
-        val framed = state.showOverworldInBattle
-        val bx = if (framed) 44f else 0f
-        val by = 144f
-        val bw = if (framed) 1192f else 1280f
-        val bh = if (framed) 552f else 576f
+        val vp = BattleViewportRect.forMode(state.showOverworldInBattle)
 
         batch.projectionMatrix = projection
         batch.begin()
-        if (framed) {
+        if (state.showOverworldInBattle) {
             maps.getVisuals(state.mapId)?.let { mapVis ->
                 val scale = 3.6f
                 val mw = mapVis.ground.width * scale
@@ -202,8 +205,8 @@ internal class BattleRenderer(
         }
         if (bgTex != null) {
             val tint = outdoorBattleTint()
-            batch.color = Color(0.92f * tint.r, 0.95f * tint.g, 0.97f * tint.b, 1f)
-            batch.draw(bgTex, bx, by, bw, bh)
+            batch.color = Color(0.94f * tint.r, 0.96f * tint.g, 0.98f * tint.b, 1f)
+            batch.draw(bgTex, vp.x, vp.y, vp.width, vp.height)
             batch.color = Color.WHITE
         }
         batch.end()
@@ -211,22 +214,36 @@ internal class BattleRenderer(
         Gdx.gl.glEnable(GL20.GL_BLEND)
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         shapeRenderer.projectionMatrix = projection
-        if (framed) {
+        if (state.showOverworldInBattle) {
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line)
             shapeRenderer.color = Color(0.32f, 0.44f, 0.58f, 0.72f)
-            shapeRenderer.rect(bx - 1f, by - 1f, bw + 2f, bh + 2f)
+            shapeRenderer.rect(vp.x - 1f, vp.y - 1f, vp.width + 2f, vp.height + 2f)
             shapeRenderer.end()
         }
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
         shapeRenderer.rect(
-            bx, by, bw, 92f,
-            Color(0.03f, 0.04f, 0.06f, 0.65f), Color(0.03f, 0.04f, 0.06f, 0.65f),
+            vp.x, vp.y, vp.width, 84f,
+            Color(0.03f, 0.04f, 0.06f, 0.52f), Color(0.03f, 0.04f, 0.06f, 0.52f),
             Color(0.03f, 0.04f, 0.06f, 0.0f), Color(0.03f, 0.04f, 0.06f, 0.0f),
         )
         shapeRenderer.rect(
-            bx, by + bh - 110f, bw, 110f,
+            vp.x, vp.y + vp.height - 96f, vp.width, 96f,
             Color(0.03f, 0.04f, 0.06f, 0.0f), Color(0.03f, 0.04f, 0.06f, 0.0f),
-            Color(0.03f, 0.04f, 0.06f, 0.38f), Color(0.03f, 0.04f, 0.06f, 0.38f),
+            Color(0.03f, 0.04f, 0.06f, 0.34f), Color(0.03f, 0.04f, 0.06f, 0.34f),
+        )
+        // Grounded platform shadows synced with live calibrated sprite placements
+        shapeRenderer.color = Color(0.08f, 0.12f, 0.10f, 0.34f)
+        shapeRenderer.ellipse(
+            playerPlacement.centerX - playerPlacement.shadowRadiusX,
+            playerPlacement.shadowY - playerPlacement.shadowRadiusY,
+            playerPlacement.shadowRadiusX * 2f,
+            playerPlacement.shadowRadiusY * 2f,
+        )
+        shapeRenderer.ellipse(
+            opponentPlacement.centerX - opponentPlacement.shadowRadiusX,
+            opponentPlacement.shadowY - opponentPlacement.shadowRadiusY,
+            opponentPlacement.shadowRadiusX * 2f,
+            opponentPlacement.shadowRadiusY * 2f,
         )
         shapeRenderer.end()
     }
@@ -238,6 +255,8 @@ internal class BattleRenderer(
         currentBeat: BattleBeat?,
         beatElapsed: Float,
         speedScale: Float,
+        playerPlacement: SpritePlacement,
+        opponentPlacement: SpritePlacement,
     ) {
         val activeCatch = currentBeat?.takeIf { it.kind == "catch" }
         val activeMega = currentBeat?.takeIf { it.kind == "mega" }
@@ -251,10 +270,10 @@ internal class BattleRenderer(
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
 
         renderWeather(shapeRenderer, fx.currentWeather, fx.animTime)
-        if (fx.attackFxTimer > 0f) renderAttackFx(shapeRenderer, fx)
-        if (activeMega != null) renderMegaAura(shapeRenderer, activeMega, beatElapsed)
-        if (fx.shinySparkleTimer > 0f) renderShinySparkles(shapeRenderer, fx)
-        if (activeCatch != null) renderCatchBall(shapeRenderer, activeCatch, beatElapsed, speedScale)
+        if (fx.attackFxTimer > 0f) renderAttackFx(shapeRenderer, fx, playerPlacement, opponentPlacement)
+        if (activeMega != null) renderMegaAura(shapeRenderer, activeMega, beatElapsed, playerPlacement, opponentPlacement)
+        if (fx.shinySparkleTimer > 0f) renderShinySparkles(shapeRenderer, fx, playerPlacement, opponentPlacement)
+        if (activeCatch != null) renderCatchBall(shapeRenderer, activeCatch, beatElapsed, speedScale, playerPlacement, opponentPlacement)
 
         shapeRenderer.end()
     }
@@ -312,26 +331,26 @@ internal class BattleRenderer(
         }
     }
 
-    private fun renderAttackFx(sr: ShapeRenderer, fx: BattleFxState) {
-        val p = (1f - fx.attackFxTimer / fx.attackFxDuration.coerceAtLeast(0.05f)).coerceIn(0f, 1f)
-        val fromX = if (fx.attackFxTargetSide == "opponent") 310f else 975f
-        val fromY = if (fx.attackFxTargetSide == "opponent") 300f else 485f
-        val toX = if (fx.attackFxTargetSide == "opponent") 975f else 310f
-        val toY = if (fx.attackFxTargetSide == "opponent") 485f else 300f
+    private fun renderAttackFx(sr: ShapeRenderer, fx: BattleFxState, p: SpritePlacement, o: SpritePlacement) {
+        val prog = (1f - fx.attackFxTimer / fx.attackFxDuration.coerceAtLeast(0.05f)).coerceIn(0f, 1f)
+        val fromX = if (fx.attackFxTargetSide == "opponent") p.centerX else o.centerX
+        val fromY = if (fx.attackFxTargetSide == "opponent") p.centerY else o.centerY
+        val toX = if (fx.attackFxTargetSide == "opponent") o.centerX else p.centerX
+        val toY = if (fx.attackFxTargetSide == "opponent") o.centerY else p.centerY
         val col = fx.attackFxColor
         when (fx.attackFxCategory) {
             "special" -> {
-                val beamP = (p / 0.65f).coerceIn(0f, 1f)
+                val beamP = (prog / 0.65f).coerceIn(0f, 1f)
                 val px = fromX + (toX - fromX) * beamP
                 val py = fromY + (toY - fromY) * beamP
-                sr.color = Color(col.r, col.g, col.b, (1f - p) * 0.85f)
-                sr.rectLine(fromX, fromY, px, py, 10f * (1f - p * 0.5f))
-                sr.color = Color(1f, 1f, 1f, (1f - p) * 0.8f)
-                sr.circle(px, py, 16f + p * 26f)
-                if (p > 0.5f) {
-                    val bp = (p - 0.5f) / 0.5f
+                sr.color = Color(col.r, col.g, col.b, (1f - prog) * 0.85f)
+                sr.rectLine(fromX, fromY, px, py, 10f * (1f - prog * 0.5f))
+                sr.color = Color(1f, 1f, 1f, (1f - prog) * 0.8f)
+                sr.circle(px, py, 16f + prog * 26f)
+                if (prog > 0.5f) {
+                    val bp = (prog - 0.5f) / 0.5f
                     for (k in 0 until 8) {
-                        val ang = k * (PI.toFloat() / 4f) + p * 2f
+                        val ang = k * (PI.toFloat() / 4f) + prog * 2f
                         val rad = 18f + bp * 72f
                         sr.color = Color(col.r, col.g, col.b, 1f - bp)
                         sr.circle(toX + cos(ang) * rad, toY + sin(ang) * rad, 6f * (1f - bp * 0.4f))
@@ -339,25 +358,25 @@ internal class BattleRenderer(
                 }
             }
             "status" -> {
-                val cx = if (fx.attackFxTargetSide == "opponent") 975f else 310f
-                val cy = if (fx.attackFxTargetSide == "opponent") 485f else 300f
+                val cx = if (fx.attackFxTargetSide == "opponent") o.centerX else p.centerX
+                val cy = if (fx.attackFxTargetSide == "opponent") o.centerY else p.centerY
                 for (k in 0 until 10) {
-                    val ang = k * (PI.toFloat() / 5f) + p * 4f
-                    val rad = 35f + sin(p * PI.toFloat()) * 42f
-                    val lift = p * 55f
-                    sr.color = Color(col.r, col.g, col.b, (1f - p) * 0.9f)
+                    val ang = k * (PI.toFloat() / 5f) + prog * 4f
+                    val rad = 35f + sin(prog * PI.toFloat()) * 42f
+                    val lift = prog * 55f
+                    sr.color = Color(col.r, col.g, col.b, (1f - prog) * 0.9f)
                     sr.circle(cx + cos(ang) * rad, cy - 25f + lift + sin(ang) * 14f, 5.5f)
                 }
             }
             else -> {
-                val a = (1f - p).coerceIn(0f, 1f)
-                val len = 25f + p * 68f
+                val a = (1f - prog).coerceIn(0f, 1f)
+                val len = 25f + prog * 68f
                 sr.color = Color(col.r, col.g, col.b, a * 0.9f)
                 sr.rectLine(toX - len, toY - len * 0.7f, toX + len, toY + len * 0.7f, 7f * a)
                 sr.rectLine(toX - len * 0.7f, toY + len, toX + len * 0.7f, toY - len, 6f * a)
                 for (k in 0 until 8) {
                     val ang = k * (PI.toFloat() / 4f)
-                    val r = 12f + p * 75f
+                    val r = 12f + prog * 75f
                     sr.color = Color(1f, 0.96f, 0.85f, a)
                     sr.circle(toX + cos(ang) * r, toY + sin(ang) * r, 5f * a)
                 }
@@ -365,57 +384,58 @@ internal class BattleRenderer(
         }
     }
 
-    private fun renderMegaAura(sr: ShapeRenderer, activeMega: BattleBeat, beatElapsed: Float) {
-        val p = (beatElapsed / activeMega.duration).coerceIn(0f, 1f)
-        val cx = if (activeMega.side == "opponent") 975f else 310f
-        val cy = if (activeMega.side == "opponent") 485f else 300f
+    private fun renderMegaAura(sr: ShapeRenderer, activeMega: BattleBeat, beatElapsed: Float, p: SpritePlacement, o: SpritePlacement) {
+        val prog = (beatElapsed / activeMega.duration).coerceIn(0f, 1f)
+        val cx = if (activeMega.side == "opponent") o.centerX else p.centerX
+        val cy = if (activeMega.side == "opponent") o.centerY else p.centerY
         for (k in 0 until 12) {
-            val ang = k * (PI.toFloat() / 6f) + p * 6f
-            val rad = 20f + sin(p * PI.toFloat()) * 110f
+            val ang = k * (PI.toFloat() / 6f) + prog * 6f
+            val rad = 20f + sin(prog * PI.toFloat()) * 110f
             val c = if (k % 3 == 0) UiTheme.violet else if (k % 3 == 1) UiTheme.blue else UiTheme.gold
-            sr.color = Color(c.r, c.g, c.b, 1f - p * 0.7f)
-            sr.circle(cx + cos(ang) * rad, cy + sin(ang) * rad, 8f * (1f - p * 0.4f))
+            sr.color = Color(c.r, c.g, c.b, 1f - prog * 0.7f)
+            sr.circle(cx + cos(ang) * rad, cy + sin(ang) * rad, 8f * (1f - prog * 0.4f))
         }
     }
 
-    private fun renderShinySparkles(sr: ShapeRenderer, fx: BattleFxState) {
-        val p = 1f - (fx.shinySparkleTimer / 0.85f).coerceIn(0f, 1f)
-        val cx = if (fx.shinySparkleSide == "opponent") 975f else 310f
-        val cy = if (fx.shinySparkleSide == "opponent") 485f else 300f
+    private fun renderShinySparkles(sr: ShapeRenderer, fx: BattleFxState, p: SpritePlacement, o: SpritePlacement) {
+        val prog = 1f - (fx.shinySparkleTimer / 0.85f).coerceIn(0f, 1f)
+        val cx = if (fx.shinySparkleSide == "opponent") o.centerX else p.centerX
+        val cy = if (fx.shinySparkleSide == "opponent") o.centerY else p.centerY
         for (k in 0 until 10) {
-            val ang = k * (PI.toFloat() / 5f) + p * 3.5f
-            val r = 30f + p * 85f
-            sr.color = Color(UiTheme.gold.r, UiTheme.gold.g, UiTheme.gold.b, 1f - p)
-            sr.circle(cx + cos(ang) * r, cy + sin(ang) * r, 6.5f * (1f - p * 0.5f))
+            val ang = k * (PI.toFloat() / 5f) + prog * 3.5f
+            val r = 30f + prog * 85f
+            sr.color = Color(UiTheme.gold.r, UiTheme.gold.g, UiTheme.gold.b, 1f - prog)
+            sr.circle(cx + cos(ang) * r, cy + sin(ang) * r, 6.5f * (1f - prog * 0.5f))
         }
     }
 
-    private fun renderCatchBall(sr: ShapeRenderer, activeCatch: BattleBeat, beatElapsed: Float, sc: Float) {
+    private fun renderCatchBall(sr: ShapeRenderer, activeCatch: BattleBeat, beatElapsed: Float, sc: Float, p: SpritePlacement, o: SpritePlacement) {
         val throwEnd = 0.48f * sc
         val absorbEnd = 0.76f * sc
         val bounceEnd = 1.04f * sc
         val wobbleStep = 0.55f * sc
         val resultStart = bounceEnd + activeCatch.shakes * wobbleStep
 
-        var bx = 975f
-        var by = 445f
+        val restY = o.shadowY + 14f
+        var bx = o.centerX
+        var by = restY
         var tilt = 0f
 
         when {
             beatElapsed < throwEnd -> {
                 val t = (beatElapsed / throwEnd).coerceIn(0f, 1f)
-                bx = 320f + (975f - 320f) * t
-                by = 280f + (505f - 280f) * t + sin(t * PI.toFloat()) * 160f
+                bx = p.centerX + (o.centerX - p.centerX) * t
+                by = p.centerY + (o.centerY - p.centerY) * t + sin(t * PI.toFloat()) * 160f
             }
-            beatElapsed < absorbEnd -> by = 505f
+            beatElapsed < absorbEnd -> by = o.centerY
             beatElapsed < bounceEnd -> {
                 val t = ((beatElapsed - absorbEnd) / (bounceEnd - absorbEnd)).coerceIn(0f, 1f)
-                by = 445f + abs(sin(t * PI.toFloat() * 2f)) * 55f * (1f - t * 0.6f)
+                by = restY + abs(sin(t * PI.toFloat() * 2f)) * 55f * (1f - t * 0.6f)
             }
             beatElapsed < resultStart -> {
                 val localT = ((beatElapsed - bounceEnd) % wobbleStep) / wobbleStep
                 val w = if (localT < 0.55f) sin((localT / 0.55f) * PI.toFloat() * 2f) * 14f else 0f
-                bx = 975f + w
+                bx = o.centerX + w
                 tilt = w
             }
         }

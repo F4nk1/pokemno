@@ -130,6 +130,7 @@ object SettingsModal {
         state: GameState,
         audio: AudioManager,
         onUnstuck: () -> Unit = {},
+        onOpenBattleConfig: (() -> Unit)? = null,
         onClose: () -> Unit,
     ): Table {
         val uiSkin = skin
@@ -229,6 +230,14 @@ object SettingsModal {
                 "battle" -> {
                     col.add(settingRow("Ritmo de Combate", choiceControl(listOf("classic" to "Clásico", "agile" to "Ágil"), { state.battleAnimSpeed }) { state.battleAnimSpeed = it })).row()
                     col.add(settingRow("Mostrar mapa en combate", toggleControl({ state.showOverworldInBattle }) { state.showOverworldInBattle = it })).row()
+                    if (onOpenBattleConfig != null) {
+                        val customizeBtn = TextButton("Estilos, Sprites y Atajos...", skin, "accent")
+                        customizeBtn.addListener(ModalChrome.click {
+                            audio.playSfx("blip", 0.7f)
+                            onOpenBattleConfig()
+                        })
+                        col.add(settingRow("Personalizar Interfaz", customizeBtn)).row()
+                    }
                 }
                 "sound" -> {
                     col.add(settingRow("Volumen Música", percentControl(listOf(0f, 0.25f, 0.50f, 0.75f, 1f), { audio.musicVolume }) { audio.musicVolume = it })).row()

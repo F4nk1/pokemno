@@ -97,9 +97,12 @@ type Item struct {
 	HealFull        bool     `json:"healFull"`
 	HealHalf        bool     `json:"healHalf"`
 	Revive          bool     `json:"revive"`
-	CureStatus      []string `json:"cureStatus"`
-	PPRestore       int      `json:"ppRestore"`
-	HoldEffect      string   `json:"holdEffect"`
+	CureStatus       []string `json:"cureStatus"`
+	PPRestore        int      `json:"ppRestore"`
+	PPAll            bool     `json:"ppAll"`
+	BattleStatBoost  string   `json:"battleStatBoost"`
+	BattleStatStages int      `json:"battleStatStages"`
+	HoldEffect       string   `json:"holdEffect"`
 	HoldEffectParam int      `json:"holdEffectParam"`
 	UsableInBattle  bool     `json:"usableInBattle"`
 	UsableOverworld bool     `json:"usableOverworld"`

@@ -156,6 +156,46 @@ class ProtobufRoundTripTest {
         val decFly = Pokemno.ClientEnvelope.parseFrom(fly.toByteArray())
         assertEquals(Pokemno.ClientEnvelope.PayloadCase.FLY_TO_MAP, decFly.payloadCase)
         assertEquals("MAP_SLATEPORT_CITY", decFly.flyToMap.mapId)
+
+        // RQ01: UseBattleItem targeting + PokemonView stat stages + ItemView battle flags round-trip
+        val useItem = Pokemno.ClientEnvelope.newBuilder()
+            .setBattleAction(
+                Pokemno.BattleAction.newBuilder()
+                    .setBattleId("b-2")
+                    .setUseItem(
+                        Pokemno.UseBattleItem.newBuilder()
+                            .setItemId("ITEM_ETHER")
+                            .setTargetPokemonId("mon-bench")
+                            .setMoveSlot(2)
+                            .build(),
+                    )
+                    .build(),
+            )
+            .build()
+        val decItem = Pokemno.ClientEnvelope.parseFrom(useItem.toByteArray()).battleAction.useItem
+        assertEquals("ITEM_ETHER", decItem.itemId)
+        assertEquals("mon-bench", decItem.targetPokemonId)
+        assertEquals(2, decItem.moveSlot)
+
+        val mon = Pokemno.PokemonView.newBuilder()
+            .setSpeciesId(252)
+            .setStatAtk(64)
+            .setStageAtk(2)
+            .setStageSpd(-1)
+            .build()
+        val decMon = Pokemno.PokemonView.parseFrom(mon.toByteArray())
+        assertEquals(64, decMon.statAtk)
+        assertEquals(2, decMon.stageAtk)
+        assertEquals(-1, decMon.stageSpd)
+
+        val iv = Pokemno.ItemView.newBuilder()
+            .setItemId("ITEM_X_ATTACK")
+            .setPpRestore(0)
+            .setPpAll(false)
+            .setBattleStatBoost("atk")
+            .build()
+        val decIv = Pokemno.ItemView.parseFrom(iv.toByteArray())
+        assertEquals("atk", decIv.battleStatBoost)
     }
 
     @Test
