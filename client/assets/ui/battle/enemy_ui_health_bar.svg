@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges">
+  <!-- Stepped pixel outer border -->
+  <rect x="2" y="0" width="60" height="32" fill="#2A2622"/>
+  <rect x="0" y="2" width="64" height="28" fill="#2A2622"/>
+  <rect x="1" y="1" width="62" height="30" fill="#2A2622"/>
+  <!-- Outer warm slate-crimson trim -->
+  <rect x="3" y="1" width="58" height="30" fill="#8C534E"/>
+  <rect x="1" y="3" width="62" height="26" fill="#8C534E"/>
+  <rect x="2" y="2" width="60" height="28" fill="#8C534E"/>
+  <!-- Cozy parchment body -->
+  <rect x="3" y="3" width="58" height="26" fill="#F8F3DF"/>
+  <!-- Inner highlight & bottom shadow -->
+  <rect x="3" y="3" width="58" height="2" fill="#FFFDF4"/>
+  <rect x="3" y="26" width="58" height="3" fill="#DDD4B4"/>
+  <rect x="3" y="25" width="58" height="1" fill="#C6BA92"/>
+  <!-- Right coral corner accent -->
+  <rect x="58" y="3" width="3" height="26" fill="#C96A5B"/>
+  <rect x="60" y="3" width="1" height="26" fill="#E39081"/>
+  <!-- Subtle pixel rivets -->
+  <rect x="4" y="5" width="1" height="1" fill="#B6AB82"/>
+  <rect x="4" y="24" width="1" height="1" fill="#B6AB82"/>
+</svg>

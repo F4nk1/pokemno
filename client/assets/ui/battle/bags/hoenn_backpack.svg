@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <!-- Handle & straps -->
+  <rect x="18" y="4" width="12" height="3" fill="#2A1D12"/>
+  <rect x="19" y="5" width="10" height="4" fill="#A66B2C"/>
+  <!-- Outer backpack silhouette -->
+  <rect x="10" y="9" width="28" height="32" fill="#2A1D12"/>
+  <rect x="8" y="13" width="32" height="26" fill="#2A1D12"/>
+  <rect x="11" y="10" width="26" height="30" fill="#D9822B"/>
+  <rect x="9" y="14" width="30" height="24" fill="#D9822B"/>
+  <!-- Top flap -->
+  <rect x="10" y="10" width="28" height="11" fill="#3B8C6E"/>
+  <rect x="11" y="11" width="26" height="8" fill="#4BA885"/>
+  <rect x="11" y="11" width="26" height="2" fill="#77CCA9"/>
+  <!-- Overflowing Poké Ball peeking out right pocket -->
+  <rect x="33" y="18" width="8" height="8" fill="#1F1B18"/>
+  <rect x="34" y="19" width="6" height="3" fill="#E63946"/>
+  <rect x="34" y="22" width="6" height="3" fill="#FFFDF4"/>
+  <rect x="36" y="21" width="2" height="2" fill="#FFFFFF"/>
+  <!-- Overflowing Potion bottle peeking out left pocket -->
+  <rect x="7" y="18" width="6" height="8" fill="#1F1B18"/>
+  <rect x="8" y="16" width="4" height="3" fill="#E8998D"/>
+  <rect x="8" y="19" width="4" height="6" fill="#A8DADC"/>
+  <rect x="9" y="20" width="2" height="4" fill="#67A7DB"/>
+  <!-- Buckle straps -->
+  <rect x="16" y="17" width="3" height="9" fill="#5E3A1C"/>
+  <rect x="29" y="17" width="3" height="9" fill="#5E3A1C"/>
+  <rect x="16" y="20" width="3" height="3" fill="#F2C94C"/>
+  <rect x="29" y="20" width="3" height="3" fill="#F2C94C"/>
+  <!-- Front zippered pocket -->
+  <rect x="13" y="27" width="22" height="10" fill="#B5661E"/>
+  <rect x="14" y="28" width="20" height="8" fill="#E89B41"/>
+  <rect x="14" y="28" width="20" height="2" fill="#F5C073"/>
+  <rect x="15" y="30" width="18" height="1" fill="#5E3A1C"/>
+  <rect x="23" y="31" width="2" height="3" fill="#F2C94C"/>
+  <!-- Shadow base -->
+  <rect x="10" y="38" width="28" height="2" fill="#8C4E16"/>
+</svg>

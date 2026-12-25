@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" shape-rendering="crispEdges">
+  <!-- Outer dark pixel outline -->
+  <rect x="2" y="0" width="60" height="24" fill="#1F1B18"/>
+  <rect x="0" y="2" width="64" height="20" fill="#1F1B18"/>
+  <rect x="1" y="1" width="62" height="22" fill="#1F1B18"/>
+  <!-- Type-themed border bevel -->
+  <rect x="2" y="2" width="60" height="20" fill="{{TYPE_DARK}}"/>
+  <rect x="2" y="2" width="60" height="18" fill="{{TYPE_PRIMARY}}"/>
+  <!-- Warm parchment inner card face for legibility -->
+  <rect x="3" y="3" width="58" height="17" fill="#FBF7E6"/>
+  <rect x="3" y="3" width="58" height="2" fill="#FFFDF7"/>
+  <rect x="3" y="18" width="58" height="2" fill="#E3DAC0"/>
+  <!-- Left type accent bar -->
+  <rect x="3" y="3" width="4" height="17" fill="{{TYPE_PRIMARY}}"/>
+  <rect x="3" y="3" width="1" height="17" fill="{{TYPE_LIGHT}}"/>
+  <!-- Subtle right bottom bevel -->
+  <rect x="59" y="17" width="2" height="3" fill="{{TYPE_LIGHT}}"/>
+</svg>

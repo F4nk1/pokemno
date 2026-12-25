@@ -145,6 +145,7 @@ internal class WorldInputController(
             return
         }
         if (cutscenes.isRunning()) return
+        if (modals.consumeBattleConfigKeySuppression() || modals.isCapturingBattleConfigKey) return
         val isAcro = state.biking && (state.useAcroBike || (state.itemCount("ITEM_ACRO_BIKE") > 0 && state.itemCount("ITEM_MACH_BIKE") == 0))
         if (isAcro) {
             val wheelieKey = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT)

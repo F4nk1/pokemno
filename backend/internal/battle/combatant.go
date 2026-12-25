@@ -88,6 +88,7 @@ type Combatant struct {
 	Flinched       bool
 	LeechSeeded    bool
 	TauntTurns     int
+	CritBoosted    bool
 	Stages         StatStages
 	IsShiny        bool
 	HeldItemID     string
@@ -133,6 +134,7 @@ func (c *Combatant) ClearSwitchVolatiles() {
 	c.Flinched = false
 	c.LeechSeeded = false
 	c.TauntTurns = 0
+	c.CritBoosted = false
 	c.ToxicTurns = 0
 	c.LockedMoveID = ""
 }
@@ -270,12 +272,17 @@ func (c *Combatant) ApplyMega(m *gamedata.MegaForm, cat *gamedata.Catalog) {
 
 // TriggerEntryAbility handles authentic switch-in abilities like Intimidate.
 func TriggerEntryAbility(cat *gamedata.Catalog, entrant, opp *Combatant, entrantSide, oppSide string) []Event {
+	return TriggerEntryAbilityWithField(cat, nil, entrant, opp, entrantSide, oppSide)
+}
+
+// TriggerEntryAbilityWithField handles switch-in abilities while respecting side protections like Mist.
+func TriggerEntryAbilityWithField(cat *gamedata.Catalog, field *BattleField, entrant, opp *Combatant, entrantSide, oppSide string) []Event {
 	if entrant == nil || opp == nil || entrant.HP <= 0 || opp.HP <= 0 {
 		return nil
 	}
 	switch entrant.EffectiveAbility() {
 	case "ABILITY_INTIMIDATE":
-		ev := changeStat(opp, oppSide, "atk", -1)
+		ev := changeStatWithField(field, opp, oppSide, "atk", -1, true)
 		ev.Text = fmt.Sprintf("¡Intimidación de %s! %s", entrant.EffectiveName(), ev.Text)
 		return []Event{ev}
 	}

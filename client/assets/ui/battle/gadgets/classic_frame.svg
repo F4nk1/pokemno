@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" shape-rendering="crispEdges">
+  <!-- Classic Hoenn Emerald GBA frame -->
+  <rect x="2" y="0" width="60" height="96" fill="#1D2B24"/>
+  <rect x="0" y="2" width="64" height="92" fill="#1D2B24"/>
+  <rect x="1" y="1" width="62" height="94" fill="#1D2B24"/>
+  <rect x="2" y="2" width="60" height="92" fill="#469978"/>
+  <rect x="4" y="4" width="56" height="88" fill="#E8F0DC"/>
+  <rect x="4" y="4" width="56" height="2" fill="#FFFDF4"/>
+  <rect x="4" y="90" width="56" height="2" fill="#C4D4B0"/>
+  <rect x="5" y="5" width="54" height="86" fill="#295E4A"/>
+  <rect x="6" y="6" width="52" height="84" fill="#327058"/>
+</svg>

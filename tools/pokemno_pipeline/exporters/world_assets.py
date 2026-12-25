@@ -14,6 +14,7 @@ from .sprites_ui import (
     export_badges_and_region_map,
     export_battle_environments,
     export_battle_visuals,
+    export_battle_ui_sprites,
     export_field_effects,
     export_fonts,
     export_minimalist_ui_icons,
@@ -28,8 +29,9 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
         export_avatars_and_npcs({})
         fx = export_field_effects()
         bv = export_battle_visuals()
+        export_battle_ui_sprites()
         af = export_anim_front_sprites()
-        print(f"Exported avatars + {len(fx)} field effects + battle visuals {bv} + anim_front {af}.")
+        print(f"Exported avatars + {len(fx)} field effects + battle visuals {bv} + battle UI sprites + anim_front {af}.")
         return
 
     print("Exporting data-driven Hoenn world (BFS campaign), physics, shops, items, hidden items, HM obstacles & NPCs...")
@@ -82,6 +84,7 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
     af = export_anim_front_sprites()
     print(f"  battle visuals={bv}, anim_front={af}")
     export_type_and_item_icons()
+    export_battle_ui_sprites()
     export_badges_and_region_map()
     export_minimalist_ui_icons()
     export_fonts()

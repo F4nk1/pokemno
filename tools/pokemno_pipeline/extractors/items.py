@@ -44,6 +44,25 @@ BALL_MULT_MAP = {
     "BALL_BEAST": 0.1,
 }
 
+BATTLE_STAT_BOOST_MAP: dict[str, tuple[str, int]] = {
+    "ITEM_X_ATTACK": ("atk", 2),
+    "ITEM_X_DEFENSE": ("def", 2),
+    "ITEM_X_SP_ATK": ("spAtk", 2),
+    "ITEM_X_SP_DEF": ("spDef", 2),
+    "ITEM_X_SPEED": ("spd", 2),
+    "ITEM_X_ACCURACY": ("acc", 2),
+    "ITEM_DIRE_HIT": ("crit", 1),
+    "ITEM_GUARD_SPEC": ("guard", 1),
+}
+
+PP_RESTORE_MAP: dict[str, tuple[int, bool]] = {
+    "ITEM_ETHER": (10, False),
+    "ITEM_MAX_ETHER": (99, False),
+    "ITEM_ELIXIR": (10, True),
+    "ITEM_MAX_ELIXIR": (99, True),
+    "ITEM_LEPPA_BERRY": (10, False),
+}
+
 
 def parse_item_effects() -> dict[str, dict[str, Any]]:
     """Extracts exact medicine heal/revive/status-cure/PP flags from src/data/pokemon/item_effects.h."""
@@ -134,15 +153,23 @@ def parse_items() -> dict[str, dict[str, Any]]:
         revive = bool(eff_data.get("revive", False))
         cure_status = eff_data.get("cureStatus", [])
         pp_restore = eff_data.get("ppRestore", 0)
+        pp_all = bool(eff_data.get("ppAll", False))
+        if key in PP_RESTORE_MAP:
+            pp_restore, pp_all = PP_RESTORE_MAP[key]
+
+        battle_stat_boost, battle_stat_stages = BATTLE_STAT_BOOST_MAP.get(key, ("", 0))
+        is_battle_stat = bool(battle_stat_boost)
+        is_overworld_only = key in ("ITEM_RARE_CANDY", "ITEM_HP_UP", "ITEM_PROTEIN", "ITEM_IRON", "ITEM_CARBOS", "ITEM_CALCIUM", "ITEM_ZINC")
 
         is_tm_hm = pocket == "POCKET_TM_HM" or key.startswith("ITEM_TM") or key.startswith("ITEM_HM")
         is_rod = key in ("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD")
         is_bike = key in ("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE")
-        is_medicine = bool(heal_hp > 0 or heal_full or heal_half or revive or cure_status or pp_restore > 0)
-        usable_in_battle = is_ball or (is_medicine and battle_usage != "")
+        is_medicine = bool(heal_hp > 0 or heal_full or heal_half or revive or cure_status or (pp_restore > 0 and pocket != "POCKET_BERRIES"))
+        usable_in_battle = (not is_overworld_only) and (is_ball or is_battle_stat or (pp_restore > 0) or (is_medicine and battle_usage != ""))
         usable_overworld = is_medicine or is_evo_stone or is_tm_hm or is_rod or is_bike
         equippable = (
             not is_ball
+            and not is_battle_stat
             and pocket not in ("POCKET_KEY_ITEMS", "POCKET_TM_HM")
             and (hold_eff != "" or is_mega_stone or is_evo_stone or pocket == "POCKET_BERRIES")
         )
@@ -151,8 +178,9 @@ def parse_items() -> dict[str, dict[str, Any]]:
             else "tm" if is_tm_hm
             else "mega_stone" if is_mega_stone
             else "evo_stone" if is_evo_stone
-            else "medicine" if is_medicine
+            else "battle_stat" if is_battle_stat
             else "berries" if pocket == "POCKET_BERRIES"
+            else "medicine" if is_medicine
             else "held" if equippable
             else "key" if pocket == "POCKET_KEY_ITEMS"
             else "other"
@@ -175,6 +203,9 @@ def parse_items() -> dict[str, dict[str, Any]]:
             "revive": revive,
             "cureStatus": cure_status,
             "ppRestore": pp_restore,
+            "ppAll": pp_all,
+            "battleStatBoost": battle_stat_boost,
+            "battleStatStages": battle_stat_stages,
             "holdEffect": hold_eff,
             "holdEffectParam": hold_param,
             "usableInBattle": usable_in_battle,

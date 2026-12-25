@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.math.Vector2
 import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.scenes.scene2d.Actor
+import com.badlogic.gdx.scenes.scene2d.InputEvent
+import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.utils.viewport.ExtendViewport
 import com.pokemno.client.app.AppServices
@@ -43,6 +45,7 @@ internal class WorldModalRouter(
     private val maps = services.maps
     private val avatars = services.avatars
     private val assets = services.assets
+    private val uiAssets = services.uiAssets
     private val audio = services.audio
     private val ioExecutor = services.ioExecutor
     var activeModal: Actor? = null
@@ -51,12 +54,25 @@ internal class WorldModalRouter(
         private set
     var activeComicBubble: ComicSpeechBubble? = null
         private set
+    var isCapturingBattleConfigKey: Boolean = false
+        private set
+    private var suppressHotkeysThisFrame: Boolean = false
+    private var battleConfigKeyListener: InputListener? = null
     var onHotbarChanged: () -> Unit = {}
 
     private val tmpVec3 = Vector3()
     private val tmpVec2 = Vector2()
 
+    fun consumeBattleConfigKeySuppression(): Boolean {
+        val was = suppressHotkeysThisFrame
+        suppressHotkeysThisFrame = false
+        return was
+    }
+
     fun closeModal() {
+        battleConfigKeyListener?.let { hudStage.removeCaptureListener(it) }
+        battleConfigKeyListener = null
+        isCapturingBattleConfigKey = false
         tooltips.hide()
         overlay.closePopover()
         activeModal?.remove()
@@ -228,7 +244,38 @@ internal class WorldModalRouter(
     fun toggleSettingsModal() {
         if (activeModalKind == "settings") return closeModal()
         if (activeModalKind == "starters") return
-        showModal("settings", SettingsModal.build(uiSkin, state, audio, onUnstuck = { ws.sendFieldAction("unstuck") }, onClose = ::closeModal))
+        showModal(
+            "settings",
+            SettingsModal.build(
+                uiSkin, state, audio,
+                onUnstuck = { ws.sendFieldAction("unstuck") },
+                onOpenBattleConfig = {
+                    val (modal, keyConsumer) = com.pokemno.client.feature.battle.BattleConfigModal.build(
+                        skin = uiSkin,
+                        state = state,
+                        audio = audio,
+                        uiAssets = uiAssets,
+                        onWaitingRebindChanged = { act -> isCapturingBattleConfigKey = act != null },
+                        onClose = ::toggleSettingsModal,
+                    )
+                    showModal("battle_config", modal)
+                    val listener = object : InputListener() {
+                        override fun keyDown(event: InputEvent, keycode: Int): Boolean {
+                            if (activeModalKind != "battle_config" || !isCapturingBattleConfigKey) return false
+                            if (keyConsumer(keycode)) {
+                                suppressHotkeysThisFrame = true
+                                event.stop()
+                                return true
+                            }
+                            return false
+                        }
+                    }
+                    battleConfigKeyListener = listener
+                    hudStage.addCaptureListener(listener)
+                },
+                onClose = ::closeModal,
+            ),
+        )
     }
 
     fun openItemTargetPicker(item: Pokemno.ItemView) {

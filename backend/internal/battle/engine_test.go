@@ -363,3 +363,139 @@ func TestConditionalPokeballsAndEventItemID(t *testing.T) {
 		t.Fatalf("Moon Ball evolution-line bonus not applied properly: normal=%d clefairy=%d", moonNormal, moonClefairy)
 	}
 }
+func TestPPRestoreAndBattleStatItems(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	ether := cat.Items["ITEM_ETHER"]
+	maxEther := cat.Items["ITEM_MAX_ETHER"]
+	elixir := cat.Items["ITEM_ELIXIR"]
+	xAtk := cat.Items["ITEM_X_ATTACK"]
+	direHit := cat.Items["ITEM_DIRE_HIT"]
+	guardSpec := cat.Items["ITEM_GUARD_SPEC"]
+
+	mon := &Combatant{
+		ID: "p1", Species: cat.SpeciesByID[25], Nickname: "Pikachu", Level: 25,
+		HP: 60, MaxHP: 60, Status: "none",
+		Moves: []MoveSlot{
+			{Slot: 0, MoveID: "MOVE_THUNDERSHOCK", PP: 5, MaxPP: 30},
+			{Slot: 1, MoveID: "MOVE_QUICK_ATTACK", PP: 20, MaxPP: 30},
+		},
+	}
+
+	if _, ok := ApplyPPRestoreItem(ether, mon, 0); !ok || mon.Moves[0].PP != 15 {
+		t.Fatalf("expected Ether to restore 10 PP (5->15), got %d ok=%v", mon.Moves[0].PP, ok)
+	}
+	if _, ok := ApplyPPRestoreItem(maxEther, mon, 0); !ok || mon.Moves[0].PP != 30 {
+		t.Fatalf("expected Max Ether to fill PP to 30, got %d ok=%v", mon.Moves[0].PP, ok)
+	}
+	if _, ok := ApplyPPRestoreItem(maxEther, mon, 0); ok {
+		t.Fatal("expected Max Ether to reject already-full move")
+	}
+	mon.Moves[0].PP = 10
+	if _, ok := ApplyPPRestoreItem(elixir, mon, 0); !ok || mon.Moves[0].PP != 20 || mon.Moves[1].PP != 30 {
+		t.Fatalf("expected Elixir to restore both moves, got %d / %d", mon.Moves[0].PP, mon.Moves[1].PP)
+	}
+
+	side := &SideConditions{}
+	if ev, ok := ApplyBattleStatItem(xAtk, mon, side); !ok || mon.Stages.Atk != 2 || ev.Kind != "stat" {
+		t.Fatalf("expected X Attack +2 Atk stage, got stage=%d ok=%v ev=%+v", mon.Stages.Atk, ok, ev)
+	}
+	mon.Stages.Atk = 6
+	if _, ok := ApplyBattleStatItem(xAtk, mon, side); ok {
+		t.Fatal("expected X Attack to reject when Atk stage is already +6")
+	}
+	if _, ok := ApplyBattleStatItem(direHit, mon, side); !ok || !mon.CritBoosted {
+		t.Fatal("expected Dire Hit to enable CritBoosted")
+	}
+	if _, ok := ApplyBattleStatItem(direHit, mon, side); ok {
+		t.Fatal("expected second Dire Hit to be rejected while active")
+	}
+	if _, ok := ApplyBattleStatItem(guardSpec, mon, side); !ok || side.MistTurns != 5 {
+		t.Fatalf("expected Guard Spec to set MistTurns=5, got %d ok=%v", side.MistTurns, ok)
+	}
+	if _, ok := ApplyBattleStatItem(guardSpec, mon, side); ok {
+		t.Fatal("expected second Guard Spec to be rejected while Mist active")
+	}
+}
+
+func TestMistTurnsProtectsAgainstOpponentStatDrops(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	rng := rand.New(rand.NewSource(77))
+	field := NewBattleField()
+
+	player := &Combatant{
+		ID: "p1", Species: cat.SpeciesByID[252], Nickname: "Treecko", Level: 20,
+		HP: 80, MaxHP: 80, Atk: 40, Def: 40, SpAtk: 50, SpDef: 45, Spd: 55, Status: "none",
+	}
+	opp := &Combatant{
+		ID: "o1", Species: cat.SpeciesByID[262], Nickname: "Mightyena", Level: 20,
+		HP: 80, MaxHP: 80, Atk: 55, Def: 45, SpAtk: 35, SpDef: 40, Spd: 50, Status: "none",
+		AbilityID: "ABILITY_INTIMIDATE",
+	}
+
+	if _, ok := ApplyBattleStatItem(cat.Items["ITEM_GUARD_SPEC"], player, &field.PlayerSide); !ok || field.PlayerSide.MistTurns != 5 {
+		t.Fatalf("expected Guard Spec to activate MistTurns=5, got %d", field.PlayerSide.MistTurns)
+	}
+
+	// 1. Primary stat-drop move (Growl / EFFECT_ATTACK_DOWN) from opponent must be blocked.
+	growl := gamedata.Move{
+		Name: "Gruñido", Type: "TYPE_NORMAL", Category: "status",
+		Effect: "EFFECT_ATTACK_DOWN", Power: 0, Accuracy: 100, Target: "TARGET_SELECTED",
+	}
+	evsPrimary := ExecuteMoveTurnWithField(cat, field, opp, player, "opponent", "player", growl, rng)
+	if player.Stages.Atk != 0 {
+		t.Fatalf("expected MistTurns to block primary Atk drop, got stage=%d", player.Stages.Atk)
+	}
+	foundMist := false
+	for _, ev := range evsPrimary {
+		if strings.Contains(ev.Text, "Neblina") {
+			foundMist = true
+		}
+	}
+	if !foundMist {
+		t.Fatalf("expected Mist protection event on primary stat drop, got %+v", evsPrimary)
+	}
+
+	// 2. Secondary stat-drop effect (100% Def -1) from opponent damaging move must be blocked.
+	crunch := gamedata.Move{
+		Name: "Triturar", Type: "TYPE_DARK", Category: "physical",
+		Power: 20, Accuracy: 100, AdditionalEffect: "MOVE_EFFECT_DEF_MINUS_1", AdditionalChance: 100,
+	}
+	evsSec := ExecuteMoveTurnWithField(cat, field, opp, player, "opponent", "player", crunch, rng)
+	if player.Stages.Def != 0 {
+		t.Fatalf("expected MistTurns to block secondary Def drop, got stage=%d", player.Stages.Def)
+	}
+	foundMistSec := false
+	for _, ev := range evsSec {
+		if strings.Contains(ev.Text, "Neblina") {
+			foundMistSec = true
+		}
+	}
+	if !foundMistSec {
+		t.Fatalf("expected Mist protection event on secondary stat drop, got %+v", evsSec)
+	}
+
+	// 3. Opponent Intimidate switch-in ability must be blocked by Mist.
+	evsIntim := ApplySwitchInHazardsAndAbilities(cat, field, opp, player, "opponent", "player")
+	if player.Stages.Atk != 0 {
+		t.Fatalf("expected MistTurns to block Intimidate Atk drop, got stage=%d", player.Stages.Atk)
+	}
+	foundMistIntim := false
+	for _, ev := range evsIntim {
+		if strings.Contains(ev.Text, "Neblina") {
+			foundMistIntim = true
+		}
+	}
+	if !foundMistIntim {
+		t.Fatalf("expected Mist protection event on Intimidate, got %+v", evsIntim)
+	}
+
+	// 4. Self-inflicted stat drop (Shell Smash) is NOT blocked by own Mist.
+	shellSmash := gamedata.Move{
+		Name: "Rompecoraza", Type: "TYPE_NORMAL", Category: "status",
+		Effect: "EFFECT_SHELL_SMASH", Power: 0, Accuracy: 0, Target: "TARGET_USER",
+	}
+	ExecuteMoveTurnWithField(cat, field, player, opp, "player", "opponent", shellSmash, rng)
+	if player.Stages.Def != -1 || player.Stages.SpDef != -1 || player.Stages.Atk != 2 {
+		t.Fatalf("expected self-inflicted Shell Smash drops to still apply under Mist, got %+v", player.Stages)
+	}
+}

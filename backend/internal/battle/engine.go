@@ -88,7 +88,7 @@ func ExecuteMoveTurnWithField(
 		if handled, fEvs := ApplyFieldMoveEffect(field, atk, def, atkSide, defSide, mv); handled {
 			return append(events, fEvs...)
 		}
-		events = append(events, applyMovePrimaryEffect(cat, atk, def, atkSide, defSide, mv, rng)...)
+		events = append(events, applyMovePrimaryEffect(cat, field, atk, def, atkSide, defSide, mv, rng)...)
 		events = append(events, TryTriggerBerry(cat, def, defSide)...)
 		events = append(events, TryTriggerBerry(cat, atk, atkSide)...)
 		return events

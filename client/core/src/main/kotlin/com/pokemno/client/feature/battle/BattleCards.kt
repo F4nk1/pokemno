@@ -1,21 +1,32 @@
 package com.pokemno.client.feature.battle
 
 import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.Group
+import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Scaling
 import com.pokemno.client.app.AssetStore
+import com.pokemno.client.audio.AudioManager
 import com.pokemno.client.domain.GameState
+import com.pokemno.client.ui.FloatingTooltipOverlay
 import com.pokemno.client.ui.ModalChrome
+import com.pokemno.client.ui.NinePatchInsets
+import com.pokemno.client.ui.UiAssetRegistry
 import com.pokemno.client.ui.UiTheme
 import pokemno.v1.Pokemno
 
-/** HUD ribbons, route/field condition chips, mini party strip, and sprite containers for BattleScreen. */
+/**
+ * R04, R05, R13 #2: Theme-synchronized SVG HUD cards with exact 2:1 PBH pixel Type Badges
+ * (`BattleUiWidgets.typeBadge`), outlined gradient/threshold HP bars, live stat-stage badges,
+ * and upgraded Pokéball party trays.
+ */
 internal object BattleCards {
     fun typeColorFromConst(moveType: String): Color {
         val clean = moveType.removePrefix("TYPE_").lowercase()
@@ -42,24 +53,28 @@ internal object BattleCards {
     }
 
     fun updateRouteBadge(skin: Skin, holder: Table, state: Pokemno.BattleState) {
-        val uiSkin = skin
         holder.clear()
         val (icon, text, color) = when {
-            state.kind == Pokemno.BattleKind.BATTLE_KIND_TRAINER -> Triple("sword", "${state.trainerName}  ·  ${state.opponentRemaining} rest.", UiTheme.amber)
-            state.kind == Pokemno.BattleKind.BATTLE_KIND_PVP -> Triple("users", state.trainerName.ifBlank { "Duelo PvP" }, UiTheme.blue)
-            state.shinyClauseActive -> Triple("sparkle", "Cláusula Shiny · Captura activa", UiTheme.gold)
-            state.routeLocked -> Triple("lock", "Ruta agotada · Solo Shiny", UiTheme.crimson)
-            else -> Triple("unlock", "1er encuentro · Captura libre", UiTheme.accentHover)
+            state.kind == Pokemno.BattleKind.BATTLE_KIND_TRAINER ->
+                Triple("sword", "${state.trainerName} · ${state.opponentRemaining} rest.", UiTheme.amber)
+            state.kind == Pokemno.BattleKind.BATTLE_KIND_PVP ->
+                Triple("users", state.trainerName.ifBlank { "Duelo PvP" }, UiTheme.blue)
+            state.shinyClauseActive ->
+                Triple("sparkle", "Cláusula Shiny · Captura activa", UiTheme.gold)
+            state.routeLocked ->
+                Triple("lock", "Ruta agotada · Solo Shiny", UiTheme.crimson)
+            else ->
+                Triple("unlock", "1er encuentro · Captura libre", UiTheme.accentHover)
         }
         val pill = Table().apply {
-            background = uiSkin.getDrawable("hud-pill")
-            pad(6f, 12f, 6f, 12f)
+            background = skin.getDrawable("hud-pill")
+            pad(5f, 10f, 5f, 10f)
         }
-        UiTheme.iconImage(icon, color)?.let { pill.add(it).size(15f).padRight(8f) }
-        pill.add(Label(text, uiSkin, "tiny").apply { this.color = color })
+        UiTheme.iconImage(icon, color)?.let { pill.add(it).size(14f).padRight(6f) }
+        pill.add(Label(text, skin, "pixel-tiny").apply { this.color = color })
         holder.add(pill).right().row()
 
-        val fieldChips = Table().apply { padTop(6f) }
+        val fieldChips = Table().apply { padTop(5f) }
         val weatherLabel = when (state.weather) {
             "sun" -> "Sol" to UiTheme.amber
             "rain" -> "Lluvia" to UiTheme.blue
@@ -70,9 +85,9 @@ internal object BattleCards {
         weatherLabel?.let { (lbl, col) ->
             fieldChips.add(Table().apply {
                 background = UiTheme.pillDrawable(Color(col.r, col.g, col.b, 0.25f), col)
-                pad(2f, 8f, 2f, 8f)
-                add(Label(lbl, uiSkin, "tiny").apply { this.color = col })
-            }).padLeft(5f)
+                pad(1f, 7f, 1f, 7f)
+                add(Label(lbl, skin, "pixel-tiny").apply { this.color = col })
+            }).padLeft(4f)
         }
         val terrainLabel = when (state.terrain) {
             "electric" -> "C. Eléctrico" to UiTheme.gold
@@ -84,145 +99,287 @@ internal object BattleCards {
         terrainLabel?.let { (lbl, col) ->
             fieldChips.add(Table().apply {
                 background = UiTheme.pillDrawable(Color(col.r, col.g, col.b, 0.25f), col)
-                pad(2f, 8f, 2f, 8f)
-                add(Label(lbl, uiSkin, "tiny").apply { this.color = col })
-            }).padLeft(5f)
+                pad(1f, 7f, 1f, 7f)
+                add(Label(lbl, skin, "pixel-tiny").apply { this.color = col })
+            }).padLeft(4f)
         }
         state.playerHazardsList.forEach { hz ->
             fieldChips.add(Table().apply {
-                background = UiTheme.pillDrawable(Color(0.22f, 0.74f, 0.97f, 0.20f))
-                pad(2f, 7f, 2f, 7f)
-                add(Label("Tú: $hz", uiSkin, "tiny").apply { this.color = UiTheme.blue })
-            }).padLeft(5f)
+                background = UiTheme.pillDrawable(Color(0.22f, 0.74f, 0.97f, 0.24f))
+                pad(1f, 6f, 1f, 6f)
+                add(Label("Tú: $hz", skin, "pixel-tiny").apply { this.color = UiTheme.blue })
+            }).padLeft(4f)
         }
         state.opponentHazardsList.forEach { hz ->
             fieldChips.add(Table().apply {
-                background = UiTheme.pillDrawable(Color(0.94f, 0.27f, 0.27f, 0.20f))
-                pad(2f, 7f, 2f, 7f)
-                add(Label("Rival: $hz", uiSkin, "tiny").apply { this.color = UiTheme.crimson })
-            }).padLeft(5f)
+                background = UiTheme.pillDrawable(Color(0.94f, 0.27f, 0.27f, 0.24f))
+                pad(1f, 6f, 1f, 6f)
+                add(Label("Rival: $hz", skin, "pixel-tiny").apply { this.color = UiTheme.crimson })
+            }).padLeft(4f)
         }
         if (fieldChips.children.size > 0) holder.add(fieldChips).right()
+    }
+
+    fun rebuildCardsForSlots(
+        skin: Skin,
+        gameState: GameState,
+        assets: AssetStore,
+        uiAssets: UiAssetRegistry,
+        holder: Table,
+        slots: List<CombatantSlot>,
+        isPlayer: Boolean,
+        state: Pokemno.BattleState?,
+        tooltips: FloatingTooltipOverlay? = null,
+        hpOverride: Int? = null,
+        maxHpOverride: Int? = null,
+        expOverride: Int? = null,
+        expMaxOverride: Int? = null,
+    ) {
+        holder.clear()
+        val compact = slots.size > 1
+        slots.forEachIndexed { idx, slot ->
+            val card = buildPokemonCard(
+                skin = skin,
+                gameState = gameState,
+                uiAssets = uiAssets,
+                mon = slot.mon,
+                isPlayer = isPlayer,
+                state = state,
+                compact = compact,
+                hpOverride = if (idx == 0 && hpOverride != null) hpOverride else slot.mon.hp,
+                maxHpOverride = if (idx == 0 && maxHpOverride != null) maxHpOverride else slot.mon.maxHp,
+                expOverride = if (idx == 0 && expOverride != null) expOverride else slot.mon.exp,
+                expMaxOverride = if (idx == 0 && expMaxOverride != null) expMaxOverride else slot.mon.expToNext,
+            )
+            holder.add(card).expandX().fillX().padBottom(if (idx < slots.lastIndex) 4f else 0f).row()
+        }
+
+        if (!compact && slots.isNotEmpty()) {
+            val activeMon = slots.first().mon
+            val tray = buildPartyTray(skin, gameState, uiAssets, isPlayer, activeMon.id, state, tooltips)
+            if (tray != null) holder.add(tray).padTop(4f).let { if (isPlayer) it.right() else it.left() }
+        }
     }
 
     fun rebuildPokemonCard(
         skin: Skin,
         gameState: GameState,
         assets: AssetStore,
+        uiAssets: UiAssetRegistry,
         holder: Table,
         mon: Pokemno.PokemonView,
         isPlayer: Boolean,
         state: Pokemno.BattleState?,
+        tooltips: FloatingTooltipOverlay? = null,
         hpOverride: Int = mon.hp,
         maxHpOverride: Int = mon.maxHp,
         expOverride: Int = mon.exp,
         expMaxOverride: Int = mon.expToNext,
     ) {
-        val uiSkin = skin
-        holder.clear()
-        val ribbon = Table().apply {
-            background = uiSkin.getDrawable(
-                when {
-                    mon.isShiny -> "card-gold"
-                    mon.isMega -> "card-accent"
-                    else -> "hud-pill"
-                },
-            )
-            pad(7f, 13f, 7f, 13f)
+        val dummySlot = CombatantSlot(if (isPlayer) "player" else "opponent", 0, mon, 0f, 0f, 0f)
+        rebuildCardsForSlots(
+            skin, gameState, assets, uiAssets, holder, listOf(dummySlot), isPlayer, state, tooltips,
+            hpOverride, maxHpOverride, expOverride, expMaxOverride,
+        )
+    }
+
+    private fun buildPokemonCard(
+        skin: Skin,
+        gameState: GameState,
+        uiAssets: UiAssetRegistry,
+        mon: Pokemno.PokemonView,
+        isPlayer: Boolean,
+        state: Pokemno.BattleState?,
+        compact: Boolean,
+        hpOverride: Int,
+        maxHpOverride: Int,
+        expOverride: Int,
+        expMaxOverride: Int,
+    ): Table {
+        val spec = uiAssets.themeManifest().themeById(gameState.battleUiConfig.unifiedThemeId)
+        val svgPath = if (isPlayer) spec.hudPlayerSvg else spec.hudEnemySvg
+        val bg = uiAssets.svgNinePatch(svgPath, 64, 32, NinePatchInsets(10, 10, 8, 8))
+            ?: skin.getDrawable(if (mon.isShiny) "card-gold" else "hud-pill")
+
+        val isLight = spec.isLightHud
+        val useGradientHp = spec.hpBarStyle == "gradient"
+        val bodyInk = Color.valueOf(spec.bodyTextHex)
+        val mutedInk = Color.valueOf(spec.mutedTextHex)
+        val nameStyle = if (compact) (if (isLight) "pixel-dark-small" else "pixel-small") else (if (isLight) "pixel-dark" else "pixel-medium")
+        val smallStyle = if (isLight) "pixel-dark-small" else "pixel-small"
+        val tinyStyle = if (isLight) "pixel-dark-tiny" else "pixel-tiny"
+
+        val card = Table().apply {
+            background = bg
+            pad(if (compact) 5f else 8f, if (isPlayer) 16f else 12f, if (compact) 5f else 8f, if (isPlayer) 12f else 16f)
         }
 
+        // Row 1: Caught icon + Name + Gender + Shiny + Mega + Status + Held Item + Level
         val top = Table()
         if (!isPlayer && state != null && state.kind == Pokemno.BattleKind.BATTLE_KIND_WILD && state.alreadyCaught) {
-            UiTheme.iconImage("pokeball", UiTheme.crimson)?.let { top.add(it).size(13f).padRight(6f) }
+            uiAssets.svgTexture("ui/battle/icon_pokeball_alive.svg", 16, 16)?.let { tex ->
+                top.add(Image(tex).apply { setScaling(Scaling.fit) }).size(14f).padRight(5f)
+            }
         }
         val nameTxt = if (isPlayer) mon.nickname.ifBlank { mon.name } else mon.name
-        top.add(Label(nameTxt, uiSkin, "outlined").apply {
-            color = if (mon.isShiny) UiTheme.gold else Color.WHITE
+        top.add(Label(nameTxt, skin, nameStyle).apply {
+            color = if (mon.isShiny) (if (isLight) Color.valueOf("B45309") else UiTheme.gold) else bodyInk
         }).left()
         if (mon.gender == "male" || mon.gender == "female") {
-            val gSym = if (mon.gender == "male") " ♂" else " ♀"
-            val gCol = if (mon.gender == "male") UiTheme.blue else Color.valueOf("F472B6")
-            top.add(Label(gSym, uiSkin, "outlined-small").apply { color = gCol }).left()
+            top.add(Label(if (mon.gender == "male") " ♂" else " ♀", skin, smallStyle).apply {
+                color = if (mon.gender == "male") {
+                    if (isLight) Color.valueOf("1D4ED8") else Color.valueOf("60A5FA")
+                } else {
+                    if (isLight) Color.valueOf("BE185D") else Color.valueOf("F472B6")
+                }
+            }).left()
         }
-        if (mon.isShiny) top.add(Label(" ★", uiSkin, "tiny").apply { color = UiTheme.gold }).padLeft(2f)
-        if (mon.isMega) UiTheme.iconImage("mega", UiTheme.violet)?.let { top.add(it).size(13f).padLeft(5f) }
+        if (mon.isShiny) top.add(Label(" ★", skin, tinyStyle).apply { color = if (isLight) Color.valueOf("B45309") else UiTheme.gold }).padLeft(2f)
+        if (mon.isMega) UiTheme.iconImage("mega", Color.valueOf("7C3AED"))?.let { top.add(it).size(13f).padLeft(4f) }
         UiTheme.statusBadge(mon.status)?.let { (code, col) ->
             top.add(Table().apply {
                 background = UiTheme.pillDrawable(col)
-                pad(1f, 5f, 1f, 5f)
-                add(Label(code, uiSkin, "tiny").apply { color = Color.WHITE })
-            }).padLeft(6f)
+                pad(0f, 5f, 0f, 5f)
+                add(Label(code, skin, "pixel-tiny").apply { color = Color.WHITE })
+            }).padLeft(5f)
         }
         if (isPlayer && mon.heldItemId.isNotBlank()) {
             UiTheme.itemIcon(mon.heldItemId)?.let { tex ->
-                top.add(Image(tex).apply { setScaling(Scaling.fit) }).size(16f).padLeft(6f)
+                top.add(Image(tex).apply { setScaling(Scaling.fit) }).size(16f).padLeft(5f)
             }
         }
         top.add().expandX()
-        top.add(Label("Nv. ${mon.level}", uiSkin, "outlined-small")).right()
-        ribbon.add(top).expandX().fillX().padBottom(4f).row()
+        top.add(Label("Nv.${mon.level}", skin, smallStyle).apply { color = bodyInk }).right()
+        card.add(top).expandX().fillX().padBottom(3f).row()
 
+        // Row 2: Canonical 2:1 Type Badges + live stat-stage chips (on BOTH player and opponent cards!)
+        val metaRow = Table()
+        mon.typesList.forEach { t ->
+            metaRow.add(BattleUiWidgets.typeBadge(skin, t, compact = false)).padRight(4f)
+        }
+        val stages = listOf(
+            "ATQ" to mon.stageAtk,
+            "DEF" to mon.stageDef,
+            "AE" to mon.stageSpAtk,
+            "DE" to mon.stageSpDef,
+            "VEL" to mon.stageSpd,
+            "PRE" to mon.stageAcc,
+            "EVA" to mon.stageEva,
+        ).filter { it.second != 0 }
+        metaRow.add().expandX()
+        stages.take(4).forEach { (lbl, st) ->
+            val isUp = st > 0
+            val col = if (isUp) {
+                if (isLight) Color.valueOf("15803D") else Color.valueOf("4ADE80")
+            } else {
+                if (isLight) Color.valueOf("B91C1C") else Color.valueOf("F87171")
+            }
+            val sign = if (isUp) "+$st" else "$st"
+            metaRow.add(Table().apply {
+                background = UiTheme.pillDrawable(Color(col.r, col.g, col.b, 0.16f), col)
+                pad(0f, 4f, 0f, 4f)
+                add(Label("$lbl$sign", skin, "tiny").apply { color = col })
+            }).padLeft(3f)
+        }
+        card.add(metaRow).expandX().fillX().padBottom(4f).row()
+
+        // Row 3: Pixel-outlined HP bar (gradient in Cyberpunk, threshold in others)
         val maxH = maxHpOverride.coerceAtLeast(1)
         val curH = hpOverride.coerceIn(0, maxH)
         val ratio = (curH.toFloat() / maxH.toFloat()).coerceIn(0f, 1f)
-        val barW = if (isPlayer) 262f else 242f
+        val hpBarW = if (compact) 170f else if (isPlayer) 246f else 230f
 
         val hpRow = Table()
-        hpRow.add(Label("PS", uiSkin, "tiny").apply { color = UiTheme.gold }).padRight(6f)
-        hpRow.add(ModalChrome.statBar(ratio, UiTheme.hpColor(ratio), barW, 8f)).expandX().left().padRight(8f)
-        val hpText = if (isPlayer) "$curH / $maxH" else "${(ratio * 100).toInt()}%"
-        hpRow.add(Label(hpText, uiSkin, "tiny").apply { color = Color.WHITE }).right()
-        ribbon.add(hpRow).expandX().fillX().padBottom(3f).row()
+        hpRow.add(Table().apply {
+            background = UiTheme.roundedPanel(Color.valueOf("1E2433"), Color.valueOf("1E2433"), 3, 0)
+            pad(1f, 5f, 1f, 5f)
+            add(Label("PS", skin, "pixel-tiny").apply { color = Color.valueOf("FACC15") })
+        }).padRight(5f)
+        hpRow.add(BattleUiWidgets.hpBar(ratio, hpBarW, if (compact) 8f else 10f, useGradientHp, uiAssets))
+            .expandX().left().padRight(6f)
+        val hpText = if (isPlayer) "$curH/$maxH" else "${(ratio * 100).toInt()}%"
+        hpRow.add(Label(hpText, skin, smallStyle).apply { color = bodyInk }).right()
+        card.add(hpRow).expandX().fillX().row()
 
-        if (isPlayer && expMaxOverride > 0) {
+        // Row 4: EXP bar (player only)
+        if (isPlayer && expMaxOverride > 0 && !compact) {
             val expRatio = (expOverride.toFloat() / expMaxOverride.toFloat()).coerceIn(0f, 1f)
-            val expRow = Table()
-            expRow.add(Label("EXP", uiSkin, "tiny").apply { color = UiTheme.textMuted }).padRight(6f)
-            expRow.add(ModalChrome.statBar(expRatio, UiTheme.blue, 295f, 3f)).expandX().left()
-            ribbon.add(expRow).expandX().fillX()
-        } else {
-            val typesRow = Table()
-            mon.typesList.forEach { t ->
-                typesRow.add(Table().apply {
-                    background = UiTheme.pillDrawable(UiTheme.typeColor(t))
-                    pad(1f, 6f, 1f, 6f)
-                    add(Label(t, uiSkin, "tiny").apply { color = Color.WHITE })
-                }).padRight(4f)
-            }
-            typesRow.add().expandX()
-            ribbon.add(typesRow).expandX().fillX()
+            val expRow = Table().apply { padTop(3f) }
+            expRow.add(Label("EXP", skin, tinyStyle).apply { color = if (isLight) Color.valueOf("1E40AF") else mutedInk }).padRight(5f)
+            expRow.add(ModalChrome.statBar(expRatio, Color.valueOf("2563EB"), 290f, 4f)).expandX().left()
+            card.add(expRow).expandX().fillX()
         }
+        return card
+    }
 
-        holder.add(ribbon).expandX().fillX().row()
-
-        if (isPlayer && gameState.party.isNotEmpty()) {
-            val strip = Table().apply { padTop(4f) }
-            strip.add().expandX()
+    private fun buildPartyTray(
+        skin: Skin,
+        gameState: GameState,
+        uiAssets: UiAssetRegistry,
+        isPlayer: Boolean,
+        activeMonId: String,
+        state: Pokemno.BattleState?,
+        tooltips: FloatingTooltipOverlay?,
+    ): Table? {
+        val spec = uiAssets.themeManifest().themeById(gameState.battleUiConfig.unifiedThemeId)
+        if (!isPlayer) {
+            if (state == null || state.kind == Pokemno.BattleKind.BATTLE_KIND_WILD) return null
+            val trayBg = uiAssets.svgNinePatch(spec.partyTrayEnemySvg, 64, 18, NinePatchInsets(8, 8, 5, 5))
+                ?: skin.getDrawable("hud-pill")
+            val tray = Table().apply { background = trayBg; pad(4f, 10f, 4f, 10f) }
+            val rem = state.opponentRemaining.coerceIn(0, 6)
             for (i in 0 until 6) {
-                val pm = gameState.party.getOrNull(i)
-                val slot = Table().apply {
-                    background = uiSkin.getDrawable(if (pm?.id == mon.id) "hud-slot-hover" else "hud-slot")
-                    pad(2f)
+                val svg = if (i < rem) "ui/battle/icon_pokeball_alive.svg" else "ui/battle/icon_pokeball_empty.svg"
+                uiAssets.svgTexture(svg, 24, 24)?.let { tex ->
+                    tray.add(Image(tex).apply { setScaling(Scaling.fit) }).size(22f).padRight(if (i < 5) 4f else 0f)
                 }
-                if (pm != null) {
-                    val tex = assets.loadPokemonSprite(pm.speciesId, "icon", pm.isShiny, pm.formId)
-                    if (tex != null) {
-                        slot.add(Image(tex).apply {
-                            setScaling(Scaling.fit)
-                            if (pm.hp <= 0) color = Color(0.35f, 0.35f, 0.35f, 0.65f)
-                        }).size(20f)
-                    } else {
-                        slot.add(Label("●", uiSkin, "tiny").apply {
-                            color = if (pm.hp <= 0) UiTheme.crimson else UiTheme.accentHover
-                        })
-                    }
-                } else {
-                    slot.add(Label("·", uiSkin, "tiny").apply { color = UiTheme.textMuted })
-                }
-                strip.add(slot).size(24f, 24f).padLeft(3f)
             }
-            holder.add(strip).expandX().fillX()
+            return tray
         }
+
+        if (gameState.party.isEmpty()) return null
+        val trayBg = uiAssets.svgNinePatch(spec.partyTrayPlayerSvg, 64, 18, NinePatchInsets(8, 8, 5, 5))
+            ?: skin.getDrawable("hud-pill")
+        val tray = Table().apply { background = trayBg; pad(4f, 10f, 4f, 10f) }
+        for (i in 0 until 6) {
+            val pm = gameState.party.getOrNull(i)
+            val ballSvg = when {
+                pm == null -> "ui/battle/icon_pokeball_empty.svg"
+                pm.hp <= 0 -> "ui/battle/icon_pokeball_fainted.svg"
+                pm.status.isNotBlank() && pm.status != "none" -> "ui/battle/icon_pokeball_status.svg"
+                else -> "ui/battle/icon_pokeball_alive.svg"
+            }
+            val slot = Table().apply {
+                background = if (pm?.id == activeMonId) {
+                    UiTheme.roundedPanel(Color(0.32f, 0.60f, 0.51f, 0.65f), UiTheme.gold, 4, 1)
+                } else {
+                    skin.getDrawable("transparent")
+                }
+                pad(2f)
+            }
+            uiAssets.svgTexture(ballSvg, 28, 28)?.let { tex ->
+                slot.add(Image(tex).apply { setScaling(Scaling.fit) }).size(24f)
+            }
+            if (pm != null && tooltips != null) {
+                slot.addListener(object : ClickListener() {
+                    override fun enter(event: InputEvent?, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
+                        if (pointer == -1) {
+                            val tip = FloatingTooltipOverlay.buildDarkKeybindPill(
+                                skin,
+                                "${pm.nickname.ifBlank { pm.name }} Nv.${pm.level}",
+                                subtitle = "PS: ${pm.hp}/${pm.maxHp}" + (UiTheme.statusBadge(pm.status)?.let { " · ${it.first}" } ?: ""),
+                            )
+                            tooltips.showAbove(slot, tip)
+                        }
+                    }
+                    override fun exit(event: InputEvent?, x: Float, y: Float, pointer: Int, toActor: Actor?) {
+                        if (pointer == -1) tooltips.hideIfAnchor(slot)
+                    }
+                })
+            }
+            tray.add(slot).size(28f).padLeft(if (i == 0) 0f else 3f)
+        }
+        return tray
     }
 
     fun rebuildSprite(skin: Skin, assets: AssetStore, holder: Group, mon: Pokemno.PokemonView, kind: String, size: Float): Image? {
@@ -251,7 +408,7 @@ internal object BattleCards {
             holder.addActor(img)
             img
         } else {
-            holder.addActor(Label(mon.name, skin, "subtitle").apply {
+            holder.addActor(Label(mon.name, skin, "pixel-medium").apply {
                 setSize(size, size)
                 setAlignment(Align.center)
             })

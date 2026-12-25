@@ -97,7 +97,9 @@ def export_anim_front_sprites() -> dict[str, int]:
         if af_src is None or af_dir is None:
             continue
         dst = out_dir / "anim_front" / f"{dex_id}.png"
-        if dst.exists() or _save_transparent_rgba(af_src, dst, crop_top_frame=False):
+        _, npal_src = _pick_file([af_dir] + folders, ("normal.pal",))
+        npal = parse_jasc_pal(npal_src) if npal_src is not None else None
+        if dst.exists() or _save_transparent_rgba(af_src, dst, crop_top_frame=False, pal_override=npal):
             counts["anim_front"] += 1
         _, pal_src = _pick_file([af_dir] + folders, ("shiny.pal",))
         if pal_src is not None:
@@ -139,7 +141,9 @@ def export_resource_pack() -> None:
         f_dir, f_src = _pick_file(folders, ("front.png", "anim_front.png"))
         if f_src is not None and f_dir is not None:
             is_anim = f_src.name == "anim_front.png"
-            if _save_transparent_rgba(f_src, out_dir / "front" / f"{dex_id}.png", crop_top_frame=is_anim):
+            _, npal_src = _pick_file([f_dir] + folders, ("normal.pal",))
+            npal = parse_jasc_pal(npal_src) if npal_src is not None else None
+            if _save_transparent_rgba(f_src, out_dir / "front" / f"{dex_id}.png", crop_top_frame=is_anim, pal_override=npal):
                 counts["front"] += 1
             _, pal_src = _pick_file([f_dir] + folders, ("shiny.pal",))
             if pal_src is not None:
@@ -149,7 +153,9 @@ def export_resource_pack() -> None:
 
         b_dir, b_src = _pick_file(folders, ("back.png",))
         if b_src is not None and b_dir is not None:
-            if _save_transparent_rgba(b_src, out_dir / "back" / f"{dex_id}.png"):
+            _, npal_src = _pick_file([b_dir] + folders, ("normal.pal",))
+            npal = parse_jasc_pal(npal_src) if npal_src is not None else None
+            if _save_transparent_rgba(b_src, out_dir / "back" / f"{dex_id}.png", pal_override=npal):
                 counts["back"] += 1
             _, pal_src = _pick_file([b_dir] + folders, ("shiny.pal",))
             if pal_src is not None:
@@ -164,7 +170,9 @@ def export_resource_pack() -> None:
 
         ow_dir, ow_src = _pick_file(folders, ("overworld.png",))
         if ow_src is not None and ow_dir is not None:
-            sz = _save_transparent_rgba(ow_src, out_dir / "followers" / f"{dex_id}.png")
+            _, ow_npal = _pick_file([ow_dir] + folders, ("overworld_normal.pal", "normal.pal"))
+            npal_ow = parse_jasc_pal(ow_npal) if ow_npal is not None else None
+            sz = _save_transparent_rgba(ow_src, out_dir / "followers" / f"{dex_id}.png", pal_override=npal_ow)
             if sz is not None:
                 counts["followers"] += 1
                 w, h = sz
@@ -191,13 +199,15 @@ def export_resource_pack() -> None:
                 mf_cands.append(gfx_root / parts[0] / parts[1].replace("_", "/"))
             mf_cands = [p for p in mf_cands if p.is_dir()]
             if mf_cands:
+                _, m_npal_src = _pick_file(mf_cands, ("normal.pal",))
+                m_npal = parse_jasc_pal(m_npal_src) if m_npal_src is not None else None
                 _, mf_src = _pick_file(mf_cands, ("front.png", "anim_front.png"))
                 if mf_src is not None:
-                    if _save_transparent_rgba(mf_src, out_dir / "mega_front" / f"{me['formConst']}.png", crop_top_frame=(mf_src.name == "anim_front.png")):
+                    if _save_transparent_rgba(mf_src, out_dir / "mega_front" / f"{me['formConst']}.png", crop_top_frame=(mf_src.name == "anim_front.png"), pal_override=m_npal):
                         counts["mega"] += 1
                 _, mb_src = _pick_file(mf_cands, ("back.png",))
                 if mb_src is not None:
-                    _save_transparent_rgba(mb_src, out_dir / "mega_back" / f"{me['formConst']}.png")
+                    _save_transparent_rgba(mb_src, out_dir / "mega_back" / f"{me['formConst']}.png", pal_override=m_npal)
 
     manifest["followers"] = followers_meta
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

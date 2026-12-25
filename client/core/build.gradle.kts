@@ -37,6 +37,7 @@ dependencies {
     api(libs.protobuf.java)
     api(libs.okhttp)
     api(libs.org.json)
+    api(libs.jsvg)
 
     testImplementation(libs.junit)
 }

@@ -66,12 +66,17 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 		return 0, 0, false
 	}
 
-	critDenom := 24
-	if mv.CritStage >= 1 {
-		critDenom = 8
+	critStage := mv.CritStage
+	if atk.CritBoosted {
+		critStage += 2
 	}
-	if mv.CritStage >= 2 {
+	critDenom := 24
+	if critStage == 1 {
+		critDenom = 8
+	} else if critStage == 2 {
 		critDenom = 2
+	} else if critStage >= 3 {
+		critDenom = 1
 	}
 	crit = rng.Intn(critDenom) == 0
 

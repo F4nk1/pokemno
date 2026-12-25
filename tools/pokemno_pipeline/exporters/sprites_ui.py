@@ -535,6 +535,36 @@ def export_battle_visuals() -> dict[str, int]:
     return counts
 
 
+def export_battle_ui_sprites() -> None:
+    """Exports official PBH move category icons (physical/special/status) and battle caught indicator."""
+    cat_src = REPO / "graphics/interface/category_icons.png"
+    if cat_src.exists():
+        cat_out = PACK / "ui/categories"
+        cat_out.mkdir(parents=True, exist_ok=True)
+        im = Image.open(cat_src)
+        idx_px = im.load() if im.mode == "P" else None
+        rgba = im.convert("RGBA")
+        # PBH category_icons.png is 16x48: three 16x16 icons stacked vertically (physical, special, status).
+        for idx, name in enumerate(("physical", "special", "status")):
+            y0 = idx * 16
+            if y0 + 16 > im.height:
+                break
+            patch = rgba.crop((0, y0, min(16, im.width), y0 + 16))
+            if idx_px is not None:
+                p_px = patch.load()
+                for y in range(patch.height):
+                    for x in range(patch.width):
+                        if int(idx_px[x, y0 + y]) == 0:
+                            p_px[x, y] = (0, 0, 0, 0)
+            patch.save(cat_out / f"{name}.png")
+
+    caught_src = REPO / "graphics/battle_interface/ball_caught_indicator.png"
+    if caught_src.exists():
+        b_out = PACK / "ui/battle"
+        b_out.mkdir(parents=True, exist_ok=True)
+        indexed_to_transparent_rgba(caught_src, b_out / "ball_caught_indicator.png")
+
+
 def export_fonts() -> None:
     dst = ROOT / "client/assets/fonts"
     dst.mkdir(parents=True, exist_ok=True)

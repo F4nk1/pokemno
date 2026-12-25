@@ -1,6 +1,8 @@
 package com.pokemno.client.domain
 
 import com.pokemno.client.avatar.AvatarPalettePresets
+import com.pokemno.client.feature.battle.BattleKeybinds
+import com.pokemno.client.feature.battle.BattleUiConfig
 import com.pokemno.client.feature.world.MapPack
 import pokemno.v1.Pokemno
 import java.util.concurrent.ConcurrentHashMap
@@ -49,6 +51,8 @@ class GameState(var serverUrl: String) {
     @Volatile var showOverworldInBattle: Boolean = true
     @Volatile var autoDeclinePvp: Boolean = false
     @Volatile var autoDeclineTrade: Boolean = false
+    val battleUiConfig: BattleUiConfig = BattleUiConfig()
+    val battleKeybinds: BattleKeybinds = BattleKeybinds()
     @Volatile var lastError: String? = null
     val hiddenFlags: MutableSet<String> = ConcurrentHashMap.newKeySet()
     val visitedMaps: MutableSet<String> = ConcurrentHashMap.newKeySet()

@@ -51,7 +51,7 @@ func ApplySwitchInHazardsAndAbilities(cat *gamedata.Catalog, f *BattleField, inc
 					}
 				}
 				if incoming.HP > 0 && sc.StickyWeb && incoming.EffectiveAbility() != "ABILITY_CLEAR_BODY" {
-					out = append(out, changeStat(incoming, inSide, "spd", -1))
+					out = append(out, changeStatWithField(f, incoming, inSide, "spd", -1, true))
 				}
 			}
 		}
@@ -60,7 +60,7 @@ func ApplySwitchInHazardsAndAbilities(cat *gamedata.Catalog, f *BattleField, inc
 		return out
 	}
 
-	out = append(out, TriggerEntryAbility(cat, incoming, opp, inSide, oppSide)...)
+	out = append(out, TriggerEntryAbilityWithField(cat, f, incoming, opp, inSide, oppSide)...)
 	if f != nil {
 		ab := incoming.EffectiveAbility()
 		switch ab {
@@ -280,6 +280,9 @@ func TickFieldEndOfTurn(f *BattleField, player, opp *Combatant) []Event {
 		}
 		if sc.TailwindTurns > 0 {
 			sc.TailwindTurns--
+		}
+		if sc.MistTurns > 0 {
+			sc.MistTurns--
 		}
 	}
 	decSide(&f.PlayerSide)

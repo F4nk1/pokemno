@@ -292,6 +292,9 @@ type ItemView struct {
 	IsTm            bool                   `protobuf:"varint,15,opt,name=is_tm,json=isTm,proto3" json:"is_tm,omitempty"`
 	BuyPrice        int32                  `protobuf:"varint,16,opt,name=buy_price,json=buyPrice,proto3" json:"buy_price,omitempty"`
 	CatchMult       float32                `protobuf:"fixed32,17,opt,name=catch_mult,json=catchMult,proto3" json:"catch_mult,omitempty"`
+	PpRestore       int32                  `protobuf:"varint,18,opt,name=pp_restore,json=ppRestore,proto3" json:"pp_restore,omitempty"`
+	PpAll           bool                   `protobuf:"varint,19,opt,name=pp_all,json=ppAll,proto3" json:"pp_all,omitempty"`
+	BattleStatBoost string                 `protobuf:"bytes,20,opt,name=battle_stat_boost,json=battleStatBoost,proto3" json:"battle_stat_boost,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -443,6 +446,27 @@ func (x *ItemView) GetCatchMult() float32 {
 		return x.CatchMult
 	}
 	return 0
+}
+
+func (x *ItemView) GetPpRestore() int32 {
+	if x != nil {
+		return x.PpRestore
+	}
+	return 0
+}
+
+func (x *ItemView) GetPpAll() bool {
+	if x != nil {
+		return x.PpAll
+	}
+	return false
+}
+
+func (x *ItemView) GetBattleStatBoost() string {
+	if x != nil {
+		return x.BattleStatBoost
+	}
+	return ""
 }
 
 type ShopItem struct {
@@ -2916,10 +2940,12 @@ func (x *SwitchPokemon) GetPokemonId() string {
 }
 
 type UseBattleItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ItemId        string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ItemId          string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	TargetPokemonId string                 `protobuf:"bytes,2,opt,name=target_pokemon_id,json=targetPokemonId,proto3" json:"target_pokemon_id,omitempty"` // Empty -> active player Pokémon; non-empty -> specific party Pokémon
+	MoveSlot        int32                  `protobuf:"varint,3,opt,name=move_slot,json=moveSlot,proto3" json:"move_slot,omitempty"`                       // 0..3 -> move slot for single-move Ether/Leppa Berry
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *UseBattleItem) Reset() {
@@ -2957,6 +2983,20 @@ func (x *UseBattleItem) GetItemId() string {
 		return x.ItemId
 	}
 	return ""
+}
+
+func (x *UseBattleItem) GetTargetPokemonId() string {
+	if x != nil {
+		return x.TargetPokemonId
+	}
+	return ""
+}
+
+func (x *UseBattleItem) GetMoveSlot() int32 {
+	if x != nil {
+		return x.MoveSlot
+	}
+	return 0
 }
 
 type CharacterView struct {
@@ -3282,6 +3322,13 @@ type PokemonView struct {
 	Friendship         int32                  `protobuf:"varint,39,opt,name=friendship,proto3" json:"friendship,omitempty"`
 	CaughtMapName      string                 `protobuf:"bytes,40,opt,name=caught_map_name,json=caughtMapName,proto3" json:"caught_map_name,omitempty"`
 	AbilityDescription string                 `protobuf:"bytes,41,opt,name=ability_description,json=abilityDescription,proto3" json:"ability_description,omitempty"`
+	StageAtk           int32                  `protobuf:"varint,42,opt,name=stage_atk,json=stageAtk,proto3" json:"stage_atk,omitempty"`
+	StageDef           int32                  `protobuf:"varint,43,opt,name=stage_def,json=stageDef,proto3" json:"stage_def,omitempty"`
+	StageSpAtk         int32                  `protobuf:"varint,44,opt,name=stage_sp_atk,json=stageSpAtk,proto3" json:"stage_sp_atk,omitempty"`
+	StageSpDef         int32                  `protobuf:"varint,45,opt,name=stage_sp_def,json=stageSpDef,proto3" json:"stage_sp_def,omitempty"`
+	StageSpd           int32                  `protobuf:"varint,46,opt,name=stage_spd,json=stageSpd,proto3" json:"stage_spd,omitempty"`
+	StageAcc           int32                  `protobuf:"varint,47,opt,name=stage_acc,json=stageAcc,proto3" json:"stage_acc,omitempty"`
+	StageEva           int32                  `protobuf:"varint,48,opt,name=stage_eva,json=stageEva,proto3" json:"stage_eva,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -3601,6 +3648,55 @@ func (x *PokemonView) GetAbilityDescription() string {
 		return x.AbilityDescription
 	}
 	return ""
+}
+
+func (x *PokemonView) GetStageAtk() int32 {
+	if x != nil {
+		return x.StageAtk
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageDef() int32 {
+	if x != nil {
+		return x.StageDef
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageSpAtk() int32 {
+	if x != nil {
+		return x.StageSpAtk
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageSpDef() int32 {
+	if x != nil {
+		return x.StageSpDef
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageSpd() int32 {
+	if x != nil {
+		return x.StageSpd
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageAcc() int32 {
+	if x != nil {
+		return x.StageAcc
+	}
+	return 0
+}
+
+func (x *PokemonView) GetStageEva() int32 {
+	if x != nil {
+		return x.StageEva
+	}
+	return 0
 }
 
 type StarterChoice struct {
@@ -6191,7 +6287,7 @@ const file_pokemno_proto_rawDesc = "" +
 	"\x04hair\x18\x03 \x01(\x05R\x04hair\x12\x16\n" +
 	"\x06outfit\x18\x04 \x01(\x05R\x06outfit\x12\x16\n" +
 	"\x06accent\x18\x05 \x01(\x05R\x06accent\x12\x14\n" +
-	"\x05pants\x18\x06 \x01(\x05R\x05pants\"\x8a\x04\n" +
+	"\x05pants\x18\x06 \x01(\x05R\x05pants\"\xec\x04\n" +
 	"\bItemView\x12\x17\n" +
 	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -6215,7 +6311,11 @@ const file_pokemno_proto_rawDesc = "" +
 	"\x05is_tm\x18\x0f \x01(\bR\x04isTm\x12\x1b\n" +
 	"\tbuy_price\x18\x10 \x01(\x05R\bbuyPrice\x12\x1d\n" +
 	"\n" +
-	"catch_mult\x18\x11 \x01(\x02R\tcatchMult\"M\n" +
+	"catch_mult\x18\x11 \x01(\x02R\tcatchMult\x12\x1d\n" +
+	"\n" +
+	"pp_restore\x18\x12 \x01(\x05R\tppRestore\x12\x15\n" +
+	"\x06pp_all\x18\x13 \x01(\bR\x05ppAll\x12*\n" +
+	"\x11battle_stat_boost\x18\x14 \x01(\tR\x0fbattleStatBoost\"M\n" +
 	"\bShopItem\x12\x17\n" +
 	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -6374,9 +6474,11 @@ const file_pokemno_proto_rawDesc = "" +
 	"\tRunAction\".\n" +
 	"\rSwitchPokemon\x12\x1d\n" +
 	"\n" +
-	"pokemon_id\x18\x01 \x01(\tR\tpokemonId\"(\n" +
+	"pokemon_id\x18\x01 \x01(\tR\tpokemonId\"q\n" +
 	"\rUseBattleItem\x12\x17\n" +
-	"\aitem_id\x18\x01 \x01(\tR\x06itemId\"\xd3\x03\n" +
+	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12*\n" +
+	"\x11target_pokemon_id\x18\x02 \x01(\tR\x0ftargetPokemonId\x12\x1b\n" +
+	"\tmove_slot\x18\x03 \x01(\x05R\bmoveSlot\"\xd3\x03\n" +
 	"\rCharacterView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1a\n" +
@@ -6407,7 +6509,8 @@ const file_pokemno_proto_rawDesc = "" +
 	"\x06max_pp\x18\b \x01(\x05R\x05maxPp\x12 \n" +
 	"\vdescription\x18\t \x01(\tR\vdescription\x12\x1a\n" +
 	"\baccuracy\x18\n" +
-	" \x01(\x05R\baccuracy\"\xf3\b\n" +
+	" \x01(\x05R\baccuracy\"\xc8\n" +
+	"\n" +
 	"\vPokemonView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -6454,7 +6557,16 @@ const file_pokemno_proto_rawDesc = "" +
 	"friendship\x18' \x01(\x05R\n" +
 	"friendship\x12&\n" +
 	"\x0fcaught_map_name\x18( \x01(\tR\rcaughtMapName\x12/\n" +
-	"\x13ability_description\x18) \x01(\tR\x12abilityDescription\"\x94\x01\n" +
+	"\x13ability_description\x18) \x01(\tR\x12abilityDescription\x12\x1b\n" +
+	"\tstage_atk\x18* \x01(\x05R\bstageAtk\x12\x1b\n" +
+	"\tstage_def\x18+ \x01(\x05R\bstageDef\x12 \n" +
+	"\fstage_sp_atk\x18, \x01(\x05R\n" +
+	"stageSpAtk\x12 \n" +
+	"\fstage_sp_def\x18- \x01(\x05R\n" +
+	"stageSpDef\x12\x1b\n" +
+	"\tstage_spd\x18. \x01(\x05R\bstageSpd\x12\x1b\n" +
+	"\tstage_acc\x18/ \x01(\x05R\bstageAcc\x12\x1b\n" +
+	"\tstage_eva\x180 \x01(\x05R\bstageEva\"\x94\x01\n" +
 	"\rStarterChoice\x12\x12\n" +
 	"\x04slot\x18\x01 \x01(\rR\x04slot\x12\x1d\n" +
 	"\n" +

@@ -7,17 +7,17 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 )
 
-func applyMovePrimaryEffect(cat *gamedata.Catalog, atk, def *Combatant, atkSide, defSide string, mv gamedata.Move, rng *rand.Rand) []Event {
+func applyMovePrimaryEffect(cat *gamedata.Catalog, field *BattleField, atk, def *Combatant, atkSide, defSide string, mv gamedata.Move, rng *rand.Rand) []Event {
 	var out []Event
 	switch mv.Effect {
 	case "EFFECT_NON_VOLATILE_STATUS":
-		if ev := applyMoveEffectToken(def, atk, defSide, atkSide, mv.StatusEffect, rng); ev != nil {
+		if ev := applyMoveEffectToken(field, def, atk, defSide, atkSide, mv.StatusEffect, true, rng); ev != nil {
 			out = append(out, *ev)
 		} else {
 			out = append(out, Event{Kind: "status", Side: defSide, Text: "No tuvo efecto."})
 		}
 	case "EFFECT_CONFUSE", "EFFECT_SWAGGER", "EFFECT_FLATTER":
-		if ev := applyMoveEffectToken(def, atk, defSide, atkSide, "MOVE_EFFECT_CONFUSION", rng); ev != nil {
+		if ev := applyMoveEffectToken(field, def, atk, defSide, atkSide, "MOVE_EFFECT_CONFUSION", true, rng); ev != nil {
 			out = append(out, *ev)
 		}
 		if mv.Effect == "EFFECT_SWAGGER" {
@@ -33,27 +33,27 @@ func applyMovePrimaryEffect(cat *gamedata.Catalog, atk, def *Combatant, atkSide,
 			out = append(out, Event{Kind: "status", Side: defSide, Text: fmt.Sprintf("¡%s fue infectado con drenadoras!", def.EffectiveName())})
 		}
 	case "EFFECT_ATTACK_DOWN":
-		out = append(out, changeStat(def, defSide, "atk", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "atk", -1, true))
 	case "EFFECT_ATTACK_DOWN_2":
-		out = append(out, changeStat(def, defSide, "atk", -2))
+		out = append(out, changeStatWithField(field, def, defSide, "atk", -2, true))
 	case "EFFECT_DEFENSE_DOWN":
-		out = append(out, changeStat(def, defSide, "def", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "def", -1, true))
 	case "EFFECT_DEFENSE_DOWN_2":
-		out = append(out, changeStat(def, defSide, "def", -2))
+		out = append(out, changeStatWithField(field, def, defSide, "def", -2, true))
 	case "EFFECT_SPEED_DOWN":
-		out = append(out, changeStat(def, defSide, "spd", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "spd", -1, true))
 	case "EFFECT_SPEED_DOWN_2":
-		out = append(out, changeStat(def, defSide, "spd", -2))
+		out = append(out, changeStatWithField(field, def, defSide, "spd", -2, true))
 	case "EFFECT_SPECIAL_ATTACK_DOWN":
-		out = append(out, changeStat(def, defSide, "spAtk", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "spAtk", -1, true))
 	case "EFFECT_SPECIAL_ATTACK_DOWN_2":
-		out = append(out, changeStat(def, defSide, "spAtk", -2))
+		out = append(out, changeStatWithField(field, def, defSide, "spAtk", -2, true))
 	case "EFFECT_SPECIAL_DEFENSE_DOWN":
-		out = append(out, changeStat(def, defSide, "spDef", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "spDef", -1, true))
 	case "EFFECT_SPECIAL_DEFENSE_DOWN_2":
-		out = append(out, changeStat(def, defSide, "spDef", -2))
+		out = append(out, changeStatWithField(field, def, defSide, "spDef", -2, true))
 	case "EFFECT_ACCURACY_DOWN":
-		out = append(out, changeStat(def, defSide, "acc", -1))
+		out = append(out, changeStatWithField(field, def, defSide, "acc", -1, true))
 	case "EFFECT_EVASION_UP":
 		out = append(out, changeStat(atk, atkSide, "eva", 1))
 	case "EFFECT_EVASION_UP_2":
@@ -106,15 +106,17 @@ func applyMovePrimaryEffect(cat *gamedata.Catalog, atk, def *Combatant, atkSide,
 		out = append(out, Event{Kind: "heal", Side: atkSide, HPAfter: atk.HP, Text: fmt.Sprintf("¡%s se durmió y recuperó todos sus PS!", atk.EffectiveName())})
 	default:
 		if mv.StatusEffect != "" {
-			if ev := applyMoveEffectToken(def, atk, defSide, atkSide, mv.StatusEffect, rng); ev != nil {
+			if ev := applyMoveEffectToken(field, def, atk, defSide, atkSide, mv.StatusEffect, true, rng); ev != nil {
 				out = append(out, *ev)
 			}
 		} else if mv.AdditionalEffect != "" {
 			tgt, tSide := def, defSide
+			fromOpp := true
 			if mv.AdditionalSelf {
 				tgt, tSide = atk, atkSide
+				fromOpp = false
 			}
-			if ev := applyMoveEffectToken(tgt, atk, tSide, atkSide, mv.AdditionalEffect, rng); ev != nil {
+			if ev := applyMoveEffectToken(field, tgt, atk, tSide, atkSide, mv.AdditionalEffect, fromOpp, rng); ev != nil {
 				out = append(out, *ev)
 			}
 		}
@@ -163,19 +165,19 @@ func resolvePostHitEffects(cat *gamedata.Catalog, field *BattleField, atk, def *
 			switch defAb {
 			case "ABILITY_STATIC":
 				if rng.Intn(100) < 30 {
-					if ev := applyMoveEffectToken(atk, def, atkSide, defSide, "MOVE_EFFECT_PARALYSIS", rng); ev != nil {
+					if ev := applyMoveEffectToken(field, atk, def, atkSide, defSide, "MOVE_EFFECT_PARALYSIS", true, rng); ev != nil {
 						events = append(events, *ev)
 					}
 				}
 			case "ABILITY_FLAME_BODY":
 				if rng.Intn(100) < 30 {
-					if ev := applyMoveEffectToken(atk, def, atkSide, defSide, "MOVE_EFFECT_BURN", rng); ev != nil {
+					if ev := applyMoveEffectToken(field, atk, def, atkSide, defSide, "MOVE_EFFECT_BURN", true, rng); ev != nil {
 						events = append(events, *ev)
 					}
 				}
 			case "ABILITY_POISON_POINT":
 				if rng.Intn(100) < 30 {
-					if ev := applyMoveEffectToken(atk, def, atkSide, defSide, "MOVE_EFFECT_POISON", rng); ev != nil {
+					if ev := applyMoveEffectToken(field, atk, def, atkSide, defSide, "MOVE_EFFECT_POISON", true, rng); ev != nil {
 						events = append(events, *ev)
 					}
 				}
@@ -220,12 +222,12 @@ func resolvePostHitEffects(cat *gamedata.Catalog, field *BattleField, atk, def *
 	if mv.AdditionalEffect != "" && mv.AdditionalChance > 0 && rng.Intn(100) < mv.AdditionalChance {
 		if mv.AdditionalSelf {
 			if atk.HP > 0 {
-				if ev := applyMoveEffectToken(atk, def, atkSide, defSide, mv.AdditionalEffect, rng); ev != nil {
+				if ev := applyMoveEffectToken(field, atk, def, atkSide, defSide, mv.AdditionalEffect, false, rng); ev != nil {
 					events = append(events, *ev)
 				}
 			}
 		} else if def.HP > 0 {
-			if ev := applyMoveEffectToken(def, atk, defSide, atkSide, mv.AdditionalEffect, rng); ev != nil {
+			if ev := applyMoveEffectToken(field, def, atk, defSide, atkSide, mv.AdditionalEffect, true, rng); ev != nil {
 				events = append(events, *ev)
 			}
 		}
@@ -233,7 +235,7 @@ func resolvePostHitEffects(cat *gamedata.Catalog, field *BattleField, atk, def *
 	return events
 }
 
-func applyMoveEffectToken(target, self *Combatant, tSide, sSide, token string, rng *rand.Rand) *Event {
+func applyMoveEffectToken(field *BattleField, target, self *Combatant, tSide, sSide, token string, fromOpponent bool, rng *rand.Rand) *Event {
 	switch token {
 	case "MOVE_EFFECT_BURN":
 		if target.Status != "none" || hasType(target, "TYPE_FIRE") {
@@ -286,28 +288,28 @@ func applyMoveEffectToken(target, self *Combatant, tSide, sSide, token string, r
 		target.ConfusionTurns = 2 + rng.Intn(3)
 		return &Event{Kind: "status", Side: tSide, Text: fmt.Sprintf("¡%s se confundió!", target.EffectiveName())}
 	case "MOVE_EFFECT_ATK_MINUS_1":
-		ev := changeStat(target, tSide, "atk", -1)
+		ev := changeStatWithField(field, target, tSide, "atk", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_ATK_MINUS_2":
-		ev := changeStat(target, tSide, "atk", -2)
+		ev := changeStatWithField(field, target, tSide, "atk", -2, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_DEF_MINUS_1":
-		ev := changeStat(target, tSide, "def", -1)
+		ev := changeStatWithField(field, target, tSide, "def", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_DEF_MINUS_2":
-		ev := changeStat(target, tSide, "def", -2)
+		ev := changeStatWithField(field, target, tSide, "def", -2, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_SPD_MINUS_1":
-		ev := changeStat(target, tSide, "spd", -1)
+		ev := changeStatWithField(field, target, tSide, "spd", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_SP_ATK_MINUS_1":
-		ev := changeStat(target, tSide, "spAtk", -1)
+		ev := changeStatWithField(field, target, tSide, "spAtk", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_SP_DEF_MINUS_1":
-		ev := changeStat(target, tSide, "spDef", -1)
+		ev := changeStatWithField(field, target, tSide, "spDef", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_ACC_MINUS_1":
-		ev := changeStat(target, tSide, "acc", -1)
+		ev := changeStatWithField(field, target, tSide, "acc", -1, fromOpponent)
 		return &ev
 	case "MOVE_EFFECT_ATK_PLUS_1":
 		ev := changeStat(self, sSide, "atk", 1)
@@ -323,6 +325,15 @@ func applyMoveEffectToken(target, self *Combatant, tSide, sSide, token string, r
 		return &ev
 	}
 	return nil
+}
+
+func changeStatWithField(field *BattleField, c *Combatant, side, stat string, delta int, fromOpponent bool) Event {
+	if fromOpponent && delta < 0 && field != nil {
+		if sc := field.Side(side); sc != nil && sc.MistTurns > 0 {
+			return Event{Kind: "stat", Side: side, Text: fmt.Sprintf("¡La Neblina protegió las estadísticas de %s!", c.EffectiveName())}
+		}
+	}
+	return changeStat(c, side, stat, delta)
 }
 
 func changeStat(c *Combatant, side, stat string, delta int) Event {

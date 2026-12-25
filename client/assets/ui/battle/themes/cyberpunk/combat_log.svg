@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cpLogB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1DF4FF"/>
+      <stop offset="48%" stop-color="#3A8FE8"/>
+      <stop offset="100%" stop-color="#2B3087"/>
+    </linearGradient>
+    <linearGradient id="cpLogG" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#B8EDFF" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#DFF5FF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F7FCFF" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" fill="url(#cpLogB)"/>
+  <rect x="2" y="2" width="60" height="60" fill="url(#cpLogG)"/>
+  <!-- Subtle header band glow -->
+  <rect x="2" y="2" width="60" height="11" fill="#9CE5FF" fill-opacity="0.38"/>
+  <rect x="2" y="13" width="60" height="1" fill="#24D9F2" fill-opacity="0.45"/>
+  <rect x="2" y="2" width="60" height="1.5" fill="#FFFFFF" fill-opacity="0.72"/>
+</svg>

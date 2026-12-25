@@ -65,6 +65,128 @@ func ApplyMedicineEffect(it gamedata.Item, hp, maxHP int, status string) (newHP 
 	return newHP, newStatus, "se curó de su problema de estado", true
 }
 
+// CanApplyPPRestoreItem validates whether a PP-restoring item (Ether / Elixir / Leppa Berry)
+// can be applied to target without mutating any move PP.
+func CanApplyPPRestoreItem(it gamedata.Item, target *Combatant, moveSlot int) (msg string, ok bool) {
+	if target == nil || target.HP <= 0 {
+		return "No puedes restaurar PP de un Pokémon debilitado.", false
+	}
+	if it.PPRestore <= 0 {
+		return "Este objeto no restaura PP.", false
+	}
+	if it.PPAll {
+		for i := range target.Moves {
+			if target.Moves[i].PP < target.Moves[i].MaxPP {
+				return "", true
+			}
+		}
+		return "Todos los movimientos ya tienen sus PP al máximo.", false
+	}
+	if moveSlot < 0 || moveSlot >= len(target.Moves) {
+		return "Movimiento no válido.", false
+	}
+	if target.Moves[moveSlot].PP >= target.Moves[moveSlot].MaxPP {
+		return "Ese movimiento ya tiene sus PP al máximo.", false
+	}
+	return "", true
+}
+
+// ApplyPPRestoreItem restores PP for a single move slot (Ether / Leppa Berry) or all moves (Elixir).
+func ApplyPPRestoreItem(it gamedata.Item, target *Combatant, moveSlot int) (msg string, ok bool) {
+	if errMsg, can := CanApplyPPRestoreItem(it, target, moveSlot); !can {
+		return errMsg, false
+	}
+	amt := it.PPRestore
+	if it.PPAll {
+		for i := range target.Moves {
+			if target.Moves[i].PP < target.Moves[i].MaxPP {
+				target.Moves[i].PP = min(target.Moves[i].MaxPP, target.Moves[i].PP+amt)
+			}
+		}
+		return "recuperó PP en sus movimientos", true
+	}
+	mv := &target.Moves[moveSlot]
+	mv.PP = min(mv.MaxPP, mv.PP+amt)
+	return "recuperó PP en ese movimiento", true
+}
+
+// CanApplyBattleStatItem validates whether an X-item, Dire Hit, or Guard Spec can be applied
+// without mutating Stages, CritBoosted, or MistTurns.
+func CanApplyBattleStatItem(it gamedata.Item, active *Combatant, sideCond *SideConditions) (msg string, ok bool) {
+	if active == nil || active.HP <= 0 {
+		return "Tu Pokémon no puede usar ese objeto ahora.", false
+	}
+	switch it.BattleStatBoost {
+	case "atk":
+		if active.Stages.Atk >= 6 {
+			return fmt.Sprintf("¡El Ataque de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "def":
+		if active.Stages.Def >= 6 {
+			return fmt.Sprintf("¡La Defensa de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "spAtk":
+		if active.Stages.SpAtk >= 6 {
+			return fmt.Sprintf("¡El Ataque Especial de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "spDef":
+		if active.Stages.SpDef >= 6 {
+			return fmt.Sprintf("¡La Defensa Especial de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "spd":
+		if active.Stages.Spd >= 6 {
+			return fmt.Sprintf("¡La Velocidad de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "acc":
+		if active.Stages.Acc >= 6 {
+			return fmt.Sprintf("¡La Precisión de %s no puede subir más!", active.EffectiveName()), false
+		}
+		return "", true
+	case "crit":
+		if active.CritBoosted {
+			return fmt.Sprintf("¡%s ya tiene el índice crítico aumentado!", active.EffectiveName()), false
+		}
+		return "", true
+	case "guard":
+		if sideCond != nil && sideCond.MistTurns > 0 {
+			return "¡Tu equipo ya está protegido por la Neblina!", false
+		}
+		return "", true
+	default:
+		return "Objeto de combate no válido.", false
+	}
+}
+
+// ApplyBattleStatItem applies X-items (+2 stage), Dire Hit (CritBoosted), or Guard Spec (MistTurns).
+func ApplyBattleStatItem(it gamedata.Item, active *Combatant, sideCond *SideConditions) (ev Event, ok bool) {
+	if errMsg, can := CanApplyBattleStatItem(it, active, sideCond); !can {
+		return Event{Text: errMsg}, false
+	}
+	stages := it.BattleStatStages
+	if stages <= 0 {
+		stages = 2
+	}
+	switch it.BattleStatBoost {
+	case "atk", "def", "spAtk", "spDef", "spd", "acc":
+		return changeStat(active, "player", it.BattleStatBoost, stages), true
+	case "crit":
+		active.CritBoosted = true
+		return Event{Kind: "stat", Side: "player", Text: fmt.Sprintf("¡%s se prepara para asestar golpes críticos!", active.EffectiveName())}, true
+	case "guard":
+		if sideCond != nil {
+			sideCond.MistTurns = 5
+		}
+		return Event{Kind: "screen", Side: "player", Text: "¡Tu equipo queda protegido contra reducciones de estadísticas!"}, true
+	default:
+		return Event{Text: "Objeto de combate no válido."}, false
+	}
+}
+
 // ComputeBallShakeOdds mirrors ComputeBallShakeOdds from Pokeemerald-Base-Hispana/src/battle_script_commands.c.
 func ComputeBallShakeOdds(maxHP, curHP, catchRate int, ballMult float64, status string) int {
 	if maxHP < 1 {

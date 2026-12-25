@@ -17,6 +17,7 @@ type SideConditions struct {
 	LightScreenTurns int
 	AuroraVeilTurns  int
 	TailwindTurns    int
+	MistTurns        int
 }
 
 // BattleField holds weather, terrain, Trick Room, and per-side field conditions.
@@ -82,6 +83,9 @@ func HazardLabels(sc SideConditions) []string {
 	}
 	if sc.TailwindTurns > 0 {
 		out = append(out, fmt.Sprintf("V. Afín (%d)", sc.TailwindTurns))
+	}
+	if sc.MistTurns > 0 {
+		out = append(out, fmt.Sprintf("Neblina (%d)", sc.MistTurns))
 	}
 	return out
 }

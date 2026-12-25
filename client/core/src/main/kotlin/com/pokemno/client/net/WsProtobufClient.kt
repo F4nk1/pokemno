@@ -328,13 +328,21 @@ class WsProtobufClient(
         )
     }
 
-    fun sendBattleItem(battleId: String, itemId: String = "ITEM_POTION") {
+    fun sendBattleItem(
+        battleId: String,
+        itemId: String = "ITEM_POTION",
+        targetPokemonId: String = "",
+        moveSlot: Int = -1,
+    ) {
+        val builder = Pokemno.UseBattleItem.newBuilder().setItemId(itemId)
+        if (targetPokemonId.isNotBlank()) builder.setTargetPokemonId(targetPokemonId)
+        if (moveSlot >= 0) builder.setMoveSlot(moveSlot)
         send(
             Pokemno.ClientEnvelope.newBuilder()
                 .setBattleAction(
                     Pokemno.BattleAction.newBuilder()
                         .setBattleId(battleId)
-                        .setUseItem(Pokemno.UseBattleItem.newBuilder().setItemId(itemId).build())
+                        .setUseItem(builder.build())
                         .build(),
                 )
                 .build(),

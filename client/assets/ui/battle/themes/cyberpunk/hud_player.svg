@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32">
+  <defs>
+    <linearGradient id="cpBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#24F3FF"/>
+      <stop offset="55%" stop-color="#4AA8F0"/>
+      <stop offset="100%" stop-color="#2B3087"/>
+    </linearGradient>
+    <linearGradient id="cpGlass" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#BCEEFF" stop-opacity="0.93"/>
+      <stop offset="55%" stop-color="#E2F6FF" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#F7FDFF" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="32" fill="url(#cpBorder)"/>
+  <rect x="2" y="2" width="60" height="28" fill="url(#cpGlass)"/>
+  <rect x="2" y="2" width="60" height="2" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="2" y="2" width="3" height="28" fill="#24F3FF" fill-opacity="0.72"/>
+  <rect x="5" y="28" width="57" height="1" fill="#7AB8E8" fill-opacity="0.45"/>
+</svg>

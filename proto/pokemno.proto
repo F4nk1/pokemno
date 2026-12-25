@@ -56,6 +56,9 @@ message ItemView {
   bool is_tm = 15;
   int32 buy_price = 16;
   float catch_mult = 17;
+  int32 pp_restore = 18;
+  bool pp_all = 19;
+  string battle_stat_boost = 20;
 }
 
 message ShopItem {
@@ -248,6 +251,8 @@ message SwitchPokemon {
 
 message UseBattleItem {
   string item_id = 1;
+  string target_pokemon_id = 2; // Empty -> active player Pokémon; non-empty -> specific party Pokémon
+  int32 move_slot = 3;          // 0..3 -> move slot for single-move Ether/Leppa Berry
 }
 
 message CharacterView {
@@ -324,6 +329,13 @@ message PokemonView {
   int32 friendship = 39;
   string caught_map_name = 40;
   string ability_description = 41;
+  int32 stage_atk = 42;
+  int32 stage_def = 43;
+  int32 stage_sp_atk = 44;
+  int32 stage_sp_def = 45;
+  int32 stage_spd = 46;
+  int32 stage_acc = 47;
+  int32 stage_eva = 48;
 }
 
 message StarterChoice {
