@@ -50,8 +50,8 @@ func ApplySwitchInHazardsAndAbilities(cat *gamedata.Catalog, f *BattleField, inc
 						}
 					}
 				}
-				if incoming.HP > 0 && sc.StickyWeb && incoming.EffectiveAbility() != "ABILITY_CLEAR_BODY" {
-					out = append(out, changeStatWithField(f, incoming, inSide, "spd", -1, true))
+				if incoming.HP > 0 && sc.StickyWeb {
+					out = append(out, changeStatWithContext(cat, f, nil, incoming, inSide, "spd", -1, true)...)
 				}
 			}
 		}
@@ -109,10 +109,18 @@ func ApplySwitchInHazardsAndAbilities(cat *gamedata.Catalog, f *BattleField, inc
 	return out
 }
 
-// ApplyFieldMoveEffect handles weather, terrain, hazards, screens, Tailwind, Trick Room, and Defog/Taunt.
+// ApplyFieldMoveEffect handles weather, terrain, hazards, screens, Tailwind, Trick Room, Wish, and Defog/Taunt.
 func ApplyFieldMoveEffect(f *BattleField, atk, def *Combatant, atkSide, defSide string, mv gamedata.Move) (handled bool, evs []Event) {
+	return ApplyFieldMoveEffectWithCatalog(nil, f, atk, def, atkSide, defSide, mv)
+}
+
+func ApplyFieldMoveEffectWithCatalog(cat *gamedata.Catalog, f *BattleField, atk, def *Combatant, atkSide, defSide string, mv gamedata.Move) (handled bool, evs []Event) {
 	if f == nil {
 		return false, nil
+	}
+	screenTurns := 5
+	if hasHoldEffect(cat, atk, "HOLD_EFFECT_LIGHT_CLAY") {
+		screenTurns = 8
 	}
 	switch mv.Effect {
 	case "EFFECT_WEATHER":
@@ -184,19 +192,28 @@ func ApplyFieldMoveEffect(f *BattleField, atk, def *Combatant, atkSide, defSide 
 		return true, []Event{{Kind: "hazard", Side: defSide, Text: "¡Una red viscosa cubrió el bando rival!"}}
 	case "EFFECT_REFLECT":
 		sc := f.Side(atkSide)
-		sc.ReflectTurns = 5
+		sc.ReflectTurns = screenTurns
 		return true, []Event{{Kind: "screen", Side: atkSide, Text: "¡Reflejo protegió tu bando contra ataques físicos!"}}
 	case "EFFECT_LIGHT_SCREEN":
 		sc := f.Side(atkSide)
-		sc.LightScreenTurns = 5
+		sc.LightScreenTurns = screenTurns
 		return true, []Event{{Kind: "screen", Side: atkSide, Text: "¡Pantalla Luz protegió tu bando contra ataques especiales!"}}
 	case "EFFECT_AURORA_VEIL":
 		if f.Weather != "hail" {
 			return true, []Event{{Kind: "miss", Side: atkSide, Text: "Pero falló (requiere nieve/granizo)."}}
 		}
 		sc := f.Side(atkSide)
-		sc.AuroraVeilTurns = 5
+		sc.AuroraVeilTurns = screenTurns
 		return true, []Event{{Kind: "screen", Side: atkSide, Text: "¡Velo Aurora protege todo tu bando!"}}
+	case "EFFECT_WISH":
+		sc := f.Side(atkSide)
+		if sc.WishTurns > 0 {
+			return true, []Event{{Kind: "miss", Side: atkSide, Text: "Pero falló."}}
+		}
+		sc.WishTurns = 2
+		sc.WishHealHP = max(1, atk.MaxHP/2)
+		sc.WishUserName = atk.EffectiveName()
+		return true, []Event{{Kind: "status", Side: atkSide, Text: fmt.Sprintf("¡%s pidió un deseo!", atk.EffectiveName())}}
 	case "EFFECT_TAILWIND":
 		sc := f.Side(atkSide)
 		sc.TailwindTurns = 4
@@ -216,6 +233,9 @@ func ApplyFieldMoveEffect(f *BattleField, atk, def *Combatant, atkSide, defSide 
 		return true, []Event{{Kind: "field", Side: atkSide, Text: "¡Despejar eliminó los peligros y pantallas del campo!"}}
 	case "EFFECT_TAUNT":
 		if def != nil {
+			if def.SubstituteHP > 0 && !bypassesSubstitute(atk, resolveMoveID(cat, mv)) {
+				return true, []Event{{Kind: "miss", Side: defSide, Text: "Pero falló."}}
+			}
 			def.TauntTurns = 3
 			return true, []Event{{Kind: "status", Side: defSide, Text: fmt.Sprintf("¡%s cayó en la Mofa!", def.EffectiveName())}}
 		}
@@ -234,10 +254,19 @@ func TickFieldEndOfTurn(f *BattleField, player, opp *Combatant) []Event {
 			return
 		}
 		ab := c.EffectiveAbility()
-		if f.Weather == "sand" && !hasType(c, "TYPE_ROCK") && !hasType(c, "TYPE_GROUND") && !hasType(c, "TYPE_STEEL") && ab != "ABILITY_MAGIC_GUARD" && ab != "ABILITY_OVERCOAT" && ab != "ABILITY_SAND_VEIL" && ab != "ABILITY_SAND_RUSH" {
+		if f.Weather == "sand" && !hasType(c, "TYPE_ROCK") && !hasType(c, "TYPE_GROUND") && !hasType(c, "TYPE_STEEL") && ab != "ABILITY_MAGIC_GUARD" && ab != "ABILITY_OVERCOAT" && ab != "ABILITY_SAND_VEIL" && ab != "ABILITY_SAND_RUSH" && !hasHoldEffect(nil, c, "HOLD_EFFECT_SAFETY_GOGGLES") {
 			dmg := max(1, c.MaxHP/16)
 			c.HP = max(0, c.HP-dmg)
 			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡La tormenta de arena azotó a %s!", c.EffectiveName())})
+		}
+		if f.Weather == "rain" && ab == "ABILITY_DRY_SKIN" && c.HP > 0 && c.HP < c.MaxHP {
+			heal := max(1, c.MaxHP/8)
+			c.HP = min(c.MaxHP, c.HP+heal)
+			out = append(out, Event{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡La Piel Seca de %s recuperó PS con la lluvia!", c.EffectiveName())})
+		} else if f.Weather == "sun" && ab == "ABILITY_DRY_SKIN" && c.HP > 0 {
+			dmg := max(1, c.MaxHP/8)
+			c.HP = max(0, c.HP-dmg)
+			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El sol intenso hirió a %s por su Piel Seca!", c.EffectiveName())})
 		}
 		if c.HP > 0 && c.HP < c.MaxHP && f.Terrain == "grassy" && isGrounded(c) {
 			heal := max(1, c.MaxHP/16)
@@ -268,7 +297,21 @@ func TickFieldEndOfTurn(f *BattleField, player, opp *Combatant) []Event {
 			out = append(out, Event{Kind: "field", Text: "Las dimensiones volvieron a la normalidad."})
 		}
 	}
-	decSide := func(sc *SideConditions) {
+	decSide := func(sc *SideConditions, active *Combatant, side string) {
+		if sc.WishTurns > 0 {
+			sc.WishTurns--
+			if sc.WishTurns == 0 {
+				if active != nil && active.HP > 0 && sc.WishHealHP > 0 {
+					active.HP = min(active.MaxHP, active.HP+sc.WishHealHP)
+					out = append(out, Event{
+						Kind: "heal", Side: side, HPAfter: active.HP,
+						Text: fmt.Sprintf("¡El deseo de %s se hizo realidad y curó a %s!", sc.WishUserName, active.EffectiveName()),
+					})
+				}
+				sc.WishHealHP = 0
+				sc.WishUserName = ""
+			}
+		}
 		if sc.ReflectTurns > 0 {
 			sc.ReflectTurns--
 		}
@@ -285,7 +328,7 @@ func TickFieldEndOfTurn(f *BattleField, player, opp *Combatant) []Event {
 			sc.MistTurns--
 		}
 	}
-	decSide(&f.PlayerSide)
-	decSide(&f.OpponentSide)
+	decSide(&f.PlayerSide, player, "player")
+	decSide(&f.OpponentSide, opp, "opponent")
 	return out
 }

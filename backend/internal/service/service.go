@@ -33,6 +33,7 @@ type Service interface {
 	ListParty(ctx context.Context, characterId string) ([]model.PokemonInstance, error)
 	ListOwnedFamilyRoots(ctx context.Context, characterId string) (map[int]bool, error)
 	SaveCharacterPosition(ctx context.Context, ch *model.Character) error
+	SaveCharacterRepel(ctx context.Context, ch *model.Character) error
 	IsRouteLocked(ctx context.Context, characterId, mapId string) (bool, error)
 	LockRouteEncounter(ctx context.Context, characterId, mapId string, speciesId int, outcome string) error
 	SaveCaughtPokemon(ctx context.Context, characterId, mapId string, mon *model.PokemonInstance) error
@@ -44,6 +45,7 @@ type Service interface {
 	ConsumeItem(ctx context.Context, characterId, itemId string, qty int) (bool, error)
 	SavePokemonExpAndLevel(ctx context.Context, pokemonId string, exp, level, maxHP, hp int) error
 	SavePokemonExpLevelAndEVs(ctx context.Context, pokemonId string, exp, level, maxHP, hp int, evs gamedata.BaseStats) error
+	UpdatePokemonFriendship(ctx context.Context, pokemonId string, friendship int) error
 
 	// Progression, PC, Pokédex & Social
 	HasFlag(ctx context.Context, characterId, key string) (bool, error)

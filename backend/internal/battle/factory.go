@@ -23,11 +23,15 @@ func FromModel(cat *gamedata.Catalog, m *model.PokemonInstance) *Combatant {
 	for _, mv := range m.Moves {
 		mvs = append(mvs, MoveSlot{Slot: mv.Slot, MoveID: mv.MoveID, PP: mv.PP, MaxPP: mv.MaxPP})
 	}
+	friendship := m.Friendship
+	if friendship <= 0 {
+		friendship = 70
+	}
 	c := &Combatant{
 		ID: m.ID, Species: sp, Nickname: m.Nickname, Level: m.Level, Exp: m.Exp,
-		HP: min(m.HP, st.MaxHP), MaxHP: st.MaxHP, Atk: st.Atk, Def: st.Def,
+		HP: min(m.HP, st.MaxHP), MaxHP: st.MaxHP, Friendship: friendship, Atk: st.Atk, Def: st.Def,
 		SpAtk: st.SpAtk, SpDef: st.SpDef, Spd: st.Spd,
-		IVs: ivs, EVs: evs, Nature: m.Nature, AbilityID: m.AbilityID, Gender: m.Gender,
+		IVs: ivs, EVs: evs, Nature: m.Nature, AbilityID: m.AbilityID, AbilitySlot: m.AbilitySlot, Gender: m.Gender,
 		Status: m.Status, IsShiny: m.IsShiny, Moves: mvs,
 	}
 	if m.HeldItemID != nil {
@@ -73,20 +77,22 @@ func BuildFullHealPvpParty(cat *gamedata.Catalog, src []model.PokemonInstance) [
 
 // NewWildCombatant constructs a wild encounter combatant with rolled IVs, nature, gender, and ability.
 func NewWildCombatant(cat *gamedata.Catalog, sp *gamedata.Species, level int, isShiny bool, rng *rand.Rand) *Combatant {
-	wIVs := RollIVs(rng)
+	return NewStaticCombatant(cat, sp, level, isShiny, 0, rng)
+}
+
+// NewStaticCombatant constructs a wild/static encounter combatant with optional guaranteed 31 IVs.
+func NewStaticCombatant(cat *gamedata.Catalog, sp *gamedata.Species, level int, isShiny bool, guaranteedIV31 int, rng *rand.Rand) *Combatant {
+	wIVs := RollIVsWithGuaranteed31(rng, guaranteedIV31)
 	wNature := RollNature(cat, rng)
 	wGender := RollGender(sp.GenderRatio, rng)
 	wNatDef := cat.NatureByName[wNature]
 	wStats := ComputeStatsFull(sp.SpeciesID, sp.BaseStats, wIVs, gamedata.BaseStats{}, wNatDef, level)
-	wAbility := FirstAbility(sp.Abilities)
-	if len(sp.Abilities) > 1 {
-		wAbility = sp.Abilities[rng.Intn(min(2, len(sp.Abilities)))]
-	}
+	wAbility, wAbilitySlot := RollAbility(sp.Abilities, rng)
 	return &Combatant{
 		ID: uuid.NewString(), Species: sp, Nickname: sp.Name, Level: level,
 		HP: wStats.MaxHP, MaxHP: wStats.MaxHP, Atk: wStats.Atk, Def: wStats.Def,
 		SpAtk: wStats.SpAtk, SpDef: wStats.SpDef, Spd: wStats.Spd,
-		IVs: wIVs, Nature: wNature, AbilityID: wAbility, Gender: wGender,
+		IVs: wIVs, Nature: wNature, AbilityID: wAbility, AbilitySlot: wAbilitySlot, Gender: wGender,
 		Status: "none", IsShiny: isShiny, Moves: BuildStartingMoves(cat, sp, level),
 	}
 }

@@ -558,7 +558,9 @@ CREATE OR REPLACE FUNCTION fn_starter_elegir(
     p_nature       TEXT,
     p_gender       TEXT,
     p_map_id       TEXT,
-    p_moves_json   JSONB
+    p_moves_json   JSONB,
+    p_is_shiny     BOOLEAN DEFAULT FALSE,
+    p_ability_slot SMALLINT DEFAULT 0
 ) RETURNS UUID
 LANGUAGE plpgsql
 AS $$
@@ -601,7 +603,7 @@ BEGIN
         p_character_id, p_species_id, p_nickname, p_level, p_max_hp, p_max_hp,
         COALESCE(p_ivs[1], 0), COALESCE(p_ivs[2], 0), COALESCE(p_ivs[3], 0),
         COALESCE(p_ivs[4], 0), COALESCE(p_ivs[5], 0), COALESCE(p_ivs[6], 0),
-        p_ability_id, 0, p_nature, p_gender, FALSE, 'none',
+        p_ability_id, p_ability_slot, p_nature, p_gender, COALESCE(p_is_shiny, FALSE), 'none',
         'ITEM_POKE_BALL', p_character_id, v_ot_name, p_level,
         'party', 0, 0, p_map_id
     )
@@ -631,9 +633,13 @@ BEGIN
     WHERE id = p_character_id;
 
     INSERT INTO character_pokedex (character_id, species_id, seen, caught, shiny_caught)
-    VALUES (p_character_id, p_species_id, TRUE, TRUE, FALSE)
+    VALUES (p_character_id, p_species_id, TRUE, TRUE, COALESCE(p_is_shiny, FALSE))
     ON CONFLICT (character_id, species_id)
-    DO UPDATE SET seen = TRUE, caught = TRUE, updated_at = NOW();
+    DO UPDATE SET
+        seen = TRUE,
+        caught = TRUE,
+        shiny_caught = (character_pokedex.shiny_caught OR EXCLUDED.shiny_caught),
+        updated_at = NOW();
 
     RETURN v_mon_id;
 END;
@@ -1257,6 +1263,50 @@ BEGIN
         facing = p_facing,
         surfing = p_surfing,
         biking = p_biking,
+        updated_at = NOW()
+    WHERE id = p_character_id;
+
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    IF v_rows = 0 THEN
+        RAISE EXCEPTION 'Personaje no encontrado.' USING ERRCODE = 'P0002';
+    END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION fn_pokemon_actualizar_amistad(
+    p_pokemon_id UUID,
+    p_friendship SMALLINT
+) RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    UPDATE pokemon_instances
+    SET friendship = LEAST(255, GREATEST(0, p_friendship)),
+        updated_at = NOW()
+    WHERE id = p_pokemon_id;
+
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    IF v_rows = 0 THEN
+        RAISE EXCEPTION 'Pokémon no encontrado.' USING ERRCODE = 'P0002';
+    END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION fn_personaje_guardar_repelente(
+    p_character_id  UUID,
+    p_repel_steps   SMALLINT,
+    p_repel_item_id TEXT DEFAULT NULL
+) RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    UPDATE characters
+    SET repel_steps = GREATEST(0, p_repel_steps),
+        repel_item_id = CASE WHEN GREATEST(0, p_repel_steps) > 0 THEN p_repel_item_id ELSE NULL END,
         updated_at = NOW()
     WHERE id = p_character_id;
 

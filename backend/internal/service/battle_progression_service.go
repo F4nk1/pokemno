@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"math/rand"
 	"time"
@@ -33,9 +34,14 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerS
 		if !b.IsPvP {
 			bs.awardBattleExpAndEvolve(ctx, sess, room, ch, b, b.WildMon, res)
 		}
-		if b.IsTrainer && b.TrainerIdx+1 < len(b.TrainerParty) {
-			b.TrainerIdx++
-			b.WildMon = b.TrainerParty[b.TrainerIdx]
+		nextIdx := -1
+		if b.IsTrainer {
+			nextIdx = battle.ChooseBestTrainerSwitchAfterKO(bs.cat, b.Field, b.TrainerParty, b.TrainerIdx, b.PlayerMon, b.AITier)
+		}
+		if b.IsTrainer && nextIdx >= 0 {
+			b.TrainerIdx = nextIdx
+			b.WildMon = b.TrainerParty[nextIdx]
+			b.AISwitchStreak = 0
 			b.Participants = map[string]bool{}
 			if b.PlayerMon.HP > 0 {
 				b.Participants[b.PlayerMon.ID] = true
@@ -60,6 +66,12 @@ func (bs *BattleService) resolvePostTurnFaints(ctx context.Context, sess PlayerS
 		} else {
 			res.Outcome = OutcomeLost
 			res.Events = append(res.Events, battle.Event{Kind: "faint", Side: "player", Text: "¡No te quedan Pokémon para combatir! Regresando al Centro Pokémon..."})
+		}
+	} else if res.Outcome == OutcomeOngoing && b.PlayerMon != nil && b.PlayerMon.PendingPivot && b.PlayerMon.HP > 0 {
+		b.PlayerMon.PendingPivot = false
+		if b.NextAlivePlayerIndex(b.ActiveIdx) >= 0 {
+			b.AwaitingForcedSwitch = true
+			res.Events = append(res.Events, battle.Event{Kind: "switch_prompt", Side: "player", Text: fmt.Sprintf("¡%s regresó con su entrenador! Elige tu relevo.", b.PlayerMon.EffectiveName())})
 		}
 	}
 }
@@ -97,6 +109,71 @@ func (bs *BattleService) grantBattleVictoryRewards(ctx context.Context, sess Pla
 					}
 				}
 			}
+		}
+		if b.TrainerID == "TRAINER_WALLACE" {
+			type hofPartyMember struct {
+				PokemonID string `json:"pokemonId"`
+				SpeciesID int    `json:"speciesId"`
+				Species   string `json:"species"`
+				Nickname  string `json:"nickname"`
+				Level     int    `json:"level"`
+				IsShiny   bool   `json:"isShiny"`
+			}
+			snapshot := make([]hofPartyMember, 0, len(b.PlayerParty))
+			for _, cm := range b.PlayerParty {
+				if cm == nil {
+					continue
+				}
+				entry := hofPartyMember{
+					PokemonID: cm.ID,
+					Nickname:  cm.Nickname,
+					Level:     cm.Level,
+					IsShiny:   cm.IsShiny,
+				}
+				if cm.Species != nil {
+					entry.SpeciesID = cm.Species.SpeciesID
+					entry.Species = cm.Species.Name
+				}
+				snapshot = append(snapshot, entry)
+			}
+			rawSnap, err := json.Marshal(snapshot)
+			if err != nil {
+				rawSnap = []byte("[]")
+			}
+			if _, err := bs.repo.RecordHallOfFame(ctx, room.ID, ch.ID, string(rawSnap)); err != nil {
+				tracer.Errorf(ctx, "RecordHallOfFame failed (room=%s char=%s): %v", room.ID, ch.ID, err)
+			} else {
+				res.Events = append(res.Events, battle.Event{
+					Kind: "reward",
+					Text: "¡Felicidades! ¡Has vencido al Campeón Plubio y tu equipo ha sido inscrito en el Hall de la Fama de Hoenn!",
+				})
+				res.Feeds = append(res.Feeds, FeedNotice{
+					RoomID:      room.ID,
+					CharacterID: ch.ID,
+					Kind:        "champion",
+					Message:     fmt.Sprintf("¡%s venció al Campeón Plubio y se proclamó nuevo Campeón de Hoenn!", sess.SessionUsername()),
+				})
+			}
+		}
+		if b.PendingStoryEventID != "" {
+			if ev, ok := bs.cat.StoryEvents[b.PendingStoryEventID]; ok {
+				dialogAfter, granted := CompleteStoryEvent(ctx, bs.repo, bs.cat, sess, ch, &ev, rand.New(rand.NewSource(time.Now().UnixNano())))
+				if granted {
+					if dialogAfter != "" {
+						res.Events = append(res.Events, battle.Event{Kind: "reward", Text: dialogAfter})
+					} else if ev.RewardSpecies > 0 {
+						if sp := bs.cat.SpeciesByID[ev.RewardSpecies]; sp != nil {
+							res.Events = append(res.Events, battle.Event{Kind: "reward", Text: fmt.Sprintf("¡Recibiste a %s (Nv. %d)!", sp.Name, max(1, ev.RewardLevel))})
+						}
+					}
+				}
+			}
+		}
+	} else if !b.IsTrainer && b.StaticDefeatedFlag != "" {
+		if err := bs.repo.SetFlag(ctx, ch.ID, b.StaticDefeatedFlag, 1); err != nil {
+			tracer.Errorf(ctx, "SetFlag(static:%s) failed (char=%s): %v", b.StaticDefeatedFlag, ch.ID, err)
+		} else {
+			sess.InvalidateFlagsCache()
 		}
 	} else if !b.IsTrainer && room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
 		if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "defeated"); err != nil {
@@ -174,26 +251,23 @@ func (bs *BattleService) checkPostExpEvolution(ctx context.Context, sess PlayerS
 	for _, mv := range winner.Moves {
 		knownMoveIDs = append(knownMoveIDs, mv.MoveID)
 	}
-	flagsMap, _ := bs.repo.ListFlags(ctx, ch.ID)
-	frKey := "friendship:" + winner.ID
-	friendship := flagsMap[frKey]
-	if friendship == 0 {
-		friendship = 70
+	if winner.Friendship <= 0 {
+		winner.Friendship = 70
 	}
 	if leveled {
-		friendship = min(255, friendship+15)
-		if err := bs.repo.SetFlag(ctx, ch.ID, frKey, friendship); err != nil {
-			tracer.Errorf(ctx, "SetFlag(%s) failed (char=%s): %v", frKey, ch.ID, err)
+		winner.Friendship = min(255, winner.Friendship+15)
+		if err := bs.repo.UpdatePokemonFriendship(ctx, winner.ID, winner.Friendship); err != nil {
+			tracer.Errorf(ctx, "UpdatePokemonFriendship failed (pokemon=%s): %v", winner.ID, err)
 		}
 	}
-	evolved := battle.CheckLevelEvolutionFull(bs.cat, winner.Species, level, winner.Gender, winner.HeldItemID, knownMoveIDs, friendship, world.DayPhase(time.Now()))
+	evolved := battle.CheckLevelEvolutionFull(bs.cat, winner.Species, level, winner.Gender, winner.HeldItemID, knownMoveIDs, winner.Friendship, world.DayPhase(time.Now()))
 	if evolved == nil {
 		return
 	}
 	oldSp := winner.Species
 	oldName := winner.Nickname
 	prevMaxHP := winner.MaxHP
-	newAbility := battle.EvolvedAbility(oldSp, evolved, winner.AbilityID)
+	newAbility := battle.EvolvedAbilityWithSlot(oldSp, evolved, winner.AbilityID, winner.AbilitySlot)
 	winner.Species = evolved
 	winner.AbilityID = newAbility
 	if winner.Nickname == oldSp.Name {
@@ -433,7 +507,7 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession
 			Level: b.WildMon.Level, HP: caughtHP, MaxHP: b.WildMon.MaxHP,
 			IVHP: b.WildMon.IVs.HP, IVAtk: b.WildMon.IVs.Atk, IVDef: b.WildMon.IVs.Def,
 			IVSpAtk: b.WildMon.IVs.SpAtk, IVSpDef: b.WildMon.IVs.SpDef, IVSpd: b.WildMon.IVs.Spd,
-			AbilityID: b.WildMon.AbilityID, Nature: b.WildMon.Nature, Gender: b.WildMon.Gender,
+			AbilityID: b.WildMon.AbilityID, AbilitySlot: b.WildMon.AbilitySlot, Nature: b.WildMon.Nature, Gender: b.WildMon.Gender,
 			IsShiny: b.WildMon.IsShiny, Status: caughtStatus, BallItemID: itemID,
 		}
 		for _, mv := range b.WildMon.Moves {
@@ -444,8 +518,13 @@ func (bs *BattleService) actionThrowBall(ctx context.Context, sess PlayerSession
 			res.Err = &ServiceError{Code: common.DATABASE_ERROR, Message: "No se pudo guardar el Pokémon capturado."}
 			return
 		}
-		// Shiny Clause: never burn a free encounter zone when catching via Shiny Clause.
-		if room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
+		if b.StaticDefeatedFlag != "" {
+			if err := bs.repo.SetFlag(ctx, ch.ID, b.StaticDefeatedFlag, 1); err != nil {
+				tracer.Errorf(ctx, "SetFlag(static:%s) failed (char=%s): %v", b.StaticDefeatedFlag, ch.ID, err)
+			} else {
+				sess.InvalidateFlagsCache()
+			}
+		} else if room.Rules.FirstEncounterOnly && !b.RouteLocked && !b.ShinyClauseActive {
 			if err := bs.repo.LockRouteEncounter(ctx, ch.ID, b.MapID, b.WildMon.Species.SpeciesID, "caught"); err != nil {
 				tracer.Errorf(ctx, "LockRouteEncounter(caught) failed (char=%s map=%s): %v", ch.ID, b.MapID, err)
 			} else {

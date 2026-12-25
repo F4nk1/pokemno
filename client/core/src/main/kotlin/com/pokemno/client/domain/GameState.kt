@@ -188,7 +188,7 @@ class GameState(var serverUrl: String) {
         biking = ack.biking
         if (ack.dayPhase.isNotBlank()) dayPhase = ack.dayPhase
         if (ack.visitedMapsCount > 0) visitedMaps.addAll(ack.visitedMapsList)
-        if (ack.hiddenFlagsCount > 0) {
+        if (changed || ack.hiddenFlagsCount > 0) {
             hiddenFlags.clear()
             hiddenFlags.addAll(ack.hiddenFlagsList)
         }
@@ -282,7 +282,10 @@ class GameState(var serverUrl: String) {
         if (upd.bagCount >= 0) bag = upd.bagList
         if (upd.partyCount > 0) party = upd.partyList
         if (upd.money >= 0) money = upd.money
-        if (upd.hiddenFlagsCount > 0) hiddenFlags.addAll(upd.hiddenFlagsList)
+        if (upd.hiddenFlagsCount > 0) {
+            hiddenFlags.clear()
+            hiddenFlags.addAll(upd.hiddenFlagsList)
+        }
         pendingEvents.add(GameEvent.InventoryUpdated)
     }
 

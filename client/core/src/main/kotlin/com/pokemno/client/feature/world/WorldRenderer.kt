@@ -14,6 +14,8 @@ import pokemno.v1.Pokemno
 import java.time.LocalTime
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.hypot
 import kotlin.math.sin
 
 /** Renders the Hoenn tilemap, connected maps, entities, followers, shadows, decals, nameplates, and daylight tint. */
@@ -161,6 +163,7 @@ internal class WorldRenderer(
         }
 
         renderGroundDecals(mapH)
+        renderGymPuzzleOverlay(mapH)
         renderWaterReflections(mapH)
         renderActiveDoor(mapH)
 
@@ -223,18 +226,25 @@ internal class WorldRenderer(
         val mapType = meta?.mapType ?: "MAP_TYPE_TOWN"
         val weatherName = meta?.weather ?: "WEATHER_NONE"
         val outdoors = LightingProfile.isOutdoors(mapType)
-        val target = LightingProfile.resolveAmbientColor(
-            mapType,
-            state.dayPhase,
-            phaseProgress(state.dayPhase),
-            LightingProfile.isDarkCave(state.mapId),
-        )
+        val isDewfordGym = LightingProfile.isDewfordGym(state.mapId)
+        val dewfordLightLevel = if (isDewfordGym) LightingProfile.dewfordLightLevel(state.hiddenFlags) else LightingProfile.DEWFORD_MAX_LIGHT_LEVEL
+        val dewfordDark = isDewfordGym && dewfordLightLevel < LightingProfile.DEWFORD_MAX_LIGHT_LEVEL
+        val target = if (dewfordDark) {
+            LightingProfile.dewfordAmbientColor(dewfordLightLevel)
+        } else {
+            LightingProfile.resolveAmbientColor(
+                mapType,
+                state.dayPhase,
+                phaseProgress(state.dayPhase),
+                LightingProfile.isDarkCave(state.mapId),
+            )
+        }
         val shade = weather.ambientScale(weatherName)
         target.r *= shade; target.g *= shade; target.b *= shade
 
         val glowTarget = if (outdoors) when (state.dayPhase) { "night" -> 1f; "dusk" -> 0.7f; else -> 0f } else 0f
         val mapChanged = state.mapId != lastMapId
-        if (!ambientReady || (mapChanged && outdoors != lastOutdoors)) {
+        if (!ambientReady || (mapChanged && (outdoors != lastOutdoors || isDewfordGym))) {
             ambient.set(target)
             doorGlow = glowTarget
             ambientReady = true
@@ -273,9 +283,16 @@ internal class WorldRenderer(
             l.radius = tileSize * (baseRad + boost)
             l.r = 1f; l.g = 0.95f; l.b = 0.80f; l.intensity = if (dark) 0.95f else 0.6f
             lights.add(l)
+        } else if (dewfordDark) {
+            val l = obtainLight(n++)
+            l.x = rt.playerStep.renderX * tileSize + tileSize / 2f
+            l.y = (mapH - 1 - rt.playerStep.renderY) * tileSize + tileSize / 2f
+            l.radius = tileSize * LightingProfile.dewfordLightRadiusTiles(dewfordLightLevel)
+            l.r = 1f; l.g = 0.96f; l.b = 0.86f; l.intensity = 0.98f
+            lights.add(l)
         }
 
-        if (!outdoors && mapType != "MAP_TYPE_UNDERGROUND" && mapType != "MAP_TYPE_UNDERWATER" && lights.isEmpty()) return
+        if (!outdoors && !dewfordDark && mapType != "MAP_TYPE_UNDERGROUND" && mapType != "MAP_TYPE_UNDERWATER" && lights.isEmpty()) return
         if (lights.isEmpty() && ambient.r > 0.99f && ambient.g > 0.99f && ambient.b > 0.99f) return
         lighting.renderLightmap(batch, worldCamera, ambient, lights)
         lighting.composite(batch, worldViewport)
@@ -305,6 +322,164 @@ internal class WorldRenderer(
         batch.begin()
         nameplates.forEach { np -> drawNameplate(np.text, np.cx, np.y, np.color) }
         batch.end()
+    }
+
+    private fun drawOverlayLine(x1: Float, y1: Float, x2: Float, y2: Float, thickness: Float) {
+        val dx = x2 - x1
+        val dy = y2 - y1
+        val len = hypot(dx, dy)
+        if (len <= 0.01f) return
+        val angleDeg = (atan2(dy.toDouble(), dx.toDouble()) * 180.0 / PI).toFloat()
+        batch.draw(
+            pixelTex,
+            x1,
+            y1 - thickness * 0.5f,
+            0f,
+            thickness * 0.5f,
+            len,
+            thickness,
+            1f,
+            1f,
+            angleDeg,
+            0,
+            0,
+            1,
+            1,
+            false,
+            false,
+        )
+    }
+
+    /** Renders lightweight visual cues for Mauville electric barriers/switches and Sootopolis 1F cracked ice/stairs. */
+    private fun renderGymPuzzleOverlay(mapH: Int) {
+        if (state.mapId != MAUVILLE_GYM_MAP_ID && state.mapId != SOOTOPOLIS_GYM_1F_MAP_ID) return
+        val overlay = parseGymPuzzleOverlay(state.mapId, state.hiddenFlags)
+        if (overlay.isEmpty) return
+
+        val pulse = 0.5f + 0.5f * sin(rt.tileAnimTime * 9.0f)
+        val slowPulse = 0.5f + 0.5f * sin(rt.tileAnimTime * 4.2f)
+
+        // Mauville Gym: floor switches + pulsing electric barriers.
+        for ((pos, pressed) in overlay.mauvilleSwitches) {
+            val (tx, ty) = pos
+            val x = tx * tileSize
+            val y = (mapH - 1 - ty) * tileSize
+            val pad = tileSize * 0.14f
+            val border = tileSize * 0.07f
+            if (pressed) {
+                batch.setColor(0.20f, 0.92f, 0.48f, 0.22f + 0.12f * slowPulse)
+            } else {
+                batch.setColor(0.98f, 0.72f, 0.18f, 0.24f + 0.16f * slowPulse)
+            }
+            batch.draw(pixelTex, x + pad, y + pad, tileSize - pad * 2f, tileSize - pad * 2f)
+            if (pressed) {
+                batch.setColor(0.28f, 1.0f, 0.56f, 0.78f)
+            } else {
+                batch.setColor(1.0f, 0.82f, 0.26f, 0.85f)
+            }
+            batch.draw(pixelTex, x + pad, y + pad, tileSize - pad * 2f, border)
+            batch.draw(pixelTex, x + pad, y + tileSize - pad - border, tileSize - pad * 2f, border)
+            batch.draw(pixelTex, x + pad, y + pad, border, tileSize - pad * 2f)
+            batch.draw(pixelTex, x + tileSize - pad - border, y + pad, border, tileSize - pad * 2f)
+        }
+
+        for (pos in overlay.mauvilleActiveBarriers) {
+            val (tx, ty) = pos
+            val x = tx * tileSize
+            val y = (mapH - 1 - ty) * tileSize
+            val hasVertNeighbor = (tx to (ty - 1)) in overlay.mauvilleActiveBarriers ||
+                (tx to (ty + 1)) in overlay.mauvilleActiveBarriers
+            val hasHorizNeighbor = ((tx - 1) to ty) in overlay.mauvilleActiveBarriers ||
+                ((tx + 1) to ty) in overlay.mauvilleActiveBarriers
+            val vertical = hasVertNeighbor && !hasHorizNeighbor
+            val jitter = sin(rt.tileAnimTime * 24f + tx * 1.7f + ty * 2.3f) * (tileSize * 0.05f)
+
+            if (vertical) {
+                val glowW = tileSize * (0.44f + 0.12f * pulse)
+                val coreW = tileSize * 0.14f
+                batch.setColor(0.18f, 0.88f, 1.0f, 0.34f + 0.22f * pulse)
+                batch.draw(pixelTex, x + (tileSize - glowW) * 0.5f, y, glowW, tileSize)
+                batch.setColor(1.0f, 0.94f, 0.42f, 0.82f + 0.16f * pulse)
+                batch.draw(pixelTex, x + (tileSize - coreW) * 0.5f + jitter * 0.5f, y, coreW, tileSize)
+                batch.setColor(1.0f, 1.0f, 0.92f, 0.90f)
+                drawOverlayLine(
+                    x + tileSize * 0.5f - jitter,
+                    y + tileSize * 0.12f,
+                    x + tileSize * 0.5f + jitter,
+                    y + tileSize * 0.88f,
+                    tileSize * 0.055f,
+                )
+            } else {
+                val glowH = tileSize * (0.44f + 0.12f * pulse)
+                val coreH = tileSize * 0.14f
+                batch.setColor(0.18f, 0.88f, 1.0f, 0.34f + 0.22f * pulse)
+                batch.draw(pixelTex, x, y + (tileSize - glowH) * 0.5f, tileSize, glowH)
+                batch.setColor(1.0f, 0.94f, 0.42f, 0.82f + 0.16f * pulse)
+                batch.draw(pixelTex, x, y + (tileSize - coreH) * 0.5f + jitter * 0.5f, tileSize, coreH)
+                batch.setColor(1.0f, 1.0f, 0.92f, 0.90f)
+                drawOverlayLine(
+                    x + tileSize * 0.12f,
+                    y + tileSize * 0.5f - jitter,
+                    x + tileSize * 0.88f,
+                    y + tileSize * 0.5f + jitter,
+                    tileSize * 0.055f,
+                )
+            }
+        }
+
+        // Sootopolis Gym 1F: cracked thin-ice tiles + unlocked stairway highlight.
+        for ((tx, ty) in overlay.sootopolisCrackedIce) {
+            val x = tx * tileSize
+            val y = (mapH - 1 - ty) * tileSize
+            val cx = x + tileSize * 0.5f
+            val cy = y + tileSize * 0.5f
+
+            batch.setColor(0.16f, 0.34f, 0.58f, 0.22f)
+            batch.draw(pixelTex, x + 2f, y + 2f, tileSize - 4f, tileSize - 4f)
+
+            val darkThick = tileSize * 0.065f
+            val lightThick = tileSize * 0.032f
+            val branches = arrayOf(
+                floatArrayOf(x + tileSize * 0.14f, y + tileSize * 0.78f, cx - tileSize * 0.04f, cy + tileSize * 0.06f),
+                floatArrayOf(cx - tileSize * 0.04f, cy + tileSize * 0.06f, x + tileSize * 0.84f, y + tileSize * 0.66f),
+                floatArrayOf(cx - tileSize * 0.04f, cy + tileSize * 0.06f, x + tileSize * 0.22f, y + tileSize * 0.18f),
+                floatArrayOf(cx + tileSize * 0.08f, cy - tileSize * 0.04f, x + tileSize * 0.78f, y + tileSize * 0.20f),
+            )
+            batch.setColor(0.08f, 0.20f, 0.44f, 0.88f)
+            for (seg in branches) {
+                drawOverlayLine(seg[0], seg[1], seg[2], seg[3], darkThick)
+            }
+            batch.setColor(0.92f, 0.98f, 1.0f, 0.78f)
+            for (seg in branches) {
+                drawOverlayLine(seg[0] + 1.5f, seg[1] + 1.5f, seg[2] + 1.5f, seg[3] + 1.5f, lightThick)
+            }
+        }
+
+        for (secIdx in overlay.sootopolisUnlockedStairs) {
+            val stairTiles = when (secIdx) {
+                0 -> listOf(8 to 15, 8 to 16)
+                1 -> listOf(8 to 10, 8 to 11)
+                2 -> listOf(8 to 4, 8 to 5)
+                else -> emptyList()
+            }
+            val bob = sin(rt.tileAnimTime * 4.2f) * (tileSize * 0.06f)
+            for ((tx, ty) in stairTiles) {
+                val x = tx * tileSize
+                val y = (mapH - 1 - ty) * tileSize
+                batch.setColor(0.42f, 0.92f, 1.0f, 0.22f + 0.14f * slowPulse)
+                batch.draw(pixelTex, x + 2f, y + 2f, tileSize - 4f, tileSize - 4f)
+                // Subtle upward chevron pointing toward the unlocked platform.
+                batch.setColor(0.88f, 0.99f, 1.0f, 0.82f)
+                val cx = x + tileSize * 0.5f
+                val tipY = y + tileSize * 0.68f + bob
+                val baseY = y + tileSize * 0.40f + bob
+                val halfSpan = tileSize * 0.22f
+                drawOverlayLine(cx - halfSpan, baseY, cx, tipY, tileSize * 0.06f)
+                drawOverlayLine(cx, tipY, cx + halfSpan, baseY, tileSize * 0.06f)
+            }
+        }
+
+        batch.color = Color.WHITE
     }
 
     private fun renderGroundDecals(mapH: Int) {

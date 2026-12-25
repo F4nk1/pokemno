@@ -30,6 +30,13 @@ func (s *Server) handleMoveStep(ctx context.Context, c *realtime.Client, room *m
 	if res.Accepted {
 		s.broadcastPlayerMoved(room.ID, ch.MapID, c)
 	}
+	if res.InventoryUpdated {
+		s.pushInventoryUpdate(ctx, c, ch)
+	}
+	if res.StoryEvent != nil {
+		s.startStoryTrainerBattle(ctx, c, room, ch, res.StoryEvent, ch.X, ch.Y)
+		return
+	}
 	if res.SpottedTrainer != nil {
 		pose := gamedata.NpcPoseAt(res.SpottedTrainer, time.Now().UnixMilli())
 		s.startTrainerBattle(ctx, c, room, ch, res.SpottedTrainer.TrainerID, pose.X, pose.Y)
@@ -89,6 +96,14 @@ func (s *Server) handleInteract(ctx context.Context, c *realtime.Client, room *m
 	if res.StartTrainer != nil {
 		pose := gamedata.NpcPoseAt(res.StartTrainer, time.Now().UnixMilli())
 		s.startTrainerBattle(ctx, c, room, ch, res.StartTrainer.TrainerID, pose.X, pose.Y)
+		return
+	}
+	if res.StartStaticEncounter != nil {
+		s.startStaticBattle(ctx, c, room, ch, res.StartStaticEncounter, rng)
+		return
+	}
+	if res.StartStoryEvent != nil {
+		s.startStoryTrainerBattle(ctx, c, room, ch, res.StartStoryEvent, ch.X, ch.Y)
 		return
 	}
 	if res.SpecialWildKind != "" {
@@ -390,8 +405,10 @@ func (s *Server) sendMoveAck(ctx context.Context, c *realtime.Client, ch *model.
 	}
 	if mapChanged {
 		ack.PlayersInMap = s.peerViewsInMap(c.RoomID, ch.MapID, c.UserID)
-		ack.HiddenFlags = s.World.HiddenItemFlags(ctx, ch.ID)
+		ack.HiddenFlags = s.World.HiddenItemFlagsForSession(ctx, ch.ID, ch.MapID, c.GymState())
 		ack.VisitedMaps = s.World.VisitedMaps(ctx, ch.ID)
+	} else if ch.MapID == world.MapMauvilleGym || ch.MapID == world.MapSootopolisGym1F {
+		ack.HiddenFlags = s.World.HiddenItemFlagsForSession(ctx, ch.ID, ch.MapID, c.GymState())
 	}
 	sendProto(c, &pb.ServerEnvelope{Payload: &pb.ServerEnvelope_MoveAck{MoveAck: ack}})
 }

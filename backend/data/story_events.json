@@ -1,0 +1,204 @@
+{
+  "story_rival_r103": {
+    "eventId": "story_rival_r103",
+    "condition": {
+      "forbidFlags": [
+        "story:rival_r103"
+      ]
+    },
+    "dialogBefore": "¡Ey! ¿Ya tienes tu primer Pokémon? ¡Probemos quién entrena mejor en la Ruta 103!",
+    "trainerId": "RIVAL_ROUTE_103",
+    "rewardItems": {
+      "ITEM_POKE_BALL": 5
+    },
+    "setFlags": [
+      "story:rival_r103"
+    ],
+    "dialogAfter": "¡Gran primer combate! Toma estas 5 Poké Balls para empezar tu Pokédex."
+  },
+  "story_rival_r110": {
+    "eventId": "story_rival_r110",
+    "condition": {
+      "minBadges": 2,
+      "forbidFlags": [
+        "story:rival_r110"
+      ]
+    },
+    "dialogBefore": "¡Qué casualidad encontrarte en la Ruta 110! ¡Veamos cuánto ha crecido tu equipo!",
+    "trainerId": "RIVAL_ROUTE_110",
+    "rewardItems": {
+      "ITEM_SUPER_POTION": 3
+    },
+    "setFlags": [
+      "story:rival_r110"
+    ],
+    "dialogAfter": "¡Has mejorado muchísimo! Quédate estas 3 Superpociones para el camino a Ciudad Malvalona."
+  },
+  "story_rival_r119": {
+    "eventId": "story_rival_r119",
+    "condition": {
+      "minBadges": 5,
+      "forbidFlags": [
+        "story:rival_r119"
+      ]
+    },
+    "dialogBefore": "¡Antes de cruzar hacia Ciudad Arborada, quiero comprobar tu fuerza en la Ruta 119!",
+    "trainerId": "RIVAL_ROUTE_119",
+    "rewardItems": {
+      "ITEM_HM_FLY": 1
+    },
+    "setFlags": [
+      "story:rival_r119"
+    ],
+    "dialogAfter": "¡Increíble combate! Toma la MO02 (Vuelo), te permitirá recorrer todo Hoenn."
+  },
+  "story_rival_lilycove": {
+    "eventId": "story_rival_lilycove",
+    "condition": {
+      "minBadges": 6,
+      "forbidFlags": [
+        "story:rival_lilycove"
+      ]
+    },
+    "dialogBefore": "¡Nos volvemos a ver en Ciudad Calagua! ¡Demos nuestro último gran combate de rivales!",
+    "trainerId": "RIVAL_LILYCOVE",
+    "rewardItems": {
+      "ITEM_MAX_REVIVE": 1
+    },
+    "setFlags": [
+      "story:rival_lilycove"
+    ],
+    "dialogAfter": "¡Me has vuelto a superar! Guarda este Revivir Máximo para la Liga Pokémon."
+  },
+  "story_wally_mauville": {
+    "eventId": "story_wally_mauville",
+    "condition": {
+      "minBadges": 2,
+      "forbidFlags": [
+        "story:wally_mauville"
+      ]
+    },
+    "dialogBefore": "BLASCO: ¡Quiero desafiar al Gimnasio de Malvalona! ¡Déjame demostrártelo combatiendo contra ti!",
+    "trainerId": "TRAINER_WALLY_MAUVILLE",
+    "setFlags": [
+      "story:wally_mauville"
+    ],
+    "dialogAfter": "BLASCO: Todavía me falta entrenar más... ¡Prometo hacerme mucho más fuerte!"
+  },
+  "story_wally_vr": {
+    "eventId": "story_wally_vr",
+    "condition": {
+      "minBadges": 8,
+      "forbidFlags": [
+        "story:wally_vr"
+      ]
+    },
+    "dialogBefore": "BLASCO: ¡He llegado hasta la Calle Victoria con mi equipo! ¡Esta vez no voy a perder!",
+    "trainerId": "TRAINER_WALLY_VR_1",
+    "setFlags": [
+      "story:wally_vr"
+    ],
+    "dialogAfter": "BLASCO: ¡Qué combate tan épico! Ahora sé que estás listo para la Liga Pokémon."
+  },
+  "story_petalburg_woods": {
+    "eventId": "story_petalburg_woods",
+    "condition": {
+      "forbidFlags": [
+        "story:petalburg_woods"
+      ]
+    },
+    "dialogBefore": "RECLUTA AQUA: ¡Apártate! ¡Esos planos de Devon S.A. pertenecen al Equipo Aqua!",
+    "trainerId": "TRAINER_GRUNT_PETALBURG_WOODS",
+    "rewardItems": {
+      "ITEM_GREAT_BALL": 3
+    },
+    "setFlags": [
+      "story:petalburg_woods"
+    ],
+    "dialogAfter": "¡Gracias por salvar al investigador de Devon! Recibiste 3 Super Balls."
+  },
+  "story_mt_chimney": {
+    "eventId": "story_mt_chimney",
+    "condition": {
+      "minBadges": 3,
+      "forbidFlags": [
+        "story:mt_chimney"
+      ]
+    },
+    "dialogBefore": "MAGNO: ¡Con el poder del Meteorito expandiremos la tierra firme de Hoenn! ¡No te interpongas!",
+    "trainerId": "TRAINER_MAXIE_MT_CHIMNEY",
+    "rewardItems": {
+      "ITEM_METEORITE": 1
+    },
+    "setFlags": [
+      "story:mt_chimney"
+    ],
+    "dialogAfter": "¡Detuviste al Equipo Magma en el Monte Cenizo y recuperaste el Meteorito!"
+  },
+  "story_weather_institute": {
+    "eventId": "story_weather_institute",
+    "condition": {
+      "minBadges": 5,
+      "forbidFlags": [
+        "story:weather_institute"
+      ]
+    },
+    "dialogBefore": "SILVINA: ¡El Instituto Meteorológico está bajo control del Equipo Aqua! ¡Enfréntate a mí!",
+    "trainerId": "TRAINER_SHELLY_WEATHER_INSTITUTE",
+    "rewardSpecies": 351,
+    "rewardLevel": 25,
+    "setFlags": [
+      "story:weather_institute"
+    ],
+    "dialogAfter": "¡El Instituto Meteorológico está a salvo! El director te regaló a Castform (Nv. 25)."
+  },
+  "story_steven_devon_scope": {
+    "eventId": "story_steven_devon_scope",
+    "condition": {
+      "requireFlags": [
+        "story:weather_institute"
+      ],
+      "forbidFlags": [
+        "story:devon_scope"
+      ]
+    },
+    "dialogBefore": "MÁXIMO: ¿Algo invisible bloquea el puente de la Ruta 120? Prueba con este Detector Devon.",
+    "rewardItems": {
+      "ITEM_DEVON_SCOPE": 1
+    },
+    "setFlags": [
+      "story:devon_scope"
+    ],
+    "dialogAfter": "MÁXIMO: ¡Recibiste el Detector Devon! Ahora podrás revelar a los Kecleon ocultos."
+  },
+  "story_magma_hideout": {
+    "eventId": "story_magma_hideout",
+    "condition": {
+      "minBadges": 6,
+      "forbidFlags": [
+        "story:magma_hideout"
+      ]
+    },
+    "dialogBefore": "MAGNO: ¡Has llegado hasta el corazón de la Guarida Magma! ¡Nadie detendrá el despertar de Groudon!",
+    "trainerId": "TRAINER_MAXIE_MAGMA_HIDEOUT",
+    "setFlags": [
+      "story:magma_hideout"
+    ],
+    "dialogAfter": "¡Derrotaste a Magno en la Guarida Magma!"
+  },
+  "story_aqua_hideout": {
+    "eventId": "story_aqua_hideout",
+    "condition": {
+      "minBadges": 6,
+      "forbidFlags": [
+        "story:aqua_hideout"
+      ]
+    },
+    "dialogBefore": "MATÍAS: ¡Te entretendré aquí mientras el Jefe Aquiles zarpa en el submarino!",
+    "trainerId": "TRAINER_MATT",
+    "setFlags": [
+      "story:aqua_hideout"
+    ],
+    "dialogAfter": "¡Venciste a Matías en la Guarida Aqua! El submarino se dirige hacia la Caverna Abisal."
+  }
+}

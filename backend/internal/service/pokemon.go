@@ -207,3 +207,15 @@ func (s *service) SavePokemonExpLevelAndEVs(ctx context.Context, pokemonId strin
 	`, pokemonId, exp, level, maxHP, hp, evs.HP, evs.Atk, evs.Def, evs.SpAtk, evs.SpDef, evs.Spd)
 	return classifyDBError(err)
 }
+
+func (s *service) UpdatePokemonFriendship(ctx context.Context, pokemonId string, friendship int) error {
+	if friendship < 0 {
+		friendship = 0
+	} else if friendship > 255 {
+		friendship = 255
+	}
+	_, err := s.conn.Db.ExecContext(ctx, `
+		SELECT fn_pokemon_actualizar_amistad($1, $2::smallint)
+	`, pokemonId, friendship)
+	return classifyDBError(err)
+}

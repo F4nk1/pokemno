@@ -19,9 +19,11 @@ type InteractResult struct {
 	ShopNPC          *gamedata.MapNPC
 	Ferry            *FerryOffer
 	Dialog           *DialogNotice
-	InventoryUpdated bool
-	StartTrainer     *gamedata.MapNPC
-	SpecialWildKind  string
+	InventoryUpdated     bool
+	StartTrainer         *gamedata.MapNPC
+	StartStaticEncounter *gamedata.MapNPC
+	StartStoryEvent      *gamedata.StoryEventSpec
+	SpecialWildKind      string
 	SurfMoved        bool
 	RouteLocked      bool
 	Err              *ServiceError
@@ -101,6 +103,18 @@ func (w *WorldService) Interact(ctx context.Context, sess PlayerSession, room *m
 	}
 
 	flags, _ := w.repo.ListFlags(ctx, ch.ID)
+	badgeCount := -1
+	getBadgeCount := func() int {
+		if badgeCount < 0 {
+			badges, _ := w.repo.ListBadges(ctx, ch.ID)
+			badgeCount = len(badges)
+		}
+		return badgeCount
+	}
+	hasItem := func(itemID string) bool {
+		has, _ := w.repo.HasItem(ctx, ch.ID, itemID)
+		return has
+	}
 	for dist := 1; dist <= 2; dist++ {
 		npc := w.cat.NpcAt(ch.MapID, ch.X+dx*dist, ch.Y+dy*dist)
 		if npc == nil {
@@ -112,7 +126,14 @@ func (w *WorldService) Interact(ctx context.Context, sess PlayerSession, room *m
 		if (npc.Action == "item_ball" || npc.Action == "obstacle") && npc.FlagKey != "" && flags[npc.FlagKey] > 0 {
 			continue
 		}
-		res := w.interactWithNPC(ctx, room, ch, npc, flags, rng)
+		if npc.Action == "static_encounter" {
+			if npc.StaticEncounter == nil || (npc.StaticEncounter.DefeatedFlag != "" && flags[npc.StaticEncounter.DefeatedFlag] > 0) {
+				continue
+			}
+		} else if npc.ShowIf != nil && !gamedata.IsNPCVisible(npc, flags, getBadgeCount(), hasItem) {
+			continue
+		}
+		res := w.interactWithNPC(ctx, sess, room, ch, npc, flags, getBadgeCount, hasItem, rng)
 		if npc.Action == "item_ball" || npc.Action == "obstacle" {
 			sess.InvalidateFlagsCache()
 		}
@@ -146,7 +167,7 @@ func (w *WorldService) collectHiddenItem(ctx context.Context, room *model.Room, 
 	}
 }
 
-func (w *WorldService) interactWithNPC(ctx context.Context, room *model.Room, ch *model.Character, npc *gamedata.MapNPC, flags map[string]int, rng *rand.Rand) InteractResult {
+func (w *WorldService) interactWithNPC(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, npc *gamedata.MapNPC, flags map[string]int, getBadgeCount func() int, hasItem func(string) bool, rng *rand.Rand) InteractResult {
 	switch npc.Action {
 	case "starter":
 		if !ch.HasStarter {
@@ -215,6 +236,75 @@ func (w *WorldService) interactWithNPC(ctx context.Context, room *model.Room, ch
 			return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: "¡Ya me derrotaste! Sigue entrenando tu equipo.", NpcID: npc.ID}}
 		}
 		return InteractResult{StartTrainer: npc}
+	case "static_encounter":
+		spec := npc.StaticEncounter
+		if spec == nil || (spec.DefeatedFlag != "" && flags[spec.DefeatedFlag] > 0) {
+			return InteractResult{}
+		}
+		if !ch.HasStarter {
+			return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: "Primero elige tu Pokémon inicial con el Prof. Abedul.", NpcID: npc.ID}}
+		}
+		if npc.ShowIf != nil {
+			for _, reqItem := range npc.ShowIf.RequireItems {
+				if !hasItem(reqItem) {
+					msg := spec.MissingItemText
+					if msg == "" {
+						msg = "Te falta un objeto especial para desencadenar este encuentro."
+					}
+					return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: msg, NpcID: npc.ID}}
+				}
+			}
+			if npc.ShowIf.MinBadges > 0 && getBadgeCount() < npc.ShowIf.MinBadges {
+				return InteractResult{Dialog: &DialogNotice{
+					Speaker: npc.Name,
+					Text:    fmt.Sprintf("Necesitas al menos %d medallas de Hoenn para desafiar a %s.", npc.ShowIf.MinBadges, npc.Name),
+					NpcID:   npc.ID,
+				}}
+			}
+			if !gamedata.EvalStoryCondition(npc.ShowIf, flags, getBadgeCount(), hasItem) {
+				return InteractResult{Dialog: &DialogNotice{
+					Speaker: npc.Name,
+					Text:    "Aún no se cumplen las condiciones de historia para este encuentro.",
+					NpcID:   npc.ID,
+				}}
+			}
+		}
+		return InteractResult{StartStaticEncounter: npc}
+	case "story_event":
+		ev, exists := w.cat.StoryEvents[npc.StoryEventID]
+		if !exists {
+			return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: npc.Dialog, NpcID: npc.ID}}
+		}
+		if !ch.HasStarter {
+			return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: "Primero elige tu Pokémon inicial con el Prof. Abedul.", NpcID: npc.ID}}
+		}
+		if !gamedata.EvalStoryCondition(&ev.Condition, flags, getBadgeCount(), hasItem) {
+			txt := npc.Dialog
+			if txt == "" {
+				txt = "¡Hola, Entrenador!"
+			}
+			return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: txt, NpcID: npc.ID}}
+		}
+		if ev.TrainerID == "" {
+			dialogAfter, granted := CompleteStoryEvent(ctx, w.repo, w.cat, sess, ch, &ev, rng)
+			txt := dialogAfter
+			if txt == "" {
+				txt = ev.DialogBefore
+			}
+			if txt == "" {
+				txt = npc.Dialog
+			}
+			return InteractResult{
+				InventoryUpdated: granted,
+				Dialog:           &DialogNotice{Speaker: npc.Name, Text: txt, NpcID: npc.ID},
+			}
+		}
+		evCopy := ev
+		res := InteractResult{StartStoryEvent: &evCopy}
+		if ev.DialogBefore != "" {
+			res.Dialog = &DialogNotice{Speaker: npc.Name, Text: ev.DialogBefore, NpcID: npc.ID}
+		}
+		return res
 	default:
 		return InteractResult{Dialog: &DialogNotice{Speaker: npc.Name, Text: npc.Dialog, NpcID: npc.ID}}
 	}
@@ -290,21 +380,45 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSessio
 		sess.SetMovementFlags(surfing, !biking, running)
 		locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 		return FieldActionResult{SendMoveAck: true, RouteLocked: locked}
-	case "fish":
+	case "fish", "fish_old", "fish_good", "fish_super":
 		if !ch.HasStarter {
 			return FieldActionResult{}
 		}
 		if !w.cat.IsSurfWater(ch.MapID, fx, fy) && !surfing {
 			return FieldActionResult{Dialog: &DialogNotice{Speaker: "Pesca", Text: "Acércate al borde del agua y mira hacia ella para pescar."}}
 		}
-		hasOld, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_OLD_ROD")
-		hasGood, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_GOOD_ROD")
 		hasSuper, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_SUPER_ROD")
-		if !hasOld && !hasGood && !hasSuper {
+		hasGood, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_GOOD_ROD")
+		hasOld, _ := w.repo.HasItem(ctx, ch.ID, "ITEM_OLD_ROD")
+		rodKind := ""
+		switch action {
+		case "fish_super":
+			if hasSuper {
+				rodKind = "fish_super"
+			}
+		case "fish_good":
+			if hasGood {
+				rodKind = "fish_good"
+			}
+		case "fish_old":
+			if hasOld {
+				rodKind = "fish_old"
+			}
+		default:
+			switch {
+			case hasSuper:
+				rodKind = "fish_super"
+			case hasGood:
+				rodKind = "fish_good"
+			case hasOld:
+				rodKind = "fish_old"
+			}
+		}
+		if rodKind == "" {
 			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas una Caña de Pescar en tu mochila."}}
 		}
 		if rng.Intn(100) < 75 {
-			return FieldActionResult{SpecialWildKind: "fish"}
+			return FieldActionResult{SpecialWildKind: rodKind}
 		}
 		return FieldActionResult{Dialog: &DialogNotice{Speaker: "Pesca", Text: "Ni un solo mordisco... ¡Inténtalo de nuevo!", FxKind: "fish_fail", FxX: fx, FxY: fy}}
 	case "surf":
@@ -319,6 +433,71 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSessio
 			_ = w.repo.SaveCharacterPosition(ctx, ch)
 			locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
 			return FieldActionResult{SendMoveAck: true, Jumped: true, RouteLocked: locked}
+		}
+	case "dive":
+		if !w.HasFieldHM(ctx, ch.ID, "dive") {
+			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas Buceo o la MO08."}}
+		}
+		md, ok := w.cat.Maps[ch.MapID]
+		if !ok {
+			return FieldActionResult{}
+		}
+		collectedFlags := w.collectedFlagsFor(ctx, sess, ch.ID)
+		if w.cat.IsUnderwaterMap(ch.MapID) {
+			destMap := md.EmergeMap
+			if destMap == "" {
+				for candID, candMD := range w.cat.Maps {
+					if candMD.DiveMap == ch.MapID {
+						destMap = candID
+						break
+					}
+				}
+			}
+			if destMap == "" {
+				return FieldActionResult{Dialog: &DialogNotice{Speaker: "Buceo", Text: "No puedes emerger en esta zona."}}
+			}
+			tx, ty := ch.X, ch.Y
+			if md.EmergeSpot != nil {
+				tx, ty = md.EmergeSpot.X, md.EmergeSpot.Y
+			}
+			nx, ny, found := w.cat.FindNearestValidTile(destMap, tx, ty, true, collectedFlags)
+			if !found {
+				return FieldActionResult{Dialog: &DialogNotice{Speaker: "Buceo", Text: "La superficie está bloqueada aquí. Intenta emerger desde otro punto."}}
+			}
+			oldMap := ch.MapID
+			sess.SetMovementFlags(true, false, running)
+			ch.MapID, ch.X, ch.Y = destMap, nx, ny
+			ch.Surfing, ch.Biking = true, false
+			sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
+			_ = w.repo.SaveCharacterPosition(ctx, ch)
+			locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
+			return FieldActionResult{
+				SendMoveAck: true, MapChanged: true, Warped: true, RouteLocked: locked, OldMapID: oldMap,
+				Dialog: &DialogNotice{Speaker: "MO", Text: "¡Emergiste de vuelta a la superficie!", FxKind: "surf", FxX: nx, FxY: ny},
+			}
+		}
+		if !surfing || !w.cat.IsDeepWater(ch.MapID, ch.X, ch.Y) || md.DiveMap == "" {
+			return FieldActionResult{Dialog: &DialogNotice{Speaker: "Buceo", Text: "Busca aguas profundas oscuras mientras haces Surf para poder usar Buceo."}}
+		}
+		destMap := md.DiveMap
+		tx, ty := ch.X, ch.Y
+		if md.DiveSpot != nil {
+			tx, ty = md.DiveSpot.X, md.DiveSpot.Y
+		}
+		nx, ny, found := w.cat.FindNearestValidTile(destMap, tx, ty, true, collectedFlags)
+		if !found {
+			return FieldActionResult{Dialog: &DialogNotice{Speaker: "Buceo", Text: "No hay espacio despejado bajo el agua en este punto."}}
+		}
+		oldMap := ch.MapID
+		sess.SetMovementFlags(true, false, running)
+		ch.MapID, ch.X, ch.Y = destMap, nx, ny
+		ch.Surfing, ch.Biking = true, false
+		sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
+		_ = w.repo.SaveCharacterPosition(ctx, ch)
+		locked, _ := w.repo.IsRouteLocked(ctx, ch.ID, ch.MapID)
+		return FieldActionResult{
+			SendMoveAck: true, MapChanged: true, Warped: true, RouteLocked: locked, OldMapID: oldMap,
+			Dialog: &DialogNotice{Speaker: "MO", Text: "¡Te sumergiste en las profundidades con Buceo!", FxKind: "surf", FxX: nx, FxY: ny},
 		}
 	case "unstuck":
 		destMap, destX, destY := ch.RespawnMapID, ch.RespawnX, ch.RespawnY

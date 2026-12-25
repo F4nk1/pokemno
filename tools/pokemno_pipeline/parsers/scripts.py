@@ -22,8 +22,10 @@ def parse_map_scripts(inc_path: Path) -> dict[str, Any]:
         "trainers": {},
         "shops": {},
         "itemBalls": {},
+        "wildTraps": set(),
         "healers": set(),
         "dialogs": {},
+        "diveWarp": None,
     }
     if not inc_path.exists():
         return result
@@ -81,6 +83,9 @@ def parse_map_scripts(inc_path: Path) -> dict[str, Any]:
             if best_items:
                 result["shops"][lbl] = best_items
 
+        if re.search(r"\bsetwildbattle\b", expanded):
+            result["wildTraps"].add(lbl)
+
         fi = re.search(r"finditem\s+(ITEM_[A-Z0-9_]+)(?:\s*,\s*(\d+))?", expanded)
         if fi:
             result["itemBalls"][lbl] = {
@@ -99,6 +104,14 @@ def parse_map_scripts(inc_path: Path) -> dict[str, Any]:
         mb = re.search(r"msgbox\s+([A-Za-z0-9_]+)", expanded)
         if mb and mb.group(1) in strings:
             result["dialogs"][lbl] = strings[mb.group(1)]
+
+    dw = re.search(r"\bsetdivewarp\s+(MAP_[A-Z0-9_]+)\s*,\s*(\d+)\s*,\s*(\d+)", text)
+    if dw:
+        result["diveWarp"] = {
+            "map": dw.group(1),
+            "x": int(dw.group(2)),
+            "y": int(dw.group(3)),
+        }
 
     return result
 

@@ -33,6 +33,9 @@ class AssetStore(private val maps: MapPack) {
     ): Texture? {
         if (speciesId <= 0) return null
         if (formId.isNotBlank() && (kind == "front" || kind == "back")) {
+            if (isShiny) {
+                loadCachedTexture("pack/sprites/mega_shiny_$kind/$formId.png")?.let { return it }
+            }
             loadCachedTexture("pack/sprites/mega_$kind/$formId.png")?.let { return it }
         }
         if (isShiny && (kind == "front" || kind == "back")) {

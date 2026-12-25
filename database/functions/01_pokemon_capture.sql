@@ -152,7 +152,9 @@ CREATE OR REPLACE FUNCTION fn_starter_elegir(
     p_nature       TEXT,
     p_gender       TEXT,
     p_map_id       TEXT,
-    p_moves_json   JSONB
+    p_moves_json   JSONB,
+    p_is_shiny     BOOLEAN DEFAULT FALSE,
+    p_ability_slot SMALLINT DEFAULT 0
 ) RETURNS UUID
 LANGUAGE plpgsql
 AS $$
@@ -195,7 +197,7 @@ BEGIN
         p_character_id, p_species_id, p_nickname, p_level, p_max_hp, p_max_hp,
         COALESCE(p_ivs[1], 0), COALESCE(p_ivs[2], 0), COALESCE(p_ivs[3], 0),
         COALESCE(p_ivs[4], 0), COALESCE(p_ivs[5], 0), COALESCE(p_ivs[6], 0),
-        p_ability_id, 0, p_nature, p_gender, FALSE, 'none',
+        p_ability_id, p_ability_slot, p_nature, p_gender, COALESCE(p_is_shiny, FALSE), 'none',
         'ITEM_POKE_BALL', p_character_id, v_ot_name, p_level,
         'party', 0, 0, p_map_id
     )
@@ -225,9 +227,13 @@ BEGIN
     WHERE id = p_character_id;
 
     INSERT INTO character_pokedex (character_id, species_id, seen, caught, shiny_caught)
-    VALUES (p_character_id, p_species_id, TRUE, TRUE, FALSE)
+    VALUES (p_character_id, p_species_id, TRUE, TRUE, COALESCE(p_is_shiny, FALSE))
     ON CONFLICT (character_id, species_id)
-    DO UPDATE SET seen = TRUE, caught = TRUE, updated_at = NOW();
+    DO UPDATE SET
+        seen = TRUE,
+        caught = TRUE,
+        shiny_caught = (character_pokedex.shiny_caught OR EXCLUDED.shiny_caught),
+        updated_at = NOW();
 
     RETURN v_mon_id;
 END;

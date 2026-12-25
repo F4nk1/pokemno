@@ -47,7 +47,9 @@ const (
 	MBPuddle             = 22
 	MBSand               = 33
 	MBAshGrass           = 36
+	MBThinIce            = 38
 	MBHotSprings         = 40
+	MBCrackedIce         = 71
 	MBImpassableEast     = 48
 	MBImpassableWest  = 49
 	MBImpassableNorth = 50
@@ -120,6 +122,51 @@ func (c *Catalog) IsSurfWater(mapID string, x, y int) bool {
 	return elev == 1 && beh != MBShallowWater
 }
 
+// IsDeepWater reports whether (x, y) on mapID is diveable deep ocean/crater water.
+func (c *Catalog) IsDeepWater(mapID string, x, y int) bool {
+	beh := c.BehaviorAt(mapID, x, y)
+	return beh == MBDeepWater || beh == MBInteriorDeep || beh == MBSootopolisWater
+}
+
+// IsUnderwaterMap reports whether mapID is an underwater Hoenn map.
+func (c *Catalog) IsUnderwaterMap(mapID string) bool {
+	if md, ok := c.Maps[mapID]; ok && md.MapType == "MAP_TYPE_UNDERWATER" {
+		return true
+	}
+	return strings.HasPrefix(mapID, "MAP_UNDERWATER_")
+}
+
+// FindNearestValidTile returns (targetX, targetY) clamped to map bounds if valid,
+// or the nearest walkable/surfable tile within a 12-tile search radius.
+func (c *Catalog) FindNearestValidTile(mapID string, targetX, targetY int, surfing bool, collectedFlags map[string]bool) (int, int, bool) {
+	md, ok := c.Maps[mapID]
+	if !ok || md.Width <= 0 || md.Height <= 0 {
+		return 0, 0, false
+	}
+	tx := max(0, min(md.Width-1, targetX))
+	ty := max(0, min(md.Height-1, targetY))
+	if c.IsWalkableOrSurfWithFlags(mapID, tx, ty, surfing, collectedFlags) {
+		return tx, ty, true
+	}
+	for r := 1; r <= 12; r++ {
+		for dy := -r; dy <= r; dy++ {
+			for dx := -r; dx <= r; dx++ {
+				if dx != -r && dx != r && dy != -r && dy != r {
+					continue
+				}
+				nx, ny := tx+dx, ty+dy
+				if nx < 0 || ny < 0 || nx >= md.Width || ny >= md.Height {
+					continue
+				}
+				if c.IsWalkableOrSurfWithFlags(mapID, nx, ny, surfing, collectedFlags) {
+					return nx, ny, true
+				}
+			}
+		}
+	}
+	return tx, ty, false
+}
+
 func (c *Catalog) IsWalkable(mapID string, x, y int) bool {
 	return c.IsWalkableWithFlags(mapID, x, y, nil)
 }
@@ -157,6 +204,55 @@ func (c *Catalog) IsWalkableOrSurfWithFlags(mapID string, x, y int, surfing bool
 		npc := &md.NPCs[i]
 		if (npc.Action == "item_ball" || npc.Action == "obstacle") && npc.FlagKey != "" && collectedFlags != nil && collectedFlags[npc.FlagKey] {
 			continue
+		}
+		if npc.StaticEncounter != nil && npc.StaticEncounter.DefeatedFlag != "" && collectedFlags != nil && collectedFlags[npc.StaticEncounter.DefeatedFlag] {
+			continue
+		}
+		if npc.FlagKey != "" && collectedFlags != nil && collectedFlags[npc.FlagKey] {
+			continue
+		}
+		pose := NpcPoseAt(npc, nowMs)
+		if pose.X == x && pose.Y == y {
+			return false
+		}
+	}
+	return true
+}
+
+// IsWalkableForPlayer evaluates tile walkability taking per-player NPC visibility (ShowIf & DefeatedFlag) into account.
+func (c *Catalog) IsWalkableForPlayer(mapID string, x, y int, surfing bool, flags map[string]int, badgeCount int, hasItem func(string) bool) bool {
+	md, ok := c.Maps[mapID]
+	if !ok {
+		wm, okW := c.World.Maps[mapID]
+		return okW && x >= 0 && y >= 0 && x < wm.Width && y < wm.Height
+	}
+	if x < 0 || y < 0 || x >= md.Width || y >= md.Height {
+		return false
+	}
+	if c.WarpAt(mapID, x, y) != nil {
+		return true
+	}
+	idx := y*md.Width + x
+	if surfing {
+		if !c.IsSurfWater(mapID, x, y) {
+			if idx < len(md.Walkable) && md.Walkable[idx] == 0 {
+				return false
+			}
+		}
+	} else {
+		if idx < len(md.Walkable) && md.Walkable[idx] == 0 {
+			return false
+		}
+	}
+	nowMs := time.Now().UnixMilli()
+	for i := range md.NPCs {
+		npc := &md.NPCs[i]
+		visible := IsNPCVisible(npc, flags, badgeCount, hasItem)
+		if !visible {
+			// Invisible blockers like Route 120 Kecleon still block passage until defeated.
+			if npc.StaticEncounter == nil || npc.StaticEncounter.MissingItemText == "" || flags[npc.StaticEncounter.DefeatedFlag] > 0 {
+				continue
+			}
 		}
 		pose := NpcPoseAt(npc, nowMs)
 		if pose.X == x && pose.Y == y {

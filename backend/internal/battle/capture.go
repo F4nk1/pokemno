@@ -336,13 +336,15 @@ func ResolvePokeballWithContext(
 		}
 	case "BALL_DIVE":
 		if ctx.EncounterKind == "water" || ctx.EncounterKind == "fish" ||
+			ctx.EncounterKind == "fish_old" || ctx.EncounterKind == "fish_good" || ctx.EncounterKind == "fish_super" ||
 			ctx.BattleEnv == "pond_water" || ctx.MapType == "MAP_TYPE_UNDERWATER" {
 			ballMult = 3.5
 		} else {
 			ballMult = 1.0
 		}
 	case "BALL_LURE":
-		if ctx.EncounterKind == "fish" {
+		if ctx.EncounterKind == "fish" || ctx.EncounterKind == "fish_old" ||
+			ctx.EncounterKind == "fish_good" || ctx.EncounterKind == "fish_super" {
 			ballMult = 4.0
 		} else {
 			ballMult = 1.0

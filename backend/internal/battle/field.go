@@ -18,9 +18,12 @@ type SideConditions struct {
 	AuroraVeilTurns  int
 	TailwindTurns    int
 	MistTurns        int
+	WishTurns        int
+	WishHealHP       int
+	WishUserName     string
 }
 
-// BattleField holds weather, terrain, Trick Room, and per-side field conditions.
+// BattleField holds weather, terrain, Trick Room, per-side field conditions, and optional party slices.
 type BattleField struct {
 	Weather        string // "none" | "sun" | "rain" | "sand" | "hail"
 	WeatherTurns   int
@@ -29,6 +32,8 @@ type BattleField struct {
 	TrickRoomTurns int
 	PlayerSide     SideConditions
 	OpponentSide   SideConditions
+	PlayerParty    []*Combatant
+	OpponentParty  []*Combatant
 }
 
 func NewBattleField() *BattleField {
@@ -56,6 +61,16 @@ func (f *BattleField) OppositeSide(side string) *SideConditions {
 		return &f.OpponentSide
 	}
 	return &f.PlayerSide
+}
+
+func (f *BattleField) Party(side string) []*Combatant {
+	if f == nil {
+		return nil
+	}
+	if side == "player" {
+		return f.PlayerParty
+	}
+	return f.OpponentParty
 }
 
 func HazardLabels(sc SideConditions) []string {
@@ -206,6 +221,9 @@ func FieldSpeedModifier(f *BattleField, c *Combatant, side string) float64 {
 }
 
 func isPowderMove(mv gamedata.Move) bool {
+	if mv.IsPowder {
+		return true
+	}
 	low := strings.ToLower(mv.Name)
 	return strings.Contains(low, "espora") || strings.Contains(low, "polvo") || strings.Contains(low, "somnífero") || strings.Contains(low, "paralizador")
 }

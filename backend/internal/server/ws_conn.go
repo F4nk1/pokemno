@@ -147,7 +147,7 @@ func (s *Server) sendWelcomeSnapshot(ctx context.Context, client *realtime.Clien
 				Badges:       s.toBadgeViews(badges),
 				Money:        int32(ch.Money),
 				MusicId:      s.Catalog.MusicID(ch.MapID),
-				HiddenFlags:  s.World.HiddenItemFlags(ctx, ch.ID),
+				HiddenFlags:  s.World.HiddenItemFlagsForSession(ctx, ch.ID, ch.MapID, client.GymState()),
 				VisitedMaps:  s.World.VisitedMaps(ctx, ch.ID),
 				DayPhase:     world.DayPhase(time.Now()),
 			},

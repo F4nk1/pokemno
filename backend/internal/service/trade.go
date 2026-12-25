@@ -116,7 +116,7 @@ func (s *service) ConfirmTrade(ctx context.Context, tradeId, charId string) (*mo
 			if target == nil {
 				return nil
 			}
-			newAbility := battle.EvolvedAbility(sp, target, mon.AbilityID)
+			newAbility := battle.EvolvedAbilityWithSlot(sp, target, mon.AbilityID, mon.AbilitySlot)
 			st := battle.ComputeModelStats(s.cat, target, &mon)
 			newHP := min(st.MaxHP, max(1, mon.HP+(st.MaxHP-mon.MaxHP)))
 			var newHeld any = mon.HeldItemID

@@ -348,3 +348,138 @@ func TestWildEscapeFormulaTrapsGhostAndRunAway(t *testing.T) {
 		t.Fatal("expected guaranteed escape once odds >= 256")
 	}
 }
+
+func TestSelfDestructAndExplosionKOAttacker(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	rng := rand.New(rand.NewSource(17))
+
+	for _, mvID := range []string{"MOVE_EXPLOSION", "MOVE_SELF_DESTRUCT", "MOVE_MISTY_EXPLOSION"} {
+		mv, ok := cat.Moves[mvID]
+		if !ok {
+			t.Fatalf("missing move %s", mvID)
+		}
+		atk := &Combatant{
+			ID: "a", Species: cat.SpeciesByID[101], Nickname: "Electrode", Level: 50,
+			HP: 150, MaxHP: 150, Atk: 90, Def: 80, SpAtk: 90, SpDef: 80, Spd: 120, Status: "none",
+		}
+		def := &Combatant{
+			ID: "d", Species: cat.SpeciesByID[143], Nickname: "Snorlax", Level: 50,
+			HP: 300, MaxHP: 300, Atk: 80, Def: 90, SpAtk: 60, SpDef: 110, Spd: 30, Status: "none",
+		}
+		evs := ExecuteMoveTurn(cat, atk, def, "player", "opponent", mv, rng)
+		if def.HP >= def.MaxHP {
+			t.Fatalf("%s expected defender to take damage, HP still %d/%d", mvID, def.HP, def.MaxHP)
+		}
+		if atk.HP != 0 {
+			t.Fatalf("%s must KO attacker (atk.HP=0), got %d", mvID, atk.HP)
+		}
+		sawSelfKO := false
+		for _, e := range evs {
+			if e.Side == "player" && e.HPAfter == 0 {
+				sawSelfKO = true
+				break
+			}
+		}
+		if !sawSelfKO {
+			t.Fatalf("%s expected self-KO damage event on attacker side, events=%+v", mvID, evs)
+		}
+	}
+
+	// Even against an immune Ghost-type defender, Explosion must still KO the user.
+	atk := &Combatant{
+		ID: "a", Species: cat.SpeciesByID[101], Nickname: "Electrode", Level: 50,
+		HP: 150, MaxHP: 150, Atk: 90, Def: 80, Spd: 120, Status: "none",
+	}
+	ghostDef := &Combatant{
+		ID: "g", Species: cat.SpeciesByID[94], Nickname: "Gengar", Level: 50,
+		HP: 150, MaxHP: 150, Def: 80, Status: "none",
+	}
+	ExecuteMoveTurn(cat, atk, ghostDef, "player", "opponent", cat.Moves["MOVE_EXPLOSION"], rng)
+	if ghostDef.HP != ghostDef.MaxHP {
+		t.Fatalf("Ghost-type defender must be immune to Normal Explosion, HP=%d", ghostDef.HP)
+	}
+	if atk.HP != 0 {
+		t.Fatalf("Explosion against Ghost-type must still KO user, got atk.HP=%d", atk.HP)
+	}
+}
+
+func TestTypePowerHeldItemsBoostMatchingTypeOnly(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	fireMv := cat.Moves["MOVE_FLAMETHROWER"]
+	waterMv := cat.Moves["MOVE_SURF"]
+
+	// Neutral attacker & defender (Normal-type so no STAB and 1.0x effectiveness for both Fire & Water).
+	baseAtk := Combatant{
+		ID: "a", Species: cat.SpeciesByID[143], Nickname: "Snorlax", Level: 50,
+		HP: 200, MaxHP: 200, SpAtk: 100, Status: "none",
+	}
+	def := &Combatant{
+		ID: "d", Species: cat.SpeciesByID[143], Nickname: "Snorlax", Level: 50,
+		HP: 300, MaxHP: 300, SpDef: 100, Status: "none",
+	}
+
+	// Charcoal boosts Fire by 1.2x and does NOT boost Water.
+	atkNoItem := baseAtk
+	atkCharcoal := baseAtk
+	atkCharcoal.HeldItemID = "ITEM_CHARCOAL"
+
+	fireMultBase := computeDamageMultiplier(cat, nil, &atkNoItem, def, fireMv, "opponent", 1.0, false)
+	fireMultCharcoal := computeDamageMultiplier(cat, nil, &atkCharcoal, def, fireMv, "opponent", 1.0, false)
+	if math.Abs(fireMultCharcoal/fireMultBase-1.2) > 1e-6 {
+		t.Fatalf("expected ITEM_CHARCOAL to multiply Fire move by 1.2x, got %.4f/%.4f", fireMultCharcoal, fireMultBase)
+	}
+
+	waterMultBase := computeDamageMultiplier(cat, nil, &atkNoItem, def, waterMv, "opponent", 1.0, false)
+	waterMultCharcoal := computeDamageMultiplier(cat, nil, &atkCharcoal, def, waterMv, "opponent", 1.0, false)
+	if math.Abs(waterMultCharcoal-waterMultBase) > 1e-6 {
+		t.Fatalf("expected ITEM_CHARCOAL NOT to boost Water move, got %.4f vs %.4f", waterMultCharcoal, waterMultBase)
+	}
+
+	// Verify actual ComputeDamage with identical RNG seed reflects ~1.2x on Fire and exact equality on Water.
+	dmgFireBase, _, _ := ComputeDamage(cat, &atkNoItem, def, fireMv, rand.New(rand.NewSource(100)))
+	dmgFireBoost, _, _ := ComputeDamage(cat, &atkCharcoal, def, fireMv, rand.New(rand.NewSource(100)))
+	if dmgFireBoost <= dmgFireBase {
+		t.Fatalf("expected ITEM_CHARCOAL to increase Fire damage: boost=%d base=%d", dmgFireBoost, dmgFireBase)
+	}
+	dmgWaterBase, _, _ := ComputeDamage(cat, &atkNoItem, def, waterMv, rand.New(rand.NewSource(100)))
+	dmgWaterWithCharcoal, _, _ := ComputeDamage(cat, &atkCharcoal, def, waterMv, rand.New(rand.NewSource(100)))
+	if dmgWaterWithCharcoal != dmgWaterBase {
+		t.Fatalf("expected ITEM_CHARCOAL not to change Water damage: with=%d base=%d", dmgWaterWithCharcoal, dmgWaterBase)
+	}
+}
+
+func TestCheckTradeEvolutionWithAndWithoutHeldItem(t *testing.T) {
+	cat := loadBattleCatalog(t)
+	scyther := cat.SpeciesByID[123]
+	haunter := cat.SpeciesByID[93]
+	clamperl := cat.SpeciesByID[366]
+
+	// Scyther without Metal Coat must NOT evolve.
+	if target, consume := CheckTradeEvolution(cat, scyther, ""); target != nil || consume {
+		t.Fatalf("Scyther without ITEM_METAL_COAT must not evolve, got target=%v consume=%v", target, consume)
+	}
+	// Scyther with wrong item must NOT evolve.
+	if target, consume := CheckTradeEvolution(cat, scyther, "ITEM_KINGS_ROCK"); target != nil || consume {
+		t.Fatalf("Scyther with wrong item must not evolve, got target=%v consume=%v", target, consume)
+	}
+	// Scyther with Metal Coat MUST evolve into Scizor (#212) and consume item.
+	if target, consume := CheckTradeEvolution(cat, scyther, "ITEM_METAL_COAT"); target == nil || target.SpeciesID != 212 || !consume {
+		t.Fatalf("Scyther with ITEM_METAL_COAT must evolve into Scizor (#212) with consume=true, got target=%v consume=%v", target, consume)
+	}
+
+	// Clamperl must branch cleanly based on Deep Sea Tooth vs Deep Sea Scale and not evolve empty-handed.
+	if target, _ := CheckTradeEvolution(cat, clamperl, ""); target != nil {
+		t.Fatalf("Clamperl without item must not evolve, got %v", target.Name)
+	}
+	if target, consume := CheckTradeEvolution(cat, clamperl, "ITEM_DEEP_SEA_TOOTH"); target == nil || target.SpeciesID != 367 || !consume {
+		t.Fatalf("Clamperl with ITEM_DEEP_SEA_TOOTH must evolve into Huntail (#367) consume=true, got %v %v", target, consume)
+	}
+	if target, consume := CheckTradeEvolution(cat, clamperl, "ITEM_DEEP_SEA_SCALE"); target == nil || target.SpeciesID != 368 || !consume {
+		t.Fatalf("Clamperl with ITEM_DEEP_SEA_SCALE must evolve into Gorebyss (#368) consume=true, got %v %v", target, consume)
+	}
+
+	// Haunter (plain EVO_TRADE without item) MUST evolve into Gengar (#94) with consume=false.
+	if target, consume := CheckTradeEvolution(cat, haunter, ""); target == nil || target.SpeciesID != 94 || consume {
+		t.Fatalf("Haunter must evolve into Gengar (#94) with consume=false, got target=%v consume=%v", target, consume)
+	}
+}

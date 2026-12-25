@@ -8,7 +8,9 @@ type ActiveBattle struct {
 	RoomID               string
 	CharacterID          string
 	MapID                string
-	EncounterKind        string // "land" | "water" | "fish" | "rock_smash"
+	EncounterKind        string // "land" | "water" | "fish" | "rock_smash" | "static"
+	StaticDefeatedFlag   string
+	PendingStoryEventID  string
 	LastActivityAt       time.Time
 	IsTrainer            bool
 	IsGymLeader          bool
@@ -21,6 +23,8 @@ type ActiveBattle struct {
 	TrainerIdx           int
 	TrainerItems         []string
 	TrainerItemsUsed     int
+	AITier               int
+	AISwitchStreak       int
 	Field                *BattleField
 	RouteLocked          bool
 	ShinyClauseActive    bool

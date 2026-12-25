@@ -94,13 +94,36 @@ func RollNature(cat *gamedata.Catalog, rng *rand.Rand) string {
 
 // RollIVs generates 6 random IVs in 0..31.
 func RollIVs(rng *rand.Rand) gamedata.BaseStats {
+	return RollIVsWithGuaranteed31(rng, 0)
+}
+
+// RollIVsWithGuaranteed31 generates 6 uniform IVs in 0..31 and forces `guaranteed` distinct stats to 31
+// (e.g., 3 guaranteed 31 IVs for legendary static encounters per PBH P_LEGENDARY_PERFECT_IVS).
+func RollIVsWithGuaranteed31(rng *rand.Rand, guaranteed int) gamedata.BaseStats {
+	vals := [6]int{
+		rng.Intn(32),
+		rng.Intn(32),
+		rng.Intn(32),
+		rng.Intn(32),
+		rng.Intn(32),
+		rng.Intn(32),
+	}
+	if guaranteed > 0 {
+		if guaranteed > 6 {
+			guaranteed = 6
+		}
+		perm := rng.Perm(6)
+		for i := 0; i < guaranteed; i++ {
+			vals[perm[i]] = 31
+		}
+	}
 	return gamedata.BaseStats{
-		HP:    rng.Intn(32),
-		Atk:   rng.Intn(32),
-		Def:   rng.Intn(32),
-		SpAtk: rng.Intn(32),
-		SpDef: rng.Intn(32),
-		Spd:   rng.Intn(32),
+		HP:    vals[0],
+		Atk:   vals[1],
+		Def:   vals[2],
+		SpAtk: vals[3],
+		SpDef: vals[4],
+		Spd:   vals[5],
 	}
 }
 
@@ -295,12 +318,27 @@ func CheckTradeEvolution(cat *gamedata.Catalog, sp *gamedata.Species, heldItemID
 		return nil, false
 	}
 	for _, ev := range sp.Evolutions {
-		if ev.Method == "EVO_TRADE_ITEM" && ev.Item != "" && ev.Item == heldItemID {
-			if target, ok := cat.SpeciesByID[ev.TargetID]; ok && target != nil {
-				return target, true
+		reqItem := ev.HeldItem
+		if reqItem == "" {
+			reqItem = ev.Item
+		}
+		if ev.Method == "EVO_TRADE_ITEM" {
+			if reqItem != "" && reqItem == heldItemID {
+				if target, ok := cat.SpeciesByID[ev.TargetID]; ok && target != nil {
+					return target, true
+				}
 			}
+			continue
 		}
 		if ev.Method == "EVO_TRADE" {
+			if reqItem != "" {
+				if heldItemID == reqItem {
+					if target, ok := cat.SpeciesByID[ev.TargetID]; ok && target != nil {
+						return target, true
+					}
+				}
+				continue
+			}
 			if target, ok := cat.SpeciesByID[ev.TargetID]; ok && target != nil {
 				return target, false
 			}
@@ -309,21 +347,54 @@ func CheckTradeEvolution(cat *gamedata.Catalog, sp *gamedata.Species, heldItemID
 	return nil, false
 }
 
+// RollAbility selects a species ability and its slot (0, 1, or 2 for Hidden Ability).
+// When a distinct Hidden Ability exists at slot 2, it has a 5% chance to be rolled;
+// the remaining 95% is split evenly across distinct regular slots 0 and 1.
+func RollAbility(abilities []string, rng *rand.Rand) (string, int) {
+	if len(abilities) == 0 {
+		return "ABILITY_NONE", 0
+	}
+	isValid := func(a string) bool {
+		return a != "" && a != "ABILITY_NONE"
+	}
+	hasSecond := len(abilities) >= 2 && isValid(abilities[1]) && abilities[1] != abilities[0]
+	hasHidden := len(abilities) >= 3 && isValid(abilities[2]) && abilities[2] != abilities[0] && (!hasSecond || abilities[2] != abilities[1])
+	if hasHidden && rng != nil && rng.Intn(100) < 5 {
+		return abilities[2], 2
+	}
+	if hasSecond && rng != nil && rng.Intn(2) == 1 {
+		return abilities[1], 1
+	}
+	if isValid(abilities[0]) {
+		return abilities[0], 0
+	}
+	return "ABILITY_NONE", 0
+}
+
 // EvolvedAbility picks the matching ability slot on the evolved species.
 func EvolvedAbility(oldSp, newSp *gamedata.Species, currentAbility string) string {
+	return EvolvedAbilityWithSlot(oldSp, newSp, currentAbility, -1)
+}
+
+// EvolvedAbilityWithSlot picks the matching ability slot on the evolved species,
+// preserving Hidden Ability (slot 2) whenever the evolved species has one.
+func EvolvedAbilityWithSlot(oldSp, newSp *gamedata.Species, currentAbility string, abilitySlot int) string {
 	if newSp == nil || len(newSp.Abilities) == 0 {
 		return currentAbility
 	}
-	slot := 0
-	if oldSp != nil {
-		for i, a := range oldSp.Abilities {
-			if a == currentAbility {
-				slot = i
-				break
+	slot := abilitySlot
+	if slot < 0 || slot > 2 {
+		slot = 0
+		if oldSp != nil {
+			for i, a := range oldSp.Abilities {
+				if a == currentAbility {
+					slot = i
+					break
+				}
 			}
 		}
 	}
-	if slot < len(newSp.Abilities) {
+	if slot < len(newSp.Abilities) && newSp.Abilities[slot] != "" && newSp.Abilities[slot] != "ABILITY_NONE" {
 		return newSp.Abilities[slot]
 	}
 	return newSp.Abilities[0]

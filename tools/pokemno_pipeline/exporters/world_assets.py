@@ -7,7 +7,7 @@ from typing import Any
 
 from ..extractors.follower_dialog import export_follower_messages
 from ..extractors.maps import export_world
-from ..paths import BACKEND_DATA, MANIFEST_PATH, PACK, REPO, SCOPE_PATH
+from ..paths import BACKEND_DATA, MANIFEST_PATH, PACK, REPO, SCOPE_PATH, STORY_EVENTS_PATH
 from .resource_pack import export_anim_front_sprites
 from .sprites_ui import (
     export_avatars_and_npcs,
@@ -52,6 +52,12 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
         json.dumps({"spawn": scope["spawn"], "maps": {}}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    if STORY_EVENTS_PATH.exists():
+        story_cfg = json.loads(STORY_EVENTS_PATH.read_text(encoding="utf-8"))
+        (BACKEND_DATA / "story_events.json").write_text(
+            json.dumps(story_cfg.get("storyEvents", {}), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     ib_cnt = sum(1 for m in server_maps.values() for n in m["npcs"] if n["action"] == "item_ball")
     hid_cnt = sum(len(m.get("hiddenItems", [])) for m in server_maps.values())
     obs_cnt = sum(1 for m in server_maps.values() for n in m["npcs"] if n["action"] == "obstacle")

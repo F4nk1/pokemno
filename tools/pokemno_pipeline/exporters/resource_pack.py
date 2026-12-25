@@ -114,7 +114,7 @@ def export_resource_pack() -> None:
     gfx_root = REPO / "graphics/pokemon"
     out_dir = PACK / "sprites"
 
-    for sub in ("front", "back", "icon", "shiny_front", "shiny_back", "followers", "followers_shiny", "mega_front", "mega_back"):
+    for sub in ("front", "back", "icon", "shiny_front", "shiny_back", "followers", "followers_shiny", "mega_front", "mega_back", "mega_shiny_front", "mega_shiny_back"):
         (out_dir / sub).mkdir(parents=True, exist_ok=True)
 
     manifest: dict[str, Any] = {}
@@ -129,7 +129,7 @@ def export_resource_pack() -> None:
         "front": 0, "back": 0, "icon": 0,
         "shiny_front": 0, "shiny_back": 0,
         "followers": 0, "followers_shiny": 0,
-        "mega": 0,
+        "mega": 0, "mega_shiny": 0,
     }
 
     for sp in species:
@@ -201,13 +201,21 @@ def export_resource_pack() -> None:
             if mf_cands:
                 _, m_npal_src = _pick_file(mf_cands, ("normal.pal",))
                 m_npal = parse_jasc_pal(m_npal_src) if m_npal_src is not None else None
+                _, m_spal_src = _pick_file(mf_cands, ("shiny.pal",))
+                m_spal = parse_jasc_pal(m_spal_src) if m_spal_src is not None else None
                 _, mf_src = _pick_file(mf_cands, ("front.png", "anim_front.png"))
                 if mf_src is not None:
-                    if _save_transparent_rgba(mf_src, out_dir / "mega_front" / f"{me['formConst']}.png", crop_top_frame=(mf_src.name == "anim_front.png"), pal_override=m_npal):
+                    crop_mf = mf_src.name == "anim_front.png"
+                    if _save_transparent_rgba(mf_src, out_dir / "mega_front" / f"{me['formConst']}.png", crop_top_frame=crop_mf, pal_override=m_npal):
                         counts["mega"] += 1
+                    if m_spal is not None:
+                        if _save_transparent_rgba(mf_src, out_dir / "mega_shiny_front" / f"{me['formConst']}.png", crop_top_frame=crop_mf, pal_override=m_spal):
+                            counts["mega_shiny"] += 1
                 _, mb_src = _pick_file(mf_cands, ("back.png",))
                 if mb_src is not None:
                     _save_transparent_rgba(mb_src, out_dir / "mega_back" / f"{me['formConst']}.png", pal_override=m_npal)
+                    if m_spal is not None:
+                        _save_transparent_rgba(mb_src, out_dir / "mega_shiny_back" / f"{me['formConst']}.png", pal_override=m_spal)
 
     manifest["followers"] = followers_meta
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

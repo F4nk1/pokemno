@@ -1,0 +1,550 @@
+{
+  "staticEncounters": [
+    {
+      "mapId": "MAP_SKY_PILLAR_TOP",
+      "npcId": "NPC_1",
+      "sprite": "rayquaza_still",
+      "gfx": "OBJ_EVENT_GFX_RAYQUAZA_STILL",
+      "name": "Rayquaza",
+      "x": 14,
+      "y": 6,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 8,
+        "forbidFlags": ["static:rayquaza"]
+      },
+      "staticEncounter": {
+        "speciesId": 384,
+        "level": 70,
+        "defeatedFlag": "static:rayquaza",
+        "guaranteedIv31": 3,
+        "introDialog": "¡Gyaaaas!"
+      }
+    },
+    {
+      "mapId": "MAP_MAGMA_HIDEOUT_4F",
+      "npcId": "LOCALID_MAGMA_HIDEOUT_4F_GROUDON_SLEEPING",
+      "sprite": "groudon",
+      "gfx": "OBJ_EVENT_GFX_GROUDON_ASLEEP",
+      "name": "Groudon",
+      "x": 16,
+      "y": 17,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 7,
+        "forbidFlags": ["static:groudon"]
+      },
+      "staticEncounter": {
+        "speciesId": 383,
+        "level": 70,
+        "defeatedFlag": "static:groudon",
+        "guaranteedIv31": 3,
+        "introDialog": "¡Groudon despierta con un rugido ensordecedor!"
+      }
+    },
+    {
+      "mapId": "MAP_UNDERWATER_SEAFLOOR_CAVERN",
+      "npcId": "STATIC_KYOGRE",
+      "sprite": "kyogre",
+      "gfx": "OBJ_EVENT_GFX_KYOGRE_FRONT",
+      "name": "Kyogre",
+      "x": 6,
+      "y": 5,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 7,
+        "forbidFlags": ["static:kyogre"]
+      },
+      "staticEncounter": {
+        "speciesId": 382,
+        "level": 70,
+        "defeatedFlag": "static:kyogre",
+        "guaranteedIv31": 3,
+        "introDialog": "¡Kyogre emerge de las profundidades!"
+      }
+    },
+    {
+      "mapId": "MAP_DESERT_RUINS",
+      "npcId": "NPC_0",
+      "sprite": "regi",
+      "gfx": "OBJ_EVENT_GFX_REGIROCK",
+      "name": "Regirock",
+      "x": 8,
+      "y": 7,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 6,
+        "forbidFlags": ["static:regirock"]
+      },
+      "staticEncounter": {
+        "speciesId": 377,
+        "level": 40,
+        "defeatedFlag": "static:regirock",
+        "guaranteedIv31": 3,
+        "introDialog": "¡Regirock se activa con un estruendo pétreo!"
+      }
+    },
+    {
+      "mapId": "MAP_ISLAND_CAVE",
+      "npcId": "NPC_0",
+      "sprite": "regi",
+      "gfx": "OBJ_EVENT_GFX_REGICE",
+      "name": "Regice",
+      "x": 8,
+      "y": 7,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 6,
+        "forbidFlags": ["static:regice"]
+      },
+      "staticEncounter": {
+        "speciesId": 378,
+        "level": 40,
+        "defeatedFlag": "static:regice",
+        "guaranteedIv31": 3,
+        "introDialog": "¡El aire se congela alrededor de Regice!"
+      }
+    },
+    {
+      "mapId": "MAP_ANCIENT_TOMB",
+      "npcId": "NPC_0",
+      "sprite": "regi",
+      "gfx": "OBJ_EVENT_GFX_REGISTEEL",
+      "name": "Registeel",
+      "x": 8,
+      "y": 7,
+      "facing": "down",
+      "showIf": {
+        "minBadges": 6,
+        "forbidFlags": ["static:registeel"]
+      },
+      "staticEncounter": {
+        "speciesId": 379,
+        "level": 40,
+        "defeatedFlag": "static:registeel",
+        "guaranteedIv31": 3,
+        "introDialog": "¡Registeel despierta con un eco metálico!"
+      }
+    },
+    {
+      "mapId": "MAP_ROUTE120",
+      "npcId": "LOCALID_BRIDGE_KECLEON",
+      "sprite": "kecleon",
+      "gfx": "OBJ_EVENT_GFX_KECLEON",
+      "name": "Kecleon",
+      "x": 12,
+      "y": 16,
+      "facing": "down",
+      "showIf": {
+        "forbidFlags": ["static:kecleon_r120"],
+        "requireItems": ["ITEM_DEVON_SCOPE"]
+      },
+      "staticEncounter": {
+        "speciesId": 352,
+        "level": 30,
+        "defeatedFlag": "static:kecleon_r120",
+        "guaranteedIv31": 0,
+        "missingItemText": "Algo invisible corta el paso...",
+        "introDialog": "¡El Detector Devon reveló a un Kecleon oculto!"
+      }
+    },
+    {
+      "mapId": "MAP_NEW_MAUVILLE_INSIDE",
+      "npcId": "STATIC_NEW_MAUVILLE_VOLTORB_1",
+      "sprite": "ball_poke",
+      "gfx": "OBJ_EVENT_GFX_ITEM_BALL",
+      "name": "Voltorb",
+      "x": 25,
+      "y": 18,
+      "facing": "down",
+      "showIf": {
+        "forbidFlags": ["static:new_mauville_voltorb_1"]
+      },
+      "staticEncounter": {
+        "speciesId": 100,
+        "level": 25,
+        "defeatedFlag": "static:new_mauville_voltorb_1",
+        "guaranteedIv31": 0,
+        "introDialog": "¡No era un objeto, era un Voltorb salvaje!"
+      }
+    },
+    {
+      "mapId": "MAP_NEW_MAUVILLE_INSIDE",
+      "npcId": "STATIC_NEW_MAUVILLE_VOLTORB_2",
+      "sprite": "ball_poke",
+      "gfx": "OBJ_EVENT_GFX_ITEM_BALL",
+      "name": "Voltorb",
+      "x": 6,
+      "y": 11,
+      "facing": "down",
+      "showIf": {
+        "forbidFlags": ["static:new_mauville_voltorb_2"]
+      },
+      "staticEncounter": {
+        "speciesId": 100,
+        "level": 25,
+        "defeatedFlag": "static:new_mauville_voltorb_2",
+        "guaranteedIv31": 0,
+        "introDialog": "¡No era un objeto, era un Voltorb salvaje!"
+      }
+    },
+    {
+      "mapId": "MAP_NEW_MAUVILLE_INSIDE",
+      "npcId": "STATIC_NEW_MAUVILLE_VOLTORB_3",
+      "sprite": "ball_poke",
+      "gfx": "OBJ_EVENT_GFX_ITEM_BALL",
+      "name": "Voltorb",
+      "x": 13,
+      "y": 10,
+      "facing": "down",
+      "showIf": {
+        "forbidFlags": ["static:new_mauville_voltorb_3"]
+      },
+      "staticEncounter": {
+        "speciesId": 100,
+        "level": 25,
+        "defeatedFlag": "static:new_mauville_voltorb_3",
+        "guaranteedIv31": 0,
+        "introDialog": "¡No era un objeto, era un Voltorb salvaje!"
+      }
+    }
+  ],
+  "storyEvents": {
+    "story_rival_r103": {
+      "eventId": "story_rival_r103",
+      "condition": {
+        "forbidFlags": ["story:rival_r103"]
+      },
+      "dialogBefore": "¡Ey! ¿Ya tienes tu primer Pokémon? ¡Probemos quién entrena mejor en la Ruta 103!",
+      "trainerId": "RIVAL_ROUTE_103",
+      "rewardItems": {
+        "ITEM_POKE_BALL": 5
+      },
+      "setFlags": ["story:rival_r103"],
+      "dialogAfter": "¡Gran primer combate! Toma estas 5 Poké Balls para empezar tu Pokédex."
+    },
+    "story_rival_r110": {
+      "eventId": "story_rival_r110",
+      "condition": {
+        "minBadges": 2,
+        "forbidFlags": ["story:rival_r110"]
+      },
+      "dialogBefore": "¡Qué casualidad encontrarte en la Ruta 110! ¡Veamos cuánto ha crecido tu equipo!",
+      "trainerId": "RIVAL_ROUTE_110",
+      "rewardItems": {
+        "ITEM_SUPER_POTION": 3
+      },
+      "setFlags": ["story:rival_r110"],
+      "dialogAfter": "¡Has mejorado muchísimo! Quédate estas 3 Superpociones para el camino a Ciudad Malvalona."
+    },
+    "story_rival_r119": {
+      "eventId": "story_rival_r119",
+      "condition": {
+        "minBadges": 5,
+        "forbidFlags": ["story:rival_r119"]
+      },
+      "dialogBefore": "¡Antes de cruzar hacia Ciudad Arborada, quiero comprobar tu fuerza en la Ruta 119!",
+      "trainerId": "RIVAL_ROUTE_119",
+      "rewardItems": {
+        "ITEM_HM_FLY": 1
+      },
+      "setFlags": ["story:rival_r119"],
+      "dialogAfter": "¡Increíble combate! Toma la MO02 (Vuelo), te permitirá recorrer todo Hoenn."
+    },
+    "story_rival_lilycove": {
+      "eventId": "story_rival_lilycove",
+      "condition": {
+        "minBadges": 6,
+        "forbidFlags": ["story:rival_lilycove"]
+      },
+      "dialogBefore": "¡Nos volvemos a ver en Ciudad Calagua! ¡Demos nuestro último gran combate de rivales!",
+      "trainerId": "RIVAL_LILYCOVE",
+      "rewardItems": {
+        "ITEM_MAX_REVIVE": 1
+      },
+      "setFlags": ["story:rival_lilycove"],
+      "dialogAfter": "¡Me has vuelto a superar! Guarda este Revivir Máximo para la Liga Pokémon."
+    },
+    "story_wally_mauville": {
+      "eventId": "story_wally_mauville",
+      "condition": {
+        "minBadges": 2,
+        "forbidFlags": ["story:wally_mauville"]
+      },
+      "dialogBefore": "BLASCO: ¡Quiero desafiar al Gimnasio de Malvalona! ¡Déjame demostrártelo combatiendo contra ti!",
+      "trainerId": "TRAINER_WALLY_MAUVILLE",
+      "setFlags": ["story:wally_mauville"],
+      "dialogAfter": "BLASCO: Todavía me falta entrenar más... ¡Prometo hacerme mucho más fuerte!"
+    },
+    "story_wally_vr": {
+      "eventId": "story_wally_vr",
+      "condition": {
+        "minBadges": 8,
+        "forbidFlags": ["story:wally_vr"]
+      },
+      "dialogBefore": "BLASCO: ¡He llegado hasta la Calle Victoria con mi equipo! ¡Esta vez no voy a perder!",
+      "trainerId": "TRAINER_WALLY_VR_1",
+      "setFlags": ["story:wally_vr"],
+      "dialogAfter": "BLASCO: ¡Qué combate tan épico! Ahora sé que estás listo para la Liga Pokémon."
+    },
+    "story_petalburg_woods": {
+      "eventId": "story_petalburg_woods",
+      "condition": {
+        "forbidFlags": ["story:petalburg_woods"]
+      },
+      "dialogBefore": "RECLUTA AQUA: ¡Apártate! ¡Esos planos de Devon S.A. pertenecen al Equipo Aqua!",
+      "trainerId": "TRAINER_GRUNT_PETALBURG_WOODS",
+      "rewardItems": {
+        "ITEM_GREAT_BALL": 3
+      },
+      "setFlags": ["story:petalburg_woods"],
+      "dialogAfter": "¡Gracias por salvar al investigador de Devon! Recibiste 3 Super Balls."
+    },
+    "story_mt_chimney": {
+      "eventId": "story_mt_chimney",
+      "condition": {
+        "minBadges": 3,
+        "forbidFlags": ["story:mt_chimney"]
+      },
+      "dialogBefore": "MAGNO: ¡Con el poder del Meteorito expandiremos la tierra firme de Hoenn! ¡No te interpongas!",
+      "trainerId": "TRAINER_MAXIE_MT_CHIMNEY",
+      "rewardItems": {
+        "ITEM_METEORITE": 1
+      },
+      "setFlags": ["story:mt_chimney"],
+      "dialogAfter": "¡Detuviste al Equipo Magma en el Monte Cenizo y recuperaste el Meteorito!"
+    },
+    "story_weather_institute": {
+      "eventId": "story_weather_institute",
+      "condition": {
+        "minBadges": 5,
+        "forbidFlags": ["story:weather_institute"]
+      },
+      "dialogBefore": "SILVINA: ¡El Instituto Meteorológico está bajo control del Equipo Aqua! ¡Enfréntate a mí!",
+      "trainerId": "TRAINER_SHELLY_WEATHER_INSTITUTE",
+      "rewardSpecies": 351,
+      "rewardLevel": 25,
+      "setFlags": ["story:weather_institute"],
+      "dialogAfter": "¡El Instituto Meteorológico está a salvo! El director te regaló a Castform (Nv. 25)."
+    },
+    "story_steven_devon_scope": {
+      "eventId": "story_steven_devon_scope",
+      "condition": {
+        "requireFlags": ["story:weather_institute"],
+        "forbidFlags": ["story:devon_scope"]
+      },
+      "dialogBefore": "MÁXIMO: ¿Algo invisible bloquea el puente de la Ruta 120? Prueba con este Detector Devon.",
+      "rewardItems": {
+        "ITEM_DEVON_SCOPE": 1
+      },
+      "setFlags": ["story:devon_scope"],
+      "dialogAfter": "MÁXIMO: ¡Recibiste el Detector Devon! Ahora podrás revelar a los Kecleon ocultos."
+    },
+    "story_magma_hideout": {
+      "eventId": "story_magma_hideout",
+      "condition": {
+        "minBadges": 6,
+        "forbidFlags": ["story:magma_hideout"]
+      },
+      "dialogBefore": "MAGNO: ¡Has llegado hasta el corazón de la Guarida Magma! ¡Nadie detendrá el despertar de Groudon!",
+      "trainerId": "TRAINER_MAXIE_MAGMA_HIDEOUT",
+      "setFlags": ["story:magma_hideout"],
+      "dialogAfter": "¡Derrotaste a Magno en la Guarida Magma!"
+    },
+    "story_aqua_hideout": {
+      "eventId": "story_aqua_hideout",
+      "condition": {
+        "minBadges": 6,
+        "forbidFlags": ["story:aqua_hideout"]
+      },
+      "dialogBefore": "MATÍAS: ¡Te entretendré aquí mientras el Jefe Aquiles zarpa en el submarino!",
+      "trainerId": "TRAINER_MATT",
+      "setFlags": ["story:aqua_hideout"],
+      "dialogAfter": "¡Venciste a Matías en la Guarida Aqua! El submarino se dirige hacia la Caverna Abisal."
+    }
+  },
+  "storyNpcLinks": [
+    {
+      "mapId": "MAP_MAUVILLE_CITY",
+      "npcId": "LOCALID_MAUVILLE_WALLY",
+      "name": "Blasco",
+      "eventId": "story_wally_mauville",
+      "dialog": "BLASCO: Algún día derrotaré al Gimnasio de Ciudad Malvalona."
+    },
+    {
+      "mapId": "MAP_VICTORY_ROAD_1F",
+      "npcId": "LOCALID_VICTORY_ROAD_ENTRANCE_WALLY",
+      "name": "Blasco",
+      "eventId": "story_wally_vr",
+      "dialog": "BLASCO: ¡Nos vemos en la Liga Pokémon!"
+    },
+    {
+      "mapId": "MAP_PETALBURG_WOODS",
+      "npcId": "LOCALID_PETALBURG_WOODS_GRUNT",
+      "name": "Recluta Aqua",
+      "eventId": "story_petalburg_woods",
+      "dialog": "RECLUTA AQUA: ¡Grr! ¡El Equipo Aqua volverá!"
+    },
+    {
+      "mapId": "MAP_MT_CHIMNEY",
+      "npcId": "LOCALID_MT_CHIMNEY_MAXIE",
+      "name": "Jefe Magma Magno",
+      "eventId": "story_mt_chimney",
+      "dialog": "MAGNO: El Monte Cenizo aún guarda un poder inmenso..."
+    },
+    {
+      "mapId": "MAP_ROUTE119_WEATHER_INSTITUTE_2F",
+      "npcId": "LOCALID_WEATHER_INSTITUTE_2F_SHELLY",
+      "name": "Admin. Aqua Silvina",
+      "eventId": "story_weather_institute",
+      "dialog": "SILVINA: No hemos terminado todavía..."
+    },
+    {
+      "mapId": "MAP_ROUTE120",
+      "npcId": "LOCALID_ROUTE120_STEVEN",
+      "name": "Máximo",
+      "eventId": "story_steven_devon_scope",
+      "dialog": "MÁXIMO: Investiga primero lo ocurrido en el Instituto Meteorológico antes de cruzar el puente."
+    },
+    {
+      "mapId": "MAP_MAGMA_HIDEOUT_4F",
+      "npcId": "LOCALID_MAGMA_HIDEOUT_4F_MAXIE",
+      "name": "Jefe Magma Magno",
+      "eventId": "story_magma_hideout",
+      "dialog": "MAGNO: El poder de Groudon escapa a nuestro control..."
+    },
+    {
+      "mapId": "MAP_AQUA_HIDEOUT_B2F",
+      "npcId": "LOCALID_AQUA_HIDEOUT_MATT",
+      "name": "Admin. Aqua Matías",
+      "eventId": "story_aqua_hideout",
+      "dialog": "MATÍAS: ¡El Jefe Aquiles ya partió hacia las profundidades!"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "trig_rival_r103",
+      "mapId": "MAP_ROUTE103",
+      "x": 9,
+      "y": 4,
+      "w": 3,
+      "h": 1,
+      "eventId": "story_rival_r103"
+    },
+    {
+      "id": "trig_rival_r110",
+      "mapId": "MAP_ROUTE110",
+      "x": 33,
+      "y": 56,
+      "w": 3,
+      "h": 1,
+      "eventId": "story_rival_r110"
+    },
+    {
+      "id": "trig_rival_r119",
+      "mapId": "MAP_ROUTE119",
+      "x": 25,
+      "y": 31,
+      "w": 2,
+      "h": 1,
+      "eventId": "story_rival_r119"
+    },
+    {
+      "id": "trig_rival_lilycove",
+      "mapId": "MAP_LILYCOVE_CITY",
+      "x": 27,
+      "y": 7,
+      "w": 1,
+      "h": 2,
+      "eventId": "story_rival_lilycove"
+    },
+    {
+      "id": "trig_wally_mauville",
+      "mapId": "MAP_MAUVILLE_CITY",
+      "x": 7,
+      "y": 7,
+      "w": 3,
+      "h": 1,
+      "eventId": "story_wally_mauville"
+    },
+    {
+      "id": "trig_wally_vr",
+      "mapId": "MAP_VICTORY_ROAD_1F",
+      "x": 2,
+      "y": 23,
+      "w": 2,
+      "h": 1,
+      "eventId": "story_wally_vr"
+    },
+    {
+      "id": "trig_petalburg_woods",
+      "mapId": "MAP_PETALBURG_WOODS",
+      "x": 26,
+      "y": 23,
+      "w": 2,
+      "h": 1,
+      "eventId": "story_petalburg_woods"
+    },
+    {
+      "id": "trig_steven_devon_scope",
+      "mapId": "MAP_ROUTE120",
+      "x": 11,
+      "y": 15,
+      "w": 1,
+      "h": 2,
+      "eventId": "story_steven_devon_scope"
+    }
+  ],
+  "warpGates": [
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM",
+      "x": 6,
+      "y": 2,
+      "destMap": "MAP_EVER_GRANDE_CITY_HALL1",
+      "gate": {
+        "requireFlags": ["trainer:TRAINER_SIDNEY"]
+      },
+      "lockedMessage": "La puerta permanece sellada. Derrota primero a Sixto del Alto Mando."
+    },
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY_PHOEBES_ROOM",
+      "x": 6,
+      "y": 2,
+      "destMap": "MAP_EVER_GRANDE_CITY_HALL2",
+      "gate": {
+        "requireFlags": ["trainer:TRAINER_PHOEBE"]
+      },
+      "lockedMessage": "La puerta permanece sellada. Derrota primero a Fátima del Alto Mando."
+    },
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY_GLACIAS_ROOM",
+      "x": 6,
+      "y": 2,
+      "destMap": "MAP_EVER_GRANDE_CITY_HALL3",
+      "gate": {
+        "requireFlags": ["trainer:TRAINER_GLACIA"]
+      },
+      "lockedMessage": "La puerta permanece sellada. Derrota primero a Nívea del Alto Mando."
+    },
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY_DRAKES_ROOM",
+      "x": 6,
+      "y": 2,
+      "destMap": "MAP_EVER_GRANDE_CITY_HALL4",
+      "gate": {
+        "requireFlags": ["trainer:TRAINER_DRAKE"]
+      },
+      "lockedMessage": "La puerta permanece sellada. Derrota primero a Dracón del Alto Mando."
+    },
+    {
+      "mapId": "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
+      "x": 6,
+      "y": 2,
+      "destMap": "MAP_EVER_GRANDE_CITY_HALL_OF_FAME",
+      "gate": {
+        "requireFlags": ["trainer:TRAINER_WALLACE"]
+      },
+      "lockedMessage": "Solo el Campeón puede pasar al Salón de la Fama. Derrota primero a Plubio."
+    }
+  ]
+}

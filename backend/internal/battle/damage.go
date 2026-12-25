@@ -8,15 +8,26 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 )
 
-// CheckAccuracy evaluates move accuracy (0 = never misses) adjusted by Acc/Eva stages.
-// For EFFECT_OHKO moves, PBH rules apply: Acc/Eva stages are ignored, Sturdy / higher target level /
-// Ice-type immunity against Sheer Cold always fail, and hit chance is 30 + (atk.Level - def.Level)%.
+// CheckAccuracy evaluates move accuracy (0 = never misses) adjusted by Acc/Eva stages,
+// No Guard, Compound Eyes, and Wide Lens.
 func CheckAccuracy(atk, def *Combatant, mv gamedata.Move, rng *rand.Rand) bool {
+	return CheckAccuracyWithCatalog(nil, atk, def, mv, rng)
+}
+
+func CheckAccuracyWithCatalog(cat *gamedata.Catalog, atk, def *Combatant, mv gamedata.Move, rng *rand.Rand) bool {
+	if (atk != nil && atk.EffectiveAbility() == "ABILITY_NO_GUARD") || (def != nil && def.EffectiveAbility() == "ABILITY_NO_GUARD") {
+		if mv.Effect == "EFFECT_OHKO" {
+			if atk.Level < def.Level || effectiveDefAbility(atk, def) == "ABILITY_STURDY" || (mv.Type == "TYPE_ICE" && hasType(def, "TYPE_ICE")) {
+				return false
+			}
+		}
+		return true
+	}
 	if mv.Effect == "EFFECT_OHKO" {
 		if atk.Level < def.Level {
 			return false
 		}
-		if def.EffectiveAbility() == "ABILITY_STURDY" {
+		if effectiveDefAbility(atk, def) == "ABILITY_STURDY" {
 			return false
 		}
 		if mv.Type == "TYPE_ICE" && hasType(def, "TYPE_ICE") {
@@ -37,6 +48,12 @@ func CheckAccuracy(atk, def *Combatant, mv gamedata.Move, rng *rand.Rand) bool {
 		mult = float64(3+min(stage, 6)) / 3.0
 	} else {
 		mult = 3.0 / float64(3-max(stage, -6))
+	}
+	if atk.EffectiveAbility() == "ABILITY_COMPOUND_EYES" {
+		mult *= 1.3
+	}
+	if hasHoldEffect(cat, atk, "HOLD_EFFECT_WIDE_LENS") {
+		mult *= 1.1
 	}
 	hitChance := int(math.Round(float64(mv.Accuracy) * mult))
 	if hitChance >= 100 {
@@ -59,16 +76,19 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 	if mv.Type != "TYPE_MYSTERY" {
 		eff = cat.TypeEffectiveness(mv.Type, def.EffectiveTypes())
 	}
-	if eff == 0 || isAbilityImmune(def, mv.Type) {
+	if eff == 0 || isAbilityImmuneForAttack(atk, def, mv) || isGroundImmuneByItem(cat, def, mv) {
 		return 0, 0, false
 	}
-	if def.EffectiveAbility() == "ABILITY_WONDER_GUARD" && eff < 2.0 && mv.Type != "TYPE_MYSTERY" {
+	if effectiveDefAbility(atk, def) == "ABILITY_WONDER_GUARD" && eff < 2.0 && mv.Type != "TYPE_MYSTERY" {
 		return 0, 0, false
 	}
 
 	critStage := mv.CritStage
 	if atk.CritBoosted {
 		critStage += 2
+	}
+	if hasHoldEffect(cat, atk, "HOLD_EFFECT_SCOPE_LENS") {
+		critStage++
 	}
 	critDenom := 24
 	if critStage == 1 {
@@ -82,7 +102,7 @@ func ComputeDamageWithField(cat *gamedata.Catalog, field *BattleField, atk, def 
 
 	atkStat, defStat := computeAttackDefenseStats(cat, atk, def, mv, crit)
 
-	power := computeEffectivePower(cat, atk, def, mv)
+	power := computeEffectivePowerWithField(cat, field, atk, def, mv)
 	base := (power*atkStat*float64(2*atk.Level/5+2))/defStat/50.0 + 2.0
 	mult := computeDamageMultiplier(cat, field, atk, def, mv, defSide, eff, crit)
 
@@ -109,6 +129,14 @@ func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv ga
 		defBase = float64(def.Def)
 		defStage = def.Stages.Def
 	}
+	atkAb := atk.EffectiveAbility()
+	defAb := effectiveDefAbility(atk, def)
+	if atkAb == "ABILITY_UNAWARE" {
+		defStage = 0
+	}
+	if defAb == "ABILITY_UNAWARE" {
+		atkStage = 0
+	}
 	// Critical hits ignore ONLY unfavorable stat stages, keeping all ability & held-item modifiers intact.
 	if crit {
 		if atkStage < 0 {
@@ -124,8 +152,6 @@ func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv ga
 		defStat = 1
 	}
 
-	atkAb := atk.EffectiveAbility()
-	defAb := def.EffectiveAbility()
 	if mv.Category == "physical" && (atkAb == "ABILITY_HUGE_POWER" || atkAb == "ABILITY_PURE_POWER") {
 		atkStat *= 2.0
 	}
@@ -160,17 +186,53 @@ func computeAttackDefenseStats(cat *gamedata.Catalog, atk, def *Combatant, mv ga
 	return atkStat, defStat
 }
 
+func sheerForceApplies(mv gamedata.Move) bool {
+	if mv.Power <= 0 || mv.AdditionalEffect == "" || mv.AdditionalChance <= 0 {
+		return false
+	}
+	if mv.AdditionalEffect == "MOVE_EFFECT_RECHARGE" {
+		return false
+	}
+	if mv.AdditionalSelf {
+		eff := mv.AdditionalEffect
+		if strings.Contains(eff, "MINUS") || strings.Contains(eff, "DOWN") ||
+			strings.Contains(eff, "RECOIL") || strings.Contains(eff, "RECHARGE") ||
+			strings.Contains(eff, "THRASH") || strings.Contains(eff, "CONFUSION") {
+			return false
+		}
+	}
+	return true
+}
+
 func computeEffectivePower(cat *gamedata.Catalog, atk, def *Combatant, mv gamedata.Move) float64 {
+	return computeEffectivePowerWithField(cat, nil, atk, def, mv)
+}
+
+func computeEffectivePowerWithField(cat *gamedata.Catalog, field *BattleField, atk, def *Combatant, mv gamedata.Move) float64 {
 	power := float64(mv.Power)
 	atkAb := atk.EffectiveAbility()
 	if atkAb == "ABILITY_TECHNICIAN" && mv.Power <= 60 {
 		power *= 1.5
 	}
-	if atkAb == "ABILITY_SHEER_FORCE" && mv.AdditionalChance > 0 {
+	if atkAb == "ABILITY_SHEER_FORCE" && sheerForceApplies(mv) {
 		power *= 1.3
+	}
+	if atkAb == "ABILITY_TOUGH_CLAWS" && mv.MakesContact {
+		power *= 1.3
+	}
+	if atkAb == "ABILITY_FLASH_FIRE" && atk.FlashFireBoost && mv.Type == "TYPE_FIRE" {
+		power *= 1.5
+	}
+	if mv.Effect == "EFFECT_SOLAR_BEAM" && field != nil && (field.Weather == "rain" || field.Weather == "sand" || field.Weather == "hail") {
+		power *= 0.5
 	}
 	if mv.Effect == "EFFECT_KNOCK_OFF" && CanKnockOffItem(cat, def) {
 		power *= 1.5
+	}
+	if def != nil && def.SemiInvulnState != "" {
+		if _, dbl := canHitSemiInvuln(atk, def, mv, resolveMoveID(cat, mv)); dbl {
+			power *= 2.0
+		}
 	}
 	if atk.HP*3 <= atk.MaxHP {
 		if (atkAb == "ABILITY_BLAZE" && mv.Type == "TYPE_FIRE") ||
@@ -185,7 +247,8 @@ func computeEffectivePower(cat *gamedata.Catalog, atk, def *Combatant, mv gameda
 
 func computeDamageMultiplier(cat *gamedata.Catalog, field *BattleField, atk, def *Combatant, mv gamedata.Move, defSide string, eff float64, crit bool) float64 {
 	atkAb := atk.EffectiveAbility()
-	defAb := def.EffectiveAbility()
+	defAb := effectiveDefAbility(atk, def)
+	rawDefAb := def.EffectiveAbility()
 	mult := eff
 	for _, t := range atk.EffectiveTypes() {
 		if t == mv.Type {
@@ -213,6 +276,18 @@ func computeDamageMultiplier(cat *gamedata.Catalog, field *BattleField, atk, def
 				mult *= 1.1
 			} else if it.HoldEffect == "HOLD_EFFECT_WISE_GLASSES" && mv.Category == "special" {
 				mult *= 1.1
+			} else if it.HoldEffect == "HOLD_EFFECT_TYPE_POWER" && it.HoldType != "" && it.HoldEffectParam > 0 {
+				if mv.Type == it.HoldType {
+					mult *= 1.0 + float64(it.HoldEffectParam)/100.0
+				}
+			} else if it.HoldEffect == "HOLD_EFFECT_PLATE" && it.HoldType != "" {
+				if mv.Type == it.HoldType {
+					boost := it.HoldEffectParam
+					if boost <= 0 {
+						boost = 20
+					}
+					mult *= 1.0 + float64(boost)/100.0
+				}
 			} else if strings.HasSuffix(it.HoldEffect, "_POWER") && it.HoldEffectParam > 0 {
 				typeSuffix := strings.TrimPrefix(strings.TrimSuffix(it.HoldEffect, "_POWER"), "HOLD_EFFECT_")
 				if mv.Type == "TYPE_"+typeSuffix {
@@ -223,6 +298,12 @@ func computeDamageMultiplier(cat *gamedata.Catalog, field *BattleField, atk, def
 	}
 	if (defAb == "ABILITY_MULTISCALE" || defAb == "ABILITY_SHADOW_SHIELD") && def.HP == def.MaxHP {
 		mult *= 0.5
+	}
+	if defAb == "ABILITY_DRY_SKIN" && mv.Type == "TYPE_FIRE" {
+		mult *= 1.25
+	}
+	if eff >= 2.0 && (defAb == "ABILITY_FILTER" || defAb == "ABILITY_SOLID_ROCK" || rawDefAb == "ABILITY_PRISM_ARMOR") {
+		mult *= 0.75
 	}
 	return mult * FieldDamageModifier(field, atk, def, mv, defSide, crit)
 }

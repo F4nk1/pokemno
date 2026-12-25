@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
+	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
 // PlayerSession abstracts the in-memory gameplay state of a connected player
@@ -31,6 +32,7 @@ type PlayerSession interface {
 	PositionDirty() (dirty bool, lastSavedAt time.Time)
 	MarkPositionDirty()
 	MarkPositionSaved(at time.Time)
+	GymState() *world.GymSessionState
 }
 
 // BattleRegistry abstracts active battle state storage without coupling domain

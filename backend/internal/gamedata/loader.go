@@ -25,6 +25,7 @@ type Catalog struct {
 	World              WorldData
 	Maps               map[string]MapCollisionData
 	Trainers           map[string]TrainerDef
+	StoryEvents        map[string]StoryEventSpec
 	BadgeNames         map[string]string
 	GymLevelCaps       []int // sorted by badgeOrder (1..8)
 	EquippableItems    []string
@@ -41,6 +42,7 @@ func Load(dataDir string) (*Catalog, error) {
 		TMMoveMap:          make(map[string]string),
 		Maps:               make(map[string]MapCollisionData),
 		Trainers:           make(map[string]TrainerDef),
+		StoryEvents:        make(map[string]StoryEventSpec),
 		BadgeNames:         make(map[string]string),
 	}
 	if err := readJSON(filepath.Join(dataDir, "types_es.json"), &c.Types); err != nil {
@@ -51,6 +53,10 @@ func Load(dataDir string) (*Catalog, error) {
 	}
 	if err := readJSON(filepath.Join(dataDir, "moves_es.json"), &c.Moves); err != nil {
 		return nil, fmt.Errorf("load moves_es.json: %w", err)
+	}
+	for id, mv := range c.Moves {
+		mv.MoveID = id
+		c.Moves[id] = mv
 	}
 	if err := readJSON(filepath.Join(dataDir, "items_es.json"), &c.Items); err != nil {
 		return nil, fmt.Errorf("load items_es.json: %w", err)
@@ -131,6 +137,12 @@ func (c *Catalog) loadOptionalTables(dataDir string) error {
 	if _, err := os.Stat(trPath); err == nil {
 		if err := readJSON(trPath, &c.Trainers); err != nil {
 			return fmt.Errorf("load trainers_es.json: %w", err)
+		}
+	}
+	sePath := filepath.Join(dataDir, "story_events.json")
+	if _, err := os.Stat(sePath); err == nil {
+		if err := readJSON(sePath, &c.StoryEvents); err != nil {
+			return fmt.Errorf("load story_events.json: %w", err)
 		}
 	}
 	return nil

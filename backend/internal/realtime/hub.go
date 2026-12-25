@@ -8,6 +8,7 @@ import (
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
 // ActiveBattle aliases battle.ActiveBattle for realtime Hub storage and server transport callers.
@@ -54,6 +55,7 @@ type Client struct {
 	routeLocks     map[string]bool
 	posDirty       bool
 	lastPosSavedAt time.Time
+	gymState       *world.GymSessionState
 	Cancel         context.CancelFunc
 	Replaced      atomic.Bool
 	Send          chan []byte

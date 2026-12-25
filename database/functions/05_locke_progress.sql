@@ -74,3 +74,47 @@ BEGIN
     END IF;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION fn_pokemon_actualizar_amistad(
+    p_pokemon_id UUID,
+    p_friendship SMALLINT
+) RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    UPDATE pokemon_instances
+    SET friendship = LEAST(255, GREATEST(0, p_friendship)),
+        updated_at = NOW()
+    WHERE id = p_pokemon_id;
+
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    IF v_rows = 0 THEN
+        RAISE EXCEPTION 'Pokémon no encontrado.' USING ERRCODE = 'P0002';
+    END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION fn_personaje_guardar_repelente(
+    p_character_id  UUID,
+    p_repel_steps   SMALLINT,
+    p_repel_item_id TEXT DEFAULT NULL
+) RETURNS VOID
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    UPDATE characters
+    SET repel_steps = GREATEST(0, p_repel_steps),
+        repel_item_id = CASE WHEN GREATEST(0, p_repel_steps) > 0 THEN p_repel_item_id ELSE NULL END,
+        updated_at = NOW()
+    WHERE id = p_character_id;
+
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    IF v_rows = 0 THEN
+        RAISE EXCEPTION 'Personaje no encontrado.' USING ERRCODE = 'P0002';
+    END IF;
+END;
+$$;

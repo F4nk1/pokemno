@@ -16,6 +16,21 @@ func (s *service) SaveCharacterPosition(ctx context.Context, ch *model.Character
 	return classifyDBError(err)
 }
 
+func (s *service) SaveCharacterRepel(ctx context.Context, ch *model.Character) error {
+	steps := ch.RepelSteps
+	if steps < 0 {
+		steps = 0
+	}
+	var itemID any
+	if steps > 0 && ch.RepelItemID != nil && *ch.RepelItemID != "" {
+		itemID = *ch.RepelItemID
+	}
+	_, err := s.conn.Db.ExecContext(ctx, `
+		SELECT fn_personaje_guardar_repelente($1, $2::smallint, $3)
+	`, ch.ID, steps, itemID)
+	return classifyDBError(err)
+}
+
 func (s *service) SaveRespawnPoint(ctx context.Context, ch *model.Character, mapId string, x, y int) error {
 	_, err := s.conn.Db.ExecContext(ctx, `
 		UPDATE characters

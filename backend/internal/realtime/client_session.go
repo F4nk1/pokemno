@@ -1,6 +1,10 @@
 package realtime
 
-import "time"
+import (
+	"time"
+
+	"github.com/F4nk1/pokemno/backend/internal/world"
+)
 
 func (c *Client) SessionUserID() string      { return c.UserID }
 func (c *Client) SessionUsername() string    { return c.Username }
@@ -98,6 +102,13 @@ func (c *Client) MarkPositionDirty() {
 func (c *Client) MarkPositionSaved(at time.Time) {
 	c.posDirty = false
 	c.lastPosSavedAt = at
+}
+
+func (c *Client) GymState() *world.GymSessionState {
+	if c.gymState == nil {
+		c.gymState = &world.GymSessionState{MapID: c.MapID}
+	}
+	return c.gymState
 }
 
 // InAnyBattle reports whether the character is currently in a PvE or PvP battle.

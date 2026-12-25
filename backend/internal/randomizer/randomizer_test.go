@@ -177,3 +177,56 @@ func TestTrainerPartySeededCanonicalAndGroundItems(t *testing.T) {
 		t.Fatalf("randomized ground item %q not found in catalog", randItem)
 	}
 }
+
+func TestFishingRodSliceSeparation(t *testing.T) {
+	cat := loadTestCatalog(t)
+	// Build a synthetic map with 10 distinct species across Old [0:2], Good [2:5], Super [5:10]
+	// so any cross-rod leakage is detected immediately.
+	testMapID := "MAP_TEST_FISHING_RODS"
+	oldSpecies := []int{129, 72}                  // Magikarp, Tentacool
+	goodSpecies := []int{118, 318, 320}           // Goldeen, Carvanha, Wailmer
+	superSpecies := []int{130, 319, 321, 116, 369} // Gyarados, Sharpedo, Wailord, Horsea, Relicanth
+
+	slots := make([]gamedata.WildSlot, 0, 10)
+	for _, sid := range oldSpecies {
+		slots = append(slots, gamedata.WildSlot{SpeciesID: sid, MinLevel: 5, MaxLevel: 10, Weight: 50})
+	}
+	for _, sid := range goodSpecies {
+		slots = append(slots, gamedata.WildSlot{SpeciesID: sid, MinLevel: 15, MaxLevel: 25, Weight: 33})
+	}
+	for _, sid := range superSpecies {
+		slots = append(slots, gamedata.WildSlot{SpeciesID: sid, MinLevel: 30, MaxLevel: 40, Weight: 20})
+	}
+	cat.WildEncounters[testMapID] = gamedata.MapWildEncounters{FishingMons: slots}
+	t.Cleanup(func() { delete(cat.WildEncounters, testMapID) })
+
+	wm := gamedata.WorldMap{MapID: testMapID, Tier: 3, MinLevel: 5, MaxLevel: 40}
+	rules := model.DefaultRoomRules()
+	rules.RandomizeWild = false
+
+	checkRod := func(kind string, allowed []int) {
+		t.Helper()
+		allowedSet := make(map[int]bool, len(allowed))
+		for _, id := range allowed {
+			allowedSet[id] = true
+		}
+		seen := map[int]bool{}
+		for nonce := uint64(0); nonce < 120; nonce++ {
+			roll := RollSpecialEncounter(cat, "FISH-SEED", "char-1", wm, kind, nonce, nil, rules, false)
+			if roll == nil || roll.Species == nil {
+				t.Fatalf("%s returned nil roll", kind)
+			}
+			if !allowedSet[roll.Species.SpeciesID] {
+				t.Fatalf("%s leaked species #%d (%s) outside allowed slice %v", kind, roll.Species.SpeciesID, roll.Species.Name, allowed)
+			}
+			seen[roll.Species.SpeciesID] = true
+		}
+		if len(seen) < 2 {
+			t.Fatalf("%s expected multiple species from its slice, only saw %v", kind, seen)
+		}
+	}
+
+	checkRod("fish_old", oldSpecies)
+	checkRod("fish_good", goodSpecies)
+	checkRod("fish_super", superSpecies)
+}

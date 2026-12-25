@@ -179,6 +179,31 @@ func RollSpecialEncounter(
 			switch kind {
 			case "water":
 				slots = enc.WaterMons
+			case "fish_old":
+				if len(enc.FishingMons) > 0 {
+					slots = enc.FishingMons[0:min(2, len(enc.FishingMons))]
+				}
+				if len(slots) == 0 {
+					slots = enc.WaterMons
+				}
+			case "fish_good":
+				if len(enc.FishingMons) > 2 {
+					slots = enc.FishingMons[2:min(5, len(enc.FishingMons))]
+				} else {
+					slots = enc.FishingMons
+				}
+				if len(slots) == 0 {
+					slots = enc.WaterMons
+				}
+			case "fish_super":
+				if len(enc.FishingMons) > 5 {
+					slots = enc.FishingMons[5:min(10, len(enc.FishingMons))]
+				} else {
+					slots = enc.FishingMons
+				}
+				if len(slots) == 0 {
+					slots = enc.WaterMons
+				}
 			case "fish":
 				slots = enc.FishingMons
 				if len(slots) == 0 {

@@ -69,6 +69,7 @@ type Combatant struct {
 	Exp            int
 	HP             int
 	MaxHP          int
+	Friendship     int
 	Atk            int
 	Def            int
 	SpAtk          int
@@ -78,6 +79,7 @@ type Combatant struct {
 	EVs            gamedata.BaseStats
 	Nature         string
 	AbilityID      string
+	AbilitySlot    int
 	Gender         string
 	Status         string // "none" | "par" | "brn" | "psn" | "tox" | "slp" | "frz"
 	SleepTurns     int
@@ -87,9 +89,21 @@ type Combatant struct {
 	ProtectStreak  int
 	Flinched       bool
 	LeechSeeded    bool
-	TauntTurns     int
-	CritBoosted    bool
-	Stages         StatStages
+	TauntTurns      int
+	CritBoosted     bool
+	FlashFireBoost  bool
+	PendingPivot    bool
+	ChargingMoveID  string
+	SemiInvulnState string // "" | "air" | "underground" | "underwater"
+	MustRecharge    bool
+	SubstituteHP    int
+	LastUsedMoveID  string
+	EncoreMoveID    string
+	EncoreTurns     int
+	YawnTurns       int
+	Roosted         bool
+	DisguiseBusted  bool
+	Stages          StatStages
 	IsShiny        bool
 	HeldItemID     string
 	LockedMoveID   string
@@ -98,10 +112,25 @@ type Combatant struct {
 }
 
 func (c *Combatant) EffectiveTypes() []string {
+	var base []string
 	if c.ActiveMega != nil && len(c.ActiveMega.Types) > 0 {
-		return c.ActiveMega.Types
+		base = c.ActiveMega.Types
+	} else if c.Species != nil {
+		base = c.Species.Types
 	}
-	return c.Species.Types
+	if !c.Roosted {
+		return base
+	}
+	filtered := make([]string, 0, len(base))
+	for _, t := range base {
+		if t != "TYPE_FLYING" {
+			filtered = append(filtered, t)
+		}
+	}
+	if len(filtered) == 0 {
+		return []string{"TYPE_NORMAL"}
+	}
+	return filtered
 }
 
 func (c *Combatant) EffectiveAbility() string {
@@ -121,11 +150,18 @@ func (c *Combatant) EffectiveName() string {
 func (c *Combatant) ClearTurnVolatiles() {
 	c.Protected = false
 	c.Flinched = false
+	c.PendingPivot = false
+	c.Roosted = false
 }
 
 func (c *Combatant) ClearSwitchVolatiles() {
 	if c.HP > 0 && c.EffectiveAbility() == "ABILITY_REGENERATOR" {
 		c.HP = min(c.MaxHP, c.HP+max(1, c.MaxHP/3))
+	}
+	if c.HP > 0 && c.EffectiveAbility() == "ABILITY_NATURAL_CURE" && c.Status != "none" {
+		c.Status = "none"
+		c.SleepTurns = 0
+		c.ToxicTurns = 0
 	}
 	c.Stages.Reset()
 	c.ConfusionTurns = 0
@@ -135,6 +171,17 @@ func (c *Combatant) ClearSwitchVolatiles() {
 	c.LeechSeeded = false
 	c.TauntTurns = 0
 	c.CritBoosted = false
+	c.FlashFireBoost = false
+	c.PendingPivot = false
+	c.ChargingMoveID = ""
+	c.SemiInvulnState = ""
+	c.MustRecharge = false
+	c.SubstituteHP = 0
+	c.LastUsedMoveID = ""
+	c.EncoreMoveID = ""
+	c.EncoreTurns = 0
+	c.YawnTurns = 0
+	c.Roosted = false
 	c.ToxicTurns = 0
 	c.LockedMoveID = ""
 }
@@ -282,9 +329,11 @@ func TriggerEntryAbilityWithField(cat *gamedata.Catalog, field *BattleField, ent
 	}
 	switch entrant.EffectiveAbility() {
 	case "ABILITY_INTIMIDATE":
-		ev := changeStatWithField(field, opp, oppSide, "atk", -1, true)
-		ev.Text = fmt.Sprintf("¡Intimidación de %s! %s", entrant.EffectiveName(), ev.Text)
-		return []Event{ev}
+		evs := changeStatWithContext(cat, field, entrant, opp, oppSide, "atk", -1, true)
+		if len(evs) > 0 {
+			evs[0].Text = fmt.Sprintf("¡Intimidación de %s! %s", entrant.EffectiveName(), evs[0].Text)
+		}
+		return evs
 	}
 	return nil
 }
@@ -293,6 +342,7 @@ func TriggerEntryAbilityWithField(cat *gamedata.Catalog, field *BattleField, ent
 func StruggleMove(cat *gamedata.Catalog) gamedata.Move {
 	if cat != nil {
 		if mv, ok := cat.Moves["MOVE_STRUGGLE"]; ok && mv.Name != "" {
+			mv.MoveID = "MOVE_STRUGGLE"
 			mv.Type = "TYPE_MYSTERY"
 			mv.Accuracy = 0
 			mv.Power = 50
@@ -302,7 +352,7 @@ func StruggleMove(cat *gamedata.Catalog) gamedata.Move {
 		}
 	}
 	return gamedata.Move{
-		Name: "Combate", Type: "TYPE_MYSTERY", Category: "physical",
+		MoveID: "MOVE_STRUGGLE", Name: "Combate", Type: "TYPE_MYSTERY", Category: "physical",
 		Effect: "EFFECT_STRUGGLE", Power: 50, Accuracy: 0, PP: 1,
 	}
 }

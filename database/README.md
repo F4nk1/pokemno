@@ -20,7 +20,7 @@ Esquema SQL declarativo modular (estilo `educca`) compuesto por tablas (`databas
   - `02_party_pc.sql`: `fn_pokemon_swap_party`, `fn_pokemon_mover_pc`, `fn_pokemon_enviar_cementerio`
   - `03_items_shop.sql`: `fn_item_consumir`, `fn_item_otorgar`, `fn_shop_comprar`
   - `04_trades.sql`: `fn_trade_abrir`, `fn_trade_ofrecer`, `fn_trade_completar`
-  - `05_locke_progress.sql`: `fn_ruta_bloquear`, `fn_medalla_otorgar`, `fn_personaje_guardar_estado`
+  - `05_locke_progress.sql`: `fn_ruta_bloquear`, `fn_medalla_otorgar`, `fn_personaje_guardar_estado`, `fn_pokemon_actualizar_amistad`, `fn_personaje_guardar_repelente`
   - `06_social_hof.sql`: `fn_pvp_registrar_resultado`, `fn_hall_of_fame_registrar`
 
 ```mermaid

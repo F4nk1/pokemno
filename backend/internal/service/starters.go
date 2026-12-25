@@ -86,10 +86,11 @@ func (s *service) ChooseStarter(ctx context.Context, room *model.Room, ch *model
 	ivs := battle.RollIVs(rng)
 	natureName := battle.RollNature(s.cat, rng)
 	gender := battle.RollGender(sp.GenderRatio, rng)
+	isShiny := rng.Intn(4096) == 0
 	nat := s.cat.NatureByName[natureName]
 	stats := battle.ComputeStatsFull(sp.SpeciesID, sp.BaseStats, ivs, gamedata.BaseStats{}, nat, opt.Level)
 	moves := battle.BuildStartingMoves(s.cat, sp, opt.Level)
-	ability := battle.FirstAbility(sp.Abilities)
+	ability, abilitySlot := battle.RollAbility(sp.Abilities, rng)
 
 	moveDTOs := make([]model.PokemonMove, 0, len(moves))
 	for _, mv := range moves {
@@ -107,11 +108,11 @@ func (s *service) ChooseStarter(ctx context.Context, room *model.Room, ch *model
 		SELECT fn_starter_elegir(
 			$1, $2::smallint, $3, $4, $5::smallint, $6::smallint,
 			ARRAY[$7::smallint,$8::smallint,$9::smallint,$10::smallint,$11::smallint,$12::smallint],
-			$13, $14, $15, $16, $17::jsonb
+			$13, $14, $15, $16, $17::jsonb, $18, $19::smallint
 		)
 	`, ch.ID, slot, sp.SpeciesID, sp.Name, opt.Level, stats.MaxHP,
 		ivs.HP, ivs.Atk, ivs.Def, ivs.SpAtk, ivs.SpDef, ivs.Spd,
-		ability, natureName, gender, ch.MapID, string(movesJSON),
+		ability, natureName, gender, ch.MapID, string(movesJSON), isShiny, abilitySlot,
 	).Scan(&monID)
 	if err != nil {
 		return nil, classifyDBError(err)

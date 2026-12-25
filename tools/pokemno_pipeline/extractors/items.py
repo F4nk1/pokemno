@@ -134,7 +134,9 @@ def parse_items() -> dict[str, dict[str, Any]]:
         sort_type = eval_symbol_ternary(extract_field_expr(body, "sortType"), "ITEM_TYPE_")
         battle_usage = eval_symbol_ternary(extract_field_expr(body, "battleUsage"), "EFFECT_ITEM_")
         field_use = extract_field_expr(body, "fieldUseFunc")
-        secondary_id = eval_symbol_ternary(extract_field_expr(body, "secondaryId"), "BALL_")
+        secondary_expr = extract_field_expr(body, "secondaryId")
+        secondary_id = eval_symbol_ternary(secondary_expr, "BALL_")
+        hold_type = eval_symbol_ternary(secondary_expr, "TYPE_") if hold_eff in ("HOLD_EFFECT_TYPE_POWER", "HOLD_EFFECT_PLATE") else ""
         eff_sym = extract_field_expr(body, "effect").strip()
         icon_sym = extract_field_expr(body, "iconPic").strip()
         icon_pal_sym = extract_field_expr(body, "iconPalette").strip()
@@ -164,9 +166,10 @@ def parse_items() -> dict[str, dict[str, Any]]:
         is_tm_hm = pocket == "POCKET_TM_HM" or key.startswith("ITEM_TM") or key.startswith("ITEM_HM")
         is_rod = key in ("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD")
         is_bike = key in ("ITEM_MACH_BIKE", "ITEM_ACRO_BIKE")
+        is_repel = key in ("ITEM_REPEL", "ITEM_SUPER_REPEL", "ITEM_MAX_REPEL")
         is_medicine = bool(heal_hp > 0 or heal_full or heal_half or revive or cure_status or (pp_restore > 0 and pocket != "POCKET_BERRIES"))
         usable_in_battle = (not is_overworld_only) and (is_ball or is_battle_stat or (pp_restore > 0) or (is_medicine and battle_usage != ""))
-        usable_overworld = is_medicine or is_evo_stone or is_tm_hm or is_rod or is_bike
+        usable_overworld = is_medicine or is_evo_stone or is_tm_hm or is_rod or is_bike or is_repel
         equippable = (
             not is_ball
             and not is_battle_stat
@@ -208,6 +211,7 @@ def parse_items() -> dict[str, dict[str, Any]]:
             "battleStatStages": battle_stat_stages,
             "holdEffect": hold_eff,
             "holdEffectParam": hold_param,
+            "holdType": hold_type,
             "usableInBattle": usable_in_battle,
             "usableOverworld": usable_overworld,
             "equippable": equippable,

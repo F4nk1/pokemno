@@ -16,6 +16,36 @@ from ..parsers.cpp import (
 from ..paths import REPO
 
 
+def _extract_first_brace_block(expr: str) -> str:
+    """Returns the contents of the first balanced `{ ... }` block inside `expr`."""
+    start = expr.find("{")
+    if start == -1:
+        return ""
+    depth = 0
+    in_str = False
+    i = start
+    n = len(expr)
+    while i < n:
+        ch = expr[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return expr[start + 1 : i]
+        i += 1
+    return ""
+
+
 def parse_moves() -> dict[str, dict[str, Any]]:
     raw = (REPO / "src/data/moves_info.h").read_text(encoding="utf-8", errors="ignore")
     text = run_cpp(raw)
@@ -45,19 +75,32 @@ def parse_moves() -> dict[str, dict[str, Any]]:
         absorb_pct = eval_int(extract_field_expr(body, "absorbPercentage"), 0)
         recoil = eval_int(extract_field_expr(body, "recoil"), 0)
         strike_count = eval_int(extract_field_expr(body, "strikeCount"), 0)
+        multi_hit = eval_int(extract_field_expr(body, "multiHit"), 0) != 0
+        if multi_hit and eff_sym == "EFFECT_HIT":
+            eff_sym = "EFFECT_MULTI_HIT"
+        fixed_damage = 0
+        arg_expr = extract_field_expr(body, "argument")
+        if eff_sym == "EFFECT_FIXED_HP_DAMAGE" and arg_expr:
+            fixed_damage = eval_int(extract_field_expr(arg_expr, "fixedDamage"), 0)
         makes_contact = eval_int(extract_field_expr(body, "makesContact"), 0) != 0
+        is_powder = eval_int(extract_field_expr(body, "powderMove"), 0) != 0
+        self_destruct = eval_int(extract_field_expr(body, "explosion"), 0) != 0 or eff_sym == "EFFECT_EXPLOSION"
         target = eval_symbol_ternary(extract_field_expr(body, "target"), "TARGET_") or "TARGET_SELECTED"
 
         nvs_sym = eval_symbol_ternary(extract_field_expr(body, "nonVolatileStatus"), "MOVE_EFFECT_")
         add_eff = ""
         add_chance = 0
         add_self = False
-        add_m = re.search(r"\.moveEffect\s*=\s*(MOVE_EFFECT_[A-Z0-9_]+)[\s\S]*?(?:\.chance\s*=\s*([^,\n}]+))?", body)
-        if add_m:
-            add_eff = add_m.group(1)
-            add_chance = eval_int(add_m.group(2), 100) if add_m.group(2) else 100
-            snippet = body[add_m.start() : add_m.start() + 260]
-            add_self = ".self = 1" in snippet or ".self = TRUE" in snippet
+        add_expr = extract_field_expr(body, "additionalEffects")
+        if add_expr:
+            first_block = _extract_first_brace_block(add_expr)
+            if first_block:
+                add_eff = eval_symbol_ternary(extract_field_expr(first_block, "moveEffect"), "MOVE_EFFECT_")
+                if add_eff:
+                    chance_expr = extract_field_expr(first_block, "chance")
+                    add_chance = eval_int(chance_expr, 100) if chance_expr else 100
+                    self_expr = extract_field_expr(first_block, "self")
+                    add_self = eval_int(self_expr, 0) != 0 if self_expr else False
 
         out[key] = {
             "name": nm,
@@ -73,7 +116,11 @@ def parse_moves() -> dict[str, dict[str, Any]]:
             "absorbPct": absorb_pct,
             "recoilPct": recoil,
             "strikeCount": strike_count,
+            "multiHit": multi_hit,
+            "fixedDamage": fixed_damage,
             "makesContact": makes_contact,
+            "isPowder": is_powder,
+            "selfDestruct": self_destruct,
             "target": target,
             "statusEffect": nvs_sym,
             "additionalEffect": add_eff,

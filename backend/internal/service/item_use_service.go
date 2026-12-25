@@ -4,12 +4,28 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
 	"github.com/F4nk1/pokemno/backend/internal/common"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
+	"github.com/F4nk1/pokemno/backend/internal/tracer"
+	"github.com/F4nk1/pokemno/backend/internal/world"
 )
+
+func repelStepsForItem(itemID string) (int, bool) {
+	switch itemID {
+	case "ITEM_REPEL":
+		return 100, true
+	case "ITEM_SUPER_REPEL":
+		return 200, true
+	case "ITEM_MAX_REPEL":
+		return 250, true
+	default:
+		return 0, false
+	}
+}
 
 // MoveLearnOffer carries data for prompting the player to replace a 4th move.
 type MoveLearnOffer struct {
@@ -38,11 +54,38 @@ func (s *SocialService) UseOverworldItem(ctx context.Context, sess PlayerSession
 	if !exists || !it.UsableOverworld {
 		return ItemActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Este objeto no se puede usar aquí."}}
 	}
-	if itemID == "ITEM_OLD_ROD" || itemID == "ITEM_GOOD_ROD" || itemID == "ITEM_SUPER_ROD" {
-		return ItemActionResult{DelegateFieldAction: "fish"}
+	switch itemID {
+	case "ITEM_OLD_ROD":
+		return ItemActionResult{DelegateFieldAction: "fish_old"}
+	case "ITEM_GOOD_ROD":
+		return ItemActionResult{DelegateFieldAction: "fish_good"}
+	case "ITEM_SUPER_ROD":
+		return ItemActionResult{DelegateFieldAction: "fish_super"}
 	}
 	if itemID == "ITEM_MACH_BIKE" || itemID == "ITEM_ACRO_BIKE" {
 		return ItemActionResult{DelegateFieldAction: "bike"}
+	}
+	if steps, isRepel := repelStepsForItem(itemID); isRepel {
+		if ch.RepelSteps > 0 {
+			return ItemActionResult{Err: &ServiceError{Code: common.CONFLICT_ERROR, Message: "Ya tienes un repelente activo."}}
+		}
+		ok, err := s.repo.ConsumeItem(ctx, ch.ID, itemID, 1)
+		if err != nil || !ok {
+			return ItemActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de ese objeto."}}
+		}
+		ch.RepelSteps = steps
+		itemCopy := itemID
+		ch.RepelItemID = &itemCopy
+		if err := s.repo.SaveCharacterRepel(ctx, ch); err != nil {
+			tracer.Errorf(ctx, "SaveCharacterRepel failed (char=%s): %v", ch.ID, err)
+		}
+		return ItemActionResult{
+			InventoryUpdated: true,
+			Dialog: &DialogNotice{
+				Speaker: "Mochila",
+				Text:    fmt.Sprintf("¡Usaste %s! Alejará a los Pokémon salvajes débiles durante %d pasos.", it.Name, steps),
+			},
+		}
 	}
 
 	party, err := s.repo.ListParty(ctx, ch.ID)
@@ -117,10 +160,24 @@ func (s *SocialService) useTMItem(ctx context.Context, sess PlayerSession, ch *m
 }
 
 func (s *SocialService) useEvolutionStone(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, target *model.PokemonInstance, itemID string) ItemActionResult {
+	return s.useEvolutionStoneAt(ctx, sess, room, ch, target, itemID, time.Now())
+}
+
+func (s *SocialService) useEvolutionStoneAt(ctx context.Context, sess PlayerSession, room *model.Room, ch *model.Character, target *model.PokemonInstance, itemID string, now time.Time) ItemActionResult {
 	sp := s.cat.SpeciesByID[target.SpeciesID]
 	if sp != nil {
+		isNight := world.DayPhase(now) == "night"
 		for _, ev := range sp.Evolutions {
 			if ev.Method != "EVO_ITEM" || ev.Item != itemID {
+				continue
+			}
+			if ev.Gender != "" && target.Gender != ev.Gender {
+				continue
+			}
+			if ev.TimeOfDay == "day" && isNight {
+				continue
+			}
+			if ev.TimeOfDay == "night" && !isNight {
 				continue
 			}
 			evolved := s.cat.SpeciesByID[ev.TargetID]
@@ -132,7 +189,7 @@ func (s *SocialService) useEvolutionStone(ctx context.Context, sess PlayerSessio
 				return ItemActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "No te quedan unidades de esa piedra."}}
 			}
 			oldName := target.Nickname
-			newAbility := battle.EvolvedAbility(sp, evolved, target.AbilityID)
+			newAbility := battle.EvolvedAbilityWithSlot(sp, evolved, target.AbilityID, target.AbilitySlot)
 			st := battle.ComputeModelStats(s.cat, evolved, target)
 			newHP := min(st.MaxHP, max(1, target.HP+(st.MaxHP-target.MaxHP)))
 			_ = s.repo.EvolvePokemon(ctx, ch.ID, target.ID, sp.Name, evolved.SpeciesID, evolved.Name, newAbility, target.IsShiny, st.MaxHP, newHP)

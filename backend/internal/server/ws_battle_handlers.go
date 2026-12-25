@@ -7,14 +7,34 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"github.com/F4nk1/pokemno/backend/internal/battle"
+	"github.com/F4nk1/pokemno/backend/internal/gamedata"
 	"github.com/F4nk1/pokemno/backend/internal/model"
 	pb "github.com/F4nk1/pokemno/backend/internal/proto"
 	"github.com/F4nk1/pokemno/backend/internal/realtime"
 	"github.com/F4nk1/pokemno/backend/internal/service"
+	"github.com/F4nk1/pokemno/backend/internal/world"
 )
 
 func (s *Server) startWildBattle(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, kind string, rng *rand.Rand) {
 	started := s.Battle.StartWildBattle(ctx, c, room, ch, kind, rng)
+	if started == nil {
+		return
+	}
+	s.pushBattleState(ctx, c, ch, started.Battle, pb.BattleOutcome_BATTLE_OUTCOME_ONGOING, started.Events)
+}
+
+func (s *Server) startStaticBattle(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, npc *gamedata.MapNPC, rng *rand.Rand) {
+	s.World.FlushPosition(ctx, c, ch)
+	started := s.Battle.StartStaticBattle(ctx, c, room, ch, npc, rng)
+	if started == nil {
+		return
+	}
+	s.pushBattleState(ctx, c, ch, started.Battle, pb.BattleOutcome_BATTLE_OUTCOME_ONGOING, started.Events)
+}
+
+func (s *Server) startStoryTrainerBattle(ctx context.Context, c *realtime.Client, room *model.Room, ch *model.Character, ev *gamedata.StoryEventSpec, trainerX, trainerY int) {
+	s.World.FlushPosition(ctx, c, ch)
+	started := s.Battle.StartStoryTrainerBattle(ctx, room, ch, ev, trainerX, trainerY)
 	if started == nil {
 		return
 	}
@@ -43,6 +63,10 @@ func (s *Server) handleBattleAction(ctx context.Context, c *realtime.Client, roo
 		s.sendMoveLearnPrompt(c, prompt)
 	}
 	s.pushBattleState(ctx, c, ch, res.Battle, toProtoOutcome(res.Outcome), res.Events)
+	isGymVisualMap := ch.MapID == world.MapDewfordGym || ch.MapID == world.MapMauvilleGym || ch.MapID == world.MapSootopolisGym1F
+	if res.Battle != nil && ((res.Battle.StaticDefeatedFlag != "" && (res.Outcome == service.OutcomeWon || res.Outcome == service.OutcomeCaught)) || (res.Battle.PendingStoryEventID != "" && res.Outcome == service.OutcomeWon) || (isGymVisualMap && res.Outcome == service.OutcomeWon)) {
+		s.pushInventoryUpdate(ctx, c, ch)
+	}
 	if res.Respawned {
 		s.broadcastMapTransfer(ctx, c, room, ch, res.OldMapID)
 	}

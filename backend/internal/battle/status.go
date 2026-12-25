@@ -59,15 +59,42 @@ func ApplyEndOfTurnEffects(cat *gamedata.Catalog, c, opp *Combatant, side, oppSi
 	if c.TauntTurns > 0 {
 		c.TauntTurns--
 	}
-	if c.EffectiveAbility() == "ABILITY_SPEED_BOOST" && c.Stages.Spd < 6 {
-		out = append(out, changeStat(c, side, "spd", 1))
+	if c.Roosted {
+		c.Roosted = false
 	}
-	if cat != nil && c.HeldItemID != "" {
-		if it, ok := cat.Items[c.HeldItemID]; ok {
-			out = append(out, applyEndOfTurnHeldItem(c, it, side)...)
+	if c.EncoreTurns > 0 {
+		c.EncoreTurns--
+		encoreHasPP := false
+		for _, ms := range c.Moves {
+			if ms.MoveID == c.EncoreMoveID && ms.PP > 0 {
+				encoreHasPP = true
+				break
+			}
+		}
+		if c.EncoreTurns == 0 || !encoreHasPP {
+			c.EncoreTurns = 0
+			c.EncoreMoveID = ""
+			out = append(out, Event{Kind: "status", Side: side, Text: fmt.Sprintf("¡El efecto de Otra Vez en %s terminó!", c.EffectiveName())})
 		}
 	}
-	if c.LeechSeeded && c.HP > 0 && opp != nil && opp.HP > 0 {
+	if c.YawnTurns > 0 {
+		c.YawnTurns--
+		if c.YawnTurns == 0 && c.HP > 0 && c.Status == "none" && c.EffectiveAbility() != "ABILITY_INSOMNIA" && c.EffectiveAbility() != "ABILITY_VITAL_SPIRIT" {
+			c.Status = "slp"
+			c.SleepTurns = 2
+			out = append(out, Event{Kind: "status", Side: side, Text: fmt.Sprintf("¡%s se quedó dormido!", c.EffectiveName())})
+		}
+	}
+	if c.EffectiveAbility() == "ABILITY_SPEED_BOOST" && c.Stages.Spd < 6 {
+		out = append(out, changeStatWithContext(cat, nil, nil, c, side, "spd", 1, false)...)
+	}
+	magicGuard := c.EffectiveAbility() == "ABILITY_MAGIC_GUARD"
+	if cat != nil && c.HeldItemID != "" {
+		if it, ok := cat.Items[c.HeldItemID]; ok {
+			out = append(out, applyEndOfTurnHeldItem(c, it, side, magicGuard)...)
+		}
+	}
+	if !magicGuard && c.LeechSeeded && c.HP > 0 && opp != nil && opp.HP > 0 {
 		drain := max(1, c.MaxHP/8)
 		c.HP = max(0, c.HP-drain)
 		opp.HP = min(opp.MaxHP, opp.HP+drain)
@@ -76,23 +103,31 @@ func ApplyEndOfTurnEffects(cat *gamedata.Catalog, c, opp *Combatant, side, oppSi
 	if c.HP <= 0 {
 		return out
 	}
-	switch c.Status {
-	case "brn":
-		dmg := max(1, c.MaxHP/16)
-		c.HP = max(0, c.HP-dmg)
-		out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s se resiente de la quemadura!", c.EffectiveName())})
-	case "psn":
-		dmg := max(1, c.MaxHP/8)
-		c.HP = max(0, c.HP-dmg)
-		out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El veneno resta PS a %s!", c.EffectiveName())})
-	case "tox":
-		if c.ToxicTurns < 1 {
-			c.ToxicTurns = 1
+	if c.EffectiveAbility() == "ABILITY_POISON_HEAL" && (c.Status == "psn" || c.Status == "tox") {
+		if c.HP < c.MaxHP {
+			heal := max(1, c.MaxHP/8)
+			c.HP = min(c.MaxHP, c.HP+heal)
+			out = append(out, Event{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡Antídoto de %s recuperó PS!", c.EffectiveName())})
 		}
-		dmg := max(1, (c.MaxHP*c.ToxicTurns)/16)
-		c.ToxicTurns++
-		c.HP = max(0, c.HP-dmg)
-		out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El veneno grave daña a %s!", c.EffectiveName())})
+	} else if !magicGuard {
+		switch c.Status {
+		case "brn":
+			dmg := max(1, c.MaxHP/16)
+			c.HP = max(0, c.HP-dmg)
+			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s se resiente de la quemadura!", c.EffectiveName())})
+		case "psn":
+			dmg := max(1, c.MaxHP/8)
+			c.HP = max(0, c.HP-dmg)
+			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El veneno resta PS a %s!", c.EffectiveName())})
+		case "tox":
+			if c.ToxicTurns < 1 {
+				c.ToxicTurns = 1
+			}
+			dmg := max(1, (c.MaxHP*c.ToxicTurns)/16)
+			c.ToxicTurns++
+			c.HP = max(0, c.HP-dmg)
+			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El veneno grave daña a %s!", c.EffectiveName())})
+		}
 	}
 	out = append(out, TryTriggerBerry(cat, c, side)...)
 	return out
@@ -181,7 +216,7 @@ func TryTriggerBerry(cat *gamedata.Catalog, c *Combatant, side string) []Event {
 	return nil
 }
 
-func applyEndOfTurnHeldItem(c *Combatant, it gamedata.Item, side string) []Event {
+func applyEndOfTurnHeldItem(c *Combatant, it gamedata.Item, side string, magicGuard bool) []Event {
 	var out []Event
 	if it.HoldEffect == "HOLD_EFFECT_LEFTOVERS" && c.HP < c.MaxHP {
 		heal := max(1, c.MaxHP/16)
@@ -192,7 +227,7 @@ func applyEndOfTurnHeldItem(c *Combatant, it gamedata.Item, side string) []Event
 			heal := max(1, c.MaxHP/16)
 			c.HP = min(c.MaxHP, c.HP+heal)
 			out = append(out, Event{Kind: "heal", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡%s recuperó PS con Lodo Negro!", c.EffectiveName())})
-		} else if !hasType(c, "TYPE_POISON") {
+		} else if !hasType(c, "TYPE_POISON") && !magicGuard {
 			dmg := max(1, c.MaxHP/8)
 			c.HP = max(0, c.HP-dmg)
 			out = append(out, Event{Kind: "status_dmg", Side: side, HPAfter: c.HP, Text: fmt.Sprintf("¡El Lodo Negro dañó a %s!", c.EffectiveName())})

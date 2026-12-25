@@ -40,6 +40,8 @@ type StepInput struct {
 	Biking         bool
 	BadgeCount     int
 	CollectedFlags map[string]bool
+	HasItem        func(string) bool
+	GymState       *GymSessionState
 }
 
 // StepResult captures the outcome of an overworld movement step without touching transport or DB.
@@ -55,6 +57,21 @@ type StepResult struct {
 	Warped         bool
 	Jumped         bool
 	RequiredBadges int
+	LockedMessage  string
+	GymDialog      string
+}
+
+func boolFlagsToInt(in map[string]bool) map[string]int {
+	if len(in) == 0 {
+		return nil
+	}
+	out := make(map[string]int, len(in))
+	for k, v := range in {
+		if v {
+			out[k] = 1
+		}
+	}
+	return out
 }
 
 // ResolveStep evaluates directional blocks, one-way ledges, warps (with badge gates & landing offsets),
@@ -67,6 +84,10 @@ func ResolveStep(cat *gamedata.Catalog, in StepInput) StepResult {
 		Facing:  in.Facing,
 		Surfing: in.Surfing,
 		Biking:  in.Biking,
+	}
+
+	if in.GymState != nil {
+		in.GymState.EnsureMap(in.MapID)
 	}
 
 	wm := cat.World.Maps[in.MapID]
@@ -104,6 +125,16 @@ func ResolveStep(cat *gamedata.Catalog, in StepInput) StepResult {
 				res.RequiredBadges = reqB
 				return res
 			}
+			if warp.Gate != nil {
+				if !gamedata.EvalStoryCondition(warp.Gate, boolFlagsToInt(in.CollectedFlags), in.BadgeCount, in.HasItem) {
+					msg := warp.LockedMessage
+					if msg == "" {
+						msg = "La puerta está cerrada. Derrota primero al entrenador de esta sala."
+					}
+					res.LockedMessage = msg
+					return res
+				}
+			}
 			dest, ok := cat.World.Maps[warp.DestMap]
 			if !ok {
 				return res
@@ -121,17 +152,70 @@ func ResolveStep(cat *gamedata.Catalog, in StepInput) StepResult {
 			res.Accepted = true
 			res.MapChanged = true
 			res.Warped = true
+			if in.GymState != nil && dest.MapID != in.MapID {
+				in.GymState.Reset(dest.MapID)
+			}
 			return res
+		}
+
+		if in.MapID == MapSootopolisGym1F {
+			juanDefeated := in.CollectedFlags != nil && in.CollectedFlags["trainer:"+SootopolisLeaderID]
+			if SootopolisIsStairBlocked(nx, ny, in.GymState, juanDefeated) {
+				res.LockedMessage = "El hielo aún bloquea el paso. Pisa todas las baldosas de esta sección una sola vez sin romperlas."
+				return res
+			}
 		}
 
 		curElev := cat.ElevationAt(in.MapID, in.X, in.Y)
 		nextElev := cat.ElevationAt(in.MapID, nx, ny)
-		if gamedata.CanTransitionElevation(curElev, nextElev) && cat.IsWalkableOrSurfWithFlags(in.MapID, nx, ny, in.Surfing, in.CollectedFlags) {
+		canWalk := false
+		if in.MapID == MapMauvilleGym {
+			var mask uint8
+			if in.GymState != nil {
+				mask = in.GymState.MauvilleSwitchMask
+			}
+			wattsonDefeated := in.CollectedFlags != nil && in.CollectedFlags["trainer:"+MauvilleLeaderTrainerID]
+			if overridden, open := MauvilleBarrierOverride(nx, ny, mask, wattsonDefeated); overridden {
+				if open {
+					canWalk = cat.NpcAt(in.MapID, nx, ny) == nil
+				} else {
+					res.LockedMessage = "Una barrera eléctrica bloquea el paso. Busca un interruptor en el suelo."
+				}
+			} else {
+				canWalk = cat.IsWalkableOrSurfWithFlags(in.MapID, nx, ny, in.Surfing, in.CollectedFlags)
+			}
+		} else {
+			canWalk = cat.IsWalkableOrSurfWithFlags(in.MapID, nx, ny, in.Surfing, in.CollectedFlags)
+		}
+
+		if gamedata.CanTransitionElevation(curElev, nextElev) && canWalk {
 			if in.Surfing && !cat.IsSurfWater(in.MapID, nx, ny) {
 				res.Surfing = false
 			}
 			res.X, res.Y = nx, ny
 			res.Accepted = true
+
+			if in.MapID == MapMauvilleGym && in.GymState != nil {
+				wattsonDefeated := in.CollectedFlags != nil && in.CollectedFlags["trainer:"+MauvilleLeaderTrainerID]
+				if !wattsonDefeated {
+					if swIdx := MauvilleSwitchIndex(nx, ny); swIdx >= 0 {
+						in.GymState.ToggleMauvilleSwitch(swIdx)
+						res.GymDialog = "¡Se oyó un chasquido eléctrico! Las barreras han cambiado."
+					}
+				}
+			} else if in.MapID == MapSootopolisGym1F && in.GymState != nil && nextBeh == gamedata.MBThinIce {
+				fell, unlockedSec, fx, fy := StepSootopolisIce(cat, in.GymState, nx, ny, in.CollectedFlags)
+				if fell {
+					res.MapID = MapSootopolisGymB1
+					res.X, res.Y = fx, fy
+					res.Facing = "down"
+					res.MapChanged = true
+					res.Warped = true
+					res.GymDialog = "¡El hielo se rompió bajo tus pies y caíste al sótano!"
+				} else if unlockedSec > 0 {
+					res.GymDialog = "¡El hielo encajó y se desbloquearon las escaleras hacia la siguiente plataforma!"
+				}
+			}
 		}
 		return res
 	}
@@ -167,6 +251,9 @@ func ResolveStep(cat *gamedata.Catalog, in StepInput) StepResult {
 			res.X, res.Y = tx, ty
 			res.Accepted = true
 			res.MapChanged = true
+			if in.GymState != nil && dest.MapID != in.MapID {
+				in.GymState.Reset(dest.MapID)
+			}
 			break
 		}
 	}

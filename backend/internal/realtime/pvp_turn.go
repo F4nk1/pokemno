@@ -20,6 +20,9 @@ type PvpTurnResult struct {
 // ResolveForcedSwitch applies a forced replacement switch for either side of a PvP match.
 func (m *PvpMatch) ResolveForcedSwitch(cat *gamedata.Catalog, isA bool, newIdx int) (evA, evB []battle.Event) {
 	if isA {
+		if m.ActiveA >= 0 && m.ActiveA < len(m.PartyA) && m.PartyA[m.ActiveA] != nil {
+			m.PartyA[m.ActiveA].ClearSwitchVolatiles()
+		}
 		m.ActiveA = newIdx
 		m.NeedsSwitchA = false
 		monA, monB := m.PartyA[m.ActiveA], m.PartyB[m.ActiveB]
@@ -29,6 +32,9 @@ func (m *PvpMatch) ResolveForcedSwitch(cat *gamedata.Catalog, isA bool, newIdx i
 		evA = append(evA, ab...)
 		evB = append(evB, battle.MirrorEvents(ab)...)
 	} else {
+		if m.ActiveB >= 0 && m.ActiveB < len(m.PartyB) && m.PartyB[m.ActiveB] != nil {
+			m.PartyB[m.ActiveB].ClearSwitchVolatiles()
+		}
 		m.ActiveB = newIdx
 		m.NeedsSwitchB = false
 		monA, monB := m.PartyA[m.ActiveA], m.PartyB[m.ActiveB]
@@ -50,6 +56,10 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 	monA, monB := m.PartyA[m.ActiveA], m.PartyB[m.ActiveB]
 	monA.ClearTurnVolatiles()
 	monB.ClearTurnVolatiles()
+	if m.Field != nil {
+		m.Field.PlayerParty = m.PartyA
+		m.Field.OpponentParty = m.PartyB
+	}
 
 	if aAct.Kind == "switch" {
 		for i, cm := range m.PartyA {
@@ -102,20 +112,24 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 	}
 
 	pickMove := func(atk *battle.Combatant, act *PvpAction) gamedata.Move {
-		if !atk.HasUsablePP(cat) {
+		mv, errMsg := battle.ResolveTurnMove(cat, atk, act.MoveSlot)
+		if errMsg != "" {
 			return battle.StruggleMove(cat)
 		}
-		slot := act.MoveSlot
-		if slot < 0 || slot >= len(atk.Moves) {
-			slot = 0
+		return mv
+	}
+
+	previewMove := func(atk *battle.Combatant, act *PvpAction) gamedata.Move {
+		if atk.ChargingMoveID != "" {
+			return cat.Moves[atk.ChargingMoveID]
 		}
-		if atk.Moves[slot].PP > 0 {
-			atk.Moves[slot].PP--
+		if atk.EncoreTurns > 0 && atk.EncoreMoveID != "" {
+			return cat.Moves[atk.EncoreMoveID]
 		}
-		if atk.HasChoiceItem(cat) {
-			atk.LockedMoveID = atk.Moves[slot].MoveID
+		if atk.HasAnyPP() && act.MoveSlot >= 0 && act.MoveSlot < len(atk.Moves) {
+			return cat.Moves[atk.Moves[act.MoveSlot].MoveID]
 		}
-		return cat.Moves[atk.Moves[slot].MoveID]
+		return battle.StruggleMove(cat)
 	}
 
 	runMove := func(atk, def *battle.Combatant, act *PvpAction, atkIsA bool) {
@@ -134,14 +148,8 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 
 	aGoesFirst := true
 	if aAct.Kind == "move" && bAct.Kind == "move" {
-		mvA := battle.StruggleMove(cat)
-		if monA.HasAnyPP() && aAct.MoveSlot >= 0 && aAct.MoveSlot < len(monA.Moves) {
-			mvA = cat.Moves[monA.Moves[aAct.MoveSlot].MoveID]
-		}
-		mvB := battle.StruggleMove(cat)
-		if monB.HasAnyPP() && bAct.MoveSlot >= 0 && bAct.MoveSlot < len(monB.Moves) {
-			mvB = cat.Moves[monB.Moves[bAct.MoveSlot].MoveID]
-		}
+		mvA := previewMove(monA, aAct)
+		mvB := previewMove(monB, bAct)
 		aGoesFirst = battle.PlayerGoesFirstWithField(cat, m.Field, monA, monB, mvA, mvB, rng)
 	}
 	if aGoesFirst {
@@ -184,6 +192,20 @@ func (m *PvpMatch) ResolveSimultaneousTurn(cat *gamedata.Catalog, aAct, bAct *Pv
 			m.NeedsSwitchB = true
 			evB = append(evB, battle.Event{Kind: "switch_prompt", Side: "player", Text: "¡" + monB.EffectiveName() + " se debilitó! Elige tu relevo."})
 			evA = append(evA, battle.Event{Kind: "faint", Side: "opponent", Text: "¡" + monB.EffectiveName() + " rival se debilitó!"})
+		}
+	}
+	if outA == "ongoing" && !m.NeedsSwitchA && monA.PendingPivot && monA.HP > 0 {
+		monA.PendingPivot = false
+		if m.NextAliveIndex(m.PartyA, m.ActiveA) >= 0 {
+			m.NeedsSwitchA = true
+			evA = append(evA, battle.Event{Kind: "switch_prompt", Side: "player", Text: "¡" + monA.EffectiveName() + " regresó! Elige tu relevo."})
+		}
+	}
+	if outB == "ongoing" && !m.NeedsSwitchB && monB.PendingPivot && monB.HP > 0 {
+		monB.PendingPivot = false
+		if m.NextAliveIndex(m.PartyB, m.ActiveB) >= 0 {
+			m.NeedsSwitchB = true
+			evB = append(evB, battle.Event{Kind: "switch_prompt", Side: "player", Text: "¡" + monB.EffectiveName() + " regresó! Elige tu relevo."})
 		}
 	}
 	m.Turn++

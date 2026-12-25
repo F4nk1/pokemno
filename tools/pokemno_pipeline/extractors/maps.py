@@ -39,6 +39,7 @@ from ..paths import (
     PACK,
     REPO,
     SCOPE_PATH,
+    STORY_EVENTS_PATH,
     STORY_HIDDEN_FLAGS,
     WATER_SURF_BEHAVIORS,
 )
@@ -393,7 +394,29 @@ def _extract_npcs(
         hm_req = ""
         flag_key = flag if flag not in ("0", "") else ""
 
-        if script == "LittlerootTown_ProfessorBirchsLab_EventScript_Birch":
+        if map_id == "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM" and (
+            obj.get("local_id") == "LOCALID_CHAMPIONS_ROOM_WALLACE" or gfx == "OBJ_EVENT_GFX_WALLACE"
+        ):
+            action = "trainer"
+            trainer_id = "TRAINER_WALLACE"
+            tr_def = trainers_db.get(trainer_id)
+            if tr_def:
+                role_name = f"{tr_def['className']} Plubio"
+                for pm in tr_def.get("party", []):
+                    trainer_levels.append(int(pm.get("level", 55)))
+            else:
+                role_name = "Campeón Plubio"
+            dialog = (
+                parsed_scripts["dialogs"].get("EverGrandeCity_ChampionsRoom_EventScript_Wallace")
+                or "PLUBIO: Has llegado hasta la cima de la Liga Pokémon. ¿Quién baila con más elegancia con sus Pokémon en Hoenn? ¡Llegó la hora de saberlo!"
+            )
+        elif map_id == "MAP_MAGMA_HIDEOUT_4F" and gfx == "OBJ_EVENT_GFX_GROUDON_ASLEEP":
+            role_name = "Groudon"
+            dialog = "Groudon duerme profundamente en el corazón del volcán..."
+        elif map_id == "MAP_SKY_PILLAR_TOP" and gfx == "OBJ_EVENT_GFX_RAYQUAZA_STILL":
+            role_name = "Rayquaza"
+            dialog = "¡Gyaaaas! ¡Rayquaza contempla los cielos desde la cima del Pilar Celeste!"
+        elif script == "LittlerootTown_ProfessorBirchsLab_EventScript_Birch":
             action = "starter"
             role_name = "Prof. Abedul"
             dialog = "Elige uno de estos 3 Pokémon para iniciar tu aventura por Hoenn."
@@ -413,6 +436,12 @@ def _extract_npcs(
                 flag_key = f"OBS_{hm_req.upper()}_{map_id}_{obj['x']}_{obj['y']}"
             dialog = ""
         elif gfx == "OBJ_EVENT_GFX_ITEM_BALL":
+            if (
+                script in parsed_scripts.get("wildTraps", set())
+                or "Voltorb" in script
+                or "Electrode" in script
+            ):
+                continue
             ib = parsed_scripts["itemBalls"].get(script) or global_item_balls.get(script)
             if not ib and script == "Common_EventScript_FindItem":
                 cand_item = str(obj.get("trainer_sight_or_berry_tree_id", ""))
@@ -625,7 +654,147 @@ _DIR_DELTAS: dict[str, tuple[int, int]] = {
     "RIGHT": (1, 0),
 }
 
-_STATIC_NPC_ACTIONS = {"heal", "shop", "ferry", "item_ball", "obstacle", "starter"}
+_STATIC_NPC_ACTIONS = {"heal", "shop", "ferry", "item_ball", "obstacle", "starter", "static_encounter", "story_event"}
+
+
+def _apply_story_events(
+    map_id: str,
+    npcs: list[dict[str, Any]],
+    story_by_map: dict[str, list[dict[str, Any]]],
+    gfx_registry: dict[str, dict[str, Any]],
+    used_npcs_gfx: dict[str, dict[str, Any]],
+) -> None:
+    """Applies declarative static_encounter overlays from tools/story_events.json onto map NPCs."""
+    entries = story_by_map.get(map_id)
+    if not entries:
+        return
+    for ev in entries:
+        spec = ev.get("staticEncounter") or {}
+        defeated_flag = str(spec.get("defeatedFlag", ""))
+        npc_id = str(ev.get("npcId", ""))
+        gfx = str(ev.get("gfx", ""))
+        if gfx and gfx in gfx_registry:
+            used_npcs_gfx[gfx] = gfx_registry[gfx]
+            sprite_name = gfx_registry[gfx]["sprite"]
+        else:
+            sprite_name = str(ev.get("sprite", ""))
+
+        target: dict[str, Any] | None = None
+        if npc_id:
+            for n in npcs:
+                if n.get("id") == npc_id:
+                    target = n
+                    break
+        if target is None and sprite_name:
+            ex, ey = int(ev.get("x", -1)), int(ev.get("y", -1))
+            for n in npcs:
+                if n.get("sprite") == sprite_name and int(n.get("x", -99)) == ex and int(n.get("y", -99)) == ey:
+                    target = n
+                    break
+
+        if target is None:
+            target = {
+                "id": npc_id or f"STATIC_{map_id}_{len(npcs)}",
+                "sprite": sprite_name,
+                "name": str(ev.get("name", "Pokémon")),
+                "x": int(ev.get("x", 0)),
+                "y": int(ev.get("y", 0)),
+                "facing": str(ev.get("facing", "down")),
+                "movementType": "MOVEMENT_TYPE_FACE_DOWN",
+                "movementRangeX": 0,
+                "movementRangeY": 0,
+                "action": "static_encounter",
+                "dialog": str(spec.get("introDialog", "")),
+            }
+            npcs.append(target)
+        else:
+            if sprite_name:
+                target["sprite"] = sprite_name
+            if ev.get("name"):
+                target["name"] = str(ev["name"])
+            if ev.get("facing"):
+                target["facing"] = str(ev["facing"])
+            target["action"] = "static_encounter"
+            target["dialog"] = str(spec.get("introDialog", target.get("dialog", "")))
+
+        if defeated_flag:
+            target["flagKey"] = defeated_flag
+        if ev.get("showIf"):
+            target["showIf"] = ev["showIf"]
+        target["staticEncounter"] = spec
+
+
+def _apply_story_npc_links(
+    map_id: str,
+    npcs: list[dict[str, Any]],
+    links_by_map: dict[str, list[dict[str, Any]]],
+) -> None:
+    """Binds declarative story_event links from tools/story_events.json onto existing map NPCs."""
+    links = links_by_map.get(map_id)
+    if not links:
+        return
+    for lnk in links:
+        npc_id = str(lnk.get("npcId", ""))
+        event_id = str(lnk.get("eventId", ""))
+        if not npc_id or not event_id:
+            continue
+        for n in npcs:
+            if n.get("id") == npc_id:
+                n["action"] = "story_event"
+                n["storyEventId"] = event_id
+                n.pop("trainerId", None)
+                n.pop("sightRange", None)
+                if lnk.get("name"):
+                    n["name"] = str(lnk["name"])
+                if lnk.get("dialog"):
+                    n["dialog"] = str(lnk["dialog"])
+                break
+
+
+def _apply_warp_gates(
+    map_id: str,
+    warps: list[dict[str, Any]],
+    npcs: list[dict[str, Any]],
+    warp_gates_by_map: dict[str, list[dict[str, Any]]],
+) -> None:
+    """Applies declarative warpGates from story_events.json plus Petalburg Gym forward door gates."""
+    for wg in warp_gates_by_map.get(map_id, []):
+        dest_map = str(wg.get("destMap", ""))
+        has_xy = "x" in wg and "y" in wg
+        gx = int(wg.get("x", -1))
+        gy = int(wg.get("y", -1))
+        gate = wg.get("gate")
+        msg = str(wg.get("lockedMessage", ""))
+        for wp in warps:
+            if dest_map and wp.get("destMap") != dest_map:
+                continue
+            if has_xy and (int(wp["x"]) != gx or int(wp["y"]) != gy):
+                continue
+            if gate:
+                wp["gate"] = gate
+            if msg:
+                wp["lockedMessage"] = msg
+
+    if map_id == "MAP_PETALBURG_CITY_GYM":
+        # Lock only forward doors (destY < srcY) in rooms that have a room trainer;
+        # always keep entrance doors and backward/exit warps unlocked to avoid soft-locks.
+        room_trainers = [
+            (int(n["y"]), str(n["trainerId"]), str(n.get("name", "el entrenador")))
+            for n in npcs
+            if n.get("action") == "trainer" and n.get("trainerId")
+        ]
+        for wp in warps:
+            if wp.get("destMap") != "MAP_PETALBURG_CITY_GYM":
+                continue
+            src_y = int(wp["y"])
+            dest_y = int(wp["destY"])
+            if dest_y >= src_y:
+                continue
+            for ty, tid, tname in room_trainers:
+                if 0 <= ty - src_y <= 4:
+                    wp["gate"] = {"requireFlags": [f"trainer:{tid}"]}
+                    wp["lockedMessage"] = f"La puerta está cerrada. Derrota primero a {tname} en esta sala."
+                    break
 
 
 def _stable_npc_hash(map_id: str, npc_id: str, x: int, y: int) -> int:
@@ -842,6 +1011,35 @@ def _assign_npc_patrols(
 
 def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, Any]]]:
     scope = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))
+    story_by_map: dict[str, list[dict[str, Any]]] = {}
+    links_by_map: dict[str, list[dict[str, Any]]] = {}
+    triggers_by_map: dict[str, list[dict[str, Any]]] = {}
+    warp_gates_by_map: dict[str, list[dict[str, Any]]] = {}
+    if STORY_EVENTS_PATH.exists():
+        story_cfg = json.loads(STORY_EVENTS_PATH.read_text(encoding="utf-8"))
+        for ev in story_cfg.get("staticEncounters", []):
+            mid = ev.get("mapId", "")
+            if mid:
+                story_by_map.setdefault(mid, []).append(ev)
+        for lnk in story_cfg.get("storyNpcLinks", []):
+            mid = lnk.get("mapId", "")
+            if mid:
+                links_by_map.setdefault(mid, []).append(lnk)
+        for trig in story_cfg.get("triggers", []):
+            mid = trig.get("mapId", "")
+            if mid:
+                triggers_by_map.setdefault(mid, []).append({
+                    "id": str(trig["id"]),
+                    "x": int(trig["x"]),
+                    "y": int(trig["y"]),
+                    "w": max(1, int(trig.get("w", 1))),
+                    "h": max(1, int(trig.get("h", 1))),
+                    "eventId": str(trig["eventId"]),
+                })
+        for wg in story_cfg.get("warpGates", []):
+            mid = wg.get("mapId", "")
+            if mid:
+                warp_gates_by_map.setdefault(mid, []).append(wg)
     layouts_json = json.loads((REPO / "data/layouts/layouts.json").read_text(encoding="utf-8"))
     layout_by_id = {l["id"]: l for l in layouts_json.get("layouts", [])}
     ts_sym_to_dir = build_tileset_symbol_to_dir()
@@ -989,6 +1187,9 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
             map_id, folder, mj, scope, allowed_maps, parsed_scripts,
             global_item_balls, gfx_registry, trainers_db, items_db, used_npcs_gfx,
         )
+        _apply_story_events(map_id, npcs, story_by_map, gfx_registry, used_npcs_gfx)
+        _apply_story_npc_links(map_id, npcs, links_by_map)
+        _apply_warp_gates(map_id, warps, npcs, warp_gates_by_map)
         _assign_npc_patrols(
             map_id, w, h, walkable, tall_grass, elevations,
             warps, signs, hidden_items, fly_spot, npcs,
@@ -1036,6 +1237,8 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
             "signs": signs,
             "hiddenItems": hidden_items,
         }
+        if map_id in triggers_by_map:
+            server_entry["triggers"] = triggers_by_map[map_id]
         behaviors_b64 = base64.b64encode(bytes(b & 0xFF for b in behaviors)).decode("ascii")
         client_entry: dict[str, Any] = {
             "mapId": map_id,
@@ -1077,6 +1280,36 @@ def export_world() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, 
         if fly_spot is not None:
             server_entry["flySpot"] = fly_spot
             client_entry["flySpot"] = fly_spot
+
+        dive_map = ""
+        dive_spot: dict[str, int] | None = None
+        emerge_map = ""
+        emerge_spot: dict[str, int] | None = None
+        for c in connections:
+            cdir = c.get("direction", "")
+            if cdir == "dive" and c.get("map") in allowed_maps:
+                dive_map = c["map"]
+            elif cdir == "emerge" and c.get("map") in allowed_maps:
+                emerge_map = c["map"]
+        dw = parsed_scripts.get("diveWarp")
+        if dw and dw.get("map") in allowed_maps:
+            if map_type == "MAP_TYPE_UNDERWATER" or map_id.startswith("MAP_UNDERWATER_"):
+                if not emerge_map:
+                    emerge_map = dw["map"]
+                    emerge_spot = {"x": int(dw["x"]), "y": int(dw["y"])}
+            else:
+                if not dive_map:
+                    dive_map = dw["map"]
+                    dive_spot = {"x": int(dw["x"]), "y": int(dw["y"])}
+        if dive_map:
+            server_entry["diveMap"] = dive_map
+            if dive_spot is not None:
+                server_entry["diveSpot"] = dive_spot
+        if emerge_map:
+            server_entry["emergeMap"] = emerge_map
+            if emerge_spot is not None:
+                server_entry["emergeSpot"] = emerge_spot
+
         server_maps[map_id] = server_entry
         client_maps[map_id] = client_entry
 

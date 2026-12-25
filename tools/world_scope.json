@@ -165,7 +165,5 @@
       "destY": 19
     }
   ],
-  "walkableOverrides": {
-    "MAP_MAUVILLE_CITY_GYM": [[4, 7], [5, 7]]
-  }
+  "walkableOverrides": {}
 }

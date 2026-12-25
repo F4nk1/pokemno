@@ -16,7 +16,7 @@ import (
 func (s *Server) pushInventoryUpdate(ctx context.Context, c *realtime.Client, ch *model.Character) {
 	items, _ := s.Service.ListItems(ctx, ch.ID)
 	party, _ := s.Service.ListParty(ctx, ch.ID)
-	hiddenFlags := s.World.HiddenItemFlags(ctx, ch.ID)
+	hiddenFlags := s.World.HiddenItemFlagsForSession(ctx, ch.ID, ch.MapID, c.GymState())
 	prevSpecies, prevShiny := c.LeadSpeciesID, c.LeadIsShiny
 	syncClientLead(c, party)
 	sendProto(c, &pb.ServerEnvelope{
@@ -164,6 +164,10 @@ func (s *Server) toPokemonViewFromModel(m *model.PokemonInstance) *pb.PokemonVie
 	if sp != nil {
 		st = battle.ComputeModelStats(s.Catalog, sp, m)
 	}
+	friendship := m.Friendship
+	if friendship <= 0 {
+		friendship = 70
+	}
 	v := &pb.PokemonView{
 		Id: m.ID, SpeciesId: int32(m.SpeciesID), Nickname: m.Nickname,
 		Level: int32(m.Level), Hp: int32(m.HP), MaxHp: int32(m.MaxHP),
@@ -177,7 +181,7 @@ func (s *Server) toPokemonViewFromModel(m *model.PokemonInstance) *pb.PokemonVie
 		EvSpAtk: int32(m.EVSpAtk), EvSpDef: int32(m.EVSpDef), EvSpd: int32(m.EVSpd),
 		StatAtk: int32(st.Atk), StatDef: int32(st.Def), StatSpAtk: int32(st.SpAtk),
 		StatSpDef: int32(st.SpDef), StatSpd: int32(st.Spd),
-		Friendship: 70, CaughtMapName: caughtName,
+		Friendship: int32(friendship), CaughtMapName: caughtName,
 	}
 	if m.HeldItemID != nil && *m.HeldItemID != "" {
 		v.HeldItemId = *m.HeldItemID
@@ -287,6 +291,10 @@ func (s *Server) toCombatantView(c *battle.Combatant) *pb.PokemonView {
 	if c.Species != nil && c.Species.GrowthRate != "" {
 		growth = c.Species.GrowthRate
 	}
+	cFriendship := c.Friendship
+	if cFriendship <= 0 {
+		cFriendship = 70
+	}
 	v := &pb.PokemonView{
 		Id: c.ID, SpeciesId: int32(c.Species.SpeciesID), FormId: formID,
 		Name: c.EffectiveName(), Nickname: c.Nickname,
@@ -295,6 +303,7 @@ func (s *Server) toCombatantView(c *battle.Combatant) *pb.PokemonView {
 		CanMegaEvolve: c.CanMegaEvolve() != nil, IsMega: c.ActiveMega != nil,
 		Exp: int32(c.Exp), ExpToNext: int32(battle.ExpForNextLevelCurve(s.Catalog, growth, c.Level)),
 		AbilityName: s.Catalog.AbilityName(c.EffectiveAbility()), Nature: c.Nature, Gender: c.Gender,
+		Friendship: int32(cFriendship),
 		StatAtk: int32(c.Atk), StatDef: int32(c.Def), StatSpAtk: int32(c.SpAtk),
 		StatSpDef: int32(c.SpDef), StatSpd: int32(c.Spd),
 		StageAtk: int32(c.Stages.Atk), StageDef: int32(c.Stages.Def),

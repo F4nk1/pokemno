@@ -61,6 +61,7 @@ type Species struct {
 }
 
 type Move struct {
+	MoveID           string `json:"-"`
 	Name             string `json:"name"`
 	Description      string `json:"description"`
 	Type             string `json:"type"`
@@ -74,7 +75,11 @@ type Move struct {
 	AbsorbPct        int    `json:"absorbPct"`
 	RecoilPct        int    `json:"recoilPct"`
 	StrikeCount      int    `json:"strikeCount"`
+	MultiHit         bool   `json:"multiHit"`
+	FixedDamage      int    `json:"fixedDamage"`
 	MakesContact     bool   `json:"makesContact"`
+	IsPowder         bool   `json:"isPowder"`
+	SelfDestruct     bool   `json:"selfDestruct"`
 	Target           string `json:"target"`
 	StatusEffect     string `json:"statusEffect"`
 	AdditionalEffect string `json:"additionalEffect"`
@@ -103,8 +108,9 @@ type Item struct {
 	BattleStatBoost  string   `json:"battleStatBoost"`
 	BattleStatStages int      `json:"battleStatStages"`
 	HoldEffect       string   `json:"holdEffect"`
-	HoldEffectParam int      `json:"holdEffectParam"`
-	UsableInBattle  bool     `json:"usableInBattle"`
+	HoldEffectParam  int      `json:"holdEffectParam"`
+	HoldType         string   `json:"holdType"`
+	UsableInBattle   bool     `json:"usableInBattle"`
 	UsableOverworld bool     `json:"usableOverworld"`
 	Equippable      bool     `json:"equippable"`
 }
@@ -174,12 +180,14 @@ type WorldData struct {
 }
 
 type MapWarp struct {
-	X        int    `json:"x"`
-	Y        int    `json:"y"`
-	Behavior int    `json:"behavior"`
-	DestMap  string `json:"destMap"`
-	DestX    int    `json:"destX"`
-	DestY    int    `json:"destY"`
+	X             int             `json:"x"`
+	Y             int             `json:"y"`
+	Behavior      int             `json:"behavior"`
+	DestMap       string          `json:"destMap"`
+	DestX         int             `json:"destX"`
+	DestY         int             `json:"destY"`
+	Gate          *StoryCondition `json:"gate,omitempty"`
+	LockedMessage string          `json:"lockedMessage,omitempty"`
 }
 
 type MapSign struct {
@@ -214,15 +222,18 @@ type MapNPC struct {
 	PatrolStepMs   int      `json:"patrolStepMs,omitempty"`
 	PatrolPauseMs  int      `json:"patrolPauseMs,omitempty"`
 	PatrolPhaseMs  int      `json:"patrolPhaseMs,omitempty"`
-	Action         string   `json:"action"` // "dialog" | "starter" | "heal" | "shop" | "trainer" | "ferry" | "item_ball" | "obstacle"
-	Dialog         string   `json:"dialog"`
-	TrainerID      string   `json:"trainerId,omitempty"`
-	SightRange     int      `json:"sightRange,omitempty"`
-	ShopItems      []string `json:"shopItems,omitempty"`
-	ItemID         string   `json:"itemId,omitempty"`
-	Quantity       int      `json:"quantity,omitempty"`
-	HMRequired     string   `json:"hmRequired,omitempty"`
-	FlagKey        string   `json:"flagKey,omitempty"`
+	Action          string               `json:"action"` // "dialog" | "starter" | "heal" | "shop" | "trainer" | "ferry" | "item_ball" | "obstacle" | "static_encounter" | "story_event"
+	Dialog          string               `json:"dialog"`
+	TrainerID       string               `json:"trainerId,omitempty"`
+	SightRange      int                  `json:"sightRange,omitempty"`
+	ShopItems       []string             `json:"shopItems,omitempty"`
+	ItemID          string               `json:"itemId,omitempty"`
+	Quantity        int                  `json:"quantity,omitempty"`
+	HMRequired      string               `json:"hmRequired,omitempty"`
+	FlagKey         string               `json:"flagKey,omitempty"`
+	ShowIf          *StoryCondition      `json:"showIf,omitempty"`
+	StaticEncounter *StaticEncounterSpec `json:"staticEncounter,omitempty"`
+	StoryEventID    string               `json:"storyEventId,omitempty"`
 }
 
 type TrainerMember struct {
@@ -275,5 +286,10 @@ type MapCollisionData struct {
 	NPCs           []MapNPC        `json:"npcs"`
 	Signs          []MapSign       `json:"signs"`
 	HiddenItems    []MapHiddenItem `json:"hiddenItems"`
+	Triggers       []MapTrigger    `json:"triggers,omitempty"`
 	FlySpot        *MapFlySpot     `json:"flySpot,omitempty"`
+	DiveMap        string          `json:"diveMap,omitempty"`
+	DiveSpot       *MapFlySpot     `json:"diveSpot,omitempty"`
+	EmergeMap      string          `json:"emergeMap,omitempty"`
+	EmergeSpot     *MapFlySpot     `json:"emergeSpot,omitempty"`
 }

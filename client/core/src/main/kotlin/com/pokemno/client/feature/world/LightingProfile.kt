@@ -17,10 +17,47 @@ object LightingProfile {
     /** Cave maps that need Flash in vanilla; they get the darker ambient. */
     private val DARK_CAVE_MARKERS = listOf("GRANITE_CAVE_B", "SEAFLOOR_CAVERN", "SHOAL_CAVE", "CAVE_OF_ORIGIN", "VICTORY_ROAD_B", "ABANDONED_SHIP_ROOMS_B1F", "ABANDONED_SHIP_CORRIDORS_B1F")
 
+    const val DEWFORD_GYM_MAP_ID = "MAP_DEWFORD_TOWN_GYM"
+    const val DEWFORD_LIGHT_FLAG_PREFIX = "dewford_light:"
+    const val DEWFORD_MAX_LIGHT_LEVEL = 7
+
     fun isOutdoors(mapType: String): Boolean =
         mapType == "MAP_TYPE_TOWN" || mapType == "MAP_TYPE_CITY" || mapType == "MAP_TYPE_ROUTE" || mapType == "MAP_TYPE_OCEAN_ROUTE"
 
     fun isDarkCave(mapId: String): Boolean = DARK_CAVE_MARKERS.any { mapId.contains(it) }
+
+    fun isDewfordGym(mapId: String): Boolean = mapId == DEWFORD_GYM_MAP_ID
+
+    /** Extracts the progressive Dewford Gym visibility level (0..7) synced via hiddenFlags. */
+    fun dewfordLightLevel(hiddenFlags: Collection<String>): Int {
+        var best = 0
+        for (flag in hiddenFlags) {
+            if (flag.startsWith(DEWFORD_LIGHT_FLAG_PREFIX)) {
+                val parsed = flag.removePrefix(DEWFORD_LIGHT_FLAG_PREFIX).toIntOrNull() ?: continue
+                if (parsed > best) best = parsed
+            }
+        }
+        return best.coerceIn(0, DEWFORD_MAX_LIGHT_LEVEL)
+    }
+
+    /** Ambient darkness in Dewford Gym: very dark at 0 defeated trainers, full indoor light at level 7 (Brawly defeated). */
+    fun dewfordAmbientColor(lightLevel: Int): Color {
+        val lvl = lightLevel.coerceIn(0, DEWFORD_MAX_LIGHT_LEVEL)
+        if (lvl >= DEWFORD_MAX_LIGHT_LEVEL) return Color(INDOOR_WARM)
+        val t = lvl / 6f
+        return Color(
+            0.07f + t * 0.38f,
+            0.08f + t * 0.38f,
+            0.13f + t * 0.39f,
+            1f,
+        )
+    }
+
+    /** Radial light cone radius (in tiles) centered on the player inside Dewford Gym. */
+    fun dewfordLightRadiusTiles(lightLevel: Int): Float {
+        val lvl = lightLevel.coerceIn(0, DEWFORD_MAX_LIGHT_LEVEL)
+        return 2.6f + lvl * 1.15f
+    }
 
     private fun phaseColor(dayPhase: String): Color = when (dayPhase) {
         "dawn" -> DAWN

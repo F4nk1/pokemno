@@ -59,15 +59,17 @@ type FeedNotice struct {
 
 // MoveStepResult captures all outcomes of processing a player's movement step.
 type MoveStepResult struct {
-	Accepted       bool
-	Warped         bool
-	MapChanged     bool
-	Jumped         bool
-	RouteLocked    bool
-	OldMapID       string
-	Dialog         *DialogNotice
-	SpottedTrainer *gamedata.MapNPC
-	WildKind       string // "" | "land" | "water"
+	Accepted         bool
+	Warped           bool
+	MapChanged       bool
+	Jumped           bool
+	RouteLocked      bool
+	OldMapID         string
+	InventoryUpdated bool
+	Dialog           *DialogNotice
+	StoryEvent       *gamedata.StoryEventSpec
+	SpottedTrainer   *gamedata.MapNPC
+	WildKind         string // "" | "land" | "water"
 }
 
 // MapTransferResult captures the outcome of a ferry or Fly map transition.
@@ -120,6 +122,84 @@ func (w *WorldService) HiddenItemFlags(ctx context.Context, charID string) []str
 		if v > 0 && !strings.HasPrefix(k, "trainer:") {
 			out = append(out, k)
 		}
+	}
+	return out
+}
+
+// HiddenItemFlagsForMap returns all non-trainer active flags plus FlagKeys of any NPCs on mapID
+// currently hidden for this player by StoryCondition (ShowIf) or StaticEncounter.DefeatedFlag.
+func (w *WorldService) HiddenItemFlagsForMap(ctx context.Context, charID, mapID string) []string {
+	return w.HiddenItemFlagsForSession(ctx, charID, mapID, nil)
+}
+
+// HiddenItemFlagsForSession extends HiddenItemFlagsForMap with ephemeral gym puzzle visual flags
+// (Dewford light level, Mauville electric barriers/switches, Sootopolis cracked ice/stairs).
+func (w *WorldService) HiddenItemFlagsForSession(ctx context.Context, charID, mapID string, gymState *world.GymSessionState) []string {
+	raw, _ := w.repo.ListFlags(ctx, charID)
+	seen := make(map[string]bool, len(raw)+16)
+	out := make([]string, 0, len(raw)+16)
+	add := func(k string) {
+		if k != "" && !seen[k] {
+			seen[k] = true
+			out = append(out, k)
+		}
+	}
+	for k, v := range raw {
+		if v > 0 && !strings.HasPrefix(k, "trainer:") {
+			add(k)
+		}
+	}
+	for _, gf := range world.GymVisualFlags(mapID, raw, gymState) {
+		add(gf)
+	}
+	md, ok := w.cat.Maps[mapID]
+	if !ok {
+		return out
+	}
+	needBadges := false
+	needItems := false
+	for i := range md.NPCs {
+		n := &md.NPCs[i]
+		if n.ShowIf != nil {
+			if n.ShowIf.MinBadges > 0 {
+				needBadges = true
+			}
+			if len(n.ShowIf.RequireItems) > 0 {
+				needItems = true
+			}
+		}
+	}
+	badgeCount := 0
+	if needBadges {
+		badges, _ := w.repo.ListBadges(ctx, charID)
+		badgeCount = len(badges)
+	}
+	itemCache := map[string]bool{}
+	hasItem := func(itemID string) bool {
+		if !needItems {
+			return false
+		}
+		if v, ok := itemCache[itemID]; ok {
+			return v
+		}
+		has, _ := w.repo.HasItem(ctx, charID, itemID)
+		itemCache[itemID] = has
+		return has
+	}
+	for i := range md.NPCs {
+		n := &md.NPCs[i]
+		if n.FlagKey == "" {
+			continue
+		}
+		if gamedata.IsNPCVisible(n, raw, badgeCount, hasItem) {
+			continue
+		}
+		// Keep undefeated static encounters with MissingItemText interactable/rendered only if needed;
+		// once defeated, DefeatedFlag is already in `raw` and hides them immediately.
+		if n.StaticEncounter != nil && n.StaticEncounter.MissingItemText != "" && raw[n.StaticEncounter.DefeatedFlag] <= 0 {
+			continue
+		}
+		add(n.FlagKey)
 	}
 	return out
 }
@@ -213,14 +293,24 @@ func (w *WorldService) ProcessMoveStep(
 	collectedFlags := w.collectedFlagsFor(ctx, sess, ch.ID)
 
 	badgeCount := 0
-	if warp := w.cat.WarpAt(ch.MapID, ch.X+dx, ch.Y+dy); warp != nil && w.cat.RequiredBadgesForMap(warp.DestMap) > 0 {
-		badges, _ := w.repo.ListBadges(ctx, ch.ID)
-		badgeCount = len(badges)
+	var hasItem func(string) bool
+	if warp := w.cat.WarpAt(ch.MapID, ch.X+dx, ch.Y+dy); warp != nil {
+		if w.cat.RequiredBadgesForMap(warp.DestMap) > 0 || (warp.Gate != nil && warp.Gate.MinBadges > 0) {
+			badges, _ := w.repo.ListBadges(ctx, ch.ID)
+			badgeCount = len(badges)
+		}
+		if warp.Gate != nil && len(warp.Gate.RequireItems) > 0 {
+			hasItem = func(itemID string) bool {
+				has, _ := w.repo.HasItem(ctx, ch.ID, itemID)
+				return has
+			}
+		}
 	}
 
 	res := world.ResolveStep(w.cat, world.StepInput{
 		MapID: ch.MapID, X: ch.X, Y: ch.Y, DX: dx, DY: dy, Facing: facing,
 		Surfing: surfing, Biking: biking, BadgeCount: badgeCount, CollectedFlags: collectedFlags,
+		HasItem: hasItem, GymState: sess.GymState(),
 	})
 	if res.RequiredBadges > 0 {
 		return MoveStepResult{
@@ -228,6 +318,15 @@ func (w *WorldService) ProcessMoveStep(
 			Dialog: &DialogNotice{
 				Speaker: "Liga Pokémon",
 				Text:    fmt.Sprintf("Necesitas las %d medallas de Hoenn para desafiar al Alto Mando (tienes %d).", res.RequiredBadges, badgeCount),
+			},
+		}
+	}
+	if res.LockedMessage != "" {
+		return MoveStepResult{
+			RouteLocked: locked,
+			Dialog: &DialogNotice{
+				Speaker: "Gimnasio",
+				Text:    res.LockedMessage,
 			},
 		}
 	}
@@ -271,8 +370,77 @@ func (w *WorldService) ProcessMoveStep(
 		RouteLocked: locked,
 		OldMapID:    oldMap,
 	}
+	if res.GymDialog != "" {
+		out.Dialog = &DialogNotice{Speaker: "Gimnasio", Text: res.GymDialog}
+	}
+	if res.Accepted && ch.RepelSteps > 0 {
+		ch.RepelSteps--
+		if ch.RepelSteps <= 0 {
+			ch.RepelSteps = 0
+			ch.RepelItemID = nil
+			if err := w.repo.SaveCharacterRepel(ctx, ch); err != nil {
+				tracer.Errorf(ctx, "SaveCharacterRepel(expired) failed (char=%s): %v", ch.ID, err)
+			}
+			out.Dialog = &DialogNotice{Speaker: "Repelente", Text: "¡Se ha acabado el efecto del repelente!"}
+		} else if res.MapChanged || ch.RepelSteps%10 == 0 {
+			if err := w.repo.SaveCharacterRepel(ctx, ch); err != nil {
+				tracer.Errorf(ctx, "SaveCharacterRepel(tick) failed (char=%s): %v", ch.ID, err)
+			}
+		}
+	}
 	if !res.Accepted || res.MapChanged || !ch.HasStarter {
 		return out
+	}
+
+	if md, ok := w.cat.Maps[ch.MapID]; ok && len(md.Triggers) > 0 {
+		var flags map[string]int
+		badgeCount := -1
+		hasItem := func(itemID string) bool {
+			has, _ := w.repo.HasItem(ctx, ch.ID, itemID)
+			return has
+		}
+		for i := range md.Triggers {
+			trig := md.Triggers[i]
+			if !trig.ContainsTile(ch.X, ch.Y) {
+				continue
+			}
+			ev, exists := w.cat.StoryEvents[trig.EventID]
+			if !exists {
+				continue
+			}
+			if flags == nil {
+				flags, _ = w.repo.ListFlags(ctx, ch.ID)
+			}
+			if ev.Condition.MinBadges > 0 && badgeCount < 0 {
+				badges, _ := w.repo.ListBadges(ctx, ch.ID)
+				badgeCount = len(badges)
+			}
+			bc := max(0, badgeCount)
+			if !gamedata.EvalStoryCondition(&ev.Condition, flags, bc, hasItem) {
+				continue
+			}
+			if ev.TrainerID == "" {
+				dialogAfter, granted := CompleteStoryEvent(ctx, w.repo, w.cat, sess, ch, &ev, rng)
+				if granted {
+					out.InventoryUpdated = true
+					txt := dialogAfter
+					if txt == "" {
+						txt = ev.DialogBefore
+					}
+					if txt == "" {
+						txt = "¡Evento de historia completado!"
+					}
+					out.Dialog = &DialogNotice{Speaker: "Historia", Text: txt}
+				}
+				return out
+			}
+			evCopy := ev
+			out.StoryEvent = &evCopy
+			if ev.DialogBefore != "" {
+				out.Dialog = &DialogNotice{Speaker: "Historia", Text: ev.DialogBefore}
+			}
+			return out
+		}
 	}
 
 	if spotted := world.FindSpottingTrainer(w.cat, ch.MapID, ch.X, ch.Y, collectedFlags); spotted != nil {
@@ -352,6 +520,9 @@ func (w *WorldService) ConfirmFerry(ctx context.Context, sess PlayerSession, ch 
 	ch.Facing = "down"
 	ch.Surfing, ch.Biking = false, false
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
+	if gs := sess.GymState(); gs != nil && oldMap != ch.MapID {
+		gs.Reset(ch.MapID)
+	}
 	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
 		tracer.Errorf(ctx, "SaveCharacterPosition(ferry) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
 	} else {
@@ -400,6 +571,9 @@ func (w *WorldService) FlyToMap(ctx context.Context, sess PlayerSession, ch *mod
 	ch.MapID, ch.X, ch.Y, ch.Facing = destMD.MapID, destMD.FlySpot.X, destMD.FlySpot.Y, "down"
 	ch.Surfing, ch.Biking = false, false
 	sess.SetPosition(ch.MapID, ch.X, ch.Y, ch.Facing)
+	if gs := sess.GymState(); gs != nil && oldMap != ch.MapID {
+		gs.Reset(ch.MapID)
+	}
 	if err := w.repo.SaveCharacterPosition(ctx, ch); err != nil {
 		tracer.Errorf(ctx, "SaveCharacterPosition(fly) failed (char=%s map=%s): %v", ch.ID, ch.MapID, err)
 	} else {
