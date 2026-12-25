@@ -68,6 +68,30 @@ class FieldEffectAssets {
 
     fun getBoatRight(): TextureRegion? = brineyBoatRight ?: getFrame("mr_brineys_boat", 2)
 
+    fun getShadowFrame(sizeKey: String): TextureRegion? =
+        getFrame(sizeKey, 0) ?: getFrame("shadow_medium", 0)
+
+    /** Returns frame 0 or 1 of the 11-emotion PBH follower emote strip (2 frames per emotion). */
+    fun getFollowerEmoteFrame(emotion: String, frameOffset: Int): TextureRegion? {
+        val base = when (emotion.lowercase()) {
+            "happy" -> 0
+            "neutral" -> 2
+            "sad" -> 4
+            "upset" -> 6
+            "angry" -> 8
+            "pensive" -> 10
+            "love" -> 12
+            "surprise" -> 14
+            "curious" -> 16
+            "music" -> 18
+            "poisoned" -> 20
+            else -> 0
+        }
+        return getFrame("follower_emotes", base + (frameOffset and 1))
+            ?: getFrame("emote_heart", 0)
+            ?: getFrame("exclamation", 0)
+    }
+
     fun dispose() {
         textures.values.forEach { it.dispose() }
         textures.clear()
@@ -87,4 +111,5 @@ data class ActiveGroundFx(
     val duration: Float = 0.45f,
     val offsetX: Float = 0f,
     val offsetY: Float = 0f,
+    val detail: String = "",
 )

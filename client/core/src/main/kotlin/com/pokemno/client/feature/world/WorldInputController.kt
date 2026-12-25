@@ -10,6 +10,7 @@ import pokemno.v1.Pokemno
 /** Handles keyboard shortcuts, directional movement, turn-in-place delay, and demo autopilot. */
 internal class WorldInputController(
     private val state: GameState,
+    private val maps: MapPack,
     private val ws: WsProtobufClient,
     private val rt: WorldRuntimeState,
     private val cutscenes: WorldCutscenes,
@@ -26,9 +27,45 @@ internal class WorldInputController(
         modals.activeModal == null && !hud.chatOpen && !cutscenes.isRunning() &&
             rt.stepCooldown <= 0f && rt.turnDelayTimer <= 0f && !rt.playerStep.active
 
+    private fun tryInteractWithFollower(): Boolean {
+        val self = state.selfChar ?: return false
+        if (!state.showFollower || !rt.followerVisible || state.surfing || state.biking || state.party.isEmpty()) return false
+        if (rt.followerStepInterp.active) return false
+        val (dx, dy) = when (self.facing) {
+            Pokemno.Direction.DIRECTION_UP -> 0 to -1
+            Pokemno.Direction.DIRECTION_DOWN -> 0 to 1
+            Pokemno.Direction.DIRECTION_LEFT -> -1 to 0
+            Pokemno.Direction.DIRECTION_RIGHT -> 1 to 0
+            else -> 0 to 0
+        }
+        val tx = self.x + dx
+        val ty = self.y + dy
+        if (tx != rt.followerX || ty != rt.followerY) return false
+        val meta = maps.metas[state.mapId]
+        val nowMs = System.currentTimeMillis()
+        val npcBlocking = meta?.npcs?.any { npc ->
+            if (npc.flagKey.isNotBlank() && state.hiddenFlags.contains(npc.flagKey)) return@any false
+            val pose = NpcMotion.evaluate(npc, nowMs, self.facing, isTalking = false, talkingFacing = "")
+            kotlin.math.round(pose.renderX).toInt() == tx && kotlin.math.round(pose.renderY).toInt() == ty
+        } == true
+        if (npcBlocking) return false
+        modals.interactWithFollower()
+        return true
+    }
+
     fun sendStep(dir: Pokemno.Direction) {
         val shiftHeld = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT)
         val run = if (state.toggleRun) rt.isRunning else (rt.isRunning || shiftHeld)
+
+        val self = state.selfChar
+        if (self != null && !state.surfing && dir == Pokemno.Direction.DIRECTION_UP) {
+            val door = maps.metas[state.mapId]?.doors?.firstOrNull { it.x == self.x && it.y == self.y - 1 }
+            if (door != null) {
+                cutscenes.startDoorEnterSequence(door, dir, run)
+                return
+            }
+        }
+
         val expectedDur = MovementTimings.durationFor(run, state.surfing, state.biking, false)
         rt.stepCooldown = (expectedDur - 0.014f).coerceAtLeast(0.055f)
         ws.sendMoveStep(dir, run)
@@ -108,7 +145,17 @@ internal class WorldInputController(
             return
         }
         if (cutscenes.isRunning()) return
-        if (state.toggleRun && (Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_RIGHT))) {
+        val isAcro = state.biking && (state.useAcroBike || (state.itemCount("ITEM_ACRO_BIKE") > 0 && state.itemCount("ITEM_MACH_BIKE") == 0))
+        if (isAcro) {
+            val wheelieKey = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT)
+            rt.acroWheelie = wheelieKey
+            if (wheelieKey && !rt.playerStep.active && rt.acroBunnyHopTimer <= 0f) {
+                rt.acroBunnyHopTimer = 0.24f
+            }
+        } else {
+            rt.acroWheelie = false
+        }
+        if (state.toggleRun && !state.biking && (Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_RIGHT))) {
             rt.isRunning = !rt.isRunning
             hud.showToast(if (rt.isRunning) "Correr: Activado" else "Correr: Desactivado", 1.3f)
         }
@@ -139,10 +186,15 @@ internal class WorldInputController(
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.F) && modals.activeModal == null) { ws.sendFieldAction("fish"); return }
         if (Gdx.input.isKeyJustPressed(Input.Keys.V) && modals.activeModal == null) { ws.sendFieldAction("bike"); return }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.L) && modals.activeModal == null && LightingProfile.isDarkCave(state.mapId)) {
+            ws.sendFieldAction("flash")
+            return
+        }
         if (Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
             if (modals.activeModalKind == "dialog" || modals.activeModalKind == "ferry") {
                 modals.activeComicBubble?.advanceOrComplete() ?: modals.closeModal()
             } else if (modals.activeModal == null) {
+                if (tryInteractWithFollower()) return
                 ws.sendInteract(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
             }
             return
@@ -150,7 +202,7 @@ internal class WorldInputController(
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             if (hud.activePopover != null) hud.closePopover()
             else if (modals.activeModal != null && modals.activeModalKind != "starters") {
-                rt.talkingNpcId = ""; rt.talkingNpcFacing = ""; modals.closeModal()
+                rt.talkingNpcId = ""; rt.talkingNpcFacing = ""; rt.talkingNpcAnchorX = null; rt.talkingNpcAnchorY = null; modals.closeModal()
             } else if (modals.activeModal == null) modals.toggleEscapeMenu()
             return
         }

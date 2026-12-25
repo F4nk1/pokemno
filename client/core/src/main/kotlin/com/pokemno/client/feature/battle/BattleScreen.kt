@@ -213,6 +213,8 @@ class BattleScreen(
         BattleCards.rebuildPokemonCard(uiSkin, state, assets, playerCardHolder, bs.playerMon, true, bs, bs.playerMon.hp, timeline.visPlayerMaxHp, bs.playerMon.exp, timeline.visPlayerExpMax)
         opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
         playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
+        renderer.bindOpponentAnimFrames(fx, bs.opponentMon)
+        renderer.bindPlayerEntryStyle(fx, bs.playerMon)
         fx.introSlideProgress = 0f
         timeline.enqueueIntro(bs)
         menus.rebuild(bs, lockedByAnim = true)
@@ -242,10 +244,12 @@ class BattleScreen(
         if (bs.opponentMon.speciesId != lastOppSpeciesId || bs.opponentMon.formId != lastOppFormId) {
             lastOppSpeciesId = bs.opponentMon.speciesId; lastOppFormId = bs.opponentMon.formId
             opponentSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, opponentSpriteHolder, bs.opponentMon, "front", 190f)
+            renderer.bindOpponentAnimFrames(fx, bs.opponentMon)
         }
         if (bs.playerMon.speciesId != lastPlayerSpeciesId || bs.playerMon.formId != lastPlayerFormId) {
             lastPlayerSpeciesId = bs.playerMon.speciesId; lastPlayerFormId = bs.playerMon.formId
             playerSpriteImg = BattleCards.rebuildSprite(uiSkin, assets, playerSpriteHolder, bs.playerMon, "back", 215f)
+            renderer.bindPlayerEntryStyle(fx, bs.playerMon)
         }
 
         BattleCards.updateRouteBadge(uiSkin, routeBadgeHolder, bs)
@@ -267,7 +271,7 @@ class BattleScreen(
         }
 
         timeline.update(delta)
-        renderer.updateSpriteTransforms(delta, fx, opponentSpriteImg, playerSpriteImg)
+        renderer.updateSpriteTransforms(delta, fx, opponentSpriteImg, playerSpriteImg, timeline.currentBeat, timeline.beatElapsed, timeline.speedScale())
 
         Gdx.gl.glClearColor(0.03f, 0.05f, 0.08f, 1f)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)

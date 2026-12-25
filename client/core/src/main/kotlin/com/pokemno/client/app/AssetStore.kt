@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.TextureRegion
 import com.pokemno.client.feature.world.MapPack
+import org.json.JSONObject
 import pokemno.v1.Pokemno
 
 /**
@@ -16,6 +17,11 @@ class AssetStore(private val maps: MapPack) {
     private val pendingDispose = ArrayList<Texture>()
     private val followerTextures = HashMap<String, Texture>()
     private val followerCache = HashMap<String, Array<TextureRegion>>()
+    private val battleTextures = HashMap<String, Texture>()
+    private val battleBallCache = HashMap<String, Array<TextureRegion>>()
+    private val trainerBackCache = HashMap<String, Array<TextureRegion>>()
+    private val battleFxCache = HashMap<String, Array<TextureRegion>>()
+    private var battleFxLoaded = false
     private val missingSprites = HashSet<String>()
     private val maxCachedSprites = 256
 
@@ -66,6 +72,101 @@ class AssetStore(private val maps: MapPack) {
             Pokemno.Direction.DIRECTION_RIGHT -> frames[6 + s]
             else -> frames[s]
         }
+    }
+
+    fun loadPokemonAnimFrontFrames(
+        speciesId: Int,
+        isShiny: Boolean = false,
+        formId: String = "",
+    ): Array<TextureRegion>? {
+        if (speciesId <= 0 || formId.isNotBlank()) return null
+        val tex = (if (isShiny) loadCachedTexture("pack/sprites/shiny_anim_front/$speciesId.png") else null)
+            ?: loadCachedTexture("pack/sprites/anim_front/$speciesId.png")
+            ?: return null
+        if (tex.height < tex.width * 2) {
+            return arrayOf(TextureRegion(tex))
+        }
+        val fh = tex.width
+        return arrayOf(
+            TextureRegion(tex, 0, 0, tex.width, fh),
+            TextureRegion(tex, 0, fh, tex.width, fh.coerceAtMost(tex.height - fh)),
+        )
+    }
+
+    /** Loads authentic 3-frame vertical PBH Poké Ball strip (0=closed, 1=half-open, 2=open). */
+    fun loadBattleBallFrames(itemId: String): Array<TextureRegion>? {
+        val slug = itemId.removePrefix("ITEM_").removeSuffix("_BALL").lowercase().ifBlank { "poke" }
+        val key = if (slug == "pokeball") "poke" else slug
+        battleBallCache[key]?.let { return it }
+        val candidates = listOf("pack/sprites/battle_balls/$key.png", "pack/sprites/battle_balls/poke.png")
+        for (path in candidates) {
+            if (missingSprites.contains(path)) continue
+            val f = Gdx.files.internal(path)
+            if (!f.exists()) {
+                missingSprites.add(path)
+                continue
+            }
+            val tex = battleTextures.getOrPut(path) {
+                Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+            }
+            val fw = tex.width.coerceAtLeast(1)
+            val fh = (tex.height / 3).coerceAtLeast(1)
+            val arr = Array(3) { i -> TextureRegion(tex, 0, i * fh, fw, fh.coerceAtMost(tex.height - i * fh)) }
+            battleBallCache[key] = arr
+            return arr
+        }
+        return null
+    }
+
+    /** Loads 4-frame vertical player trainer back-throw sprite (64x64 each). */
+    fun loadTrainerBackFrames(avatarBase: String): Array<TextureRegion>? {
+        val base = if (avatarBase == "may") "may" else "brendan"
+        trainerBackCache[base]?.let { return it }
+        val path = "pack/sprites/battle_trainers/${base}_back.png"
+        if (missingSprites.contains(path)) return null
+        val f = Gdx.files.internal(path)
+        if (!f.exists()) {
+            missingSprites.add(path)
+            return null
+        }
+        val tex = battleTextures.getOrPut(path) {
+            Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        }
+        val fw = tex.width.coerceAtLeast(1)
+        val count = (tex.height / fw).coerceIn(1, 5)
+        val arr = Array(count) { i -> TextureRegion(tex, 0, i * fw, fw, fw.coerceAtMost(tex.height - i * fw)) }
+        trainerBackCache[base] = arr
+        return arr
+    }
+
+    /** Loads native pixel-art battle FX frames from graphics/battle_anims/sprites/. */
+    fun loadBattleFxFrames(key: String): Array<TextureRegion>? {
+        if (!battleFxLoaded) {
+            battleFxLoaded = true
+            val mf = Gdx.files.internal("pack/sprites/battle_fx/battle_fx_manifest.json")
+            if (mf.exists()) {
+                try {
+                    val root = JSONObject(mf.readString("UTF-8"))
+                    root.keys().forEach { fxKey ->
+                        val p = "pack/sprites/battle_fx/$fxKey.png"
+                        val f = Gdx.files.internal(p)
+                        if (!f.exists()) return@forEach
+                        val obj = root.getJSONObject(fxKey)
+                        val fw = obj.optInt("frameWidth", 16).coerceAtLeast(1)
+                        val fh = obj.optInt("frameHeight", 16).coerceAtLeast(1)
+                        val cnt = obj.optInt("frameCount", 1).coerceAtLeast(1)
+                        val tex = battleTextures.getOrPut(p) {
+                            Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+                        }
+                        battleFxCache[fxKey] = Array(cnt) { i ->
+                            TextureRegion(tex, 0, i * fh, fw.coerceAtMost(tex.width), fh.coerceAtMost(tex.height - i * fh))
+                        }
+                    }
+                } catch (_: Exception) {
+                }
+            }
+        }
+        return battleFxCache[key]
     }
 
     fun loadBattleBackground(envName: String): Texture? {
@@ -143,6 +244,12 @@ class AssetStore(private val maps: MapPack) {
         followerCache.clear()
         followerTextures.values.forEach { it.dispose() }
         followerTextures.clear()
+        battleBallCache.clear()
+        trainerBackCache.clear()
+        battleFxCache.clear()
+        battleFxLoaded = false
+        battleTextures.values.forEach { it.dispose() }
+        battleTextures.clear()
         spriteCache.values.forEach { it.dispose() }
         spriteCache.clear()
         missingSprites.clear()

@@ -1,6 +1,9 @@
 package gamedata
 
-import "strings"
+import (
+	"strings"
+	"time"
+)
 
 // EncounterZone maps a concrete mapID (e.g. MAP_GRANITE_CAVE_B1F, MAP_VICTORY_ROAD_B2F)
 // to its shared Randomlocke encounter zone so multi-floor caves count as a single route.
@@ -37,12 +40,15 @@ func (c *Catalog) EncounterZone(mapID string) string {
 
 // Metatile behaviors from vendor/Pokeemerald-Base-Hispana/include/constants/metatile_behaviors.h
 const (
-	MBTallGrass       = 2
-	MBLongGrass       = 3
-	MBDeepSand        = 6
-	MBPuddle          = 22
-	MBSand            = 33
-	MBImpassableEast  = 48
+	MBTallGrass          = 2
+	MBLongGrass          = 3
+	MBDeepSand           = 6
+	MBLongGrassSouthEdge = 9
+	MBPuddle             = 22
+	MBSand               = 33
+	MBAshGrass           = 36
+	MBHotSprings         = 40
+	MBImpassableEast     = 48
 	MBImpassableWest  = 49
 	MBImpassableNorth = 50
 	MBImpassableSouth = 51
@@ -146,11 +152,14 @@ func (c *Catalog) IsWalkableOrSurfWithFlags(mapID string, x, y int, surfing bool
 			return false
 		}
 	}
-	for _, npc := range md.NPCs {
-		if npc.X == x && npc.Y == y {
-			if (npc.Action == "item_ball" || npc.Action == "obstacle") && npc.FlagKey != "" && collectedFlags != nil && collectedFlags[npc.FlagKey] {
-				continue
-			}
+	nowMs := time.Now().UnixMilli()
+	for i := range md.NPCs {
+		npc := &md.NPCs[i]
+		if (npc.Action == "item_ball" || npc.Action == "obstacle") && npc.FlagKey != "" && collectedFlags != nil && collectedFlags[npc.FlagKey] {
+			continue
+		}
+		pose := NpcPoseAt(npc, nowMs)
+		if pose.X == x && pose.Y == y {
 			return false
 		}
 	}
@@ -195,21 +204,32 @@ func (c *Catalog) GroundFXAt(mapID string, x, y int, biking, surfing bool) strin
 	if surfing {
 		return "ripple"
 	}
-	if c.IsTallGrass(mapID, x, y) {
-		return "tall_grass"
-	}
 	beh := c.BehaviorAt(mapID, x, y)
 	switch beh {
-	case MBTallGrass, MBLongGrass:
+	case MBLongGrass, MBLongGrassSouthEdge:
+		return "long_grass"
+	case MBTallGrass:
 		return "tall_grass"
-	case MBSand, MBDeepSand:
+	case MBAshGrass:
+		return "ash"
+	case MBDeepSand:
+		if biking {
+			return "bike_sand"
+		}
+		return "deep_sand"
+	case MBSand:
 		if biking {
 			return "bike_sand"
 		}
 		return "sand"
 	case MBPuddle, MBShallowWater:
-		return "ripple"
+		return "splash"
+	case MBHotSprings:
+		return "hot_springs"
 	default:
+		if c.IsTallGrass(mapID, x, y) {
+			return "tall_grass"
+		}
 		return ""
 	}
 }
@@ -228,12 +248,17 @@ func (c *Catalog) WarpAt(mapID string, x, y int) *MapWarp {
 }
 
 func (c *Catalog) NpcAt(mapID string, x, y int) *MapNPC {
+	return c.NpcAtTime(mapID, x, y, time.Now().UnixMilli())
+}
+
+func (c *Catalog) NpcAtTime(mapID string, x, y int, nowMs int64) *MapNPC {
 	md, ok := c.Maps[mapID]
 	if !ok {
 		return nil
 	}
 	for i := range md.NPCs {
-		if md.NPCs[i].X == x && md.NPCs[i].Y == y {
+		pose := NpcPoseAt(&md.NPCs[i], nowMs)
+		if (pose.X == x && pose.Y == y) || (pose.Moving && pose.FromX == x && pose.FromY == y) {
 			return &md.NPCs[i]
 		}
 	}

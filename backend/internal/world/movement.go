@@ -211,8 +211,12 @@ func resolveWarpLanding(
 	return tx, ty, facing
 }
 
-// FindSpottingTrainer returns an undefeated trainer on mapID whose facing ray hits (x, y) within SightRange.
+// FindSpottingTrainer returns an undefeated trainer on mapID whose live facing ray hits (x, y) within SightRange.
 func FindSpottingTrainer(cat *gamedata.Catalog, mapID string, x, y int, flags map[string]bool) *gamedata.MapNPC {
+	return FindSpottingTrainerAt(cat, mapID, x, y, flags, time.Now().UnixMilli())
+}
+
+func FindSpottingTrainerAt(cat *gamedata.Catalog, mapID string, x, y int, flags map[string]bool, nowMs int64) *gamedata.MapNPC {
 	md, ok := cat.Maps[mapID]
 	if !ok {
 		return nil
@@ -225,8 +229,9 @@ func FindSpottingTrainer(cat *gamedata.Catalog, mapID string, x, y int, flags ma
 		if flags["trainer:"+n.TrainerID] {
 			continue
 		}
+		pose := gamedata.NpcPoseAt(n, nowMs)
 		dx, dy := 0, 0
-		switch n.Facing {
+		switch pose.Facing {
 		case "up":
 			dy = -1
 		case "down":
@@ -237,7 +242,7 @@ func FindSpottingTrainer(cat *gamedata.Catalog, mapID string, x, y int, flags ma
 			dx = 1
 		}
 		for step := 1; step <= n.SightRange; step++ {
-			rx, ry := n.X+dx*step, n.Y+dy*step
+			rx, ry := pose.X+dx*step, pose.Y+dy*step
 			if rx == x && ry == y {
 				return n
 			}

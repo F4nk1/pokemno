@@ -124,7 +124,7 @@ class AvatarRenderer {
             baseDefs[name] = BasePaletteDef(palRgba, slots, specs)
 
             val map = HashMap<String, Pixmap>()
-            for (anim in listOf("walking", "running", "surfing", "mach_bike", "acro_bike", "fishing", "field_move", "underwater")) {
+            for (anim in listOf("walking", "running", "surfing", "mach_bike", "acro_bike", "fishing", "field_move", "underwater", "watering")) {
                 val sheet = Gdx.files.internal("pack/sprites/avatars/${name}_${anim}.png")
                 if (sheet.exists()) {
                     map[anim] = Pixmap(sheet)
@@ -148,14 +148,29 @@ class AvatarRenderer {
         surfing: Boolean = false,
         biking: Boolean = false,
         mountingSurf: Boolean = false,
+        acroBike: Boolean = false,
+        wheelie: Boolean = false,
+        underwater: Boolean = false,
     ): TextureRegion? {
         val animName = when {
+            underwater -> "underwater"
             surfing -> "surfing"
+            biking && acroBike -> "acro_bike"
             biking -> "mach_bike"
             running -> "running"
             else -> "walking"
         }
         val frames = getOrBuildFrames(style, animName) ?: return null
+
+        // Authentic Pokeemerald underwater sheet (0=Down, 1=Up, 2=Left, 3=Right mirrored)
+        if (animName == "underwater" && frames.size >= 4) {
+            return when (facing) {
+                Pokemno.Direction.DIRECTION_UP -> frames[1]
+                Pokemno.Direction.DIRECTION_LEFT -> frames[2]
+                Pokemno.Direction.DIRECTION_RIGHT -> frames[3]
+                else -> frames[0]
+            }
+        }
 
         // Authentic Pokeemerald sPicTable_BrendanSurfing (6 frames of 32x32 -> +2 mirrored right = 8)
         if (animName == "surfing" && frames.size >= 8) {
@@ -167,6 +182,18 @@ class AvatarRenderer {
                 else -> frames[0 + jumpOff]
             }
         }
+
+        // Authentic Pokeemerald Acro Bike wheelie / bunny hop frames (indices 12..20 = raw 9..17, 27..29 = mirrored right)
+        if (animName == "acro_bike" && wheelie && frames.size >= 30) {
+            val step = walkPhase % 3
+            return when (facing) {
+                Pokemno.Direction.DIRECTION_UP -> when (step) { 1 -> frames[16]; 2 -> frames[19]; else -> frames[13] }
+                Pokemno.Direction.DIRECTION_LEFT -> when (step) { 1 -> frames[17]; 2 -> frames[20]; else -> frames[14] }
+                Pokemno.Direction.DIRECTION_RIGHT -> when (step) { 1 -> frames[28]; 2 -> frames[29]; else -> frames[27] }
+                else -> when (step) { 1 -> frames[15]; 2 -> frames[18]; else -> frames[12] }
+            }
+        }
+
         if (frames.size < 12) {
             return frames[0]
         }
@@ -183,6 +210,19 @@ class AvatarRenderer {
             else -> when (walkPhase % 3) {
                 1 -> frames[3]; 2 -> frames[4]; else -> frames[0]
             }
+        }
+    }
+
+    /** Authentic Pokeemerald watering sheet (6 raw 32x32 frames + 2 mirrored right = 8). */
+    fun getWateringFrame(style: Pokemno.AvatarStyle?, facing: Pokemno.Direction, step: Int): TextureRegion? {
+        val frames = getOrBuildFrames(style, "watering") ?: return getFrame(style, facing, 0)
+        if (frames.size < 8) return getFrame(style, facing, 0)
+        val s = step and 1
+        return when (facing) {
+            Pokemno.Direction.DIRECTION_UP -> frames[2 + s]
+            Pokemno.Direction.DIRECTION_LEFT -> frames[4 + s]
+            Pokemno.Direction.DIRECTION_RIGHT -> frames[6 + s]
+            else -> frames[s]
         }
     }
 
@@ -271,9 +311,41 @@ class AvatarRenderer {
         trimCache()
 
         val spec = def.animSpecs[animName]
-        val fw = (spec?.frameWidth ?: if (animName in setOf("surfing", "mach_bike", "acro_bike", "fishing", "field_move", "underwater")) 32 else 16).coerceAtMost(src.width)
+        val fw = (spec?.frameWidth ?: if (animName in setOf("surfing", "mach_bike", "acro_bike", "fishing", "field_move", "underwater", "watering")) 32 else 16).coerceAtMost(src.width)
         val fh = (spec?.frameHeight ?: src.height.coerceAtMost(32)).coerceAtMost(src.height)
         val rawCount = (src.width / fw).coerceAtLeast(1)
+
+        // Underwater: 3+ raw 32x32 frames (0=Down, 1=Up, 2=Left) + 1 mirrored Right (3)
+        if (animName == "underwater" && rawCount >= 3) {
+            return Array(4) { i ->
+                if (i < 3) TextureRegion(tex, i * fw, 0, fw, fh)
+                else TextureRegion(tex, 2 * fw, 0, fw, fh).apply { flip(true, false) }
+            }
+        }
+
+        // Watering: 6 raw 32x32 frames (0..1 Down, 2..3 Up, 4..5 Left) + 2 mirrored Right (6..7)
+        if (animName == "watering" && rawCount >= 6) {
+            return Array(8) { i ->
+                if (i < 6) TextureRegion(tex, i * fw, 0, fw, fh)
+                else TextureRegion(tex, (i - 2) * fw, 0, fw, fh).apply { flip(true, false) }
+            }
+        }
+
+        // Acro Bike: 27 raw 32x32 frames (0..8 normal, 9..17 wheelie, 18..26 hop) + 3 mirrored Right normal (9..11) + 3 mirrored Right wheelie (27..29)
+        if (animName == "acro_bike" && rawCount >= 18) {
+            return Array(30) { i ->
+                when (i) {
+                    in 0..8 -> TextureRegion(tex, i * fw, 0, fw, fh)
+                    9 -> TextureRegion(tex, 2 * fw, 0, fw, fh).apply { flip(true, false) }
+                    10 -> TextureRegion(tex, 7 * fw, 0, fw, fh).apply { flip(true, false) }
+                    11 -> TextureRegion(tex, 8 * fw, 0, fw, fh).apply { flip(true, false) }
+                    in 12..26 -> TextureRegion(tex, (i - 3) * fw, 0, fw, fh)
+                    27 -> TextureRegion(tex, 11 * fw, 0, fw, fh).apply { flip(true, false) }
+                    28 -> TextureRegion(tex, 14 * fw, 0, fw, fh).apply { flip(true, false) }
+                    else -> TextureRegion(tex, 17 * fw, 0, fw, fh).apply { flip(true, false) }
+                }
+            }
+        }
 
         // Surfing: 6 raw 32x32 frames (0..1 Down, 2..3 Up, 4..5 Left) + 2 mirrored East (6..7)
         if (animName == "surfing" && rawCount >= 6) {

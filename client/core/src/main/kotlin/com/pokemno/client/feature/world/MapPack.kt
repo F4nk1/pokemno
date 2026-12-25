@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion
 import com.badlogic.gdx.math.GridPoint2
 import com.badlogic.gdx.graphics.Pixmap
 import org.json.JSONObject
+import java.util.Base64
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
@@ -19,12 +20,24 @@ data class NpcInfo(
     val movementType: String = "",
     val action: String,
     val flagKey: String = "",
+    val patrolPath: List<GridPoint2> = emptyList(),
+    val patrolStepMs: Int = 267,
+    val patrolPauseMs: Int = 0,
+    val patrolPhaseMs: Int = 0,
 )
 
 data class WarpInfo(
     val x: Int,
     val y: Int,
     val destMap: String,
+)
+
+data class DoorInfo(
+    val x: Int,
+    val y: Int,
+    val sprite: String,
+    val size: Int = 1,
+    val sound: String = "normal",
 )
 
 data class ConnectionInfo(
@@ -60,13 +73,50 @@ data class MapMeta(
     val warps: List<WarpInfo>,
     val flySpot: FlySpotInfo? = null,
     val weather: String = "WEATHER_NONE",
+    val animFrameSec: Float = 0.26f,
+    val behaviors: ByteArray = ByteArray(0),
     /** Exterior door tiles leading to MAP_TYPE_INDOOR maps; warm night lights are placed here. */
     val doorLights: List<GridPoint2> = emptyList(),
+    val doors: List<DoorInfo> = emptyList(),
     val regionMapX: Int = -1,
     val regionMapY: Int = -1,
 ) {
     /** Real building maps (no borders/connections). Underground/underwater maps keep connection rendering. */
     val isBuilding: Boolean get() = mapType == "MAP_TYPE_INDOOR" || mapType == "MAP_TYPE_SECRET_BASE"
+
+    fun behaviorAt(x: Int, y: Int): Int {
+        if (x < 0 || y < 0 || x >= width || y >= height) return 0
+        val idx = y * width + x
+        return if (idx in behaviors.indices) (behaviors[idx].toInt() and 0xFF) else 0
+    }
+
+    fun hasNearBehavior(cx: Int, cy: Int, mb: Int, radius: Int): Boolean {
+        val r = radius.coerceIn(1, 6)
+        for (dy in -r..r) {
+            for (dx in -r..r) {
+                if (behaviorAt(cx + dx, cy + dy) == mb) return true
+            }
+        }
+        return false
+    }
+
+    /** True for water, puddles, ice, and under-bridge reflective tiles (PBH reflection behaviors). */
+    fun isReflectiveAt(x: Int, y: Int): Boolean = when (behaviorAt(x, y)) {
+        16, 18, 20, 21, 22, 23, 32, 38, 43 -> true
+        else -> false
+    }
+
+    /** Ground FX key for a walking entity (used for follower terrain effects). */
+    fun groundFxAt(x: Int, y: Int): String = when (behaviorAt(x, y)) {
+        3, 9 -> "long_grass"
+        2 -> "tall_grass"
+        36 -> "ash"
+        6 -> "deep_sand"
+        33 -> "sand"
+        22, 23 -> "splash"
+        40 -> "hot_springs"
+        else -> ""
+    }
 }
 
 data class LoadedMapVisuals(
@@ -74,18 +124,19 @@ data class LoadedMapVisuals(
     val ground: Texture,
     val groundFrames: List<Texture>,
     val overhead: Texture,
+    val overheadFrames: List<Texture>,
     val border: Texture?,
 )
 
 class MapPack {
     private data class DecodedMapPixmaps(
         val groundFrames: List<Pixmap>,
-        val overhead: Pixmap,
+        val overheadFrames: List<Pixmap>,
         val border: Pixmap?,
     ) {
         fun dispose() {
             groundFrames.forEach { it.dispose() }
-            overhead.dispose()
+            overheadFrames.forEach { it.dispose() }
             border?.dispose()
         }
     }
@@ -97,6 +148,7 @@ class MapPack {
     private val maxLoadedMaps = 64
     private val npcTextures = HashMap<String, Texture>()
     private val npcFrames = HashMap<String, TextureRegion>()
+    private val doorTextures = HashMap<String, Texture>()
 
     private val decodedQueue = ConcurrentHashMap<String, DecodedMapPixmaps>()
     private val inflightLoads = ConcurrentHashMap.newKeySet<String>()
@@ -120,6 +172,13 @@ class MapPack {
             if (npcsArr != null) {
                 for (i in 0 until npcsArr.length()) {
                     val n = npcsArr.getJSONObject(i)
+                    val patrolArr = n.optJSONArray("patrolPath")
+                    val patrol = if (patrolArr != null && patrolArr.length() >= 2) {
+                        List(patrolArr.length()) { pi ->
+                            val pt = patrolArr.getJSONArray(pi)
+                            GridPoint2(pt.getInt(0), pt.getInt(1))
+                        }
+                    } else emptyList()
                     npcs.add(
                         NpcInfo(
                             id = n.optString("id", "npc_$i"),
@@ -131,6 +190,10 @@ class MapPack {
                             movementType = n.optString("movementType", ""),
                             action = n.optString("action", "dialog"),
                             flagKey = n.optString("flagKey", ""),
+                            patrolPath = patrol,
+                            patrolStepMs = n.optInt("patrolStepMs", 267),
+                            patrolPauseMs = n.optInt("patrolPauseMs", 0),
+                            patrolPhaseMs = n.optInt("patrolPhaseMs", 0),
                         ),
                     )
                 }
@@ -156,6 +219,22 @@ class MapPack {
             val interiorFlag = obj.optBoolean("isInterior", false)
             val doorArr = obj.optJSONArray("doorLights")
             val doorLights = mutableListOf<GridPoint2>()
+            val doorsArr = obj.optJSONArray("doors")
+            val doors = mutableListOf<DoorInfo>()
+            if (doorsArr != null) {
+                for (i in 0 until doorsArr.length()) {
+                    val d = doorsArr.getJSONObject(i)
+                    doors.add(
+                        DoorInfo(
+                            x = d.optInt("x", 0),
+                            y = d.optInt("y", 0),
+                            sprite = d.optString("sprite", ""),
+                            size = d.optInt("size", 1).coerceIn(1, 2),
+                            sound = d.optString("sound", "normal"),
+                        ),
+                    )
+                }
+            }
             if (doorArr != null) {
                 for (i in 0 until doorArr.length()) {
                     val d = doorArr.getJSONObject(i)
@@ -178,7 +257,16 @@ class MapPack {
                 warps = warps,
                 flySpot = flySpot,
                 weather = obj.optString("weather", "WEATHER_NONE"),
+                animFrameSec = obj.optDouble("animFrameSec", 0.26).toFloat().coerceIn(0.04f, 0.50f),
+                behaviors = obj.optString("behaviorsB64", "").let { b64 ->
+                    if (b64.isBlank()) ByteArray(0) else try {
+                        Base64.getDecoder().decode(b64)
+                    } catch (_: Exception) {
+                        ByteArray(0)
+                    }
+                },
                 doorLights = doorLights,
+                doors = doors,
                 regionMapX = obj.optInt("regionMapX", -1),
                 regionMapY = obj.optInt("regionMapY", -1),
             )
@@ -215,14 +303,20 @@ class MapPack {
                     val oFile = Gdx.files.internal("pack/maps/$mapId/overhead.png")
                     if (!gFile.exists() || !oFile.exists()) return@submit
                     val frames = mutableListOf(Pixmap(gFile))
-                    for (fi in 1..3) {
+                    for (fi in 1..7) {
                         val af = Gdx.files.internal("pack/maps/$mapId/ground_f$fi.png")
-                        if (af.exists()) frames.add(Pixmap(af))
+                        if (!af.exists()) break
+                        frames.add(Pixmap(af))
                     }
-                    val overhead = Pixmap(oFile)
+                    val overheadFrames = mutableListOf(Pixmap(oFile))
+                    for (fi in 1..7) {
+                        val of = Gdx.files.internal("pack/maps/$mapId/overhead_f$fi.png")
+                        if (!of.exists()) break
+                        overheadFrames.add(Pixmap(of))
+                    }
                     val bFile = Gdx.files.internal("pack/maps/$mapId/border.png")
                     val border = if (bFile.exists()) Pixmap(bFile) else null
-                    decodedQueue[mapId] = DecodedMapPixmaps(frames, overhead, border)
+                    decodedQueue[mapId] = DecodedMapPixmaps(frames, overheadFrames, border)
                 } catch (_: Exception) {
                 } finally {
                     inflightLoads.remove(mapId)
@@ -256,8 +350,8 @@ class MapPack {
         val frames = decoded.groundFrames.map { pm ->
             Texture(pm).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
         }
-        val overhead = Texture(decoded.overhead).apply {
-            setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+        val overheadFrames = decoded.overheadFrames.map { pm ->
+            Texture(pm).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
         }
         val border = decoded.border?.let { pm ->
             Texture(pm).apply {
@@ -266,7 +360,7 @@ class MapPack {
             }
         }
         decoded.dispose()
-        val loaded = LoadedMapVisuals(meta, frames.first(), frames, overhead, border)
+        val loaded = LoadedMapVisuals(meta, frames.first(), frames, overheadFrames.first(), overheadFrames, border)
         mapTextures[mapId] = loaded
         trimMapCache(mapId)
         return loaded
@@ -282,13 +376,18 @@ class MapPack {
 
         val ground = Texture(gFile).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
         val frames = mutableListOf(ground)
-        for (fi in 1..3) {
+        for (fi in 1..7) {
             val af = Gdx.files.internal("pack/maps/$mapId/ground_f$fi.png")
-            if (af.exists()) {
-                frames.add(Texture(af).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) })
-            }
+            if (!af.exists()) break
+            frames.add(Texture(af).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) })
         }
         val overhead = Texture(oFile).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        val overheadFrames = mutableListOf(overhead)
+        for (fi in 1..7) {
+            val of = Gdx.files.internal("pack/maps/$mapId/overhead_f$fi.png")
+            if (!of.exists()) break
+            overheadFrames.add(Texture(of).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) })
+        }
         val bFile = Gdx.files.internal("pack/maps/$mapId/border.png")
         val border = if (bFile.exists()) {
             Texture(bFile).apply {
@@ -297,7 +396,7 @@ class MapPack {
             }
         } else null
 
-        val loaded = LoadedMapVisuals(meta, ground, frames, overhead, border)
+        val loaded = LoadedMapVisuals(meta, ground, frames, overhead, overheadFrames, border)
         mapTextures[mapId] = loaded
         trimMapCache(mapId)
         return loaded
@@ -310,7 +409,7 @@ class MapPack {
             val entry = it.next()
             if (entry.key == keepMapId) break
             entry.value.groundFrames.forEach { t -> t.dispose() }
-            entry.value.overhead.dispose()
+            entry.value.overheadFrames.forEach { t -> t.dispose() }
             entry.value.border?.dispose()
             it.remove()
         }
@@ -325,29 +424,90 @@ class MapPack {
         return tex
     }
 
-    fun getNpcFrame(spriteName: String, facing: String): TextureRegion? {
-        val key = "$spriteName:$facing"
+    fun getNpcFrame(spriteName: String, facing: String, walkPhase: Int = 0): TextureRegion? {
+        val phase = walkPhase.coerceIn(0, 2)
+        val key = "$spriteName:$facing:$phase"
         npcFrames[key]?.let { return it }
         val tex = getNpcTexture(spriteName) ?: return null
         val metrics = npcMetrics[spriteName]
         val frameW = (metrics?.frameWidth ?: 16).coerceIn(1, tex.width)
         val frameH = (metrics?.frameHeight ?: tex.height.coerceAtMost(32)).coerceIn(1, tex.height)
         val count = (tex.width / frameW).coerceAtLeast(1)
-        val idx = when (facing) {
-            "up" -> if (count > 1) 1 else 0
-            "left", "right" -> if (count > 2) 2 else 0
-            else -> 0
+
+        var flipX = false
+        val idx = when {
+            count >= 9 -> {
+                when (facing) {
+                    "up" -> when (phase) { 1 -> 5; 2 -> 6; else -> 1 }
+                    "left" -> when (phase) { 1 -> 7; 2 -> 8; else -> 2 }
+                    "right" -> {
+                        flipX = true
+                        when (phase) { 1 -> 7; 2 -> 8; else -> 2 }
+                    }
+                    else -> when (phase) { 1 -> 3; 2 -> 4; else -> 0 }
+                }
+            }
+            count == 6 -> {
+                val step = if (phase > 0) 1 else 0
+                when (facing) {
+                    "up" -> 2 + step
+                    "left" -> 4 + step
+                    "right" -> { flipX = true; 4 + step }
+                    else -> step
+                }
+            }
+            count == 4 && spriteName in setOf("groudon", "kyogre") -> {
+                if (phase > 0) 1 else 0
+            }
+            else -> {
+                when (facing) {
+                    "up" -> if (count > 1) 1 else 0
+                    "left" -> if (count > 2) 2 else 0
+                    "right" -> {
+                        if (count > 2) { flipX = true; 2 } else 0
+                    }
+                    else -> 0
+                }
+            }
         }
-        val region = TextureRegion(tex, idx * frameW, 0, frameW, frameH)
-        if (facing == "right" && count > 2) region.flip(true, false)
+        val region = TextureRegion(tex, idx.coerceIn(0, count - 1) * frameW, 0, frameW, frameH)
+        if (flipX) region.flip(true, false)
         npcFrames[key] = region
         return region
+    }
+
+    /** Returns an exact raw frame index from an NPC/object sheet (e.g. cuttable_tree 0..3, breakable_rock 0..3, nurse bow 3). */
+    fun getNpcRawFrame(spriteName: String, rawIndex: Int): TextureRegion? {
+        val key = "$spriteName:raw:$rawIndex"
+        npcFrames[key]?.let { return it }
+        val tex = getNpcTexture(spriteName) ?: return null
+        val metrics = npcMetrics[spriteName]
+        val frameW = (metrics?.frameWidth ?: 16).coerceIn(1, tex.width)
+        val frameH = (metrics?.frameHeight ?: tex.height.coerceAtMost(32)).coerceIn(1, tex.height)
+        val count = (tex.width / frameW).coerceAtLeast(1)
+        val idx = rawIndex.coerceIn(0, count - 1)
+        val region = TextureRegion(tex, idx * frameW, 0, frameW, frameH)
+        npcFrames[key] = region
+        return region
+    }
+
+    fun getDoorFrame(spriteName: String, size: Int, frameIdx: Int): TextureRegion? {
+        if (spriteName.isBlank()) return null
+        val tex = doorTextures.getOrPut(spriteName) {
+            val f = Gdx.files.internal("pack/sprites/doors/$spriteName.png")
+            if (!f.exists()) return null
+            Texture(f).apply { setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest) }
+        }
+        val frameW = (16 * size).coerceIn(1, tex.width)
+        val count = (tex.width / frameW).coerceAtLeast(1)
+        val idx = frameIdx.coerceIn(0, count - 1)
+        return TextureRegion(tex, idx * frameW, 0, frameW, tex.height)
     }
 
     fun dispose() {
         mapTextures.values.forEach { mv ->
             mv.groundFrames.forEach { it.dispose() }
-            mv.overhead.dispose()
+            mv.overheadFrames.forEach { it.dispose() }
             mv.border?.dispose()
         }
         mapTextures.clear()
@@ -358,5 +518,7 @@ class MapPack {
         decodedQueue.values.forEach { it.dispose() }
         decodedQueue.clear()
         inflightLoads.clear()
+        doorTextures.values.forEach { it.dispose() }
+        doorTextures.clear()
     }
 }

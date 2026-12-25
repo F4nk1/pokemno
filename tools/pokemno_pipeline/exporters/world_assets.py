@@ -5,12 +5,15 @@ import json
 import shutil
 from typing import Any
 
+from ..extractors.follower_dialog import export_follower_messages
 from ..extractors.maps import export_world
 from ..paths import BACKEND_DATA, MANIFEST_PATH, PACK, REPO, SCOPE_PATH
+from .resource_pack import export_anim_front_sprites
 from .sprites_ui import (
     export_avatars_and_npcs,
     export_badges_and_region_map,
     export_battle_environments,
+    export_battle_visuals,
     export_field_effects,
     export_fonts,
     export_minimalist_ui_icons,
@@ -24,7 +27,9 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
     if avatars_fx_only:
         export_avatars_and_npcs({})
         fx = export_field_effects()
-        print(f"Exported avatars + {len(fx)} field effects.")
+        bv = export_battle_visuals()
+        af = export_anim_front_sprites()
+        print(f"Exported avatars + {len(fx)} field effects + battle visuals {bv} + anim_front {af}.")
         return
 
     print("Exporting data-driven Hoenn world (BFS campaign), physics, shops, items, hidden items, HM obstacles & NPCs...")
@@ -64,11 +69,18 @@ def export_world_assets(avatars_fx_only: bool = False) -> None:
     print(f"  npc sprites exported={len(npcs_manifest)} -> sprites_manifest.json")
 
     export_field_effects()
+    f_msgs = export_follower_messages()
+    if f_msgs:
+        pool_total = sum(len(v) for v in f_msgs.get("pools", {}).values())
+        print(f"  follower messages exported={pool_total} basic + {len(f_msgs.get('conditionals', []))} contextual -> follower_messages_es.json")
     for fn in ("types_es.json", "natures_es.json"):
         src_data = BACKEND_DATA / fn
         if src_data.exists():
             shutil.copy2(src_data, PACK / fn)
     export_battle_environments()
+    bv = export_battle_visuals()
+    af = export_anim_front_sprites()
+    print(f"  battle visuals={bv}, anim_front={af}")
     export_type_and_item_icons()
     export_badges_and_region_map()
     export_minimalist_ui_icons()

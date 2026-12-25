@@ -260,6 +260,8 @@ internal class WorldModalRouter(
                 when {
                     it.itemId == "ITEM_TOWN_MAP" -> { closeModal(); togglePokenavModal() }
                     it.itemId in setOf("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD", "ITEM_MACH_BIKE", "ITEM_ACRO_BIKE") -> {
+                        if (it.itemId == "ITEM_ACRO_BIKE") state.useAcroBike = true
+                        else if (it.itemId == "ITEM_MACH_BIKE") state.useAcroBike = false
                         ws.sendUseOverworldItem(it.itemId, ""); closeModal()
                     }
                     else -> openItemTargetPicker(it)
@@ -312,11 +314,73 @@ internal class WorldModalRouter(
         ))
     }
 
-    fun showDialogModal(speaker: String, text: String, npcId: String = "") {
-        if (npcId.isNotBlank()) {
-            rt.talkingNpcId = npcId
-            rt.talkingNpcFacing = WorldRuntimeState.oppositeFacingString(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
+    private fun beginTalkingNpc(npcId: String) {
+        if (npcId.isBlank()) return
+        rt.talkingNpcId = npcId
+        rt.talkingNpcFacing = WorldRuntimeState.oppositeFacingString(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
+        val npc = maps.metas[state.mapId]?.npcs?.firstOrNull { it.id == npcId }
+        if (npc != null) {
+            val pose = NpcMotion.evaluate(
+                npc = npc,
+                nowMs = System.currentTimeMillis(),
+                playerFacingDir = state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN,
+                isTalking = false,
+                talkingFacing = "",
+            )
+            rt.talkingNpcAnchorX = pose.renderX
+            rt.talkingNpcAnchorY = pose.renderY
         }
+    }
+
+    private fun clearTalkingNpc() {
+        rt.talkingNpcId = ""
+        rt.talkingNpcFacing = ""
+        rt.talkingNpcAnchorX = null
+        rt.talkingNpcAnchorY = null
+    }
+
+    fun interactWithFollower() {
+        val self = state.selfChar ?: return
+        val lead = state.party.getOrNull(state.followerSlotIndex) ?: state.party.firstOrNull() ?: return
+        val facePlayer = WorldRuntimeState.oppositeFacingDir(self.facing)
+        rt.followerFacing = facePlayer
+        val meta = maps.metas[state.mapId]
+        rt.followerInteractRoll = (rt.followerInteractRoll * 1103515245 + 12345) and 0x7FFFFFFF
+        val result = FollowerInteraction.evaluate(
+            mon = lead,
+            mapMeta = meta,
+            followerX = rt.followerX,
+            followerY = rt.followerY,
+            dayPhase = state.dayPhase,
+            roll = rt.followerInteractRoll,
+        )
+        audio.playCry(lead.speciesId)
+        rt.followerReaction = FollowerReactionAnim(result.reaction, facePlayer, duration = 0.90f)
+        rt.groundEffects.add(
+            ActiveGroundFx(
+                kind = "follower_emote",
+                tileX = rt.followerStepInterp.renderX,
+                tileY = rt.followerStepInterp.renderY,
+                duration = 1.45f,
+                detail = result.emotion,
+            ),
+        )
+        val displayName = lead.nickname.ifBlank { lead.name }.ifBlank { "Pokémon" }
+        val bubble = ComicSpeechBubble(
+            uiSkin = uiSkin,
+            textSpeedProvider = { state.textSpeed },
+            onBlip = { audio.playSfx("blip", 0.65f) },
+            speaker = displayName,
+            fullText = result.text,
+            speakerScreenProvider = { projectTileToHud(rt.followerStepInterp.renderX, rt.followerStepInterp.renderY) },
+            onFinished = { activeComicBubble = null; closeModal() },
+        )
+        showModal("dialog", bubble)
+        activeComicBubble = bubble
+    }
+
+    fun showDialogModal(speaker: String, text: String, npcId: String = "") {
+        beginTalkingNpc(npcId)
         val bubble = ComicSpeechBubble(
             uiSkin = uiSkin,
             textSpeedProvider = { state.textSpeed },
@@ -324,17 +388,14 @@ internal class WorldModalRouter(
             speaker = speaker,
             fullText = text,
             speakerScreenProvider = { projectSpeakerToHud(npcId) },
-            onFinished = { rt.talkingNpcId = ""; rt.talkingNpcFacing = ""; activeComicBubble = null; closeModal() },
+            onFinished = { clearTalkingNpc(); activeComicBubble = null; closeModal() },
         )
         showModal("dialog", bubble)
         activeComicBubble = bubble
     }
 
     fun showFerryModal(prompt: Pokemno.FerryPrompt) {
-        if (prompt.npcId.isNotBlank()) {
-            rt.talkingNpcId = prompt.npcId
-            rt.talkingNpcFacing = WorldRuntimeState.oppositeFacingString(state.selfChar?.facing ?: Pokemno.Direction.DIRECTION_DOWN)
-        }
+        beginTalkingNpc(prompt.npcId)
         val promptTxt = if (prompt.vessel == "submarine") {
             "¡Ahoy! El submarino está listo para sumergirse rumbo a ${prompt.destName}. ¿Embarcamos ahora?"
         } else {
@@ -349,26 +410,32 @@ internal class WorldModalRouter(
             speakerScreenProvider = { projectSpeakerToHud(prompt.npcId) },
             choices = listOf(
                 "Zarpar hacia ${prompt.destName}" to {
-                    closeModal(); rt.talkingNpcId = ""; rt.talkingNpcFacing = ""
+                    closeModal(); clearTalkingNpc()
                     cutscenes.startFerrySail(prompt.vessel, prompt.destName.ifBlank { prompt.destMapId }, prompt.npcId)
                 },
-                "Ahora no" to { rt.talkingNpcId = ""; rt.talkingNpcFacing = ""; closeModal() },
+                "Ahora no" to { clearTalkingNpc(); closeModal() },
             ),
-            onFinished = { rt.talkingNpcId = ""; rt.talkingNpcFacing = ""; closeModal() },
+            onFinished = { clearTalkingNpc(); closeModal() },
         )
         showModal("ferry", bubble)
         activeComicBubble = bubble
     }
 
-    private fun projectSpeakerToHud(npcId: String): Pair<Float, Float>? {
+    private fun projectTileToHud(tx: Float, ty: Float): Pair<Float, Float> {
         val mapH = state.mapHeight.coerceAtLeast(1)
-        val vis = maps.getVisuals(state.mapId)
-        val npc = if (npcId.isNotBlank()) vis?.meta?.npcs?.firstOrNull { it.id == npcId } else null
-        if (npc == null) return null
-        tmpVec3.set(npc.x * tileSize + tileSize / 2f, (mapH - 1 - npc.y) * tileSize + tileSize * 1.45f, 0f)
+        tmpVec3.set(tx * tileSize + tileSize / 2f, (mapH - 1f - ty) * tileSize + tileSize * 1.45f, 0f)
         worldViewport.project(tmpVec3)
         tmpVec2.set(tmpVec3.x, Gdx.graphics.height - tmpVec3.y)
         hudStage.screenToStageCoordinates(tmpVec2)
         return tmpVec2.x to tmpVec2.y
+    }
+
+    private fun projectSpeakerToHud(npcId: String): Pair<Float, Float>? {
+        val vis = maps.getVisuals(state.mapId)
+        val npc = if (npcId.isNotBlank()) vis?.meta?.npcs?.firstOrNull { it.id == npcId } else null
+        if (npc == null) return null
+        val nx = if (rt.talkingNpcId == npcId && rt.talkingNpcAnchorX != null) rt.talkingNpcAnchorX!! else npc.x.toFloat()
+        val ny = if (rt.talkingNpcId == npcId && rt.talkingNpcAnchorY != null) rt.talkingNpcAnchorY!! else npc.y.toFloat()
+        return projectTileToHud(nx, ny)
     }
 }

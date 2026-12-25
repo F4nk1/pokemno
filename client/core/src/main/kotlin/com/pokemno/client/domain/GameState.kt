@@ -27,6 +27,7 @@ class GameState(var serverUrl: String) {
     @Volatile var battleEnv: String = "tall_grass"
     @Volatile var surfing: Boolean = false
     @Volatile var biking: Boolean = false
+    @Volatile var useAcroBike: Boolean = false
     @Volatile var dayPhase: String = "day"
 
     @Volatile var starterChoices: List<Pokemno.StarterChoice> = emptyList()

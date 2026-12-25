@@ -198,22 +198,28 @@ type MapFlySpot struct {
 }
 
 type MapNPC struct {
-	ID           string   `json:"id"`
-	Sprite       string   `json:"sprite"`
-	Name         string   `json:"name"`
-	X            int      `json:"x"`
-	Y            int      `json:"y"`
-	Facing       string   `json:"facing"`
-	MovementType string   `json:"movementType,omitempty"`
-	Action       string   `json:"action"` // "dialog" | "starter" | "heal" | "shop" | "trainer" | "ferry" | "item_ball" | "obstacle"
-	Dialog       string   `json:"dialog"`
-	TrainerID    string   `json:"trainerId,omitempty"`
-	SightRange   int      `json:"sightRange,omitempty"`
-	ShopItems    []string `json:"shopItems,omitempty"`
-	ItemID       string   `json:"itemId,omitempty"`
-	Quantity     int      `json:"quantity,omitempty"`
-	HMRequired   string   `json:"hmRequired,omitempty"`
-	FlagKey      string   `json:"flagKey,omitempty"`
+	ID             string   `json:"id"`
+	Sprite         string   `json:"sprite"`
+	Name           string   `json:"name"`
+	X              int      `json:"x"`
+	Y              int      `json:"y"`
+	Facing         string   `json:"facing"`
+	MovementType   string   `json:"movementType,omitempty"`
+	MovementRangeX int      `json:"movementRangeX,omitempty"`
+	MovementRangeY int      `json:"movementRangeY,omitempty"`
+	PatrolPath     [][2]int `json:"patrolPath,omitempty"`
+	PatrolStepMs   int      `json:"patrolStepMs,omitempty"`
+	PatrolPauseMs  int      `json:"patrolPauseMs,omitempty"`
+	PatrolPhaseMs  int      `json:"patrolPhaseMs,omitempty"`
+	Action         string   `json:"action"` // "dialog" | "starter" | "heal" | "shop" | "trainer" | "ferry" | "item_ball" | "obstacle"
+	Dialog         string   `json:"dialog"`
+	TrainerID      string   `json:"trainerId,omitempty"`
+	SightRange     int      `json:"sightRange,omitempty"`
+	ShopItems      []string `json:"shopItems,omitempty"`
+	ItemID         string   `json:"itemId,omitempty"`
+	Quantity       int      `json:"quantity,omitempty"`
+	HMRequired     string   `json:"hmRequired,omitempty"`
+	FlagKey        string   `json:"flagKey,omitempty"`
 }
 
 type TrainerMember struct {

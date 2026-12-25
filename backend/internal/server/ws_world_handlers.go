@@ -31,7 +31,8 @@ func (s *Server) handleMoveStep(ctx context.Context, c *realtime.Client, room *m
 		s.broadcastPlayerMoved(room.ID, ch.MapID, c)
 	}
 	if res.SpottedTrainer != nil {
-		s.startTrainerBattle(ctx, c, room, ch, res.SpottedTrainer.TrainerID, res.SpottedTrainer.X, res.SpottedTrainer.Y)
+		pose := gamedata.NpcPoseAt(res.SpottedTrainer, time.Now().UnixMilli())
+		s.startTrainerBattle(ctx, c, room, ch, res.SpottedTrainer.TrainerID, pose.X, pose.Y)
 		return
 	}
 	if res.WildKind != "" {
@@ -86,7 +87,8 @@ func (s *Server) handleInteract(ctx context.Context, c *realtime.Client, room *m
 		s.broadcastPlayerMoved(room.ID, ch.MapID, c)
 	}
 	if res.StartTrainer != nil {
-		s.startTrainerBattle(ctx, c, room, ch, res.StartTrainer.TrainerID, res.StartTrainer.X, res.StartTrainer.Y)
+		pose := gamedata.NpcPoseAt(res.StartTrainer, time.Now().UnixMilli())
+		s.startTrainerBattle(ctx, c, room, ch, res.StartTrainer.TrainerID, pose.X, pose.Y)
 		return
 	}
 	if res.SpecialWildKind != "" {

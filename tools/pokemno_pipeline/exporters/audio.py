@@ -217,6 +217,8 @@ def generate_sfx() -> None:
     OUT_SFX.mkdir(parents=True, exist_ok=True)
     _write_sfx("click", 0.06, lambda t, d: 0.25 * math.sin(2 * math.pi * 880 * t) * (1 - t / d))
     _write_sfx("door", 0.22, lambda t, d: 0.24 * math.sin(2 * math.pi * (420 - 160 * t / d) * t) * (1 - t / d))
+    _write_sfx("sliding_door", 0.24, lambda t, d: 0.22 * (math.sin(2 * math.pi * (620 + 240 * (t / d)) * t) + 0.35 * math.sin(2 * math.pi * (1240 - 300 * (t / d)) * t)) * math.sin(math.pi * t / d))
+    _write_sfx("arena_door", 0.26, lambda t, d: 0.24 * (math.sin(2 * math.pi * (310 + 180 * (t / d)) * t) + 0.4 * math.sin(2 * math.pi * (620 - 120 * (t / d)) * t)) * (1 - t / d * 0.7))
     _write_sfx("hit", 0.16, lambda t, d: 0.35 * math.sin(2 * math.pi * (240 - 160 * t / d) * t) * math.exp(-t * 14))
     _write_sfx("ball", 0.28, lambda t, d: 0.24 * math.sin(2 * math.pi * (520 + 260 * math.sin(t * 18)) * t) * (1 - t / d))
     _write_sfx("heal", 0.55, lambda t, d: 0.24 * math.sin(2 * math.pi * (523 if t < 0.13 else 659 if t < 0.26 else 784 if t < 0.39 else 1046) * t) * (1 - t / d))

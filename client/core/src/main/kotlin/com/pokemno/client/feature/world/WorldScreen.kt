@@ -51,7 +51,7 @@ class WorldScreen(
         onLogoutToAuth = { exited = true; onLogoutToAuth() },
     )
     private val hud = WorldHud(services, cutscenes, hudStage, tooltips, overlay, modals)
-    private val input = WorldInputController(state, services.ws, rt, cutscenes, hud, modals, autoLaunch, demoPlayed, onMarkDemoPlayed)
+    private val input = WorldInputController(state, services.maps, services.ws, rt, cutscenes, hud, modals, autoLaunch, demoPlayed, onMarkDemoPlayed)
     private val events = WorldEventHandler(state, services.maps, services.audio, services.ws, rt, cutscenes, hud, modals) {
         exited = true
         onEnterBattle()

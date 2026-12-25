@@ -79,4 +79,5 @@ AVATAR_ANIM_SPECS: dict[str, tuple[int, int]] = {
     "fishing": (32, 32),
     "field_move": (32, 32),
     "underwater": (32, 32),
+    "watering": (32, 32),
 }

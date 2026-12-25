@@ -336,6 +336,19 @@ func (w *WorldService) ExecuteFieldAction(ctx context.Context, sess PlayerSessio
 			SendMoveAck: true, MapChanged: true, Warped: true, RouteLocked: locked, OldMapID: oldMap,
 			Dialog: &DialogNotice{Speaker: "Asistencia", Text: "Te hemos llevado de vuelta a tu punto seguro más reciente."},
 		}
+	case "flash":
+		if !w.HasFieldHM(ctx, ch.ID, "flash") {
+			return FieldActionResult{Err: &ServiceError{Code: common.UNPROCESSABLE_ERROR, Message: "Necesitas un Pokémon con Destello o la MO05."}}
+		}
+		return FieldActionResult{
+			Dialog: &DialogNotice{
+				Speaker: "MO",
+				Text:    "¡Un destello cegador iluminó toda la cueva!",
+				FxKind:  "hm_flash",
+				FxX:     ch.X,
+				FxY:     ch.Y,
+			},
+		}
 	}
 	return FieldActionResult{}
 }

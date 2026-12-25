@@ -27,16 +27,36 @@ def export_field_effects() -> dict[str, dict[str, int]]:
     specs = [
         ("surf_blob", "graphics/field_effects/pics/surf_blob.png", 32, 32),
         ("exclamation", "graphics/field_effects/pics/emotion_exclamation.png", 16, 16),
+        ("emote_question", "graphics/field_effects/pics/emotion_question.png", 16, 16),
+        ("emote_heart", "graphics/field_effects/pics/emotion_heart.png", 16, 16),
+        ("emote_double_excl", "graphics/field_effects/pics/emotion_double_exclamation.png", 16, 16),
+        ("emote_x", "graphics/field_effects/pics/emote_x.png", 16, 16),
         ("short_grass", "graphics/field_effects/pics/short_grass.png", 16, 16),
+        ("tall_grass", "graphics/field_effects/pics/tall_grass.png", 16, 16),
+        ("long_grass", "graphics/field_effects/pics/long_grass.png", 16, 16),
+        ("jump_tall_grass", "graphics/field_effects/pics/jump_tall_grass.png", 16, 8),
+        ("jump_long_grass", "graphics/field_effects/pics/jump_long_grass.png", 16, 16),
+        ("ash", "graphics/field_effects/pics/ash.png", 16, 16),
+        ("ash_puff", "graphics/field_effects/pics/ash_puff.png", 16, 16),
+        ("ash_launch", "graphics/field_effects/pics/ash_launch.png", 16, 16),
         ("sand_footprints", "graphics/field_effects/pics/sand_footprints.png", 16, 16),
+        ("deep_sand_footprints", "graphics/field_effects/pics/deep_sand_footprints.png", 16, 16),
+        ("sand_pile", "graphics/field_effects/pics/sand_pile.png", 16, 8),
         ("bike_tire_tracks", "graphics/field_effects/pics/bike_tire_tracks.png", 16, 16),
         ("ripple", "graphics/field_effects/pics/ripple.png", 16, 16),
+        ("splash", "graphics/field_effects/pics/splash.png", 16, 8),
+        ("jump_small_splash", "graphics/field_effects/pics/jump_small_splash.png", 16, 8),
+        ("jump_big_splash", "graphics/field_effects/pics/jump_big_splash.png", 16, 16),
+        ("hot_springs_water", "graphics/field_effects/pics/hot_springs_water.png", 16, 16),
+        ("bubbles", "graphics/field_effects/pics/bubbles.png", 32, 32),
         ("ground_impact_dust", "graphics/field_effects/pics/ground_impact_dust.png", 16, 8),
         ("cut_grass", "graphics/field_effects/pics/cut_grass.png", 8, 8),
         ("pokeball_glow", "graphics/field_effects/pics/pokeball_glow.png", 8, 8),
         ("bird", "graphics/field_effects/pics/bird.png", 32, 32),
+        ("shadow_small", "graphics/field_effects/pics/shadow_small.png", 8, 8),
         ("shadow_medium", "graphics/field_effects/pics/shadow_medium.png", 16, 8),
-        ("jump_small_splash", "graphics/field_effects/pics/jump_small_splash.png", 16, 8),
+        ("shadow_large", "graphics/field_effects/pics/shadow_large.png", 32, 8),
+        ("shadow_extra_large", "graphics/field_effects/pics/shadow_extra_large.png", 64, 32),
         ("mr_brineys_boat", "graphics/object_events/pics/misc/mr_brineys_boat.png", 32, 32),
         ("ss_tidal", "graphics/object_events/pics/misc/ss_tidal.png", 96, 40),
     ]
@@ -51,6 +71,23 @@ def export_field_effects() -> dict[str, dict[str, int]]:
             "frameHeight": min(fh, h),
             "frameCount": max(1, w // max(1, min(fw, w))),
         }
+
+    # HGSS / PBH 11-emotion animated follower emote strip (22 frames of 16x16, 2 frames per emotion)
+    emotes_png = REPO / "graphics/misc/emotes.png"
+    emotes_pal = REPO / "graphics/misc/emotes.pal"
+    if emotes_png.exists():
+        dst_emotes = fx_dir / "follower_emotes.png"
+        if emotes_pal.exists():
+            _render_indexed_png_with_jasc_pal(emotes_png, emotes_pal, dst_emotes)
+        else:
+            indexed_to_transparent_rgba(emotes_png, dst_emotes)
+        im = Image.open(dst_emotes)
+        manifest["follower_emotes"] = {
+            "frameWidth": 16,
+            "frameHeight": min(16, im.height),
+            "frameCount": max(1, im.width // 16),
+        }
+
     (fx_dir / "fx_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -434,6 +471,68 @@ def export_minimalist_ui_icons() -> None:
         ("arrow_left", arrow(180)), ("arrow_up", arrow(270)),
     ]:
         make(nm, fn)
+
+
+def export_battle_visuals() -> dict[str, int]:
+    """Exports 3-frame Poké Ball strips, trainer back-throw sheets, and native PBH battle anim sprites."""
+    counts = {"balls": 0, "trainers": 0, "fx": 0}
+
+    # 1. 3-frame Poké Ball strips (16x48 vertical: closed, half-open, open)
+    balls_out = PACK / "sprites/battle_balls"
+    balls_out.mkdir(parents=True, exist_ok=True)
+    for src in sorted((REPO / "graphics/balls").glob("*.png")):
+        if src.stem == "open":
+            continue
+        indexed_to_transparent_rgba(src, balls_out / src.name)
+        counts["balls"] += 1
+
+    # 2. Player trainer back-throw sheets (64x256 vertical: 4 frames of 64x64)
+    tr_out = PACK / "sprites/battle_trainers"
+    tr_out.mkdir(parents=True, exist_ok=True)
+    for name in ("brendan", "may"):
+        src = REPO / f"graphics/trainers/back_pics/{name}.png"
+        if src.exists():
+            indexed_to_transparent_rgba(src, tr_out / f"{name}_back.png")
+            counts["trainers"] += 1
+
+    # 3. Native pixel-art battle FX strips (graphics/battle_anims/sprites/)
+    fx_out = PACK / "sprites/battle_fx"
+    fx_out.mkdir(parents=True, exist_ok=True)
+    fx_specs = [
+        ("gold_stars", "gold_stars.png", 16, 16, 1),
+        ("sparkle_1", "sparkle_1.png", 32, 32, 8),
+        ("impact", "impact.png", 32, 32, 1),
+        ("cross_impact", "cross_impact.png", 32, 32, 1),
+        ("slash", "slash.png", 32, 32, 4),
+        ("fire", "fire.png", 32, 32, 8),
+        ("water_droplet", "water_droplet.png", 32, 32, 8),
+        ("leaf", "leaf.png", 16, 16, 9),
+        ("lightning", "lightning.png", 32, 32, 5),
+        ("ice_chunk", "ice_chunk.png", 32, 32, 5),
+        ("colored_orbs", "colored_orbs.png", 16, 16, 6),
+        ("dragon_pulse_ring", "dragon_pulse_ring.png", 32, 32, 1),
+        ("gold_ring", "gold_ring.png", 16, 16, 2),
+        ("guard_ring", "guard_ring.png", 64, 32, 1),
+        ("poison_bubble", "poison_bubble.png", 16, 16, 3),
+        ("whirlwind", "whirlwind.png", 64, 64, 1),
+    ]
+    manifest: dict[str, dict[str, int]] = {}
+    for key, fname, fw, fh, max_frames in fx_specs:
+        src = REPO / "graphics/battle_anims/sprites" / fname
+        if not src.exists():
+            continue
+        w, h = indexed_to_transparent_rgba(src, fx_out / f"{key}.png")
+        eff_fw = min(fw, w)
+        eff_fh = min(fh, h)
+        cnt = min(max_frames, max(1, h // max(1, eff_fh)))
+        manifest[key] = {
+            "frameWidth": eff_fw,
+            "frameHeight": eff_fh,
+            "frameCount": cnt,
+        }
+        counts["fx"] += 1
+    (fx_out / "battle_fx_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return counts
 
 
 def export_fonts() -> None:

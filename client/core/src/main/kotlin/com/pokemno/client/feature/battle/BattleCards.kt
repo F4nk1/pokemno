@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Scaling
 import com.pokemno.client.app.AssetStore
@@ -227,12 +228,25 @@ internal object BattleCards {
     fun rebuildSprite(skin: Skin, assets: AssetStore, holder: Group, mon: Pokemno.PokemonView, kind: String, size: Float): Image? {
         holder.clearChildren()
         holder.setSize(size, size)
+        if (kind == "front") {
+            val animFrames = assets.loadPokemonAnimFrontFrames(mon.speciesId, mon.isShiny, mon.formId)
+            if (animFrames != null && animFrames.isNotEmpty()) {
+                val img = Image(TextureRegionDrawable(animFrames[0])).apply {
+                    setScaling(Scaling.fit)
+                    setSize(size, size)
+                    setOrigin(Align.center)
+                }
+                holder.addActor(img)
+                return img
+            }
+        }
         val tex = assets.loadPokemonSprite(mon.speciesId, kind, mon.isShiny, mon.formId)
             ?: assets.loadPokemonSprite(mon.speciesId, "front", mon.isShiny, mon.formId)
         return if (tex != null) {
             val img = Image(tex).apply {
                 setScaling(Scaling.fit)
                 setSize(size, size)
+                setOrigin(Align.center)
             }
             holder.addActor(img)
             img

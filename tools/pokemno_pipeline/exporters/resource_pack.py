@@ -80,6 +80,33 @@ def _pick_file(folders: list[Path], filenames: tuple[str, ...]) -> tuple[Path | 
     return None, None
 
 
+def export_anim_front_sprites() -> dict[str, int]:
+    """Exports 2-frame vertical anim_front.png strips (64x128) + shiny variants without touching static front/."""
+    species = json.loads((BACKEND_DATA / "species_es.json").read_text(encoding="utf-8"))
+    gfx_root = REPO / "graphics/pokemon"
+    out_dir = PACK / "sprites"
+    (out_dir / "anim_front").mkdir(parents=True, exist_ok=True)
+    (out_dir / "shiny_anim_front").mkdir(parents=True, exist_ok=True)
+    counts = {"anim_front": 0, "shiny_anim_front": 0}
+    for sp in species:
+        dex_id = int(sp["speciesId"])
+        folders = _species_folder_candidates(sp["constName"], gfx_root)
+        if not folders:
+            continue
+        af_dir, af_src = _pick_file(folders, ("anim_front.png",))
+        if af_src is None or af_dir is None:
+            continue
+        dst = out_dir / "anim_front" / f"{dex_id}.png"
+        if dst.exists() or _save_transparent_rgba(af_src, dst, crop_top_frame=False):
+            counts["anim_front"] += 1
+        _, pal_src = _pick_file([af_dir] + folders, ("shiny.pal",))
+        if pal_src is not None:
+            sdst = out_dir / "shiny_anim_front" / f"{dex_id}.png"
+            if sdst.exists() or _save_transparent_rgba(af_src, sdst, crop_top_frame=False, pal_override=parse_jasc_pal(pal_src)):
+                counts["shiny_anim_front"] += 1
+    return counts
+
+
 def export_resource_pack() -> None:
     species = json.loads((BACKEND_DATA / "species_es.json").read_text(encoding="utf-8"))
     gfx_root = REPO / "graphics/pokemon"
@@ -174,4 +201,5 @@ def export_resource_pack() -> None:
 
     manifest["followers"] = followers_meta
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Exported complete Resource Pack to {out_dir}: {counts}")
+    af_counts = export_anim_front_sprites()
+    print(f"Exported complete Resource Pack to {out_dir}: {counts}, anim_front={af_counts}")
