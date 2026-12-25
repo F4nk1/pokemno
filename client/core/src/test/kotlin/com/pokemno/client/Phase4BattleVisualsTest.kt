@@ -13,7 +13,8 @@ class Phase4BattleVisualsTest {
         assertEquals(BattleAnimationProfile.Style.SLAM_DROP, BattleAnimationProfile.styleFor(306, listOf("ACERO", "ROCA")))
         assertEquals(BattleAnimationProfile.Style.FLOAT_PULSE, BattleAnimationProfile.styleFor(302, listOf("FANTASMA")))
         assertEquals(BattleAnimationProfile.Style.ZIGZAG_DASH, BattleAnimationProfile.styleFor(310, listOf("ELÉCTRICO")))
-
+        assertEquals(BattleAnimationProfile.Style.HOP_DOUBLE, BattleAnimationProfile.styleFor(362, listOf("HIELO")))
+        assertEquals(BattleAnimationProfile.Style.FLOAT_PULSE, BattleAnimationProfile.styleFor(282, listOf("PSÍQUICO")))
         val midHop = BattleAnimationProfile.evaluateEntry(BattleAnimationProfile.Style.HOP_DOUBLE, 0.25f)
         assertTrue("Expected positive hop offsetY, got ${midHop.offsetY}", midHop.offsetY > 10f)
 
@@ -32,5 +33,12 @@ class Phase4BattleVisualsTest {
         assertEquals("poison_bubble", BattleAnimationProfile.specialFxKeyForType("TYPE_POISON"))
         assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("TYPE_DRAGON"))
         assertEquals("colored_orbs", BattleAnimationProfile.specialFxKeyForType("TYPE_NORMAL"))
+        assertEquals("ice_chunk", BattleAnimationProfile.specialFxKeyForType("Hielo"))
+        assertEquals("lightning", BattleAnimationProfile.specialFxKeyForType("Eléctrico"))
+        assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("Dragón"))
+        assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("Psíquico"))
+        assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("Fantasma"))
+        assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("Siniestro"))
+        assertEquals("dragon_pulse_ring", BattleAnimationProfile.specialFxKeyForType("Hada"))
     }
 }

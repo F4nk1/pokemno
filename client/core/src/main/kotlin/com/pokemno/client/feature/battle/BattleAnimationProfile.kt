@@ -23,9 +23,9 @@ internal object BattleAnimationProfile {
         val t0 = types.firstOrNull()?.uppercase().orEmpty()
         return when {
             t0.contains("VOLADOR") || t0.contains("FLYING") || t0.contains("DRAG") -> Style.SWOOP_SPIN
-            t0.contains("FANTASMA") || t0.contains("GHOST") || t0.contains("PS") || t0.contains("HADA") || t0.contains("FAIRY") -> Style.FLOAT_PULSE
+            t0.contains("FANTASMA") || t0.contains("GHOST") || t0.contains("PSÍQUIC") || t0.contains("PSIQUIC") || t0.contains("PSYCHIC") || t0.contains("HADA") || t0.contains("FAIRY") -> Style.FLOAT_PULSE
             t0.contains("ROCA") || t0.contains("ROCK") || t0.contains("ACERO") || t0.contains("STEEL") || t0.contains("TIERRA") || t0.contains("GROUND") -> Style.SLAM_DROP
-            t0.contains("EL") || t0.contains("ELECTRIC") || t0.contains("BICHO") || t0.contains("BUG") -> Style.ZIGZAG_DASH
+            t0.contains("ELÉCTRIC") || t0.contains("ELECTRIC") || t0.contains("BICHO") || t0.contains("BUG") -> Style.ZIGZAG_DASH
             t0.contains("FUEGO") || t0.contains("FIRE") || t0.contains("LUCHA") || t0.contains("FIGHTING") || t0.contains("SINIESTRO") || t0.contains("DARK") -> Style.FIERCE_SHAKE
             speciesId % 2 == 0 -> Style.HOP_DOUBLE
             else -> Style.SQUASH_STRETCH
@@ -76,17 +76,22 @@ internal object BattleAnimationProfile {
     }
 
     /** Maps a Pokémon move type to its authentic native PBH pixel-art battle FX sheet key. */
+    /** Maps a Pokémon move type to its authentic native PBH pixel-art battle FX sheet key. */
     fun specialFxKeyForType(moveType: String): String {
         val up = moveType.uppercase()
         return when {
             up.contains("FIRE") || up.contains("FUEGO") -> "fire"
             up.contains("WATER") || up.contains("AGUA") -> "water_droplet"
             up.contains("GRASS") || up.contains("PLANTA") -> "leaf"
-            up.contains("ELECTRIC") || up.contains("EL") -> "lightning"
             up.contains("ICE") || up.contains("HIELO") -> "ice_chunk"
+            up.contains("ELECTRIC") || up.contains("ELÉCTRIC") -> "lightning"
             up.contains("POISON") || up.contains("VENENO") -> "poison_bubble"
             up.contains("FLYING") || up.contains("VOLADOR") -> "whirlwind"
-            up.contains("DRAGON") || up.contains("PSYCHIC") || up.contains("GHOST") || up.contains("DARK") || up.contains("FAIRY") -> "dragon_pulse_ring"
+            up.contains("DRAGON") || up.contains("DRAGÓN") ||
+                up.contains("PSYCHIC") || up.contains("PSÍQUIC") || up.contains("PSIQUIC") ||
+                up.contains("GHOST") || up.contains("FANTASMA") ||
+                up.contains("DARK") || up.contains("SINIESTRO") ||
+                up.contains("FAIRY") || up.contains("HADA") -> "dragon_pulse_ring"
             else -> "colored_orbs"
         }
     }

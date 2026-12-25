@@ -190,9 +190,7 @@ internal object NpcMotion {
             val dir = stepDirection(from.x, from.y, to.x, to.y, npc.facing)
 
             if (isTalking) {
-                val tx = if (inSlot < stepMs) to.x.toFloat() else to.x.toFloat()
-                val ty = if (inSlot < stepMs) to.y.toFloat() else to.y.toFloat()
-                return NpcVisualPose(tx, ty, talkingFacing.ifBlank { dir }, 0, visible = true)
+                return NpcVisualPose(to.x.toFloat(), to.y.toFloat(), talkingFacing.ifBlank { dir }, 0, visible = true)
             }
 
             if (inSlot < stepMs) {
