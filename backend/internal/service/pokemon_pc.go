@@ -196,6 +196,9 @@ func (s *service) LearnMove(ctx context.Context, pokemonId, moveId string, pp in
 		}
 		count++
 	}
+	if err := rows.Err(); err != nil {
+		return false, classifyDBError(err)
+	}
 	if count >= 4 {
 		return false, nil
 	}
