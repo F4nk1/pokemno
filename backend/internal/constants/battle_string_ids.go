@@ -1,0 +1,1233 @@
+// PBH Ref: include/constants/battle_string_ids.h
+
+package constants
+
+type StringID uint16
+
+const (
+	StringIDIntromsg StringID = iota
+	StringIDIntrosendout
+	StringIDReturnmon
+	StringIDSwitchinmon
+	StringIDUsedmove
+	StringIDBattleend
+	StringIDTrainerslide
+	StringIDTableStart // Make sure to add new messages below this marker
+	// todo: make some of those names less vague: attacker/target vs pkmn, etc.
+	StringIDTrainer1losetext
+	StringIDPkmngainedexp
+	StringIDPkmngrewtolv
+	StringIDPkmnlearnedmove
+	StringIDTrytolearnmove1
+	StringIDTrytolearnmove2
+	StringIDTrytolearnmove3
+	StringIDPkmnforgotmove
+	StringIDStoplearningmove
+	StringIDDidnotlearnmove
+	StringIDPkmnlearnedmove2
+	StringIDAttackmissed
+	StringIDPkmnprotecteditself
+	StringIDStatswontincrease2
+	StringIDItdoesntaffect
+	StringIDScrItdoesntaffect
+	StringIDBattlerfainted
+	StringIDPlayergotmoney
+	StringIDPlayerwhiteout
+	StringIDPlayerwhiteout2Wild
+	StringIDPlayerwhiteout2Trainer
+	StringIDPlayerwhiteout3
+	StringIDPreventsescape
+	StringIDHitxtimes
+	StringIDPkmnfellasleep
+	StringIDPkmnmadesleep
+	StringIDPkmnalreadyasleep
+	StringIDPkmnalreadyasleep2
+	StringIDPkmnwaspoisoned
+	StringIDPkmnpoisonedby
+	StringIDPkmnhurtbypoison
+	StringIDPkmnalreadypoisoned
+	StringIDPkmnbadlypoisoned
+	StringIDPkmnenergydrained
+	StringIDPkmnwasburned
+	StringIDPkmnburnedby
+	StringIDPkmnhurtbyburn
+	StringIDPkmnwasfrozen
+	StringIDPkmnfrozenby
+	StringIDPkmnisfrozen
+	StringIDPkmnwasdefrosted
+	StringIDPkmnwasdefrostedby
+	StringIDPkmnwasparalyzed
+	StringIDPkmnwasparalyzedby
+	StringIDPkmnisparalyzed
+	StringIDPkmnisalreadyparalyzed
+	StringIDPkmnhealedparalysis
+	StringIDStatswontincrease
+	StringIDStatswontdecrease
+	StringIDPkmnisconfused
+	StringIDPkmnhealedconfusion
+	StringIDPkmnwasconfused
+	StringIDPkmnalreadyconfused
+	StringIDPkmnfellinlove
+	StringIDPkmninlove
+	StringIDPkmnimmobilizedbylove
+	StringIDPkmnchangedtype
+	StringIDPkmnflinched
+	StringIDPkmnregainedhealth
+	StringIDPkmnhpfull
+	StringIDPkmnraisedspdef
+	StringIDPkmnraiseddef
+	StringIDPkmncoveredbyveil
+	StringIDPkmnusedsafeguard
+	StringIDPkmnsafeguardexpired
+	StringIDPkmnwenttosleep
+	StringIDPkmnslepthealthy
+	StringIDPkmnwhippedwhirlwind
+	StringIDPkmntooksunlight
+	StringIDPkmnloweredhead
+	StringIDPkmnisglowing
+	StringIDPkmnflewhigh
+	StringIDPkmndughole
+	StringIDPkmnsqueezedbybind
+	StringIDPkmntrappedinvortex
+	StringIDPkmnwrappedby
+	StringIDPkmnclamped
+	StringIDPkmnhurtby
+	StringIDPkmnfreedfrom
+	StringIDPkmncrashed
+	StringIDPkmnshroudedinmist
+	StringIDPkmnprotectedbymist
+	StringIDPkmngettingpumped
+	StringIDPkmnhitwithrecoil
+	StringIDPkmnprotecteditself2
+	StringIDPkmnbuffetedbysandstorm
+	StringIDPkmnpeltedbyhail
+	StringIDPkmnseeded
+	StringIDPkmnevadedattack
+	StringIDPkmnsappedbyleechseed
+	StringIDPkmnfastasleep
+	StringIDPkmnwokeup
+	StringIDPkmnwokeupinuproar
+	StringIDPkmncauseduproar
+	StringIDPkmnmakinguproar
+	StringIDPkmncalmeddown
+	StringIDPkmnstockpiled
+	StringIDPkmncantsleepinuproar2
+	StringIDUproarkeptpkmnawake
+	StringIDPkmnstayedawakeusing
+	StringIDPkmnstoringenergy
+	StringIDPkmnunleashedenergy
+	StringIDPkmnfatigueconfusion
+	StringIDPlayerpickedupmoney
+	StringIDPkmnunaffected
+	StringIDPkmntransformedinto
+	StringIDPkmnmadesubstitute
+	StringIDPkmnhassubstitute
+	StringIDSubstitutedamaged
+	StringIDPkmnsubstitutefaded
+	StringIDPkmnmustrecharge
+	StringIDPkmnragebuilding
+	StringIDPkmnmovewasdisabled
+	StringIDPkmnmoveisdisabled
+	StringIDPkmnmovedisablednomore
+	StringIDPkmngotencore
+	StringIDPkmngotencoredmove
+	StringIDPkmnencoreended
+	StringIDPkmntookaim
+	StringIDPkmnsketchedmove
+	StringIDPkmntryingtotakefoe
+	StringIDPkmntookfoe
+	StringIDPkmnreducedpp
+	StringIDPkmnstoleitem
+	StringIDTargetcantescapenow
+	StringIDPkmnfellintonightmare
+	StringIDPkmnlockedinnightmare
+	StringIDPkmnlaidcurse
+	StringIDPkmnafflictedbycurse
+	StringIDSpikesscattered
+	StringIDPkmnhurtbyspikes
+	StringIDPkmnidentified
+	StringIDPkmnperishcountfell
+	StringIDPkmnbraceditself
+	StringIDPkmnenduredhit
+	StringIDMagnitudestrength
+	StringIDPkmncuthpmaxedattack
+	StringIDPkmncopiedstatchanges
+	StringIDPkmngotfree
+	StringIDPkmnshedleechseed
+	StringIDPkmnblewawayspikes
+	StringIDPkmnfledfrombattle
+	StringIDPkmnforesawattack
+	StringIDPkmntookattack
+	StringIDPkmnattack
+	StringIDPkmncenterattention
+	StringIDPkmnchargingpower
+	StringIDNaturepowerturnedinto
+	StringIDPkmnstatusnormal
+	StringIDPkmnhasnomovesleft
+	StringIDPkmnsubjectedtotorment
+	StringIDPkmncantusemovetorment
+	StringIDPkmntighteningfocus
+	StringIDPkmnfellfortaunt
+	StringIDPkmncantusemovetaunt
+	StringIDPkmnreadytohelp
+	StringIDPkmnswitcheditems
+	StringIDPkmncopiedfoe
+	StringIDPkmnwishcametrue
+	StringIDPkmnplantedroots
+	StringIDPkmnabsorbednutrients
+	StringIDPkmnanchoreditself
+	StringIDPkmnwasmadedrowsy
+	StringIDPkmnknockedoff
+	StringIDPkmnswappedabilities
+	StringIDPkmnsealedopponentmove
+	StringIDPkmncantusemovesealed
+	StringIDPkmnwantsgrudge
+	StringIDPkmnlostppgrudge
+	StringIDPkmnshroudeditself
+	StringIDPkmnmovebounced
+	StringIDPkmnwaitsfortarget
+	StringIDPkmnsnatchedmove
+	StringIDPkmnmadeitrain
+	StringIDPkmnprotectedby
+	StringIDPkmnpreventsusage
+	StringIDPkmnrestoredhpusing
+	StringIDPkmnchangedtypewith
+	StringIDPkmnpreventsromancewith
+	StringIDPkmnpreventsconfusionwith
+	StringIDPkmnraisedfirepowerwith
+	StringIDPkmnanchorsitselfwith
+	StringIDPkmncutsattackwith
+	StringIDPkmnpreventsstatlosswith
+	StringIDPkmnhurtswith
+	StringIDPkmntraced
+	StringIDStatsharply
+	StringIDStatharshly
+	StringIDAttackersstatrose
+	StringIDDefendersstatrose
+	StringIDAttackersstatfell
+	StringIDDefendersstatfell
+	StringIDScriptingstatrose
+	StringIDCriticalhit
+	StringIDOnehitko
+	StringID123poof
+	StringIDAndellipsis
+	StringIDNotveryeffective
+	StringIDSupereffective
+	StringIDGotawaysafely
+	StringIDWildpkmnfled
+	StringIDNorunningfromtrainers
+	StringIDCantescape
+	StringIDDontleavebirch
+	StringIDButnothinghappened
+	StringIDButitfailed
+	StringIDIthurtconfusion
+	StringIDStartedtorain
+	StringIDDownpourstarted
+	StringIDRaincontinues
+	StringIDDownpourcontinues
+	StringIDRainstopped
+	StringIDSandstormbrewed
+	StringIDSandstormrages
+	StringIDSandstormsubsided
+	StringIDSunlightgotbright
+	StringIDSunlightstrong
+	StringIDSunlightfaded
+	StringIDStartedhail
+	StringIDHailcontinues
+	StringIDHailstopped
+	StringIDStatchangesgone
+	StringIDCoinsscattered
+	StringIDTooweakforsubstitute
+	StringIDSharedpain
+	StringIDBellchimed
+	StringIDFaintinthree
+	StringIDNoppleft
+	StringIDButnoppleft
+	StringIDPlayeruseditem
+	StringIDWallyuseditem
+	StringIDTrainerblockedball
+	StringIDDontbeathief
+	StringIDItdodgedball
+	StringIDPkmnbrokefree
+	StringIDItappearedcaught
+	StringIDAarghalmosthadit
+	StringIDShootsoclose
+	StringIDGotchapkmncaughtplayer
+	StringIDGotchapkmncaughtwally
+	StringIDGivenicknamecaptured
+	StringIDPkmndataaddedtodex
+	StringIDItisraining
+	StringIDSandstormisraging
+	StringIDCantescape2
+	StringIDPkmnignoresasleep
+	StringIDPkmnignoredorders
+	StringIDPkmnbegantonap
+	StringIDPkmnloafing
+	StringIDPkmnwontobey
+	StringIDPkmnturnedaway
+	StringIDPkmnpretendnotnotice
+	StringIDEnemyabouttoswitchpkmn
+	StringIDCreptcloser
+	StringIDCantgetcloser
+	StringIDPkmnwatchingcarefully
+	StringIDPkmncuriousaboutx
+	StringIDPkmnenthralledbyx
+	StringIDPkmnignoredx
+	StringIDThrewpokeblockatpkmn
+	StringIDOutofsafariballs
+	StringIDPkmnsitemcuredparalysis
+	StringIDPkmnsitemcuredpoison
+	StringIDPkmnsitemhealedburn
+	StringIDPkmnsitemdefrostedit
+	StringIDPkmnsitemwokeit
+	StringIDPkmnsitemsnappedout
+	StringIDPkmnsitemcuredproblem
+	StringIDPkmnsitemrestoredhealth
+	StringIDPkmnsitemrestoredpp
+	StringIDPkmnsitemrestoredstatus
+	StringIDPkmnsitemrestoredhpalittle
+	StringIDItemallowsonlyymove
+	StringIDPkmnhungonwithx
+	StringIDEmptystring3
+	StringIDPkmnsxrestoredhpalittle2
+	StringIDPkmnsxwhippedupsandstorm
+	StringIDPkmnsxpreventsyloss
+	StringIDPkmnsxinfatuatedy
+	StringIDPkmnsxmadeyineffective
+	StringIDPkmnsxcuredyproblem
+	StringIDItsuckedliquidooze
+	StringIDPkmntransformed
+	StringIDElectricityweakened
+	StringIDFireweakened
+	StringIDPkmnhidunderwater
+	StringIDPkmnsprangup
+	StringIDHmmovescantbeforgotten
+	StringIDXfoundoney
+	StringIDPlayerdefeatedtrainer1
+	StringIDSoothingaroma
+	StringIDItemscantbeusednow
+	StringIDUsingitemstatofpkmnrose
+	StringIDUsingitemstatofpkmnfell
+	StringIDPkmnusedxtogetpumped
+	StringIDPkmnsxmadeyuseless
+	StringIDPkmntrappedbysandtomb
+	StringIDEmptystring4
+	StringIDAboosted
+	StringIDPkmnsxintensifiedsun
+	StringIDYouthrowaballnowright
+	StringIDPkmnsxtookattack
+	StringIDPkmnchosexasdestiny
+	StringIDPkmnlostfocus
+	StringIDUsenextpkmn
+	StringIDPkmnfledusingits
+	StringIDPkmnfledusing
+	StringIDPkmnwasdraggedout
+	StringIDPkmnsitemnormalizedstatus
+	StringIDTrainer1useditem
+	StringIDBoxisfull
+	StringIDPkmnavoidedattack
+	StringIDPkmnsxmadeitineffective
+	StringIDPkmnsxpreventsflinching
+	StringIDPkmnalreadyhasburn
+	StringIDStatswontdecrease2
+	StringIDPkmnsxblocksy
+	StringIDPkmnsxworeoff
+	StringIDThewallshattered
+	StringIDPkmnsxcureditsyproblem
+	StringIDAttackercantescape
+	StringIDPkmnobtainedx
+	StringIDPkmnobtainedx2
+	StringIDPkmnobtainedxyobtainedz
+	StringIDButnoeffect
+	StringIDTwoenemiesdefeated
+	StringIDTrainer2losetext
+	StringIDPkmnincapableofpower
+	StringIDGlintappearsineye
+	StringIDPkmngettingintoposition
+	StringIDPkmnbegangrowlingdeeply
+	StringIDPkmneagerformore
+	StringIDDefeatedopponentbyreferee
+	StringIDLosttoopponentbyreferee
+	StringIDTiedopponentbyreferee
+	StringIDQuestionforfeitmatch
+	StringIDForfeitedmatch
+	StringIDPkmntransferredsomeonespc
+	StringIDPkmntransferredlanettespc
+	StringIDPkmnboxsomeonespcfull
+	StringIDPkmnboxlanettespcfull
+	StringIDTrainer1wintext
+	StringIDTrainer2wintext
+	StringIDEnduredsturdy
+	StringIDPowerherb
+	StringIDHurtbyitem
+	StringIDGravityintensified
+	StringIDTargetwokeup
+	StringIDTailwindblew
+	StringIDPkmnwentback
+	StringIDPkmncantuseitemsanymore
+	StringIDPkmnflung
+	StringIDPkmnpreventedfromhealing
+	StringIDPkmnswitchedatkanddef
+	StringIDPkmnsabilitysuppressed
+	StringIDShieldedfromcriticalhits
+	StringIDPkmnacquiredability
+	StringIDPoisonspikesscattered
+	StringIDPkmnswitchedstatchanges
+	StringIDPkmnsurroundedwithveilofwater
+	StringIDPkmnlevitatedonelectromagnetism
+	StringIDPkmntwisteddimensions
+	StringIDPointedstonesfloat
+	StringIDTrappedbyswirlingmagma
+	StringIDVanishedinstantly
+	StringIDProtectedteam
+	StringIDShareditsguard
+	StringIDShareditspower
+	StringIDSwapsdefandspdefofallpokemon
+	StringIDBecamenimble
+	StringIDHurledintotheair
+	StringIDHelditemsloseeffects
+	StringIDFellstraightdown
+	StringIDTargetchangedtype
+	StringIDKindoffer
+	StringIDResetstargetsstatlevels
+	StringIDAllyswitchposition
+	StringIDReflecttargetstype
+	StringIDEmbargoends
+	StringIDElectromagnetism
+	StringIDBufferends
+	StringIDTelekinesisends
+	StringIDTailwindends
+	StringIDLuckychantends
+	StringIDTrickroomends
+	StringIDWonderroomends
+	StringIDMagicroomends
+	StringIDMudsportends
+	StringIDWatersportends
+	StringIDGravityends
+	StringIDAquaringheal
+	StringIDElectricterrainends
+	StringIDMistyterrainends
+	StringIDPsychicterrainends
+	StringIDGrassyterrainends
+	StringIDTargetabilitystatraise
+	StringIDTargetsstatwasmaxedout
+	StringIDAttackerabilitystatraise
+	StringIDPoisonhealhpup
+	StringIDBaddreamsdmg
+	StringIDMoldbreakerenters
+	StringIDTeravoltenters
+	StringIDTurboblazeenters
+	StringIDSlowstartenters
+	StringIDSlowstartend
+	StringIDSolarpowerhpdrop
+	StringIDAftermathdmg
+	StringIDAnticipationactivates
+	StringIDForewarnactivates
+	StringIDIcebodyhpgain
+	StringIDSnowwarninghail
+	StringIDFriskactivates
+	StringIDUnnerveenters
+	StringIDHarvestberry
+	StringIDProteantypechange
+	StringIDSymbiosisitempass
+	StringIDStealthrockdmg
+	StringIDToxicspikesabsorbed
+	StringIDToxicspikespoisoned
+	StringIDToxicspikesbadlypoisoned
+	StringIDStickywebswitchin
+	StringIDHealingwishcametrue
+	StringIDHealingwishhealed
+	StringIDLunardancecametrue
+	StringIDCursedbodydisabled
+	StringIDAttackeracquiredability
+	StringIDTargetabilitystatlower
+	StringIDTargetstatwontgohigher
+	StringIDPkmnmovebouncedability
+	StringIDImpostertransform
+	StringIDAssaultvestdoesntallow
+	StringIDGravitypreventsusage
+	StringIDHealblockpreventsusage
+	StringIDNotdoneyet
+	StringIDStickywebused
+	StringIDQuashsuccess
+	StringIDPkmnblewawaytoxicspikes
+	StringIDPkmnblewawaystickyweb
+	StringIDPkmnblewawaystealthrock
+	StringIDIondelugeon
+	StringIDTopsyturvyswitchedstats
+	StringIDTerrainbecomesmisty
+	StringIDTerrainbecomesgrassy
+	StringIDTerrainbecomeselectric
+	StringIDTerrainbecomespsychic
+	StringIDTargetelectrified
+	StringIDMegaevoreacting
+	StringIDMegaevoevolved
+	StringIDDrastically
+	StringIDSeverely
+	StringIDInfestation
+	StringIDNoeffectontarget
+	StringIDBurstingflameshit
+	StringIDBestowitemgiving
+	StringIDThirdtypeadded
+	StringIDFellforfeint
+	StringIDPokemoncannotusemove
+	StringIDCoveredinpowder
+	StringIDPowderexplodes
+	StringIDBelchcantselect
+	StringIDSpectralthiefsteal
+	StringIDGravitygrounding
+	StringIDMistyterrainprevents
+	StringIDGrassyterrainheals
+	StringIDElectricterrainprevents
+	StringIDPsychicterrainprevents
+	StringIDSafetygogglesprotected
+	StringIDFlowerveilprotected
+	StringIDAromaveilprotected
+	StringIDCelebratemessage
+	StringIDUsedinstructedmove
+	StringIDThroatchopends
+	StringIDPkmncantusemovethroatchop
+	StringIDLaserfocus
+	StringIDGemactivates
+	StringIDBerrydmgreduces
+	StringIDAirballoonfloat
+	StringIDAirballoonpop
+	StringIDIncinerateburn
+	StringIDBugbite
+	StringIDIllusionworeoff
+	StringIDAttackercuredtargetstatus
+	StringIDAttackerlostfiretype
+	StringIDHealercure
+	StringIDScriptingabilitystatraise
+	StringIDReceiverabilitytakeover
+	StringIDPknmabsorbingpower
+	StringIDNoonewillbeabletorunaway
+	StringIDDestinyknotactivates
+	StringIDCloakedinafreezinglight
+	StringIDClearamuletwontlowerstats
+	StringIDFerventwishreached
+	StringIDAirlockactivates
+	StringIDPressureenters
+	StringIDDarkauraenters
+	StringIDFairyauraenters
+	StringIDAurabreakenters
+	StringIDComatoseenters
+	StringIDScreencleanerenters
+	StringIDFetchedpokeball
+	StringIDAsandstormkickedup
+	StringIDPkmnswillperishin3turns
+	StringIDAuraflaredtolife
+	StringIDAsoneenters
+	StringIDCuriousmedicineenters
+	StringIDCanactfasterthanksto
+	StringIDMicleberryactivates
+	StringIDPkmnshookoffthetaunt
+	StringIDPkmngotoveritsinfatuation
+	StringIDItemcannotberemoved
+	StringIDStickybarbtransfer
+	StringIDPkmnburnhealed
+	StringIDRedcardactivate
+	StringIDEjectbuttonactivate
+	StringIDAtkgotoverinfatuation
+	StringIDTormentednomore
+	StringIDHealblockednomore
+	StringIDAttackerbecamefullycharged
+	StringIDAttackerbecameashspecies
+	StringIDExtremelyharshsunlight
+	StringIDExtremesunlightfaded
+	StringIDMoveevaporatedintheharshsunlight
+	StringIDExtremelyharshsunlightwasnotlessened
+	StringIDHeavyrain
+	StringIDHeavyrainlifted
+	StringIDMovefizzledoutintheheavyrain
+	StringIDNoreliefromheavyrain
+	StringIDMysteriousaircurrent
+	StringIDStrongwindsdissipated
+	StringIDMysteriousaircurrentblowson
+	StringIDAttackweakenedbstrongwinds
+	StringIDStuffcheekscantselect
+	StringIDPkmnrevertedtoprimal
+	StringIDButpokemoncantusethemove
+	StringIDButhoopacantuseit
+	StringIDBrokethroughprotection
+	StringIDAbilityallowsonlymove
+	StringIDSwappedabilities
+	StringIDPastelveilenters
+	StringIDBattlertypechangedto
+	StringIDBothcannolongerescape
+	StringIDCantescapeduetousedmove
+	StringIDPkmnbecameweakertofire
+	StringIDAbouttousepoltergeist
+	StringIDCantescapebecauseofcurrentmove
+	StringIDNeutralizinggasenters
+	StringIDNeutralizinggasover
+	StringIDTargettooheavy
+	StringIDPkmntooktargethigh
+	StringIDPkmninsnaptrap
+	StringIDMeteorbeamcharging
+	StringIDHeatupbeak
+	StringIDCourtchange
+	StringIDZpowersurrounds
+	StringIDZmoveunleashed
+	StringIDZmoveresetsstats
+	StringIDZmoveallstatsup
+	StringIDZmovezboostcrit
+	StringIDZmoverestorehp
+	StringIDZmovestatup
+	StringIDZmovehptrap
+	StringIDAttackerexpelledthepoison
+	StringIDAttackershookitselfawake
+	StringIDAttackerbrokethroughparalysis
+	StringIDAttackerhealeditsburn
+	StringIDAttackermeltedtheice
+	StringIDTargettougheditout
+	StringIDAttackerlostelectrictype
+	StringIDAttackerswitchedstatwithtarget
+	StringIDBeinghitchargedpkmnwithpower
+	StringIDSunlightactivatedability
+	StringIDStatwasheightened
+	StringIDElectricterrainactivatedability
+	StringIDAbilityweakenedsurroundingmonsstat
+	StringIDAttackergainedstrengthfromthefallen
+	StringIDPkmnsabilitypreventsability
+	StringIDPrepareshelltrap
+	StringIDShelltrapdidntwork
+	StringIDSpikesdisappearedfromteam
+	StringIDToxicspikesdisappearedfromteam
+	StringIDStickywebdisappearedfromteam
+	StringIDStealthrockdisappearedfromteam
+	StringIDCouldntfullyprotect
+	StringIDStockpiledeffectworeoff
+	StringIDPkmnrevivedreadytofight
+	StringIDItemrestoredspecieshealth
+	StringIDItemcuredspeciesstatus
+	StringIDItemrestoredspeciespp
+	StringIDThundercagetrapped
+	StringIDPkmnhurtbyfrostbite
+	StringIDPkmngotfrostbite
+	StringIDPkmnsitemhealedfrostbite
+	StringIDAttackerhealeditsfrostbite
+	StringIDPkmnfrostbitehealed
+	StringIDPkmnfrostbitehealedby
+	StringIDMirrorherbcopied
+	StringIDStartedsnow
+	StringIDSnowcontinues
+	StringIDSnowstopped
+	StringIDSnowwarningsnow
+	StringIDPkmnitemmelted
+	StringIDUltraburstreacting
+	StringIDUltraburstcompleted
+	StringIDTeamgainedexp
+	StringIDCurrentmovecantselect
+	StringIDTargetisbeingsaltcured
+	StringIDTargetishurtbysaltcure
+	StringIDTargetcoveredinstickycandysyrup
+	StringIDSharpsteelfloats
+	StringIDSharpsteeldmg
+	StringIDPkmnblewawaysharpsteel
+	StringIDSharpsteeldisappearedfromteam
+	StringIDTeamtrappedwithvines
+	StringIDPkmnhurtbyvines
+	StringIDTeamcaughtinvortex
+	StringIDPkmnhurtbyvortex
+	StringIDTeamsurroundedbyfire
+	StringIDPkmnburningup
+	StringIDTeamsurroundedbyrocks
+	StringIDPkmnhurtbyrocksthrown
+	StringIDMoveblockedbydynamax
+	StringIDZerotoherotransformation
+	StringIDThetwomovesbecomeone
+	StringIDArainbowappearedonside
+	StringIDTherainbowdisappeared
+	StringIDWaitingforpartnersmove
+	StringIDSeaoffireenvelopedside
+	StringIDHurtbytheseaoffire
+	StringIDTheseaoffiredisappeared
+	StringIDSwampenvelopedside
+	StringIDTheswampdisappeared
+	StringIDPkmntellchillingreceptionjoke
+	StringIDHospitalityrestoration
+	StringIDElectroshotcharging
+	StringIDItemwasusedup
+	StringIDAttackerlostitstype
+	StringIDSheditstail
+	StringIDCloakedinaharshlight
+	StringIDSupersweetaromawafts
+	StringIDDimensionsweretwisted
+	StringIDBizarrearenacreated
+	StringIDBizarreareacreated
+	StringIDTidyingupcomplete
+	StringIDPkmnterastallizedinto
+	StringIDBoosterenergyactivates
+	StringIDFogcreptup
+	StringIDFogisdeep
+	StringIDFoglifted
+	StringIDPkmnmadeshellgleam
+	StringIDFicklebeamdoubled
+	StringIDCommanderactivates
+	StringIDPokeflutecatchy
+	StringIDPokeflute
+	StringIDMonhearingfluteawoke
+	StringIDSunlightisharsh
+	StringIDItishailing
+	StringIDItissnowing
+	StringIDIscoveredwithgrass
+	StringIDMistswirlsaround
+	StringIDElectriccurrentisrunning
+	StringIDSeemsweird
+	StringIDWagglingafinger
+	StringIDBlockedbysleepclause
+	StringIDSupereffectivetwofoes
+	StringIDNotveryeffectivetwofoes
+	StringIDItdoesntaffecttwofoes
+	StringIDSendcaughtmonpartyorbox
+	StringIDPkmnsenttopcaftercatch
+	StringIDPkmndynamaxed
+	StringIDPkmngigantamaxed
+	StringIDTimetodynamax
+	StringIDTimetogigantamax
+	StringIDQuestionforfeitbattle
+	StringIDPowerconstructpresenceofmany
+	StringIDPowerconstructtransform
+	StringIDAbilityshieldprotects
+	StringIDMontooscaredtomove
+	StringIDGhostgetoutgetout
+	StringIDSilphscopeunveiled
+	StringIDGhostwasmarowak
+	StringIDTrainer1mon1comeback
+	StringIDThrewrock
+	StringIDThrewbait
+	StringIDPkmnangry
+	StringIDPkmneating
+	StringIDPkmndisguisewasbusted
+	StringIDZenmodetriggered
+	StringIDZenmodeended
+	StringIDCount
+)
+
+// gStatUpStringIds and gStatDownStringIds
+type StatChangedStringID uint8
+
+const (
+	BMsgAttackerStatChanged StatChangedStringID = iota
+	BMsgDefenderStatChanged
+	BMsgStatWontChange
+	BMsgStatChangeEmpty
+	BMsgStatChangedItem
+	BMsgUsedDireHit
+)
+
+// gMissStringIds
+type MissStringID uint8
+
+const (
+	BMsgMissed MissStringID = iota
+	BMsgProtected
+	BMsgAvoidedAtk
+)
+
+// gAbsorbDrainStringIds
+type AbsorbDrainStringID uint8
+
+const (
+	BMsgAbsorb AbsorbDrainStringID = iota
+	BMsgAbsorbOoze
+)
+
+// gLeechSeedStringIds
+type LeechSeedStringID uint8
+
+const (
+	BMsgLeechSeedSet LeechSeedStringID = iota
+	BMsgLeechSeedMiss
+	BMsgLeechSeedFail
+	BMsgLeechSeedDrain
+	BMsgLeechSeedOoze
+)
+
+// gMoveWeatherChangeStringIds
+type MoveWeatherChangeStringID uint8
+
+const (
+	BMsgStartedRain MoveWeatherChangeStringID = iota
+	BMsgStartedDownpour
+	BMsgWeatherFailed
+	BMsgStartedSandstorm
+	BMsgStartedSunlight
+	BMsgStartedHail
+	BMsgStartedSnow
+	BMsgStartedFog
+)
+
+// gAbilityWeatherChangeStringId
+type AbilityWeatherChangeStringID uint8
+
+const (
+	BMsgStartedDrizzle AbilityWeatherChangeStringID = iota
+	BMsgStartedSandStream
+	BMsgStartedDrought
+	BMsgStartedHailWarning
+	BMsgStartedSnowWarning
+	BMsgStartedDesolateLand
+	BMsgStartedPrimordialSea
+	BMsgStartedStrongWinds
+)
+
+// gWeatherEndsStringIds
+type WeatherEndStringID uint8
+
+const (
+	BMsgWeatherEndRain WeatherEndStringID = iota
+	BMsgWeatherEndSun
+	BMsgWeatherEndSandstorm
+	BMsgWeatherEndHail
+	BMsgWeatherEndSnow
+	BMsgWeatherEndFog
+	BMsgWeatherEndStrongWinds
+	BMsgWeatherEndCount
+)
+
+// gWeatherTurnStringIds
+type WeatherTurnStringID uint8
+
+const (
+	BMsgWeatherTurnRain WeatherTurnStringID = iota
+	BMsgWeatherTurnDownpour
+	BMsgWeatherTurnSun
+	BMsgWeatherTurnSandstorm
+	BMsgWeatherTurnHail
+	BMsgWeatherTurnSnow
+	BMsgWeatherTurnFog
+	BMsgWeatherTurnStrongWinds
+)
+
+// gSandStormHailSnowContinuesStringIds / gSandStormHailDmgStringIds/ gSandStormHailSnowEndStringIds
+type SandstormHailSnowStringID uint8
+
+const (
+	BMsgSandstorm SandstormHailSnowStringID = iota
+	BMsgHail
+)
+
+// gReflectLightScreenSafeguardStringIds
+type ReflectLightScreenSafeguardStringID uint8
+
+const (
+	BMsgSideStatusFailed ReflectLightScreenSafeguardStringID = iota
+	BMsgSetReflectSingle
+	BMsgSetReflectDouble
+	BMsgSetLightscreenSingle
+	BMsgSetLightscreenDouble
+	BMsgSetSafeguard
+)
+
+// gProtectLikeUsedStringIds
+type ProtectLikeUsedStringID uint8
+
+const (
+	BMsgProtectedItself ProtectLikeUsedStringID = iota
+	BMsgBracedItself
+	BMsgProtectedTeam
+)
+
+// gRestUsedStringIds
+type RestUsedStringID uint8
+
+const (
+	BMsgRest RestUsedStringID = iota
+	BMsgRestStatused
+)
+
+// gWokeUpStringIds
+type WokeUpStringID uint8
+
+const (
+	BMsgWokeUp WokeUpStringID = iota
+	BMsgWokeUpUproar
+)
+
+// gUproarAwakeStringIds
+type UproarAwakeStringID uint8
+
+const (
+	BMsgCantSleepUproar UproarAwakeStringID = iota
+	BMsgUproarKeptAwake
+)
+
+// gUproarOverTurnStringIds
+type UproarOverTurnStringID uint8
+
+const (
+	BMsgUproarContinues UproarOverTurnStringID = iota
+	BMsgUproarEnds
+)
+
+// gKOFailedStringIds
+type KOFailedStringID uint8
+
+const (
+	BMsgKOMiss KOFailedStringID = iota
+	BMsgKOUnaffected
+)
+
+// gMistUsedStringIds
+type MistUsedStringID uint8
+
+const (
+	BMsgSetMist MistUsedStringID = iota
+	BMsgMistFailed
+)
+
+// gFocusEnergyUsedStringIds
+type FocusEnergyUsedStringID uint8
+
+const (
+	BMsgGettingPumped FocusEnergyUsedStringID = iota
+	BMsgFocusEnergyFailed
+)
+
+// gTransformUsedStringIds
+type TransformUsedStringID uint8
+
+const (
+	BMsgTransformed TransformUsedStringID = iota
+	BMsgTransformFailed
+)
+
+// gSubstituteUsedStringIds
+type SubstituteUsedStringID uint8
+
+const (
+	BMsgSetSubstitute SubstituteUsedStringID = iota
+	BMsgSubstituteFailed
+)
+
+// gPartyStatusHealStringIds
+type PartyStatusHealStringID uint8
+
+const (
+	BMsgBell PartyStatusHealStringID = iota
+	BMsgBellSoundproofAttacker
+	BMsgBellSoundproofPartner
+	BMsgBellBothSoundproof
+	BMsgSoothingAroma
+)
+
+// gFutureMoveUsedStringIds
+type FutureMoveUsedStringID uint8
+
+const (
+	BMsgFutureSight FutureMoveUsedStringID = iota
+	BMsgDoomDesire
+)
+
+// gItemSwapStringIds
+type ItemSwapStringID uint8
+
+const (
+	BMsgItemSwapTaken ItemSwapStringID = iota
+	BMsgItemSwapGiven
+	BMsgItemSwapBoth
+)
+
+// gSportsUsedStringIds
+type SportsUsedStringID uint8
+
+const (
+	BMsgWeakenElectric SportsUsedStringID = iota
+	BMsgWeakenFire
+)
+
+// gCaughtMonStringIds
+type CaughtMonStringID uint8
+
+const (
+	BMsgNoMesssageSkip CaughtMonStringID = iota
+	// "Lanette's" should always follow "someone's"
+	BMsgSentSomeonesPC
+	BMsgSentLanettesPC
+	BMsgSomeonesBoxFull
+	BMsgLanettesBoxFull
+	BMsgSwappedIntoParty
+)
+
+// gPrimalWeatherBlocksStringIds
+type PrimalWeatherBlockStringID uint8
+
+const (
+	BMsgPrimalWeatherFizzledByRain PrimalWeatherBlockStringID = iota
+	BMsgPrimalWeatherEvaporatedInSun
+)
+
+// gInobedientStringIds
+type InobedientStringID uint8
+
+const (
+	BMsgLoafing InobedientStringID = iota
+	BMsgWontObey
+	BMsgTurnedAway
+	BMsgPretendNotNotice
+	BMsgIncapableOfPower
+)
+
+// For randomly selecting a disobey string
+// Skips the one used for Battle Palace
+const NumLoafStrings = BMsgPretendNotNotice + 1
+
+// gSafariReactionStringIds
+type SafariReactionStringID uint8
+
+const (
+	BMsgMonWatching SafariReactionStringID = iota
+	BMsgMonAngry
+	BMsgMonEating
+	NumSafariReactions
+)
+
+// gSafariGetNearStringIds
+type SafariGetNearStringID uint8
+
+const (
+	BMsgCreptCloser SafariGetNearStringID = iota
+	BMsgCantGetCloser
+)
+
+// gSafariPokeblockResultStringIds
+type SafariPokeblockResultStringID uint8
+
+const (
+	BMsgMonCurious SafariPokeblockResultStringID = iota
+	BMsgMonEnthralled
+	BMsgMonIgnored
+)
+
+// gFlashFireStringIds
+type FlashFireStringID uint8
+
+const (
+	BMsgFlashFireBoost FlashFireStringID = iota
+	BMsgFlashFireNoBoost
+)
+
+// CureStatusBerryEffectStringID
+type CureStatusBerryEffectStringID uint8
+
+const (
+	BMsgCuredParalysis CureStatusBerryEffectStringID = iota
+	BMsgCuredPoison
+	BMsgCuredBurn
+	BMsgCuredFreeeze
+	BMsgCuredFrostbite
+	BMsgCuredSleep
+	BMsgCuredProblem
+	BMsgNormalizedStatus
+)
+
+// gNoEscapeStringIds
+type NoEscapeStringID uint8
+
+const (
+	BMsgCantEscape NoEscapeStringID = iota
+	BMsgDontLeaveBirch
+	BMsgPreventsEscape
+	BMsgCantEscape2
+	BMsgAttackerCantEscape
+)
+
+// gGotPoisonedStringIds / gGotParalyzedStringIds / gFellAsleepStringIds
+// gGotBurnedStringIds / gGotFrozenStringIds / gAttractUsedStringIds
+type GotStatusedStringID uint8
+
+const (
+	BMsgStatused GotStatusedStringID = iota
+	BMsgStatusedByAbility
+)
+
+// gGotDefrostedStringIds
+type GotDefrostedStringID uint8
+
+const (
+	BMsgDefrosted GotDefrostedStringID = iota
+	BMsgDefrostedByMove
+)
+
+// gFrostbiteHealedStringIds
+type FrostbiteHealedStringID uint8
+
+const (
+	BMsgFrostbiteHealed FrostbiteHealedStringID = iota
+	BMsgFrostbiteHealedByMove
+)
+
+// gBattlePalaceFlavorTextTable
+type BattlePalaceFlavorTextID uint8
+
+const (
+	BMsgGlintInEye BattlePalaceFlavorTextID = iota
+	BMsgGettingInPos
+	BMsgGrowlDeeply
+	BMsgEagerForMore
+)
+
+// gRefereeStringsTable
+type RefereeStringID uint8
+
+const (
+	BMsgRefNothingIsDecided RefereeStringID = iota // Default, likely actually a magic number somewhere that should be assigned this instead if used at all
+	BMsgRefThatsIt
+	BMsgRefJudgeMind
+	BMsgRefJudgeSkill
+	BMsgRefJudgeBody
+	BMsgRefPlayerWon
+	BMsgRefOpponentWon
+	BMsgRefDraw
+	BMsgRefCommenceBattle
+)
+
+// gSwitchInAbilityStringIds
+type SwitchInAbilityStringID uint8
+
+const (
+	BMsgSwitchinMoldbreaker SwitchInAbilityStringID = iota
+	BMsgSwitchinTeravolt
+	BMsgSwitchinTurboblaze
+	BMsgSwitchinSlowstart
+	BMsgSwitchinUnnerve
+	BMsgSwitchinAnticipation
+	BMsgSwitchinForewarn
+	BMsgSwitchinPressure
+	BMsgSwitchinDarkaura
+	BMsgSwitchinFairyaura
+	BMsgSwitchinAurabreak
+	BMsgSwitchinComatose
+	BMsgSwitchinScreencleaner
+	BMsgSwitchinAsone
+	BMsgSwitchinCuriousMedicine
+	BMsgSwitchinPastelVeil
+	BMsgSwitchinNeutralizingGas
+)
+
+// gMentalHerbCureStringIds
+type MentalHerbCureStringID uint8
+
+const (
+	BMsgMentalherbcureInfatuation MentalHerbCureStringID = iota
+	BMsgMentalherbcureTaunt
+	BMsgMentalherbcureEncore
+	BMsgMentalherbcureTorment
+	BMsgMentalherbcureHealblock
+	BMsgMentalherbcureDisable
+)
+
+// gTerrainPreventsStringIds
+type TerrainPreventsStringID uint8
+
+const (
+	BMsgTerrainpreventsMisty TerrainPreventsStringID = iota
+	BMsgTerrainpreventsElectric
+	BMsgTerrainpreventsPsychic
+)
+
+// gTerrainStringIds
+type TerrainStringID uint8
+
+const (
+	BMsgTerrainSetMisty TerrainStringID = iota
+	BMsgTerrainSetElectric
+	BMsgTerrainSetPsychic
+	BMsgTerrainSetGrassy
+	BMsgTerrainEndMisty
+	BMsgTerrainEndElectric
+	BMsgTerrainEndPsychic
+	BMsgTerrainEndGrassy
+	BMsgTerrainCount
+)
+
+// gStartingStatusStringIds
+type StartingStatusStringID uint8
+
+const (
+	BMsgSetTrickRoom StartingStatusStringID = StartingStatusStringID(BMsgTerrainSetGrassy + 1) + iota
+	BMsgSetMagicRoom
+	BMsgSetWonderRoom
+	BMsgSetTailwind
+	BMsgSetRainbow
+	BMsgSetSeaOfFire
+	BMsgSetSwamp
+	BMsgSetSpikes
+	BMsgSetPoisonSpikes
+	BMsgSetStickyWeb
+	BMsgSetStealthRock
+	BMsgSetSharpSteel
+	BMsgStartingStatusCount
+)
+
+// gWrappedStringIds
+type WrappedStringID uint8
+
+const (
+	BMsgWrappedBind WrappedStringID = iota
+	BMsgWrappedWrap
+	BMsgWrappedFireSpin
+	BMsgWrappedClamp
+	BMsgWrappedWhirlpool
+	BMsgWrappedSandTomb
+	BMsgWrappedMagmaStorm
+	BMsgWrappedInfestation
+	BMsgWrappedSnapTrap
+	BMsgWrappedThunderCage
+	NumTrappingMoves
+)
+
+// z effects
+type ZEffectStringID uint8
+
+const (
+	BMsgZResetStats ZEffectStringID = iota
+	BMsgZAllStatsUp
+	BMsgZBoostCrits
+	BMsgZFollowMe
+	BMsgZRecoverHP
+	BMsgZStatUp
+	BMsgZHPTrap
+)
+
+// gDmgHazardsStringIds
+type DmgHazardStringID uint8
+
+const (
+	BMsgPkmnhurtbyspikes DmgHazardStringID = iota
+	BMsgStealthrockdmg
+	BMsgSharpsteeldmg
+	BMsgPointedstonesfloat
+	BMsgSpikesscattered
+	BMsgSharpsteelfloats
+)
+
+// gDamageNonTypesStartStringIds
+type DamageNonTypesStartStringID uint8
+
+const (
+	BMsgTrappedWithVines DamageNonTypesStartStringID = iota
+	BMsgCaughtInVortex
+	BMsgSurroundedByFire
+	BMsgSurroundedByRocks
+)
+
+// gDamageNonTypesDmgStringIds
+type DamageNonTypesDmgStringID uint8
+
+const (
+	BMsgHurtByVines DamageNonTypesDmgStringID = iota
+	BMsgHurtByVortex
+	BMsgBurningUp
+	BMsgHurtByRocksThrown
+)
+
+// gZenModeStringIds
+type ZenModeStringID uint8
+
+const (
+	BMsgZenModeTriggered ZenModeStringID = iota
+	BMsgZenModeEnded
+)

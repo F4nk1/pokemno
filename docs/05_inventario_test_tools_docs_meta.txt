@@ -1,0 +1,1485 @@
+# ==============================================================================
+# INVENTARIO COMPLETO PBH — BLOQUE 5 (FINAL DE FASE 1):
+#   .github/ + dev_scripts/ + docs/ + migration_scripts/ + test/ + tools/
+# Repositorio: https://github.com/ivaantxo/Pokeemerald-Base-Hispana (commit 74c8121f)
+# Orden: LC_ALL=C tree -a (100% determinista, 0 omisiones)
+# Convención: &lt;ruta&gt;  # [destino] [prioridad] descripción  |  # [descartar] motivo
+# ==============================================================================
+# Total entradas Bloque 5: 1,443
+#   .github/: 16 | dev_scripts/: 14 | docs/: 166 | migration_scripts/: 31 | test/: 1,021 | tools/: 195
+#
+# Resumen por destino:
+#   [backend]: 944
+#   [descartar]: 429
+#   [data]: 63
+#   [backend+client]: 3
+#   [client]: 3
+#   [backend+database]: 1
+#
+# Resumen por prioridad:
+#   [core]: 940
+#   (sin prioridad / descartar): 429
+#   [extendido]: 74
+#
+# Comandos de verificación local:
+#   LC_ALL=C tree -a .github
+#   LC_ALL=C tree -a dev_scripts
+#   LC_ALL=C tree -a docs
+#   LC_ALL=C tree -a migration_scripts
+#   LC_ALL=C tree -a test
+#   LC_ALL=C tree -a tools
+# ==============================================================================
+.github/
+├── ISSUE_TEMPLATE/  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   ├── 01_battle_engine_bugs.yaml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   ├── 02_battle_ai_issues.yaml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   ├── 03_feature_requests.yaml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   ├── 04_other_errors.yaml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   └── config.yml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+├── calcrom/  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   ├── calcrom.pl  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   └── webhook.sh  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+├── docs_validate/  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+│   └── inclusive_summary.py  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+├── pull_request_template.md  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+└── workflows/  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+    ├── build.yml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+    ├── docs.yml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+    └── labels.yml  # [descartar] Workflows CI/CD, plantillas GitHub y utilidades calcrom exclusivas del repo fuente PBH
+
+dev_scripts/
+├── competitive_defines/  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   └── rename_subfolders.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+├── delete_frlg_maps.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+├── followers/  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── extract_sprites.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── follower_emotions.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── front_palette.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── palette.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── rename.sh  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   ├── rename_files_of_same_name.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+│   └── rename_to_graphics_pokemon.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+└── gba_gfx/  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+    ├── delete_files_of_same_name.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+    └── rename_files_of_same_name.py  # [descartar] Scripts internos de mantenimiento del repositorio PBH/GBA; no forman parte del MMO
+
+docs/
+├── .gitignore  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── CHANGELOG.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── CONTRIBUTING.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── CREDITS.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── FEATURES.md  # [data] [extendido] Catálogo de mecánicas y extensiones activas en PBH (útil como referencia de alcance en Fase 2)
+├── INSTALL.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── README.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── STYLEGUIDE.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── SUMMARY.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── book.toml  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── changelogs/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 0.9.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 0.9.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.0.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.0.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.1.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.1.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.1.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.10.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.10.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.10.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.10.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.10.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.11.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.11.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.11.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.11.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.11.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.11.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.12.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.12.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.12.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.12.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.12.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.13.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.13.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.13.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.13.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.13.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.13.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.14.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.14.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.14.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.14.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.14.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.14.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.15.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.15.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.2.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.2.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.3.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.3.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.4.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.4.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.4.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.4.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.4.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.5.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.5.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.5.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.5.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.5.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.6.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.6.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.6.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.6.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.7.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.7.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.7.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.7.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.7.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.7.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.8.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.8.5.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.8.6.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── 1.9.x/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.9.0.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.9.1.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.9.2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── 1.9.3.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── 1.9.4.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   └── template.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── fix_links.py  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── install/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── chromeos/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── CHROME_OS.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── linux/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── ARCH_LINUX.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── DEBIAN.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── FEDORA.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── NIXOS.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   ├── OTHERS.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── UBUNTU.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── mac/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   │   └── MAC_OS.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   └── windows/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│       ├── CYGWIN.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│       ├── MSYS2.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│       └── WSL.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── legacy_WSL1_INSTALL.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── local_mdbook/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── index.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   └── ubuntu_WSL.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── mmbn_style_names.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+├── team_procedures/  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── expansion_versions.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── merge_checklist.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   ├── schedule.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+│   └── scope.md  # [descartar] Documentación de instalación, changelogs, mdBook o procedimientos propios del repo PBH
+└── tutorials/  # [data] [extendido] Tutoriales técnicos PBH (contiene guías de IA/DNS/encuentros útiles y guías GBA descartables)
+    ├── ai_dynamic_functions.md  # [data] [extendido] Documentación de funciones dinámicas de IA de combate (referencia para portar IA a Go)
+    ├── ai_flags.md  # [data] [extendido] Documentación de flags de IA de entrenadores (referencia para portar IA a Go)
+    ├── ai_logic.md  # [data] [extendido] Documentación de la lógica de evaluación de IA de combate (referencia para Go)
+    ├── dns.md  # [data] [extendido] Documentación del sistema día/noche (DNS) en PBH (referencia para reloj del servidor)
+    ├── how_to_apricorn_tree.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_battle_script_command_macro.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_code_entry.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_delete_vanilla_maps.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_follower_npc.md  # [data] [extendido] Documentación de Pokémon acompañantes/seguidores en overworld
+    ├── how_to_frlg.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_namebox.md  # [data] [extendido] Documentación de cajas de nombre en diálogos (referencia UI cliente)
+    ├── how_to_new_move.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_new_pokemon.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_new_pokemon_1_6_0.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_new_trainer_slide.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_testing_system.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_time_of_day_encounters.md  # [data] [extendido] Documentación de encuentros salvajes por horario (referencia para extractor/backend)
+    ├── how_to_trainer_back_pic.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_trainer_front_pic.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+    ├── how_to_trainer_party_pool.md  # [data] [extendido] Documentación de pools de equipos de entrenadores (referencia para Randomlocke/backend)
+    ├── img/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   ├── add_pokemon/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── charizard.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── dex1.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── dex2.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── gender_diffs.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── hgssdex1.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── hgssdex2.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── overworld_data.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── visualizer1.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   └── visualizer2.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   ├── apricorn_tree/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── apricorn-tree-porymap.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   └── apricorn-tree.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   ├── dns/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── window_lights.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── with_lamp.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   └── without_lamp.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   ├── follower_npc/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   └── follower-npc.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   ├── frlg/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── porymap_general.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   ├── porymap_identifier.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   │   └── porymap_region_attribute.png  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │   └── namebox/  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │       ├── msgbox.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │       ├── npc_trainers.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    │       └── pokenav.gif  # [descartar] Imágenes ilustrativas de tutoriales de compilación/romhacking PBH
+    ├── mon_generation.md  # [data] [extendido] Documentación de generación de Pokémon (IVs, naturaleza, shiny, género) en PBH
+    ├── teachable_learnsets.md  # [data] [extendido] Documentación de estructura de learnsets enseñables (MT/MO/Tutor/Huevo)
+    └── vs_seeker.md  # [descartar] Tutorial específico de romhacking GBA/C o FRLG en pokeemerald-expansion
+
+migration_scripts/
+├── 1.11/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── consolidate_contest_opponent_filters.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── convert_battle_frontier_trainers.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.12/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── convert_trainer_battle_types.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── remove_palette_compression.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── update_evo_methods.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.13/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── convert_compressed_files.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── convert_trainers.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.14/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── bin_to_wav.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── consolidate_contest_effects.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.15/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── consolidate_easy_chat.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── givemon_balls_typechange.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── trainer_party_balls_type_change.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── update_IsTextPrinterActive.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── update_text_color_defs.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.8/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── item_ball_refactor.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── 1.9/  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── battle_anim_moves_refactor.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── battle_frontier_convert_parties.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── convert_item_icons.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── convert_partner_parties.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   ├── convert_trainer_parties.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+│   └── egg_move_refactor.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── README.md  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+├── add_time_based_encounters.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+└── frlg_metatile_behavior_converter.py  # [descartar] Scripts históricos de migración entre versiones 1.8-1.15 de pokeemerald-expansion
+
+test/
+├── bag.c  # [backend] [core] Pruebas unitarias de mochila/inventario (especificación portable a Go *_test.go)
+├── battle/  # [backend] [core] Suite de pruebas unitarias de motor de combate (943 casos de referencia para Go *_test.go)
+│   ├── ability/  # [backend] [core] Casos de prueba unitarios de habilidades en combate (especificación portable a Go)
+│   │   ├── adaptability.c  # [backend] [core] Caso de prueba de combate (ability/adaptability.c) portable como spec a Go
+│   │   ├── aerilate.c  # [backend] [core] Caso de prueba de combate (ability/aerilate.c) portable como spec a Go
+│   │   ├── aftermath.c  # [backend] [core] Caso de prueba de combate (ability/aftermath.c) portable como spec a Go
+│   │   ├── air_lock.c  # [backend] [core] Caso de prueba de combate (ability/air_lock.c) portable como spec a Go
+│   │   ├── analytic.c  # [backend] [core] Caso de prueba de combate (ability/analytic.c) portable como spec a Go
+│   │   ├── anger_point.c  # [backend] [core] Caso de prueba de combate (ability/anger_point.c) portable como spec a Go
+│   │   ├── anger_shell.c  # [backend] [core] Caso de prueba de combate (ability/anger_shell.c) portable como spec a Go
+│   │   ├── anticipation.c  # [backend] [core] Caso de prueba de combate (ability/anticipation.c) portable como spec a Go
+│   │   ├── arena_trap.c  # [backend] [core] Caso de prueba de combate (ability/arena_trap.c) portable como spec a Go
+│   │   ├── armor_tail.c  # [backend] [core] Caso de prueba de combate (ability/armor_tail.c) portable como spec a Go
+│   │   ├── aroma_veil.c  # [backend] [core] Caso de prueba de combate (ability/aroma_veil.c) portable como spec a Go
+│   │   ├── as_one.c  # [backend] [core] Caso de prueba de combate (ability/as_one.c) portable como spec a Go
+│   │   ├── aura_break.c  # [backend] [core] Caso de prueba de combate (ability/aura_break.c) portable como spec a Go
+│   │   ├── bad_dreams.c  # [backend] [core] Caso de prueba de combate (ability/bad_dreams.c) portable como spec a Go
+│   │   ├── ball_fetch.c  # [backend] [core] Caso de prueba de combate (ability/ball_fetch.c) portable como spec a Go
+│   │   ├── battery.c  # [backend] [core] Caso de prueba de combate (ability/battery.c) portable como spec a Go
+│   │   ├── battle_armor.c  # [backend] [core] Caso de prueba de combate (ability/battle_armor.c) portable como spec a Go
+│   │   ├── battle_bond.c  # [backend] [core] Caso de prueba de combate (ability/battle_bond.c) portable como spec a Go
+│   │   ├── beads_of_ruin.c  # [backend] [core] Caso de prueba de combate (ability/beads_of_ruin.c) portable como spec a Go
+│   │   ├── beast_boost.c  # [backend] [core] Caso de prueba de combate (ability/beast_boost.c) portable como spec a Go
+│   │   ├── berserk.c  # [backend] [core] Caso de prueba de combate (ability/berserk.c) portable como spec a Go
+│   │   ├── big_pecks.c  # [backend] [core] Caso de prueba de combate (ability/big_pecks.c) portable como spec a Go
+│   │   ├── blaze.c  # [backend] [core] Caso de prueba de combate (ability/blaze.c) portable como spec a Go
+│   │   ├── bulletproof.c  # [backend] [core] Caso de prueba de combate (ability/bulletproof.c) portable como spec a Go
+│   │   ├── cheek_pouch.c  # [backend] [core] Caso de prueba de combate (ability/cheek_pouch.c) portable como spec a Go
+│   │   ├── chilling_neigh.c  # [backend] [core] Caso de prueba de combate (ability/chilling_neigh.c) portable como spec a Go
+│   │   ├── chlorophyll.c  # [backend] [core] Caso de prueba de combate (ability/chlorophyll.c) portable como spec a Go
+│   │   ├── clear_body.c  # [backend] [core] Caso de prueba de combate (ability/clear_body.c) portable como spec a Go
+│   │   ├── cloud_nine.c  # [backend] [core] Caso de prueba de combate (ability/cloud_nine.c) portable como spec a Go
+│   │   ├── color_change.c  # [backend] [core] Caso de prueba de combate (ability/color_change.c) portable como spec a Go
+│   │   ├── comatose.c  # [backend] [core] Caso de prueba de combate (ability/comatose.c) portable como spec a Go
+│   │   ├── commander.c  # [backend] [core] Caso de prueba de combate (ability/commander.c) portable como spec a Go
+│   │   ├── competitive.c  # [backend] [core] Caso de prueba de combate (ability/competitive.c) portable como spec a Go
+│   │   ├── compound_eyes.c  # [backend] [core] Caso de prueba de combate (ability/compound_eyes.c) portable como spec a Go
+│   │   ├── contrary.c  # [backend] [core] Caso de prueba de combate (ability/contrary.c) portable como spec a Go
+│   │   ├── corrosion.c  # [backend] [core] Caso de prueba de combate (ability/corrosion.c) portable como spec a Go
+│   │   ├── costar.c  # [backend] [core] Caso de prueba de combate (ability/costar.c) portable como spec a Go
+│   │   ├── cotton_down.c  # [backend] [core] Caso de prueba de combate (ability/cotton_down.c) portable como spec a Go
+│   │   ├── cud_chew.c  # [backend] [core] Caso de prueba de combate (ability/cud_chew.c) portable como spec a Go
+│   │   ├── curious_medicine.c  # [backend] [core] Caso de prueba de combate (ability/curious_medicine.c) portable como spec a Go
+│   │   ├── cursed_body.c  # [backend] [core] Caso de prueba de combate (ability/cursed_body.c) portable como spec a Go
+│   │   ├── cute_charm.c  # [backend] [core] Caso de prueba de combate (ability/cute_charm.c) portable como spec a Go
+│   │   ├── damp.c  # [backend] [core] Caso de prueba de combate (ability/damp.c) portable como spec a Go
+│   │   ├── dancer.c  # [backend] [core] Caso de prueba de combate (ability/dancer.c) portable como spec a Go
+│   │   ├── dark_aura.c  # [backend] [core] Caso de prueba de combate (ability/dark_aura.c) portable como spec a Go
+│   │   ├── dauntless_shield.c  # [backend] [core] Caso de prueba de combate (ability/dauntless_shield.c) portable como spec a Go
+│   │   ├── dazzling.c  # [backend] [core] Caso de prueba de combate (ability/dazzling.c) portable como spec a Go
+│   │   ├── defeatist.c  # [backend] [core] Caso de prueba de combate (ability/defeatist.c) portable como spec a Go
+│   │   ├── defiant.c  # [backend] [core] Caso de prueba de combate (ability/defiant.c) portable como spec a Go
+│   │   ├── delta_stream.c  # [backend] [core] Caso de prueba de combate (ability/delta_stream.c) portable como spec a Go
+│   │   ├── desolate_land.c  # [backend] [core] Caso de prueba de combate (ability/desolate_land.c) portable como spec a Go
+│   │   ├── disguise.c  # [backend] [core] Caso de prueba de combate (ability/disguise.c) portable como spec a Go
+│   │   ├── download.c  # [backend] [core] Caso de prueba de combate (ability/download.c) portable como spec a Go
+│   │   ├── dragons_maw.c  # [backend] [core] Caso de prueba de combate (ability/dragons_maw.c) portable como spec a Go
+│   │   ├── drizzle.c  # [backend] [core] Caso de prueba de combate (ability/drizzle.c) portable como spec a Go
+│   │   ├── drought.c  # [backend] [core] Caso de prueba de combate (ability/drought.c) portable como spec a Go
+│   │   ├── dry_skin.c  # [backend] [core] Caso de prueba de combate (ability/dry_skin.c) portable como spec a Go
+│   │   ├── early_bird.c  # [backend] [core] Caso de prueba de combate (ability/early_bird.c) portable como spec a Go
+│   │   ├── earth_eater.c  # [backend] [core] Caso de prueba de combate (ability/earth_eater.c) portable como spec a Go
+│   │   ├── effect_spore.c  # [backend] [core] Caso de prueba de combate (ability/effect_spore.c) portable como spec a Go
+│   │   ├── electric_surge.c  # [backend] [core] Caso de prueba de combate (ability/electric_surge.c) portable como spec a Go
+│   │   ├── electromorphosis.c  # [backend] [core] Caso de prueba de combate (ability/electromorphosis.c) portable como spec a Go
+│   │   ├── embody_aspect.c  # [backend] [core] Caso de prueba de combate (ability/embody_aspect.c) portable como spec a Go
+│   │   ├── emergency_exit.c  # [backend] [core] Caso de prueba de combate (ability/emergency_exit.c) portable como spec a Go
+│   │   ├── fairy_aura.c  # [backend] [core] Caso de prueba de combate (ability/fairy_aura.c) portable como spec a Go
+│   │   ├── filter.c  # [backend] [core] Caso de prueba de combate (ability/filter.c) portable como spec a Go
+│   │   ├── flame_body.c  # [backend] [core] Caso de prueba de combate (ability/flame_body.c) portable como spec a Go
+│   │   ├── flare_boost.c  # [backend] [core] Caso de prueba de combate (ability/flare_boost.c) portable como spec a Go
+│   │   ├── flash_fire.c  # [backend] [core] Caso de prueba de combate (ability/flash_fire.c) portable como spec a Go
+│   │   ├── flower_gift.c  # [backend] [core] Caso de prueba de combate (ability/flower_gift.c) portable como spec a Go
+│   │   ├── flower_veil.c  # [backend] [core] Caso de prueba de combate (ability/flower_veil.c) portable como spec a Go
+│   │   ├── fluffy.c  # [backend] [core] Caso de prueba de combate (ability/fluffy.c) portable como spec a Go
+│   │   ├── forecast.c  # [backend] [core] Caso de prueba de combate (ability/forecast.c) portable como spec a Go
+│   │   ├── forewarn.c  # [backend] [core] Caso de prueba de combate (ability/forewarn.c) portable como spec a Go
+│   │   ├── friend_guard.c  # [backend] [core] Caso de prueba de combate (ability/friend_guard.c) portable como spec a Go
+│   │   ├── frisk.c  # [backend] [core] Caso de prueba de combate (ability/frisk.c) portable como spec a Go
+│   │   ├── full_metal_body.c  # [backend] [core] Caso de prueba de combate (ability/full_metal_body.c) portable como spec a Go
+│   │   ├── fur_coat.c  # [backend] [core] Caso de prueba de combate (ability/fur_coat.c) portable como spec a Go
+│   │   ├── gale_wings.c  # [backend] [core] Caso de prueba de combate (ability/gale_wings.c) portable como spec a Go
+│   │   ├── galvanize.c  # [backend] [core] Caso de prueba de combate (ability/galvanize.c) portable como spec a Go
+│   │   ├── gluttony.c  # [backend] [core] Caso de prueba de combate (ability/gluttony.c) portable como spec a Go
+│   │   ├── good_as_gold.c  # [backend] [core] Caso de prueba de combate (ability/good_as_gold.c) portable como spec a Go
+│   │   ├── gooey.c  # [backend] [core] Caso de prueba de combate (ability/gooey.c) portable como spec a Go
+│   │   ├── gorilla_tactics.c  # [backend] [core] Caso de prueba de combate (ability/gorilla_tactics.c) portable como spec a Go
+│   │   ├── grass_pelt.c  # [backend] [core] Caso de prueba de combate (ability/grass_pelt.c) portable como spec a Go
+│   │   ├── grassy_surge.c  # [backend] [core] Caso de prueba de combate (ability/grassy_surge.c) portable como spec a Go
+│   │   ├── grim_neigh.c  # [backend] [core] Caso de prueba de combate (ability/grim_neigh.c) portable como spec a Go
+│   │   ├── guard_dog.c  # [backend] [core] Caso de prueba de combate (ability/guard_dog.c) portable como spec a Go
+│   │   ├── gulp_missile.c  # [backend] [core] Caso de prueba de combate (ability/gulp_missile.c) portable como spec a Go
+│   │   ├── guts.c  # [backend] [core] Caso de prueba de combate (ability/guts.c) portable como spec a Go
+│   │   ├── hadron_engine.c  # [backend] [core] Caso de prueba de combate (ability/hadron_engine.c) portable como spec a Go
+│   │   ├── harvest.c  # [backend] [core] Caso de prueba de combate (ability/harvest.c) portable como spec a Go
+│   │   ├── healer.c  # [backend] [core] Caso de prueba de combate (ability/healer.c) portable como spec a Go
+│   │   ├── heatproof.c  # [backend] [core] Caso de prueba de combate (ability/heatproof.c) portable como spec a Go
+│   │   ├── heavy_metal.c  # [backend] [core] Caso de prueba de combate (ability/heavy_metal.c) portable como spec a Go
+│   │   ├── honey_gather.c  # [backend] [core] Caso de prueba de combate (ability/honey_gather.c) portable como spec a Go
+│   │   ├── hospitality.c  # [backend] [core] Caso de prueba de combate (ability/hospitality.c) portable como spec a Go
+│   │   ├── huge_power.c  # [backend] [core] Caso de prueba de combate (ability/huge_power.c) portable como spec a Go
+│   │   ├── hunger_switch.c  # [backend] [core] Caso de prueba de combate (ability/hunger_switch.c) portable como spec a Go
+│   │   ├── hustle.c  # [backend] [core] Caso de prueba de combate (ability/hustle.c) portable como spec a Go
+│   │   ├── hydration.c  # [backend] [core] Caso de prueba de combate (ability/hydration.c) portable como spec a Go
+│   │   ├── hyper_cutter.c  # [backend] [core] Caso de prueba de combate (ability/hyper_cutter.c) portable como spec a Go
+│   │   ├── ice_body.c  # [backend] [core] Caso de prueba de combate (ability/ice_body.c) portable como spec a Go
+│   │   ├── ice_face.c  # [backend] [core] Caso de prueba de combate (ability/ice_face.c) portable como spec a Go
+│   │   ├── ice_scales.c  # [backend] [core] Caso de prueba de combate (ability/ice_scales.c) portable como spec a Go
+│   │   ├── illuminate.c  # [backend] [core] Caso de prueba de combate (ability/illuminate.c) portable como spec a Go
+│   │   ├── illusion.c  # [backend] [core] Caso de prueba de combate (ability/illusion.c) portable como spec a Go
+│   │   ├── immunity.c  # [backend] [core] Caso de prueba de combate (ability/immunity.c) portable como spec a Go
+│   │   ├── imposter.c  # [backend] [core] Caso de prueba de combate (ability/imposter.c) portable como spec a Go
+│   │   ├── infiltrator.c  # [backend] [core] Caso de prueba de combate (ability/infiltrator.c) portable como spec a Go
+│   │   ├── innards_out.c  # [backend] [core] Caso de prueba de combate (ability/innards_out.c) portable como spec a Go
+│   │   ├── inner_focus.c  # [backend] [core] Caso de prueba de combate (ability/inner_focus.c) portable como spec a Go
+│   │   ├── insomnia.c  # [backend] [core] Caso de prueba de combate (ability/insomnia.c) portable como spec a Go
+│   │   ├── intimidate.c  # [backend] [core] Caso de prueba de combate (ability/intimidate.c) portable como spec a Go
+│   │   ├── intrepid_sword.c  # [backend] [core] Caso de prueba de combate (ability/intrepid_sword.c) portable como spec a Go
+│   │   ├── iron_barbs.c  # [backend] [core] Caso de prueba de combate (ability/iron_barbs.c) portable como spec a Go
+│   │   ├── iron_fist.c  # [backend] [core] Caso de prueba de combate (ability/iron_fist.c) portable como spec a Go
+│   │   ├── justified.c  # [backend] [core] Caso de prueba de combate (ability/justified.c) portable como spec a Go
+│   │   ├── keen_eye.c  # [backend] [core] Caso de prueba de combate (ability/keen_eye.c) portable como spec a Go
+│   │   ├── klutz.c  # [backend] [core] Caso de prueba de combate (ability/klutz.c) portable como spec a Go
+│   │   ├── leaf_guard.c  # [backend] [core] Caso de prueba de combate (ability/leaf_guard.c) portable como spec a Go
+│   │   ├── levitate.c  # [backend] [core] Caso de prueba de combate (ability/levitate.c) portable como spec a Go
+│   │   ├── libero.c  # [backend] [core] Caso de prueba de combate (ability/libero.c) portable como spec a Go
+│   │   ├── light_metal.c  # [backend] [core] Caso de prueba de combate (ability/light_metal.c) portable como spec a Go
+│   │   ├── lightning_rod.c  # [backend] [core] Caso de prueba de combate (ability/lightning_rod.c) portable como spec a Go
+│   │   ├── limber.c  # [backend] [core] Caso de prueba de combate (ability/limber.c) portable como spec a Go
+│   │   ├── lingering_aroma.c  # [backend] [core] Caso de prueba de combate (ability/lingering_aroma.c) portable como spec a Go
+│   │   ├── liquid_ooze.c  # [backend] [core] Caso de prueba de combate (ability/liquid_ooze.c) portable como spec a Go
+│   │   ├── liquid_voice.c  # [backend] [core] Caso de prueba de combate (ability/liquid_voice.c) portable como spec a Go
+│   │   ├── long_reach.c  # [backend] [core] Caso de prueba de combate (ability/long_reach.c) portable como spec a Go
+│   │   ├── magic_bounce.c  # [backend] [core] Caso de prueba de combate (ability/magic_bounce.c) portable como spec a Go
+│   │   ├── magic_guard.c  # [backend] [core] Caso de prueba de combate (ability/magic_guard.c) portable como spec a Go
+│   │   ├── magician.c  # [backend] [core] Caso de prueba de combate (ability/magician.c) portable como spec a Go
+│   │   ├── magma_armor.c  # [backend] [core] Caso de prueba de combate (ability/magma_armor.c) portable como spec a Go
+│   │   ├── magnet_pull.c  # [backend] [core] Caso de prueba de combate (ability/magnet_pull.c) portable como spec a Go
+│   │   ├── marvel_scale.c  # [backend] [core] Caso de prueba de combate (ability/marvel_scale.c) portable como spec a Go
+│   │   ├── mega_launcher.c  # [backend] [core] Caso de prueba de combate (ability/mega_launcher.c) portable como spec a Go
+│   │   ├── merciless.c  # [backend] [core] Caso de prueba de combate (ability/merciless.c) portable como spec a Go
+│   │   ├── mimicry.c  # [backend] [core] Caso de prueba de combate (ability/mimicry.c) portable como spec a Go
+│   │   ├── minds_eye.c  # [backend] [core] Caso de prueba de combate (ability/minds_eye.c) portable como spec a Go
+│   │   ├── minus.c  # [backend] [core] Caso de prueba de combate (ability/minus.c) portable como spec a Go
+│   │   ├── mirror_armor.c  # [backend] [core] Caso de prueba de combate (ability/mirror_armor.c) portable como spec a Go
+│   │   ├── misty_surge.c  # [backend] [core] Caso de prueba de combate (ability/misty_surge.c) portable como spec a Go
+│   │   ├── mold_breaker.c  # [backend] [core] Caso de prueba de combate (ability/mold_breaker.c) portable como spec a Go
+│   │   ├── moody.c  # [backend] [core] Caso de prueba de combate (ability/moody.c) portable como spec a Go
+│   │   ├── motor_drive.c  # [backend] [core] Caso de prueba de combate (ability/motor_drive.c) portable como spec a Go
+│   │   ├── moxie.c  # [backend] [core] Caso de prueba de combate (ability/moxie.c) portable como spec a Go
+│   │   ├── multiscale.c  # [backend] [core] Caso de prueba de combate (ability/multiscale.c) portable como spec a Go
+│   │   ├── multitype.c  # [backend] [core] Caso de prueba de combate (ability/multitype.c) portable como spec a Go
+│   │   ├── mummy.c  # [backend] [core] Caso de prueba de combate (ability/mummy.c) portable como spec a Go
+│   │   ├── mycelium_might.c  # [backend] [core] Caso de prueba de combate (ability/mycelium_might.c) portable como spec a Go
+│   │   ├── natural_cure.c  # [backend] [core] Caso de prueba de combate (ability/natural_cure.c) portable como spec a Go
+│   │   ├── neuroforce.c  # [backend] [core] Caso de prueba de combate (ability/neuroforce.c) portable como spec a Go
+│   │   ├── neutralizing_gas.c  # [backend] [core] Caso de prueba de combate (ability/neutralizing_gas.c) portable como spec a Go
+│   │   ├── no_guard.c  # [backend] [core] Caso de prueba de combate (ability/no_guard.c) portable como spec a Go
+│   │   ├── normalize.c  # [backend] [core] Caso de prueba de combate (ability/normalize.c) portable como spec a Go
+│   │   ├── oblivious.c  # [backend] [core] Caso de prueba de combate (ability/oblivious.c) portable como spec a Go
+│   │   ├── opportunist.c  # [backend] [core] Caso de prueba de combate (ability/opportunist.c) portable como spec a Go
+│   │   ├── orichalcum_pulse.c  # [backend] [core] Caso de prueba de combate (ability/orichalcum_pulse.c) portable como spec a Go
+│   │   ├── overcoat.c  # [backend] [core] Caso de prueba de combate (ability/overcoat.c) portable como spec a Go
+│   │   ├── overgrow.c  # [backend] [core] Caso de prueba de combate (ability/overgrow.c) portable como spec a Go
+│   │   ├── own_tempo.c  # [backend] [core] Caso de prueba de combate (ability/own_tempo.c) portable como spec a Go
+│   │   ├── parental_bond.c  # [backend] [core] Caso de prueba de combate (ability/parental_bond.c) portable como spec a Go
+│   │   ├── pastel_veil.c  # [backend] [core] Caso de prueba de combate (ability/pastel_veil.c) portable como spec a Go
+│   │   ├── perish_body.c  # [backend] [core] Caso de prueba de combate (ability/perish_body.c) portable como spec a Go
+│   │   ├── pickpocket.c  # [backend] [core] Caso de prueba de combate (ability/pickpocket.c) portable como spec a Go
+│   │   ├── pickup.c  # [backend] [core] Caso de prueba de combate (ability/pickup.c) portable como spec a Go
+│   │   ├── pixilate.c  # [backend] [core] Caso de prueba de combate (ability/pixilate.c) portable como spec a Go
+│   │   ├── plus.c  # [backend] [core] Caso de prueba de combate (ability/plus.c) portable como spec a Go
+│   │   ├── poison_heal.c  # [backend] [core] Caso de prueba de combate (ability/poison_heal.c) portable como spec a Go
+│   │   ├── poison_point.c  # [backend] [core] Caso de prueba de combate (ability/poison_point.c) portable como spec a Go
+│   │   ├── poison_puppeteer.c  # [backend] [core] Caso de prueba de combate (ability/poison_puppeteer.c) portable como spec a Go
+│   │   ├── poison_touch.c  # [backend] [core] Caso de prueba de combate (ability/poison_touch.c) portable como spec a Go
+│   │   ├── power_construct.c  # [backend] [core] Caso de prueba de combate (ability/power_construct.c) portable como spec a Go
+│   │   ├── power_of_alchemy.c  # [backend] [core] Caso de prueba de combate (ability/power_of_alchemy.c) portable como spec a Go
+│   │   ├── power_spot.c  # [backend] [core] Caso de prueba de combate (ability/power_spot.c) portable como spec a Go
+│   │   ├── prankster.c  # [backend] [core] Caso de prueba de combate (ability/prankster.c) portable como spec a Go
+│   │   ├── pressure.c  # [backend] [core] Caso de prueba de combate (ability/pressure.c) portable como spec a Go
+│   │   ├── primordial_sea.c  # [backend] [core] Caso de prueba de combate (ability/primordial_sea.c) portable como spec a Go
+│   │   ├── prism_armor.c  # [backend] [core] Caso de prueba de combate (ability/prism_armor.c) portable como spec a Go
+│   │   ├── propeller_tail.c  # [backend] [core] Caso de prueba de combate (ability/propeller_tail.c) portable como spec a Go
+│   │   ├── protean.c  # [backend] [core] Caso de prueba de combate (ability/protean.c) portable como spec a Go
+│   │   ├── protosynthesis.c  # [backend] [core] Caso de prueba de combate (ability/protosynthesis.c) portable como spec a Go
+│   │   ├── psychic_surge.c  # [backend] [core] Caso de prueba de combate (ability/psychic_surge.c) portable como spec a Go
+│   │   ├── punk_rock.c  # [backend] [core] Caso de prueba de combate (ability/punk_rock.c) portable como spec a Go
+│   │   ├── pure_power.c  # [backend] [core] Caso de prueba de combate (ability/pure_power.c) portable como spec a Go
+│   │   ├── purifying_salt.c  # [backend] [core] Caso de prueba de combate (ability/purifying_salt.c) portable como spec a Go
+│   │   ├── quark_drive.c  # [backend] [core] Caso de prueba de combate (ability/quark_drive.c) portable como spec a Go
+│   │   ├── queenly_majesty.c  # [backend] [core] Caso de prueba de combate (ability/queenly_majesty.c) portable como spec a Go
+│   │   ├── quick_draw.c  # [backend] [core] Caso de prueba de combate (ability/quick_draw.c) portable como spec a Go
+│   │   ├── quick_feet.c  # [backend] [core] Caso de prueba de combate (ability/quick_feet.c) portable como spec a Go
+│   │   ├── rain_dish.c  # [backend] [core] Caso de prueba de combate (ability/rain_dish.c) portable como spec a Go
+│   │   ├── rattled.c  # [backend] [core] Caso de prueba de combate (ability/rattled.c) portable como spec a Go
+│   │   ├── receiver.c  # [backend] [core] Caso de prueba de combate (ability/receiver.c) portable como spec a Go
+│   │   ├── reckless.c  # [backend] [core] Caso de prueba de combate (ability/reckless.c) portable como spec a Go
+│   │   ├── refrigerate.c  # [backend] [core] Caso de prueba de combate (ability/refrigerate.c) portable como spec a Go
+│   │   ├── regenerator.c  # [backend] [core] Caso de prueba de combate (ability/regenerator.c) portable como spec a Go
+│   │   ├── rivalry.c  # [backend] [core] Caso de prueba de combate (ability/rivalry.c) portable como spec a Go
+│   │   ├── rks_system.c  # [backend] [core] Caso de prueba de combate (ability/rks_system.c) portable como spec a Go
+│   │   ├── rock_head.c  # [backend] [core] Caso de prueba de combate (ability/rock_head.c) portable como spec a Go
+│   │   ├── rocky_payload.c  # [backend] [core] Caso de prueba de combate (ability/rocky_payload.c) portable como spec a Go
+│   │   ├── run_away.c  # [backend] [core] Caso de prueba de combate (ability/run_away.c) portable como spec a Go
+│   │   ├── sand_force.c  # [backend] [core] Caso de prueba de combate (ability/sand_force.c) portable como spec a Go
+│   │   ├── sand_rush.c  # [backend] [core] Caso de prueba de combate (ability/sand_rush.c) portable como spec a Go
+│   │   ├── sand_spit.c  # [backend] [core] Caso de prueba de combate (ability/sand_spit.c) portable como spec a Go
+│   │   ├── sand_stream.c  # [backend] [core] Caso de prueba de combate (ability/sand_stream.c) portable como spec a Go
+│   │   ├── sand_veil.c  # [backend] [core] Caso de prueba de combate (ability/sand_veil.c) portable como spec a Go
+│   │   ├── sap_sipper.c  # [backend] [core] Caso de prueba de combate (ability/sap_sipper.c) portable como spec a Go
+│   │   ├── schooling.c  # [backend] [core] Caso de prueba de combate (ability/schooling.c) portable como spec a Go
+│   │   ├── scrappy.c  # [backend] [core] Caso de prueba de combate (ability/scrappy.c) portable como spec a Go
+│   │   ├── screen_cleaner.c  # [backend] [core] Caso de prueba de combate (ability/screen_cleaner.c) portable como spec a Go
+│   │   ├── seed_sower.c  # [backend] [core] Caso de prueba de combate (ability/seed_sower.c) portable como spec a Go
+│   │   ├── serene_grace.c  # [backend] [core] Caso de prueba de combate (ability/serene_grace.c) portable como spec a Go
+│   │   ├── shadow_shield.c  # [backend] [core] Caso de prueba de combate (ability/shadow_shield.c) portable como spec a Go
+│   │   ├── shadow_tag.c  # [backend] [core] Caso de prueba de combate (ability/shadow_tag.c) portable como spec a Go
+│   │   ├── sharpness.c  # [backend] [core] Caso de prueba de combate (ability/sharpness.c) portable como spec a Go
+│   │   ├── shed_skin.c  # [backend] [core] Caso de prueba de combate (ability/shed_skin.c) portable como spec a Go
+│   │   ├── sheer_force.c  # [backend] [core] Caso de prueba de combate (ability/sheer_force.c) portable como spec a Go
+│   │   ├── shell_armor.c  # [backend] [core] Caso de prueba de combate (ability/shell_armor.c) portable como spec a Go
+│   │   ├── shield_dust.c  # [backend] [core] Caso de prueba de combate (ability/shield_dust.c) portable como spec a Go
+│   │   ├── shields_down.c  # [backend] [core] Caso de prueba de combate (ability/shields_down.c) portable como spec a Go
+│   │   ├── simple.c  # [backend] [core] Caso de prueba de combate (ability/simple.c) portable como spec a Go
+│   │   ├── skill_link.c  # [backend] [core] Caso de prueba de combate (ability/skill_link.c) portable como spec a Go
+│   │   ├── slow_start.c  # [backend] [core] Caso de prueba de combate (ability/slow_start.c) portable como spec a Go
+│   │   ├── slush_rush.c  # [backend] [core] Caso de prueba de combate (ability/slush_rush.c) portable como spec a Go
+│   │   ├── snow_cloak.c  # [backend] [core] Caso de prueba de combate (ability/snow_cloak.c) portable como spec a Go
+│   │   ├── snow_warning.c  # [backend] [core] Caso de prueba de combate (ability/snow_warning.c) portable como spec a Go
+│   │   ├── solar_power.c  # [backend] [core] Caso de prueba de combate (ability/solar_power.c) portable como spec a Go
+│   │   ├── solid_rock.c  # [backend] [core] Caso de prueba de combate (ability/solid_rock.c) portable como spec a Go
+│   │   ├── soul_heart.c  # [backend] [core] Caso de prueba de combate (ability/soul_heart.c) portable como spec a Go
+│   │   ├── soundproof.c  # [backend] [core] Caso de prueba de combate (ability/soundproof.c) portable como spec a Go
+│   │   ├── speed_boost.c  # [backend] [core] Caso de prueba de combate (ability/speed_boost.c) portable como spec a Go
+│   │   ├── stakeout.c  # [backend] [core] Caso de prueba de combate (ability/stakeout.c) portable como spec a Go
+│   │   ├── stall.c  # [backend] [core] Caso de prueba de combate (ability/stall.c) portable como spec a Go
+│   │   ├── stalwart.c  # [backend] [core] Caso de prueba de combate (ability/stalwart.c) portable como spec a Go
+│   │   ├── stamina.c  # [backend] [core] Caso de prueba de combate (ability/stamina.c) portable como spec a Go
+│   │   ├── stance_change.c  # [backend] [core] Caso de prueba de combate (ability/stance_change.c) portable como spec a Go
+│   │   ├── static.c  # [backend] [core] Caso de prueba de combate (ability/static.c) portable como spec a Go
+│   │   ├── steadfast.c  # [backend] [core] Caso de prueba de combate (ability/steadfast.c) portable como spec a Go
+│   │   ├── steam_engine.c  # [backend] [core] Caso de prueba de combate (ability/steam_engine.c) portable como spec a Go
+│   │   ├── steelworker.c  # [backend] [core] Caso de prueba de combate (ability/steelworker.c) portable como spec a Go
+│   │   ├── steely_spirit.c  # [backend] [core] Caso de prueba de combate (ability/steely_spirit.c) portable como spec a Go
+│   │   ├── stench.c  # [backend] [core] Caso de prueba de combate (ability/stench.c) portable como spec a Go
+│   │   ├── sticky_hold.c  # [backend] [core] Caso de prueba de combate (ability/sticky_hold.c) portable como spec a Go
+│   │   ├── storm_drain.c  # [backend] [core] Caso de prueba de combate (ability/storm_drain.c) portable como spec a Go
+│   │   ├── strong_jaw.c  # [backend] [core] Caso de prueba de combate (ability/strong_jaw.c) portable como spec a Go
+│   │   ├── sturdy.c  # [backend] [core] Caso de prueba de combate (ability/sturdy.c) portable como spec a Go
+│   │   ├── suction_cups.c  # [backend] [core] Caso de prueba de combate (ability/suction_cups.c) portable como spec a Go
+│   │   ├── super_luck.c  # [backend] [core] Caso de prueba de combate (ability/super_luck.c) portable como spec a Go
+│   │   ├── supersweet_syrup.c  # [backend] [core] Caso de prueba de combate (ability/supersweet_syrup.c) portable como spec a Go
+│   │   ├── supreme_overlord.c  # [backend] [core] Caso de prueba de combate (ability/supreme_overlord.c) portable como spec a Go
+│   │   ├── surge_surfer.c  # [backend] [core] Caso de prueba de combate (ability/surge_surfer.c) portable como spec a Go
+│   │   ├── swarm.c  # [backend] [core] Caso de prueba de combate (ability/swarm.c) portable como spec a Go
+│   │   ├── sweet_veil.c  # [backend] [core] Caso de prueba de combate (ability/sweet_veil.c) portable como spec a Go
+│   │   ├── swift_swim.c  # [backend] [core] Caso de prueba de combate (ability/swift_swim.c) portable como spec a Go
+│   │   ├── sword_of_ruin.c  # [backend] [core] Caso de prueba de combate (ability/sword_of_ruin.c) portable como spec a Go
+│   │   ├── symbiosis.c  # [backend] [core] Caso de prueba de combate (ability/symbiosis.c) portable como spec a Go
+│   │   ├── synchronize.c  # [backend] [core] Caso de prueba de combate (ability/synchronize.c) portable como spec a Go
+│   │   ├── tablets_of_ruin.c  # [backend] [core] Caso de prueba de combate (ability/tablets_of_ruin.c) portable como spec a Go
+│   │   ├── tangled_feet.c  # [backend] [core] Caso de prueba de combate (ability/tangled_feet.c) portable como spec a Go
+│   │   ├── tangling_hair.c  # [backend] [core] Caso de prueba de combate (ability/tangling_hair.c) portable como spec a Go
+│   │   ├── technician.c  # [backend] [core] Caso de prueba de combate (ability/technician.c) portable como spec a Go
+│   │   ├── telepathy.c  # [backend] [core] Caso de prueba de combate (ability/telepathy.c) portable como spec a Go
+│   │   ├── tera_shell.c  # [backend] [core] Caso de prueba de combate (ability/tera_shell.c) portable como spec a Go
+│   │   ├── tera_shift.c  # [backend] [core] Caso de prueba de combate (ability/tera_shift.c) portable como spec a Go
+│   │   ├── teraform_zero.c  # [backend] [core] Caso de prueba de combate (ability/teraform_zero.c) portable como spec a Go
+│   │   ├── teravolt.c  # [backend] [core] Caso de prueba de combate (ability/teravolt.c) portable como spec a Go
+│   │   ├── thermal_exchange.c  # [backend] [core] Caso de prueba de combate (ability/thermal_exchange.c) portable como spec a Go
+│   │   ├── thick_fat.c  # [backend] [core] Caso de prueba de combate (ability/thick_fat.c) portable como spec a Go
+│   │   ├── tinted_lens.c  # [backend] [core] Caso de prueba de combate (ability/tinted_lens.c) portable como spec a Go
+│   │   ├── torrent.c  # [backend] [core] Caso de prueba de combate (ability/torrent.c) portable como spec a Go
+│   │   ├── tough_claws.c  # [backend] [core] Caso de prueba de combate (ability/tough_claws.c) portable como spec a Go
+│   │   ├── toxic_boost.c  # [backend] [core] Caso de prueba de combate (ability/toxic_boost.c) portable como spec a Go
+│   │   ├── toxic_chain.c  # [backend] [core] Caso de prueba de combate (ability/toxic_chain.c) portable como spec a Go
+│   │   ├── toxic_debris.c  # [backend] [core] Caso de prueba de combate (ability/toxic_debris.c) portable como spec a Go
+│   │   ├── trace.c  # [backend] [core] Caso de prueba de combate (ability/trace.c) portable como spec a Go
+│   │   ├── transistor.c  # [backend] [core] Caso de prueba de combate (ability/transistor.c) portable como spec a Go
+│   │   ├── triage.c  # [backend] [core] Caso de prueba de combate (ability/triage.c) portable como spec a Go
+│   │   ├── truant.c  # [backend] [core] Caso de prueba de combate (ability/truant.c) portable como spec a Go
+│   │   ├── turboblaze.c  # [backend] [core] Caso de prueba de combate (ability/turboblaze.c) portable como spec a Go
+│   │   ├── unaware.c  # [backend] [core] Caso de prueba de combate (ability/unaware.c) portable como spec a Go
+│   │   ├── unburden.c  # [backend] [core] Caso de prueba de combate (ability/unburden.c) portable como spec a Go
+│   │   ├── unnerve.c  # [backend] [core] Caso de prueba de combate (ability/unnerve.c) portable como spec a Go
+│   │   ├── unseen_fist.c  # [backend] [core] Caso de prueba de combate (ability/unseen_fist.c) portable como spec a Go
+│   │   ├── vessel_of_ruin.c  # [backend] [core] Caso de prueba de combate (ability/vessel_of_ruin.c) portable como spec a Go
+│   │   ├── victory_star.c  # [backend] [core] Caso de prueba de combate (ability/victory_star.c) portable como spec a Go
+│   │   ├── vital_spirit.c  # [backend] [core] Caso de prueba de combate (ability/vital_spirit.c) portable como spec a Go
+│   │   ├── volt_absorb.c  # [backend] [core] Caso de prueba de combate (ability/volt_absorb.c) portable como spec a Go
+│   │   ├── wandering_spirit.c  # [backend] [core] Caso de prueba de combate (ability/wandering_spirit.c) portable como spec a Go
+│   │   ├── water_absorb.c  # [backend] [core] Caso de prueba de combate (ability/water_absorb.c) portable como spec a Go
+│   │   ├── water_bubble.c  # [backend] [core] Caso de prueba de combate (ability/water_bubble.c) portable como spec a Go
+│   │   ├── water_compaction.c  # [backend] [core] Caso de prueba de combate (ability/water_compaction.c) portable como spec a Go
+│   │   ├── water_veil.c  # [backend] [core] Caso de prueba de combate (ability/water_veil.c) portable como spec a Go
+│   │   ├── weak_armor.c  # [backend] [core] Caso de prueba de combate (ability/weak_armor.c) portable como spec a Go
+│   │   ├── well_baked_body.c  # [backend] [core] Caso de prueba de combate (ability/well_baked_body.c) portable como spec a Go
+│   │   ├── white_smoke.c  # [backend] [core] Caso de prueba de combate (ability/white_smoke.c) portable como spec a Go
+│   │   ├── wimp_out.c  # [backend] [core] Caso de prueba de combate (ability/wimp_out.c) portable como spec a Go
+│   │   ├── wind_power.c  # [backend] [core] Caso de prueba de combate (ability/wind_power.c) portable como spec a Go
+│   │   ├── wind_rider.c  # [backend] [core] Caso de prueba de combate (ability/wind_rider.c) portable como spec a Go
+│   │   ├── wonder_guard.c  # [backend] [core] Caso de prueba de combate (ability/wonder_guard.c) portable como spec a Go
+│   │   ├── wonder_skin.c  # [backend] [core] Caso de prueba de combate (ability/wonder_skin.c) portable como spec a Go
+│   │   ├── zen_mode.c  # [backend] [core] Caso de prueba de combate (ability/zen_mode.c) portable como spec a Go
+│   │   └── zero_to_hero.c  # [backend] [core] Caso de prueba de combate (ability/zero_to_hero.c) portable como spec a Go
+│   ├── ai/  # [backend] [core] Casos de prueba unitarios de IA de entrenadores (especificación portable a Go)
+│   │   ├── ai.c  # [backend] [core] Caso de prueba de combate (ai/ai.c) portable como spec a Go
+│   │   ├── ai_assume_stab.c  # [backend] [core] Caso de prueba de combate (ai/ai_assume_stab.c) portable como spec a Go
+│   │   ├── ai_assume_status_moves.c  # [backend] [core] Caso de prueba de combate (ai/ai_assume_status_moves.c) portable como spec a Go
+│   │   ├── ai_calc_best_move_score.c  # [backend] [core] Caso de prueba de combate (ai/ai_calc_best_move_score.c) portable como spec a Go
+│   │   ├── ai_check_viability.c  # [backend] [core] Caso de prueba de combate (ai/ai_check_viability.c) portable como spec a Go
+│   │   ├── ai_choice.c  # [backend] [core] Caso de prueba de combate (ai/ai_choice.c) portable como spec a Go
+│   │   ├── ai_double_ace.c  # [backend] [core] Caso de prueba de combate (ai/ai_double_ace.c) portable como spec a Go
+│   │   ├── ai_doubles.c  # [backend] [core] Caso de prueba de combate (ai/ai_doubles.c) portable como spec a Go
+│   │   ├── ai_flag_attacks_partner.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_attacks_partner.c) portable como spec a Go
+│   │   ├── ai_flag_predict_ability.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_predict_ability.c) portable como spec a Go
+│   │   ├── ai_flag_predict_move.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_predict_move.c) portable como spec a Go
+│   │   ├── ai_flag_predict_switch.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_predict_switch.c) portable como spec a Go
+│   │   ├── ai_flag_risky.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_risky.c) portable como spec a Go
+│   │   ├── ai_flag_sequence_switching.c  # [backend] [core] Caso de prueba de combate (ai/ai_flag_sequence_switching.c) portable como spec a Go
+│   │   ├── ai_multi.c  # [backend] [core] Caso de prueba de combate (ai/ai_multi.c) portable como spec a Go
+│   │   ├── ai_powerful_status.c  # [backend] [core] Caso de prueba de combate (ai/ai_powerful_status.c) portable como spec a Go
+│   │   ├── ai_pp_stall_prevention.c  # [backend] [core] Caso de prueba de combate (ai/ai_pp_stall_prevention.c) portable como spec a Go
+│   │   ├── ai_smart_tera.c  # [backend] [core] Caso de prueba de combate (ai/ai_smart_tera.c) portable como spec a Go
+│   │   ├── ai_switching.c  # [backend] [core] Caso de prueba de combate (ai/ai_switching.c) portable como spec a Go
+│   │   ├── ai_test_test_runner.c  # [backend] [core] Caso de prueba de combate (ai/ai_test_test_runner.c) portable como spec a Go
+│   │   ├── ai_trytofaint.c  # [backend] [core] Caso de prueba de combate (ai/ai_trytofaint.c) portable como spec a Go
+│   │   ├── can_use_all_moves.c  # [backend] [core] Caso de prueba de combate (ai/can_use_all_moves.c) portable como spec a Go
+│   │   ├── check_bad_move.c  # [backend] [core] Caso de prueba de combate (ai/check_bad_move.c) portable como spec a Go
+│   │   ├── gimmick_dynamax.c  # [backend] [core] Caso de prueba de combate (ai/gimmick_dynamax.c) portable como spec a Go
+│   │   ├── gimmick_mega.c  # [backend] [core] Caso de prueba de combate (ai/gimmick_mega.c) portable como spec a Go
+│   │   └── gimmick_z_move.c  # [backend] [core] Caso de prueba de combate (ai/gimmick_z_move.c) portable como spec a Go
+│   ├── badge_boost.c  # [backend] [core] Pruebas de bonificación de stats por medallas (portable a Go)
+│   ├── battle_message.c  # [backend+client] [core] Pruebas de mensajes de batalla y localización de eventos de combate
+│   ├── capture.c  # [backend] [core] Pruebas de fórmula de captura, ratios de Poké Balls y captura crítica (portable a Go)
+│   ├── crit_chance.c  # [backend] [core] Pruebas de probabilidad y multiplicador de golpe crítico (portable a Go)
+│   ├── damage_formula.c  # [backend] [core] Pruebas de fórmula exacta de daño, STAB, efectividad y redondeos (portable a Go)
+│   ├── defrost.c  # [backend] [core] Pruebas de descongelamiento por turno o movimiento (portable a Go)
+│   ├── end_turn_effects.c  # [backend] [core] Pruebas de orden y resolución de efectos de fin de turno (portable a Go)
+│   ├── evolution_tracker.c  # [backend] [core] Pruebas de seguimiento de condiciones de evolución en combate (portable a Go)
+│   ├── exp.c  # [backend] [core] Pruebas de cálculo y reparto de experiencia (EXP Share, niveles) (portable a Go)
+│   ├── form_change/  # [backend] [core] Casos de prueba de cambios de forma en combate (portable a Go)
+│   │   ├── battle_after_move.c  # [backend] [core] Caso de prueba de combate (form_change/battle_after_move.c) portable como spec a Go
+│   │   ├── battle_switch.c  # [backend] [core] Caso de prueba de combate (form_change/battle_switch.c) portable como spec a Go
+│   │   ├── begin_battle.c  # [backend] [core] Caso de prueba de combate (form_change/begin_battle.c) portable como spec a Go
+│   │   ├── end_battle.c  # [backend] [core] Caso de prueba de combate (form_change/end_battle.c) portable como spec a Go
+│   │   ├── end_battle_environment.c  # [backend] [core] Caso de prueba de combate (form_change/end_battle_environment.c) portable como spec a Go
+│   │   ├── faint.c  # [backend] [core] Caso de prueba de combate (form_change/faint.c) portable como spec a Go
+│   │   ├── gigantamax.c  # [backend] [core] Caso de prueba de combate (form_change/gigantamax.c) portable como spec a Go
+│   │   ├── mega_evolution.c  # [backend] [core] Caso de prueba de combate (form_change/mega_evolution.c) portable como spec a Go
+│   │   ├── primal_reversion.c  # [backend] [core] Caso de prueba de combate (form_change/primal_reversion.c) portable como spec a Go
+│   │   ├── status.c  # [backend] [core] Caso de prueba de combate (form_change/status.c) portable como spec a Go
+│   │   └── ultra_burst.c  # [backend] [core] Caso de prueba de combate (form_change/ultra_burst.c) portable como spec a Go
+│   ├── gimmick/  # [backend] [extendido] Casos de prueba de mecánicas avanzadas (Mega, Z-Move, Dynamax, Tera)
+│   │   ├── dynamax.c  # [backend] [extendido] Caso de prueba de combate (gimmick/dynamax.c) portable como spec a Go
+│   │   ├── terastal.c  # [backend] [extendido] Caso de prueba de combate (gimmick/terastal.c) portable como spec a Go
+│   │   └── zmove.c  # [backend] [extendido] Caso de prueba de combate (gimmick/zmove.c) portable como spec a Go
+│   ├── hazards.c  # [backend] [core] Pruebas de trampas de entrada (Púas, Trampa Rocas, Púas Tóxicas, Red Viscosa)
+│   ├── hold_effect/  # [backend] [core] Casos de prueba de efectos de objetos equipados en combate (portable a Go)
+│   │   ├── ability_shield.c  # [backend] [core] Caso de prueba de combate (hold_effect/ability_shield.c) portable como spec a Go
+│   │   ├── absorb_bulb.c  # [backend] [core] Caso de prueba de combate (hold_effect/absorb_bulb.c) portable como spec a Go
+│   │   ├── adamant_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/adamant_orb.c) portable como spec a Go
+│   │   ├── adrenaline_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/adrenaline_orb.c) portable como spec a Go
+│   │   ├── air_balloon.c  # [backend] [core] Caso de prueba de combate (hold_effect/air_balloon.c) portable como spec a Go
+│   │   ├── assault_vest.c  # [backend] [core] Caso de prueba de combate (hold_effect/assault_vest.c) portable como spec a Go
+│   │   ├── attack_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/attack_up.c) portable como spec a Go
+│   │   ├── berserk_gene.c  # [backend] [core] Caso de prueba de combate (hold_effect/berserk_gene.c) portable como spec a Go
+│   │   ├── big_root.c  # [backend] [core] Caso de prueba de combate (hold_effect/big_root.c) portable como spec a Go
+│   │   ├── binding_band.c  # [backend] [core] Caso de prueba de combate (hold_effect/binding_band.c) portable como spec a Go
+│   │   ├── black_sludge.c  # [backend] [core] Caso de prueba de combate (hold_effect/black_sludge.c) portable como spec a Go
+│   │   ├── blunder_policy.c  # [backend] [core] Caso de prueba de combate (hold_effect/blunder_policy.c) portable como spec a Go
+│   │   ├── booster_energy.c  # [backend] [core] Caso de prueba de combate (hold_effect/booster_energy.c) portable como spec a Go
+│   │   ├── can_always_run.c  # [backend] [core] Caso de prueba de combate (hold_effect/can_always_run.c) portable como spec a Go
+│   │   ├── cell_battery.c  # [backend] [core] Caso de prueba de combate (hold_effect/cell_battery.c) portable como spec a Go
+│   │   ├── choice_band.c  # [backend] [core] Caso de prueba de combate (hold_effect/choice_band.c) portable como spec a Go
+│   │   ├── choice_scarf.c  # [backend] [core] Caso de prueba de combate (hold_effect/choice_scarf.c) portable como spec a Go
+│   │   ├── choice_specs.c  # [backend] [core] Caso de prueba de combate (hold_effect/choice_specs.c) portable como spec a Go
+│   │   ├── clear_amulet.c  # [backend] [core] Caso de prueba de combate (hold_effect/clear_amulet.c) portable como spec a Go
+│   │   ├── confuse_bitter.c  # [backend] [core] Caso de prueba de combate (hold_effect/confuse_bitter.c) portable como spec a Go
+│   │   ├── confuse_dry.c  # [backend] [core] Caso de prueba de combate (hold_effect/confuse_dry.c) portable como spec a Go
+│   │   ├── confuse_sour.c  # [backend] [core] Caso de prueba de combate (hold_effect/confuse_sour.c) portable como spec a Go
+│   │   ├── confuse_spicy.c  # [backend] [core] Caso de prueba de combate (hold_effect/confuse_spicy.c) portable como spec a Go
+│   │   ├── confuse_sweet.c  # [backend] [core] Caso de prueba de combate (hold_effect/confuse_sweet.c) portable como spec a Go
+│   │   ├── covert_cloak.c  # [backend] [core] Caso de prueba de combate (hold_effect/covert_cloak.c) portable como spec a Go
+│   │   ├── critical_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/critical_up.c) portable como spec a Go
+│   │   ├── cure_brn.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_brn.c) portable como spec a Go
+│   │   ├── cure_confusion.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_confusion.c) portable como spec a Go
+│   │   ├── cure_frz.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_frz.c) portable como spec a Go
+│   │   ├── cure_par.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_par.c) portable como spec a Go
+│   │   ├── cure_psn.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_psn.c) portable como spec a Go
+│   │   ├── cure_slp.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_slp.c) portable como spec a Go
+│   │   ├── cure_status.c  # [backend] [core] Caso de prueba de combate (hold_effect/cure_status.c) portable como spec a Go
+│   │   ├── custap_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/custap_berry.c) portable como spec a Go
+│   │   ├── damp_rock.c  # [backend] [core] Caso de prueba de combate (hold_effect/damp_rock.c) portable como spec a Go
+│   │   ├── deep_sea_scale.c  # [backend] [core] Caso de prueba de combate (hold_effect/deep_sea_scale.c) portable como spec a Go
+│   │   ├── deep_sea_tooth.c  # [backend] [core] Caso de prueba de combate (hold_effect/deep_sea_tooth.c) portable como spec a Go
+│   │   ├── defense_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/defense_up.c) portable como spec a Go
+│   │   ├── destiny_knot.c  # [backend] [core] Caso de prueba de combate (hold_effect/destiny_knot.c) portable como spec a Go
+│   │   ├── double_prize.c  # [backend] [core] Caso de prueba de combate (hold_effect/double_prize.c) portable como spec a Go
+│   │   ├── drive.c  # [backend] [core] Caso de prueba de combate (hold_effect/drive.c) portable como spec a Go
+│   │   ├── eject_button.c  # [backend] [core] Caso de prueba de combate (hold_effect/eject_button.c) portable como spec a Go
+│   │   ├── eject_pack.c  # [backend] [core] Caso de prueba de combate (hold_effect/eject_pack.c) portable como spec a Go
+│   │   ├── enigma_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/enigma_berry.c) portable como spec a Go
+│   │   ├── evasion_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/evasion_up.c) portable como spec a Go
+│   │   ├── eviolite.c  # [backend] [core] Caso de prueba de combate (hold_effect/eviolite.c) portable como spec a Go
+│   │   ├── exp_share.c  # [backend] [core] Caso de prueba de combate (hold_effect/exp_share.c) portable como spec a Go
+│   │   ├── expert_belt.c  # [backend] [core] Caso de prueba de combate (hold_effect/expert_belt.c) portable como spec a Go
+│   │   ├── flame_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/flame_orb.c) portable como spec a Go
+│   │   ├── flinch.c  # [backend] [core] Caso de prueba de combate (hold_effect/flinch.c) portable como spec a Go
+│   │   ├── float_stone.c  # [backend] [core] Caso de prueba de combate (hold_effect/float_stone.c) portable como spec a Go
+│   │   ├── focus_band.c  # [backend] [core] Caso de prueba de combate (hold_effect/focus_band.c) portable como spec a Go
+│   │   ├── focus_sash.c  # [backend] [core] Caso de prueba de combate (hold_effect/focus_sash.c) portable como spec a Go
+│   │   ├── friendship_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/friendship_up.c) portable como spec a Go
+│   │   ├── gems.c  # [backend] [core] Caso de prueba de combate (hold_effect/gems.c) portable como spec a Go
+│   │   ├── grip_claw.c  # [backend] [core] Caso de prueba de combate (hold_effect/grip_claw.c) portable como spec a Go
+│   │   ├── griseous_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/griseous_orb.c) portable como spec a Go
+│   │   ├── heat_rock.c  # [backend] [core] Caso de prueba de combate (hold_effect/heat_rock.c) portable como spec a Go
+│   │   ├── heavy_duty_boots.c  # [backend] [core] Caso de prueba de combate (hold_effect/heavy_duty_boots.c) portable como spec a Go
+│   │   ├── icy_rock.c  # [backend] [core] Caso de prueba de combate (hold_effect/icy_rock.c) portable como spec a Go
+│   │   ├── iron_ball.c  # [backend] [core] Caso de prueba de combate (hold_effect/iron_ball.c) portable como spec a Go
+│   │   ├── jaboca_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/jaboca_berry.c) portable como spec a Go
+│   │   ├── kee_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/kee_berry.c) portable como spec a Go
+│   │   ├── lagging_tail.c  # [backend] [core] Caso de prueba de combate (hold_effect/lagging_tail.c) portable como spec a Go
+│   │   ├── leek.c  # [backend] [core] Caso de prueba de combate (hold_effect/leek.c) portable como spec a Go
+│   │   ├── leftovers.c  # [backend] [core] Caso de prueba de combate (hold_effect/leftovers.c) portable como spec a Go
+│   │   ├── life_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/life_orb.c) portable como spec a Go
+│   │   ├── light_ball.c  # [backend] [core] Caso de prueba de combate (hold_effect/light_ball.c) portable como spec a Go
+│   │   ├── light_clay.c  # [backend] [core] Caso de prueba de combate (hold_effect/light_clay.c) portable como spec a Go
+│   │   ├── loaded_dice.c  # [backend] [core] Caso de prueba de combate (hold_effect/loaded_dice.c) portable como spec a Go
+│   │   ├── lucky_egg.c  # [backend] [core] Caso de prueba de combate (hold_effect/lucky_egg.c) portable como spec a Go
+│   │   ├── lucky_punch.c  # [backend] [core] Caso de prueba de combate (hold_effect/lucky_punch.c) portable como spec a Go
+│   │   ├── luminous_moss.c  # [backend] [core] Caso de prueba de combate (hold_effect/luminous_moss.c) portable como spec a Go
+│   │   ├── lustrous_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/lustrous_orb.c) portable como spec a Go
+│   │   ├── macho_brace.c  # [backend] [core] Caso de prueba de combate (hold_effect/macho_brace.c) portable como spec a Go
+│   │   ├── maranga_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/maranga_berry.c) portable como spec a Go
+│   │   ├── mega_stone.c  # [backend] [core] Caso de prueba de combate (hold_effect/mega_stone.c) portable como spec a Go
+│   │   ├── memory.c  # [backend] [core] Caso de prueba de combate (hold_effect/memory.c) portable como spec a Go
+│   │   ├── mental_herb.c  # [backend] [core] Caso de prueba de combate (hold_effect/mental_herb.c) portable como spec a Go
+│   │   ├── metal_powder.c  # [backend] [core] Caso de prueba de combate (hold_effect/metal_powder.c) portable como spec a Go
+│   │   ├── metronome.c  # [backend] [core] Caso de prueba de combate (hold_effect/metronome.c) portable como spec a Go
+│   │   ├── micle_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/micle_berry.c) portable como spec a Go
+│   │   ├── mirror_herb.c  # [backend] [core] Caso de prueba de combate (hold_effect/mirror_herb.c) portable como spec a Go
+│   │   ├── muscle_band.c  # [backend] [core] Caso de prueba de combate (hold_effect/muscle_band.c) portable como spec a Go
+│   │   ├── ogerpon_mask.c  # [backend] [core] Caso de prueba de combate (hold_effect/ogerpon_mask.c) portable como spec a Go
+│   │   ├── plate.c  # [backend] [core] Caso de prueba de combate (hold_effect/plate.c) portable como spec a Go
+│   │   ├── power_herb.c  # [backend] [core] Caso de prueba de combate (hold_effect/power_herb.c) portable como spec a Go
+│   │   ├── power_item.c  # [backend] [core] Caso de prueba de combate (hold_effect/power_item.c) portable como spec a Go
+│   │   ├── prevent_evolve.c  # [backend] [core] Caso de prueba de combate (hold_effect/prevent_evolve.c) portable como spec a Go
+│   │   ├── primal_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/primal_orb.c) portable como spec a Go
+│   │   ├── protective_pads.c  # [backend] [core] Caso de prueba de combate (hold_effect/protective_pads.c) portable como spec a Go
+│   │   ├── punching_glove.c  # [backend] [core] Caso de prueba de combate (hold_effect/punching_glove.c) portable como spec a Go
+│   │   ├── quick_claw.c  # [backend] [core] Caso de prueba de combate (hold_effect/quick_claw.c) portable como spec a Go
+│   │   ├── quick_powder.c  # [backend] [core] Caso de prueba de combate (hold_effect/quick_powder.c) portable como spec a Go
+│   │   ├── random_stat_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/random_stat_up.c) portable como spec a Go
+│   │   ├── red_card.c  # [backend] [core] Caso de prueba de combate (hold_effect/red_card.c) portable como spec a Go
+│   │   ├── repel.c  # [backend] [core] Caso de prueba de combate (hold_effect/repel.c) portable como spec a Go
+│   │   ├── resist_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/resist_berry.c) portable como spec a Go
+│   │   ├── restore_hp.c  # [backend] [core] Caso de prueba de combate (hold_effect/restore_hp.c) portable como spec a Go
+│   │   ├── restore_pct_hp.c  # [backend] [core] Caso de prueba de combate (hold_effect/restore_pct_hp.c) portable como spec a Go
+│   │   ├── restore_pp.c  # [backend] [core] Caso de prueba de combate (hold_effect/restore_pp.c) portable como spec a Go
+│   │   ├── ring_target.c  # [backend] [core] Caso de prueba de combate (hold_effect/ring_target.c) portable como spec a Go
+│   │   ├── rocky_helmet.c  # [backend] [core] Caso de prueba de combate (hold_effect/rocky_helmet.c) portable como spec a Go
+│   │   ├── room_service.c  # [backend] [core] Caso de prueba de combate (hold_effect/room_service.c) portable como spec a Go
+│   │   ├── rowap_berry.c  # [backend] [core] Caso de prueba de combate (hold_effect/rowap_berry.c) portable como spec a Go
+│   │   ├── safety_goggles.c  # [backend] [core] Caso de prueba de combate (hold_effect/safety_goggles.c) portable como spec a Go
+│   │   ├── scope_lens.c  # [backend] [core] Caso de prueba de combate (hold_effect/scope_lens.c) portable como spec a Go
+│   │   ├── shed_shell.c  # [backend] [core] Caso de prueba de combate (hold_effect/shed_shell.c) portable como spec a Go
+│   │   ├── shell_bell.c  # [backend] [core] Caso de prueba de combate (hold_effect/shell_bell.c) portable como spec a Go
+│   │   ├── smooth_rock.c  # [backend] [core] Caso de prueba de combate (hold_effect/smooth_rock.c) portable como spec a Go
+│   │   ├── snowball.c  # [backend] [core] Caso de prueba de combate (hold_effect/snowball.c) portable como spec a Go
+│   │   ├── soul_dew.c  # [backend] [core] Caso de prueba de combate (hold_effect/soul_dew.c) portable como spec a Go
+│   │   ├── sp_attack_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/sp_attack_up.c) portable como spec a Go
+│   │   ├── sp_defense_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/sp_defense_up.c) portable como spec a Go
+│   │   ├── speed_up.c  # [backend] [core] Caso de prueba de combate (hold_effect/speed_up.c) portable como spec a Go
+│   │   ├── sticky_barb.c  # [backend] [core] Caso de prueba de combate (hold_effect/sticky_barb.c) portable como spec a Go
+│   │   ├── terrain_extender.c  # [backend] [core] Caso de prueba de combate (hold_effect/terrain_extender.c) portable como spec a Go
+│   │   ├── terrain_seed.c  # [backend] [core] Caso de prueba de combate (hold_effect/terrain_seed.c) portable como spec a Go
+│   │   ├── thick_club.c  # [backend] [core] Caso de prueba de combate (hold_effect/thick_club.c) portable como spec a Go
+│   │   ├── throat_spray.c  # [backend] [core] Caso de prueba de combate (hold_effect/throat_spray.c) portable como spec a Go
+│   │   ├── toxic_orb.c  # [backend] [core] Caso de prueba de combate (hold_effect/toxic_orb.c) portable como spec a Go
+│   │   ├── type_power.c  # [backend] [core] Caso de prueba de combate (hold_effect/type_power.c) portable como spec a Go
+│   │   ├── utility_umbrella.c  # [backend] [core] Caso de prueba de combate (hold_effect/utility_umbrella.c) portable como spec a Go
+│   │   ├── weakness_policy.c  # [backend] [core] Caso de prueba de combate (hold_effect/weakness_policy.c) portable como spec a Go
+│   │   ├── white_herb.c  # [backend] [core] Caso de prueba de combate (hold_effect/white_herb.c) portable como spec a Go
+│   │   ├── wide_lens.c  # [backend] [core] Caso de prueba de combate (hold_effect/wide_lens.c) portable como spec a Go
+│   │   ├── wise_glasses.c  # [backend] [core] Caso de prueba de combate (hold_effect/wise_glasses.c) portable como spec a Go
+│   │   ├── z_crystal.c  # [backend] [core] Caso de prueba de combate (hold_effect/z_crystal.c) portable como spec a Go
+│   │   └── zoom_lens.c  # [backend] [core] Caso de prueba de combate (hold_effect/zoom_lens.c) portable como spec a Go
+│   ├── inverse_battle.c  # [backend] [extendido] Pruebas de modo Combate Inverso (tabla de tipos invertida)
+│   ├── item_effect/  # [backend] [core] Casos de prueba de uso de ítems curativos/estado en combate (portable a Go)
+│   │   ├── cure_status.c  # [backend] [core] Caso de prueba de combate (item_effect/cure_status.c) portable como spec a Go
+│   │   ├── dire_hit.c  # [backend] [core] Caso de prueba de combate (item_effect/dire_hit.c) portable como spec a Go
+│   │   ├── escape.c  # [backend] [core] Caso de prueba de combate (item_effect/escape.c) portable como spec a Go
+│   │   ├── heal_and_cure_status.c  # [backend] [core] Caso de prueba de combate (item_effect/heal_and_cure_status.c) portable como spec a Go
+│   │   ├── increase_stat.c  # [backend] [core] Caso de prueba de combate (item_effect/increase_stat.c) portable como spec a Go
+│   │   ├── poke_flute.c  # [backend] [core] Caso de prueba de combate (item_effect/poke_flute.c) portable como spec a Go
+│   │   ├── restore_hp.c  # [backend] [core] Caso de prueba de combate (item_effect/restore_hp.c) portable como spec a Go
+│   │   ├── restore_pp.c  # [backend] [core] Caso de prueba de combate (item_effect/restore_pp.c) portable como spec a Go
+│   │   ├── revive.c  # [backend] [core] Caso de prueba de combate (item_effect/revive.c) portable como spec a Go
+│   │   ├── set_mist.c  # [backend] [core] Caso de prueba de combate (item_effect/set_mist.c) portable como spec a Go
+│   │   └── throw_ball.c  # [backend] [core] Caso de prueba de combate (item_effect/throw_ball.c) portable como spec a Go
+│   ├── move.c  # [backend] [core] Pruebas generales de ejecución, precisión y PP de movimientos (portable a Go)
+│   ├── move_animations/  # [client] [extendido] Pruebas de referencia de scripts/secuencias de animaciones de ataques
+│   │   ├── all_anims.c  # [client] [extendido] Caso de prueba de combate (move_animations/all_anims.c) portable como spec a Go
+│   │   └── smack_down.c  # [client] [extendido] Caso de prueba de combate (move_animations/smack_down.c) portable como spec a Go
+│   ├── move_effect/  # [backend] [core] Casos de prueba de efectos principales de movimientos (344 specs portables a Go)
+│   │   ├── absorb.c  # [backend] [core] Caso de prueba de combate (move_effect/absorb.c) portable como spec a Go
+│   │   ├── accuracy_down.c  # [backend] [core] Caso de prueba de combate (move_effect/accuracy_down.c) portable como spec a Go
+│   │   ├── accuracy_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/accuracy_down_2.c) portable como spec a Go
+│   │   ├── accuracy_up.c  # [backend] [core] Caso de prueba de combate (move_effect/accuracy_up.c) portable como spec a Go
+│   │   ├── accuracy_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/accuracy_up_2.c) portable como spec a Go
+│   │   ├── acrobatics.c  # [backend] [core] Caso de prueba de combate (move_effect/acrobatics.c) portable como spec a Go
+│   │   ├── acupressure.c  # [backend] [core] Caso de prueba de combate (move_effect/acupressure.c) portable como spec a Go
+│   │   ├── after_you.c  # [backend] [core] Caso de prueba de combate (move_effect/after_you.c) portable como spec a Go
+│   │   ├── ally_switch.c  # [backend] [core] Caso de prueba de combate (move_effect/ally_switch.c) portable como spec a Go
+│   │   ├── aqua_ring.c  # [backend] [core] Caso de prueba de combate (move_effect/aqua_ring.c) portable como spec a Go
+│   │   ├── aromatic_mist.c  # [backend] [core] Caso de prueba de combate (move_effect/aromatic_mist.c) portable como spec a Go
+│   │   ├── assist.c  # [backend] [core] Caso de prueba de combate (move_effect/assist.c) portable como spec a Go
+│   │   ├── assurance.c  # [backend] [core] Caso de prueba de combate (move_effect/assurance.c) portable como spec a Go
+│   │   ├── attack_accuracy_up.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_accuracy_up.c) portable como spec a Go
+│   │   ├── attack_down.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_down.c) portable como spec a Go
+│   │   ├── attack_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_down_2.c) portable como spec a Go
+│   │   ├── attack_spatk_up.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_spatk_up.c) portable como spec a Go
+│   │   ├── attack_up.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_up.c) portable como spec a Go
+│   │   ├── attack_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_up_2.c) portable como spec a Go
+│   │   ├── attack_up_user_ally.c  # [backend] [core] Caso de prueba de combate (move_effect/attack_up_user_ally.c) portable como spec a Go
+│   │   ├── attract.c  # [backend] [core] Caso de prueba de combate (move_effect/attract.c) portable como spec a Go
+│   │   ├── aura_wheel.c  # [backend] [core] Caso de prueba de combate (move_effect/aura_wheel.c) portable como spec a Go
+│   │   ├── aurora_veil.c  # [backend] [core] Caso de prueba de combate (move_effect/aurora_veil.c) portable como spec a Go
+│   │   ├── autotomize.c  # [backend] [core] Caso de prueba de combate (move_effect/autotomize.c) portable como spec a Go
+│   │   ├── baton_pass.c  # [backend] [core] Caso de prueba de combate (move_effect/baton_pass.c) portable como spec a Go
+│   │   ├── beak_blast.c  # [backend] [core] Caso de prueba de combate (move_effect/beak_blast.c) portable como spec a Go
+│   │   ├── beat_up.c  # [backend] [core] Caso de prueba de combate (move_effect/beat_up.c) portable como spec a Go
+│   │   ├── belch.c  # [backend] [core] Caso de prueba de combate (move_effect/belch.c) portable como spec a Go
+│   │   ├── belly_drum.c  # [backend] [core] Caso de prueba de combate (move_effect/belly_drum.c) portable como spec a Go
+│   │   ├── bestow.c  # [backend] [core] Caso de prueba de combate (move_effect/bestow.c) portable como spec a Go
+│   │   ├── bide.c  # [backend] [core] Caso de prueba de combate (move_effect/bide.c) portable como spec a Go
+│   │   ├── body_press.c  # [backend] [core] Caso de prueba de combate (move_effect/body_press.c) portable como spec a Go
+│   │   ├── bolt_beak.c  # [backend] [core] Caso de prueba de combate (move_effect/bolt_beak.c) portable como spec a Go
+│   │   ├── brine.c  # [backend] [core] Caso de prueba de combate (move_effect/brine.c) portable como spec a Go
+│   │   ├── bulk_up.c  # [backend] [core] Caso de prueba de combate (move_effect/bulk_up.c) portable como spec a Go
+│   │   ├── calm_mind.c  # [backend] [core] Caso de prueba de combate (move_effect/calm_mind.c) portable como spec a Go
+│   │   ├── camouflage.c  # [backend] [core] Caso de prueba de combate (move_effect/camouflage.c) portable como spec a Go
+│   │   ├── captivate.c  # [backend] [core] Caso de prueba de combate (move_effect/captivate.c) portable como spec a Go
+│   │   ├── ceaseless_edge.c  # [backend] [core] Caso de prueba de combate (move_effect/ceaseless_edge.c) portable como spec a Go
+│   │   ├── celebrate.c  # [backend] [core] Caso de prueba de combate (move_effect/celebrate.c) portable como spec a Go
+│   │   ├── change_type_on_item.c  # [backend] [core] Caso de prueba de combate (move_effect/change_type_on_item.c) portable como spec a Go
+│   │   ├── charge.c  # [backend] [core] Caso de prueba de combate (move_effect/charge.c) portable como spec a Go
+│   │   ├── chilly_reception.c  # [backend] [core] Caso de prueba de combate (move_effect/chilly_reception.c) portable como spec a Go
+│   │   ├── chloroblast.c  # [backend] [core] Caso de prueba de combate (move_effect/chloroblast.c) portable como spec a Go
+│   │   ├── clangorous_soul.c  # [backend] [core] Caso de prueba de combate (move_effect/clangorous_soul.c) portable como spec a Go
+│   │   ├── coaching.c  # [backend] [core] Caso de prueba de combate (move_effect/coaching.c) portable como spec a Go
+│   │   ├── coil.c  # [backend] [core] Caso de prueba de combate (move_effect/coil.c) portable como spec a Go
+│   │   ├── collision_course.c  # [backend] [core] Caso de prueba de combate (move_effect/collision_course.c) portable como spec a Go
+│   │   ├── confuse.c  # [backend] [core] Caso de prueba de combate (move_effect/confuse.c) portable como spec a Go
+│   │   ├── conversion.c  # [backend] [core] Caso de prueba de combate (move_effect/conversion.c) portable como spec a Go
+│   │   ├── conversion_2.c  # [backend] [core] Caso de prueba de combate (move_effect/conversion_2.c) portable como spec a Go
+│   │   ├── copycat.c  # [backend] [core] Caso de prueba de combate (move_effect/copycat.c) portable como spec a Go
+│   │   ├── corrosive_gas.c  # [backend] [core] Caso de prueba de combate (move_effect/corrosive_gas.c) portable como spec a Go
+│   │   ├── cosmic_power.c  # [backend] [core] Caso de prueba de combate (move_effect/cosmic_power.c) portable como spec a Go
+│   │   ├── court_change.c  # [backend] [core] Caso de prueba de combate (move_effect/court_change.c) portable como spec a Go
+│   │   ├── curse.c  # [backend] [core] Caso de prueba de combate (move_effect/curse.c) portable como spec a Go
+│   │   ├── dark_void.c  # [backend] [core] Caso de prueba de combate (move_effect/dark_void.c) portable como spec a Go
+│   │   ├── decorate.c  # [backend] [core] Caso de prueba de combate (move_effect/decorate.c) portable como spec a Go
+│   │   ├── defense_curl.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_curl.c) portable como spec a Go
+│   │   ├── defense_down.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_down.c) portable como spec a Go
+│   │   ├── defense_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_down_2.c) portable como spec a Go
+│   │   ├── defense_up.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_up.c) portable como spec a Go
+│   │   ├── defense_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_up_2.c) portable como spec a Go
+│   │   ├── defense_up_3.c  # [backend] [core] Caso de prueba de combate (move_effect/defense_up_3.c) portable como spec a Go
+│   │   ├── defog.c  # [backend] [core] Caso de prueba de combate (move_effect/defog.c) portable como spec a Go
+│   │   ├── destiny_bond.c  # [backend] [core] Caso de prueba de combate (move_effect/destiny_bond.c) portable como spec a Go
+│   │   ├── disable.c  # [backend] [core] Caso de prueba de combate (move_effect/disable.c) portable como spec a Go
+│   │   ├── do_nothing.c  # [backend] [core] Caso de prueba de combate (move_effect/do_nothing.c) portable como spec a Go
+│   │   ├── doodle.c  # [backend] [core] Caso de prueba de combate (move_effect/doodle.c) portable como spec a Go
+│   │   ├── double_power_on_arg_status.c  # [backend] [core] Caso de prueba de combate (move_effect/double_power_on_arg_status.c) portable como spec a Go
+│   │   ├── dragon_cheer.c  # [backend] [core] Caso de prueba de combate (move_effect/dragon_cheer.c) portable como spec a Go
+│   │   ├── dragon_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/dragon_dance.c) portable como spec a Go
+│   │   ├── dragon_darts.c  # [backend] [core] Caso de prueba de combate (move_effect/dragon_darts.c) portable como spec a Go
+│   │   ├── dream_eater.c  # [backend] [core] Caso de prueba de combate (move_effect/dream_eater.c) portable como spec a Go
+│   │   ├── dynamax_double_dmg.c  # [backend] [core] Caso de prueba de combate (move_effect/dynamax_double_dmg.c) portable como spec a Go
+│   │   ├── earthquake.c  # [backend] [core] Caso de prueba de combate (move_effect/earthquake.c) portable como spec a Go
+│   │   ├── echoed_voice.c  # [backend] [core] Caso de prueba de combate (move_effect/echoed_voice.c) portable como spec a Go
+│   │   ├── electric_terrain.c  # [backend] [core] Caso de prueba de combate (move_effect/electric_terrain.c) portable como spec a Go
+│   │   ├── electrify.c  # [backend] [core] Caso de prueba de combate (move_effect/electrify.c) portable como spec a Go
+│   │   ├── electro_ball.c  # [backend] [core] Caso de prueba de combate (move_effect/electro_ball.c) portable como spec a Go
+│   │   ├── embargo.c  # [backend] [core] Caso de prueba de combate (move_effect/embargo.c) portable como spec a Go
+│   │   ├── encore.c  # [backend] [core] Caso de prueba de combate (move_effect/encore.c) portable como spec a Go
+│   │   ├── endeavor.c  # [backend] [core] Caso de prueba de combate (move_effect/endeavor.c) portable como spec a Go
+│   │   ├── endure.c  # [backend] [core] Caso de prueba de combate (move_effect/endure.c) portable como spec a Go
+│   │   ├── entrainment.c  # [backend] [core] Caso de prueba de combate (move_effect/entrainment.c) portable como spec a Go
+│   │   ├── evasion_down.c  # [backend] [core] Caso de prueba de combate (move_effect/evasion_down.c) portable como spec a Go
+│   │   ├── evasion_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/evasion_down_2.c) portable como spec a Go
+│   │   ├── evasion_up.c  # [backend] [core] Caso de prueba de combate (move_effect/evasion_up.c) portable como spec a Go
+│   │   ├── evasion_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/evasion_up_2.c) portable como spec a Go
+│   │   ├── extreme_evoboost.c  # [backend] [core] Caso de prueba de combate (move_effect/extreme_evoboost.c) portable como spec a Go
+│   │   ├── facade.c  # [backend] [core] Caso de prueba de combate (move_effect/facade.c) portable como spec a Go
+│   │   ├── fail_if_not_arg_type.c  # [backend] [core] Caso de prueba de combate (move_effect/fail_if_not_arg_type.c) portable como spec a Go
+│   │   ├── fairy_lock.c  # [backend] [core] Caso de prueba de combate (move_effect/fairy_lock.c) portable como spec a Go
+│   │   ├── false_swipe.c  # [backend] [core] Caso de prueba de combate (move_effect/false_swipe.c) portable como spec a Go
+│   │   ├── fell_stinger.c  # [backend] [core] Caso de prueba de combate (move_effect/fell_stinger.c) portable como spec a Go
+│   │   ├── fickle_beam.c  # [backend] [core] Caso de prueba de combate (move_effect/fickle_beam.c) portable como spec a Go
+│   │   ├── fillet_away.c  # [backend] [core] Caso de prueba de combate (move_effect/fillet_away.c) portable como spec a Go
+│   │   ├── final_gambit.c  # [backend] [core] Caso de prueba de combate (move_effect/final_gambit.c) portable como spec a Go
+│   │   ├── first_turn_only.c  # [backend] [core] Caso de prueba de combate (move_effect/first_turn_only.c) portable como spec a Go
+│   │   ├── fixed_hp_damage.c  # [backend] [core] Caso de prueba de combate (move_effect/fixed_hp_damage.c) portable como spec a Go
+│   │   ├── fixed_percent_damage.c  # [backend] [core] Caso de prueba de combate (move_effect/fixed_percent_damage.c) portable como spec a Go
+│   │   ├── flail.c  # [backend] [core] Caso de prueba de combate (move_effect/flail.c) portable como spec a Go
+│   │   ├── flatter.c  # [backend] [core] Caso de prueba de combate (move_effect/flatter.c) portable como spec a Go
+│   │   ├── fling.c  # [backend] [core] Caso de prueba de combate (move_effect/fling.c) portable como spec a Go
+│   │   ├── flower_shield.c  # [backend] [core] Caso de prueba de combate (move_effect/flower_shield.c) portable como spec a Go
+│   │   ├── focus_energy.c  # [backend] [core] Caso de prueba de combate (move_effect/focus_energy.c) portable como spec a Go
+│   │   ├── focus_punch.c  # [backend] [core] Caso de prueba de combate (move_effect/focus_punch.c) portable como spec a Go
+│   │   ├── follow_me.c  # [backend] [core] Caso de prueba de combate (move_effect/follow_me.c) portable como spec a Go
+│   │   ├── foresight.c  # [backend] [core] Caso de prueba de combate (move_effect/foresight.c) portable como spec a Go
+│   │   ├── foul_play.c  # [backend] [core] Caso de prueba de combate (move_effect/foul_play.c) portable como spec a Go
+│   │   ├── frustration.c  # [backend] [core] Caso de prueba de combate (move_effect/frustration.c) portable como spec a Go
+│   │   ├── fury_cutter.c  # [backend] [core] Caso de prueba de combate (move_effect/fury_cutter.c) portable como spec a Go
+│   │   ├── fusion_combo.c  # [backend] [core] Caso de prueba de combate (move_effect/fusion_combo.c) portable como spec a Go
+│   │   ├── future_sight.c  # [backend] [core] Caso de prueba de combate (move_effect/future_sight.c) portable como spec a Go
+│   │   ├── gastro_acid.c  # [backend] [core] Caso de prueba de combate (move_effect/gastro_acid.c) portable como spec a Go
+│   │   ├── gear_up.c  # [backend] [core] Caso de prueba de combate (move_effect/gear_up.c) portable como spec a Go
+│   │   ├── geomancy.c  # [backend] [core] Caso de prueba de combate (move_effect/geomancy.c) portable como spec a Go
+│   │   ├── glaive_rush.c  # [backend] [core] Caso de prueba de combate (move_effect/glaive_rush.c) portable como spec a Go
+│   │   ├── grassy_glide.c  # [backend] [core] Caso de prueba de combate (move_effect/grassy_glide.c) portable como spec a Go
+│   │   ├── grassy_terrain.c  # [backend] [core] Caso de prueba de combate (move_effect/grassy_terrain.c) portable como spec a Go
+│   │   ├── grav_apple.c  # [backend] [core] Caso de prueba de combate (move_effect/grav_apple.c) portable como spec a Go
+│   │   ├── gravity.c  # [backend] [core] Caso de prueba de combate (move_effect/gravity.c) portable como spec a Go
+│   │   ├── growth.c  # [backend] [core] Caso de prueba de combate (move_effect/growth.c) portable como spec a Go
+│   │   ├── grudge.c  # [backend] [core] Caso de prueba de combate (move_effect/grudge.c) portable como spec a Go
+│   │   ├── guard_split.c  # [backend] [core] Caso de prueba de combate (move_effect/guard_split.c) portable como spec a Go
+│   │   ├── guard_swap.c  # [backend] [core] Caso de prueba de combate (move_effect/guard_swap.c) portable como spec a Go
+│   │   ├── gyro_ball.c  # [backend] [core] Caso de prueba de combate (move_effect/gyro_ball.c) portable como spec a Go
+│   │   ├── hail.c  # [backend] [core] Caso de prueba de combate (move_effect/hail.c) portable como spec a Go
+│   │   ├── happy_hour.c  # [backend] [core] Caso de prueba de combate (move_effect/happy_hour.c) portable como spec a Go
+│   │   ├── haze.c  # [backend] [core] Caso de prueba de combate (move_effect/haze.c) portable como spec a Go
+│   │   ├── heal_bell.c  # [backend] [core] Caso de prueba de combate (move_effect/heal_bell.c) portable como spec a Go
+│   │   ├── heal_block.c  # [backend] [core] Caso de prueba de combate (move_effect/heal_block.c) portable como spec a Go
+│   │   ├── heal_pulse.c  # [backend] [core] Caso de prueba de combate (move_effect/heal_pulse.c) portable como spec a Go
+│   │   ├── healing_wish.c  # [backend] [core] Caso de prueba de combate (move_effect/healing_wish.c) portable como spec a Go
+│   │   ├── heart_swap.c  # [backend] [core] Caso de prueba de combate (move_effect/heart_swap.c) portable como spec a Go
+│   │   ├── heat_crash.c  # [backend] [core] Caso de prueba de combate (move_effect/heat_crash.c) portable como spec a Go
+│   │   ├── helping_hand.c  # [backend] [core] Caso de prueba de combate (move_effect/helping_hand.c) portable como spec a Go
+│   │   ├── hidden_power.c  # [backend] [core] Caso de prueba de combate (move_effect/hidden_power.c) portable como spec a Go
+│   │   ├── hit_enemy_heal_ally.c  # [backend] [core] Caso de prueba de combate (move_effect/hit_enemy_heal_ally.c) portable como spec a Go
+│   │   ├── hit_escape.c  # [backend] [core] Caso de prueba de combate (move_effect/hit_escape.c) portable como spec a Go
+│   │   ├── hit_switch_target.c  # [backend] [core] Caso de prueba de combate (move_effect/hit_switch_target.c) portable como spec a Go
+│   │   ├── hold_hands.c  # [backend] [core] Caso de prueba de combate (move_effect/hold_hands.c) portable como spec a Go
+│   │   ├── hydro_steam.c  # [backend] [core] Caso de prueba de combate (move_effect/hydro_steam.c) portable como spec a Go
+│   │   ├── ice_spinner.c  # [backend] [core] Caso de prueba de combate (move_effect/ice_spinner.c) portable como spec a Go
+│   │   ├── imprison.c  # [backend] [core] Caso de prueba de combate (move_effect/imprison.c) portable como spec a Go
+│   │   ├── ingrain.c  # [backend] [core] Caso de prueba de combate (move_effect/ingrain.c) portable como spec a Go
+│   │   ├── instruct.c  # [backend] [core] Caso de prueba de combate (move_effect/instruct.c) portable como spec a Go
+│   │   ├── ion_deluge.c  # [backend] [core] Caso de prueba de combate (move_effect/ion_deluge.c) portable como spec a Go
+│   │   ├── ivy_cudgel.c  # [backend] [core] Caso de prueba de combate (move_effect/ivy_cudgel.c) portable como spec a Go
+│   │   ├── jungle_healing.c  # [backend] [core] Caso de prueba de combate (move_effect/jungle_healing.c) portable como spec a Go
+│   │   ├── knock_off.c  # [backend] [core] Caso de prueba de combate (move_effect/knock_off.c) portable como spec a Go
+│   │   ├── laser_focus.c  # [backend] [core] Caso de prueba de combate (move_effect/laser_focus.c) portable como spec a Go
+│   │   ├── lash_out.c  # [backend] [core] Caso de prueba de combate (move_effect/lash_out.c) portable como spec a Go
+│   │   ├── last_resort.c  # [backend] [core] Caso de prueba de combate (move_effect/last_resort.c) portable como spec a Go
+│   │   ├── last_respects.c  # [backend] [core] Caso de prueba de combate (move_effect/last_respects.c) portable como spec a Go
+│   │   ├── leech_seed.c  # [backend] [core] Caso de prueba de combate (move_effect/leech_seed.c) portable como spec a Go
+│   │   ├── level_damage.c  # [backend] [core] Caso de prueba de combate (move_effect/level_damage.c) portable como spec a Go
+│   │   ├── life_dew.c  # [backend] [core] Caso de prueba de combate (move_effect/life_dew.c) portable como spec a Go
+│   │   ├── light_screen.c  # [backend] [core] Caso de prueba de combate (move_effect/light_screen.c) portable como spec a Go
+│   │   ├── lock_on.c  # [backend] [core] Caso de prueba de combate (move_effect/lock_on.c) portable como spec a Go
+│   │   ├── low_kick.c  # [backend] [core] Caso de prueba de combate (move_effect/low_kick.c) portable como spec a Go
+│   │   ├── lucky_chant.c  # [backend] [core] Caso de prueba de combate (move_effect/lucky_chant.c) portable como spec a Go
+│   │   ├── lunar_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/lunar_dance.c) portable como spec a Go
+│   │   ├── magic_coat.c  # [backend] [core] Caso de prueba de combate (move_effect/magic_coat.c) portable como spec a Go
+│   │   ├── magic_room.c  # [backend] [core] Caso de prueba de combate (move_effect/magic_room.c) portable como spec a Go
+│   │   ├── magnet_rise.c  # [backend] [core] Caso de prueba de combate (move_effect/magnet_rise.c) portable como spec a Go
+│   │   ├── magnetic_flux.c  # [backend] [core] Caso de prueba de combate (move_effect/magnetic_flux.c) portable como spec a Go
+│   │   ├── magnitude.c  # [backend] [core] Caso de prueba de combate (move_effect/magnitude.c) portable como spec a Go
+│   │   ├── mat_block.c  # [backend] [core] Caso de prueba de combate (move_effect/mat_block.c) portable como spec a Go
+│   │   ├── max_hp_50_recoil.c  # [backend] [core] Caso de prueba de combate (move_effect/max_hp_50_recoil.c) portable como spec a Go
+│   │   ├── me_first.c  # [backend] [core] Caso de prueba de combate (move_effect/me_first.c) portable como spec a Go
+│   │   ├── mean_look.c  # [backend] [core] Caso de prueba de combate (move_effect/mean_look.c) portable como spec a Go
+│   │   ├── memento.c  # [backend] [core] Caso de prueba de combate (move_effect/memento.c) portable como spec a Go
+│   │   ├── metronome.c  # [backend] [core] Caso de prueba de combate (move_effect/metronome.c) portable como spec a Go
+│   │   ├── mimic.c  # [backend] [core] Caso de prueba de combate (move_effect/mimic.c) portable como spec a Go
+│   │   ├── minimize.c  # [backend] [core] Caso de prueba de combate (move_effect/minimize.c) portable como spec a Go
+│   │   ├── miracle_eye.c  # [backend] [core] Caso de prueba de combate (move_effect/miracle_eye.c) portable como spec a Go
+│   │   ├── mirror_move.c  # [backend] [core] Caso de prueba de combate (move_effect/mirror_move.c) portable como spec a Go
+│   │   ├── mist.c  # [backend] [core] Caso de prueba de combate (move_effect/mist.c) portable como spec a Go
+│   │   ├── misty_terrain.c  # [backend] [core] Caso de prueba de combate (move_effect/misty_terrain.c) portable como spec a Go
+│   │   ├── moonlight.c  # [backend] [core] Caso de prueba de combate (move_effect/moonlight.c) portable como spec a Go
+│   │   ├── morning_sun.c  # [backend] [core] Caso de prueba de combate (move_effect/morning_sun.c) portable como spec a Go
+│   │   ├── mud_sport.c  # [backend] [core] Caso de prueba de combate (move_effect/mud_sport.c) portable como spec a Go
+│   │   ├── multi_hit.c  # [backend] [core] Caso de prueba de combate (move_effect/multi_hit.c) portable como spec a Go
+│   │   ├── natural_gift.c  # [backend] [core] Caso de prueba de combate (move_effect/natural_gift.c) portable como spec a Go
+│   │   ├── nature_power.c  # [backend] [core] Caso de prueba de combate (move_effect/nature_power.c) portable como spec a Go
+│   │   ├── nightmare.c  # [backend] [core] Caso de prueba de combate (move_effect/nightmare.c) portable como spec a Go
+│   │   ├── no_retreat.c  # [backend] [core] Caso de prueba de combate (move_effect/no_retreat.c) portable como spec a Go
+│   │   ├── noble_roar.c  # [backend] [core] Caso de prueba de combate (move_effect/noble_roar.c) portable como spec a Go
+│   │   ├── octolock.c  # [backend] [core] Caso de prueba de combate (move_effect/octolock.c) portable como spec a Go
+│   │   ├── ohko.c  # [backend] [core] Caso de prueba de combate (move_effect/ohko.c) portable como spec a Go
+│   │   ├── order_up.c  # [backend] [core] Caso de prueba de combate (move_effect/order_up.c) portable como spec a Go
+│   │   ├── overwrite_ability.c  # [backend] [core] Caso de prueba de combate (move_effect/overwrite_ability.c) portable como spec a Go
+│   │   ├── pain_split.c  # [backend] [core] Caso de prueba de combate (move_effect/pain_split.c) portable como spec a Go
+│   │   ├── paralyze.c  # [backend] [core] Caso de prueba de combate (move_effect/paralyze.c) portable como spec a Go
+│   │   ├── parting_shot.c  # [backend] [core] Caso de prueba de combate (move_effect/parting_shot.c) portable como spec a Go
+│   │   ├── payback.c  # [backend] [core] Caso de prueba de combate (move_effect/payback.c) portable como spec a Go
+│   │   ├── perish_song.c  # [backend] [core] Caso de prueba de combate (move_effect/perish_song.c) portable como spec a Go
+│   │   ├── photon_geyser.c  # [backend] [core] Caso de prueba de combate (move_effect/photon_geyser.c) portable como spec a Go
+│   │   ├── placeholder.c  # [backend] [core] Caso de prueba de combate (move_effect/placeholder.c) portable como spec a Go
+│   │   ├── pledge.c  # [backend] [core] Caso de prueba de combate (move_effect/pledge.c) portable como spec a Go
+│   │   ├── poison.c  # [backend] [core] Caso de prueba de combate (move_effect/poison.c) portable como spec a Go
+│   │   ├── poltergeist.c  # [backend] [core] Caso de prueba de combate (move_effect/poltergeist.c) portable como spec a Go
+│   │   ├── population_bomb.c  # [backend] [core] Caso de prueba de combate (move_effect/population_bomb.c) portable como spec a Go
+│   │   ├── powder.c  # [backend] [core] Caso de prueba de combate (move_effect/powder.c) portable como spec a Go
+│   │   ├── power_based_on_target_hp.c  # [backend] [core] Caso de prueba de combate (move_effect/power_based_on_target_hp.c) portable como spec a Go
+│   │   ├── power_based_on_user_hp.c  # [backend] [core] Caso de prueba de combate (move_effect/power_based_on_user_hp.c) portable como spec a Go
+│   │   ├── power_split.c  # [backend] [core] Caso de prueba de combate (move_effect/power_split.c) portable como spec a Go
+│   │   ├── power_swap.c  # [backend] [core] Caso de prueba de combate (move_effect/power_swap.c) portable como spec a Go
+│   │   ├── power_trick.c  # [backend] [core] Caso de prueba de combate (move_effect/power_trick.c) portable como spec a Go
+│   │   ├── present.c  # [backend] [core] Caso de prueba de combate (move_effect/present.c) portable como spec a Go
+│   │   ├── protect.c  # [backend] [core] Caso de prueba de combate (move_effect/protect.c) portable como spec a Go
+│   │   ├── psyblade.c  # [backend] [core] Caso de prueba de combate (move_effect/psyblade.c) portable como spec a Go
+│   │   ├── psych_up.c  # [backend] [core] Caso de prueba de combate (move_effect/psych_up.c) portable como spec a Go
+│   │   ├── psychic_terrain.c  # [backend] [core] Caso de prueba de combate (move_effect/psychic_terrain.c) portable como spec a Go
+│   │   ├── psycho_shift.c  # [backend] [core] Caso de prueba de combate (move_effect/psycho_shift.c) portable como spec a Go
+│   │   ├── psyshock.c  # [backend] [core] Caso de prueba de combate (move_effect/psyshock.c) portable como spec a Go
+│   │   ├── psywave.c  # [backend] [core] Caso de prueba de combate (move_effect/psywave.c) portable como spec a Go
+│   │   ├── punishment.c  # [backend] [core] Caso de prueba de combate (move_effect/punishment.c) portable como spec a Go
+│   │   ├── purify.c  # [backend] [core] Caso de prueba de combate (move_effect/purify.c) portable como spec a Go
+│   │   ├── pursuit.c  # [backend] [core] Caso de prueba de combate (move_effect/pursuit.c) portable como spec a Go
+│   │   ├── quash.c  # [backend] [core] Caso de prueba de combate (move_effect/quash.c) portable como spec a Go
+│   │   ├── quiver_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/quiver_dance.c) portable como spec a Go
+│   │   ├── rage.c  # [backend] [core] Caso de prueba de combate (move_effect/rage.c) portable como spec a Go
+│   │   ├── rage_fist.c  # [backend] [core] Caso de prueba de combate (move_effect/rage_fist.c) portable como spec a Go
+│   │   ├── raging_bull.c  # [backend] [core] Caso de prueba de combate (move_effect/raging_bull.c) portable como spec a Go
+│   │   ├── rain_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/rain_dance.c) portable como spec a Go
+│   │   ├── rapid_spin.c  # [backend] [core] Caso de prueba de combate (move_effect/rapid_spin.c) portable como spec a Go
+│   │   ├── recoil.c  # [backend] [core] Caso de prueba de combate (move_effect/recoil.c) portable como spec a Go
+│   │   ├── recoil_if_miss.c  # [backend] [core] Caso de prueba de combate (move_effect/recoil_if_miss.c) portable como spec a Go
+│   │   ├── recycle.c  # [backend] [core] Caso de prueba de combate (move_effect/recycle.c) portable como spec a Go
+│   │   ├── reflect.c  # [backend] [core] Caso de prueba de combate (move_effect/reflect.c) portable como spec a Go
+│   │   ├── reflect_damage.c  # [backend] [core] Caso de prueba de combate (move_effect/reflect_damage.c) portable como spec a Go
+│   │   ├── reflect_type.c  # [backend] [core] Caso de prueba de combate (move_effect/reflect_type.c) portable como spec a Go
+│   │   ├── refresh.c  # [backend] [core] Caso de prueba de combate (move_effect/refresh.c) portable como spec a Go
+│   │   ├── rest.c  # [backend] [core] Caso de prueba de combate (move_effect/rest.c) portable como spec a Go
+│   │   ├── restore_hp.c  # [backend] [core] Caso de prueba de combate (move_effect/restore_hp.c) portable como spec a Go
+│   │   ├── retaliate.c  # [backend] [core] Caso de prueba de combate (move_effect/retaliate.c) portable como spec a Go
+│   │   ├── return.c  # [backend] [core] Caso de prueba de combate (move_effect/return.c) portable como spec a Go
+│   │   ├── revelation_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/revelation_dance.c) portable como spec a Go
+│   │   ├── revenge.c  # [backend] [core] Caso de prueba de combate (move_effect/revenge.c) portable como spec a Go
+│   │   ├── revival_blessing.c  # [backend] [core] Caso de prueba de combate (move_effect/revival_blessing.c) portable como spec a Go
+│   │   ├── rising_voltage.c  # [backend] [core] Caso de prueba de combate (move_effect/rising_voltage.c) portable como spec a Go
+│   │   ├── roar.c  # [backend] [core] Caso de prueba de combate (move_effect/roar.c) portable como spec a Go
+│   │   ├── role_play.c  # [backend] [core] Caso de prueba de combate (move_effect/role_play.c) portable como spec a Go
+│   │   ├── rollout.c  # [backend] [core] Caso de prueba de combate (move_effect/rollout.c) portable como spec a Go
+│   │   ├── roost.c  # [backend] [core] Caso de prueba de combate (move_effect/roost.c) portable como spec a Go
+│   │   ├── rototiller.c  # [backend] [core] Caso de prueba de combate (move_effect/rototiller.c) portable como spec a Go
+│   │   ├── round.c  # [backend] [core] Caso de prueba de combate (move_effect/round.c) portable como spec a Go
+│   │   ├── safeguard.c  # [backend] [core] Caso de prueba de combate (move_effect/safeguard.c) portable como spec a Go
+│   │   ├── sandstorm.c  # [backend] [core] Caso de prueba de combate (move_effect/sandstorm.c) portable como spec a Go
+│   │   ├── semi_invulnerable.c  # [backend] [core] Caso de prueba de combate (move_effect/semi_invulnerable.c) portable como spec a Go
+│   │   ├── shed_tail.c  # [backend] [core] Caso de prueba de combate (move_effect/shed_tail.c) portable como spec a Go
+│   │   ├── shell_side_arm.c  # [backend] [core] Caso de prueba de combate (move_effect/shell_side_arm.c) portable como spec a Go
+│   │   ├── shell_smash.c  # [backend] [core] Caso de prueba de combate (move_effect/shell_smash.c) portable como spec a Go
+│   │   ├── shell_trap.c  # [backend] [core] Caso de prueba de combate (move_effect/shell_trap.c) portable como spec a Go
+│   │   ├── shift_gear.c  # [backend] [core] Caso de prueba de combate (move_effect/shift_gear.c) portable como spec a Go
+│   │   ├── shore_up.c  # [backend] [core] Caso de prueba de combate (move_effect/shore_up.c) portable como spec a Go
+│   │   ├── sketch.c  # [backend] [core] Caso de prueba de combate (move_effect/sketch.c) portable como spec a Go
+│   │   ├── skill_swap.c  # [backend] [core] Caso de prueba de combate (move_effect/skill_swap.c) portable como spec a Go
+│   │   ├── sky_drop.c  # [backend] [core] Caso de prueba de combate (move_effect/sky_drop.c) portable como spec a Go
+│   │   ├── sleep.c  # [backend] [core] Caso de prueba de combate (move_effect/sleep.c) portable como spec a Go
+│   │   ├── sleep_talk.c  # [backend] [core] Caso de prueba de combate (move_effect/sleep_talk.c) portable como spec a Go
+│   │   ├── smack_down.c  # [backend] [core] Caso de prueba de combate (move_effect/smack_down.c) portable como spec a Go
+│   │   ├── snatch.c  # [backend] [core] Caso de prueba de combate (move_effect/snatch.c) portable como spec a Go
+│   │   ├── snipe_shot.c  # [backend] [core] Caso de prueba de combate (move_effect/snipe_shot.c) portable como spec a Go
+│   │   ├── snore.c  # [backend] [core] Caso de prueba de combate (move_effect/snore.c) portable como spec a Go
+│   │   ├── snowscape.c  # [backend] [core] Caso de prueba de combate (move_effect/snowscape.c) portable como spec a Go
+│   │   ├── soak.c  # [backend] [core] Caso de prueba de combate (move_effect/soak.c) portable como spec a Go
+│   │   ├── softboiled.c  # [backend] [core] Caso de prueba de combate (move_effect/softboiled.c) portable como spec a Go
+│   │   ├── solar_beam.c  # [backend] [core] Caso de prueba de combate (move_effect/solar_beam.c) portable como spec a Go
+│   │   ├── special_attack_down.c  # [backend] [core] Caso de prueba de combate (move_effect/special_attack_down.c) portable como spec a Go
+│   │   ├── special_attack_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/special_attack_down_2.c) portable como spec a Go
+│   │   ├── special_attack_up.c  # [backend] [core] Caso de prueba de combate (move_effect/special_attack_up.c) portable como spec a Go
+│   │   ├── special_attack_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/special_attack_up_2.c) portable como spec a Go
+│   │   ├── special_attack_up_3.c  # [backend] [core] Caso de prueba de combate (move_effect/special_attack_up_3.c) portable como spec a Go
+│   │   ├── special_defense_down.c  # [backend] [core] Caso de prueba de combate (move_effect/special_defense_down.c) portable como spec a Go
+│   │   ├── special_defense_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/special_defense_down_2.c) portable como spec a Go
+│   │   ├── special_defense_up.c  # [backend] [core] Caso de prueba de combate (move_effect/special_defense_up.c) portable como spec a Go
+│   │   ├── special_defense_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/special_defense_up_2.c) portable como spec a Go
+│   │   ├── speed_down.c  # [backend] [core] Caso de prueba de combate (move_effect/speed_down.c) portable como spec a Go
+│   │   ├── speed_down_2.c  # [backend] [core] Caso de prueba de combate (move_effect/speed_down_2.c) portable como spec a Go
+│   │   ├── speed_swap.c  # [backend] [core] Caso de prueba de combate (move_effect/speed_swap.c) portable como spec a Go
+│   │   ├── speed_up.c  # [backend] [core] Caso de prueba de combate (move_effect/speed_up.c) portable como spec a Go
+│   │   ├── speed_up_2.c  # [backend] [core] Caso de prueba de combate (move_effect/speed_up_2.c) portable como spec a Go
+│   │   ├── spicy_extract.c  # [backend] [core] Caso de prueba de combate (move_effect/spicy_extract.c) portable como spec a Go
+│   │   ├── spikes.c  # [backend] [core] Caso de prueba de combate (move_effect/spikes.c) portable como spec a Go
+│   │   ├── spit_up.c  # [backend] [core] Caso de prueba de combate (move_effect/spit_up.c) portable como spec a Go
+│   │   ├── spite.c  # [backend] [core] Caso de prueba de combate (move_effect/spite.c) portable como spec a Go
+│   │   ├── steal_item.c  # [backend] [core] Caso de prueba de combate (move_effect/steal_item.c) portable como spec a Go
+│   │   ├── stealth_rock.c  # [backend] [core] Caso de prueba de combate (move_effect/stealth_rock.c) portable como spec a Go
+│   │   ├── steel_roller.c  # [backend] [core] Caso de prueba de combate (move_effect/steel_roller.c) portable como spec a Go
+│   │   ├── sticky_web.c  # [backend] [core] Caso de prueba de combate (move_effect/sticky_web.c) portable como spec a Go
+│   │   ├── stockpile.c  # [backend] [core] Caso de prueba de combate (move_effect/stockpile.c) portable como spec a Go
+│   │   ├── stomping_tantrum.c  # [backend] [core] Caso de prueba de combate (move_effect/stomping_tantrum.c) portable como spec a Go
+│   │   ├── stone_axe.c  # [backend] [core] Caso de prueba de combate (move_effect/stone_axe.c) portable como spec a Go
+│   │   ├── stored_power.c  # [backend] [core] Caso de prueba de combate (move_effect/stored_power.c) portable como spec a Go
+│   │   ├── strength_sap.c  # [backend] [core] Caso de prueba de combate (move_effect/strength_sap.c) portable como spec a Go
+│   │   ├── struggle.c  # [backend] [core] Caso de prueba de combate (move_effect/struggle.c) portable como spec a Go
+│   │   ├── stuff_cheeks.c  # [backend] [core] Caso de prueba de combate (move_effect/stuff_cheeks.c) portable como spec a Go
+│   │   ├── substitute.c  # [backend] [core] Caso de prueba de combate (move_effect/substitute.c) portable como spec a Go
+│   │   ├── sucker_punch.c  # [backend] [core] Caso de prueba de combate (move_effect/sucker_punch.c) portable como spec a Go
+│   │   ├── sunny_day.c  # [backend] [core] Caso de prueba de combate (move_effect/sunny_day.c) portable como spec a Go
+│   │   ├── super_effective_on_arg.c  # [backend] [core] Caso de prueba de combate (move_effect/super_effective_on_arg.c) portable como spec a Go
+│   │   ├── swagger.c  # [backend] [core] Caso de prueba de combate (move_effect/swagger.c) portable como spec a Go
+│   │   ├── swallow.c  # [backend] [core] Caso de prueba de combate (move_effect/swallow.c) portable como spec a Go
+│   │   ├── synchronoise.c  # [backend] [core] Caso de prueba de combate (move_effect/synchronoise.c) portable como spec a Go
+│   │   ├── synthesis.c  # [backend] [core] Caso de prueba de combate (move_effect/synthesis.c) portable como spec a Go
+│   │   ├── tailwind.c  # [backend] [core] Caso de prueba de combate (move_effect/tailwind.c) portable como spec a Go
+│   │   ├── take_heart.c  # [backend] [core] Caso de prueba de combate (move_effect/take_heart.c) portable como spec a Go
+│   │   ├── tar_shot.c  # [backend] [core] Caso de prueba de combate (move_effect/tar_shot.c) portable como spec a Go
+│   │   ├── taunt.c  # [backend] [core] Caso de prueba de combate (move_effect/taunt.c) portable como spec a Go
+│   │   ├── teatime.c  # [backend] [core] Caso de prueba de combate (move_effect/teatime.c) portable como spec a Go
+│   │   ├── telekinesis.c  # [backend] [core] Caso de prueba de combate (move_effect/telekinesis.c) portable como spec a Go
+│   │   ├── teleport.c  # [backend] [core] Caso de prueba de combate (move_effect/teleport.c) portable como spec a Go
+│   │   ├── tera_blast.c  # [backend] [core] Caso de prueba de combate (move_effect/tera_blast.c) portable como spec a Go
+│   │   ├── tera_starstorm.c  # [backend] [core] Caso de prueba de combate (move_effect/tera_starstorm.c) portable como spec a Go
+│   │   ├── terrain_boost.c  # [backend] [core] Caso de prueba de combate (move_effect/terrain_boost.c) portable como spec a Go
+│   │   ├── terrain_pulse.c  # [backend] [core] Caso de prueba de combate (move_effect/terrain_pulse.c) portable como spec a Go
+│   │   ├── third_type.c  # [backend] [core] Caso de prueba de combate (move_effect/third_type.c) portable como spec a Go
+│   │   ├── tickle.c  # [backend] [core] Caso de prueba de combate (move_effect/tickle.c) portable como spec a Go
+│   │   ├── tidy_up.c  # [backend] [core] Caso de prueba de combate (move_effect/tidy_up.c) portable como spec a Go
+│   │   ├── topsy_turvy.c  # [backend] [core] Caso de prueba de combate (move_effect/topsy_turvy.c) portable como spec a Go
+│   │   ├── torment.c  # [backend] [core] Caso de prueba de combate (move_effect/torment.c) portable como spec a Go
+│   │   ├── toxic.c  # [backend] [core] Caso de prueba de combate (move_effect/toxic.c) portable como spec a Go
+│   │   ├── toxic_spikes.c  # [backend] [core] Caso de prueba de combate (move_effect/toxic_spikes.c) portable como spec a Go
+│   │   ├── toxic_thread.c  # [backend] [core] Caso de prueba de combate (move_effect/toxic_thread.c) portable como spec a Go
+│   │   ├── transform.c  # [backend] [core] Caso de prueba de combate (move_effect/transform.c) portable como spec a Go
+│   │   ├── trick.c  # [backend] [core] Caso de prueba de combate (move_effect/trick.c) portable como spec a Go
+│   │   ├── trick_room.c  # [backend] [core] Caso de prueba de combate (move_effect/trick_room.c) portable como spec a Go
+│   │   ├── triple_kick.c  # [backend] [core] Caso de prueba de combate (move_effect/triple_kick.c) portable como spec a Go
+│   │   ├── trump_card.c  # [backend] [core] Caso de prueba de combate (move_effect/trump_card.c) portable como spec a Go
+│   │   ├── two_turns_attack.c  # [backend] [core] Caso de prueba de combate (move_effect/two_turns_attack.c) portable como spec a Go
+│   │   ├── two_typed_move.c  # [backend] [core] Caso de prueba de combate (move_effect/two_typed_move.c) portable como spec a Go
+│   │   ├── upper_hand.c  # [backend] [core] Caso de prueba de combate (move_effect/upper_hand.c) portable como spec a Go
+│   │   ├── uproar.c  # [backend] [core] Caso de prueba de combate (move_effect/uproar.c) portable como spec a Go
+│   │   ├── venom_drench.c  # [backend] [core] Caso de prueba de combate (move_effect/venom_drench.c) portable como spec a Go
+│   │   ├── victory_dance.c  # [backend] [core] Caso de prueba de combate (move_effect/victory_dance.c) portable como spec a Go
+│   │   ├── water_sport.c  # [backend] [core] Caso de prueba de combate (move_effect/water_sport.c) portable como spec a Go
+│   │   ├── weather_ball.c  # [backend] [core] Caso de prueba de combate (move_effect/weather_ball.c) portable como spec a Go
+│   │   ├── will_o_wisp.c  # [backend] [core] Caso de prueba de combate (move_effect/will_o_wisp.c) portable como spec a Go
+│   │   ├── wish.c  # [backend] [core] Caso de prueba de combate (move_effect/wish.c) portable como spec a Go
+│   │   ├── wonder_room.c  # [backend] [core] Caso de prueba de combate (move_effect/wonder_room.c) portable como spec a Go
+│   │   └── yawn.c  # [backend] [core] Caso de prueba de combate (move_effect/yawn.c) portable como spec a Go
+│   ├── move_effect_secondary/  # [backend] [core] Casos de prueba de efectos secundarios de movimientos (portable a Go)
+│   │   ├── aromatherapy.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/aromatherapy.c) portable como spec a Go
+│   │   ├── break_screens.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/break_screens.c) portable como spec a Go
+│   │   ├── bug_bite.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/bug_bite.c) portable como spec a Go
+│   │   ├── burn.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/burn.c) portable como spec a Go
+│   │   ├── clear_smog.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/clear_smog.c) portable como spec a Go
+│   │   ├── confusion.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/confusion.c) portable como spec a Go
+│   │   ├── def_minus_1.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/def_minus_1.c) portable como spec a Go
+│   │   ├── dire_claw.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/dire_claw.c) portable como spec a Go
+│   │   ├── flame_burst.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/flame_burst.c) portable como spec a Go
+│   │   ├── flinch.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/flinch.c) portable como spec a Go
+│   │   ├── freeze.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/freeze.c) portable como spec a Go
+│   │   ├── haze.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/haze.c) portable como spec a Go
+│   │   ├── ion_deluge.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/ion_deluge.c) portable como spec a Go
+│   │   ├── leech_seed.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/leech_seed.c) portable como spec a Go
+│   │   ├── light_screen.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/light_screen.c) portable como spec a Go
+│   │   ├── order_up.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/order_up.c) portable como spec a Go
+│   │   ├── paralysis.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/paralysis.c) portable como spec a Go
+│   │   ├── pay_day.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/pay_day.c) portable como spec a Go
+│   │   ├── poison.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/poison.c) portable como spec a Go
+│   │   ├── psychic_noise.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/psychic_noise.c) portable como spec a Go
+│   │   ├── recharge.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/recharge.c) portable como spec a Go
+│   │   ├── recoil_hp_25.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/recoil_hp_25.c) portable como spec a Go
+│   │   ├── reflect.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/reflect.c) portable como spec a Go
+│   │   ├── remove_status.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/remove_status.c) portable como spec a Go
+│   │   ├── salt_cure.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/salt_cure.c) portable como spec a Go
+│   │   ├── smack_down.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/smack_down.c) portable como spec a Go
+│   │   ├── sp_atk_minus_2.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/sp_atk_minus_2.c) portable como spec a Go
+│   │   ├── spd_minus_2.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/spd_minus_2.c) portable como spec a Go
+│   │   ├── steal_stats.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/steal_stats.c) portable como spec a Go
+│   │   ├── stealth_rock.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/stealth_rock.c) portable como spec a Go
+│   │   ├── syrup_bomb.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/syrup_bomb.c) portable como spec a Go
+│   │   ├── thrash.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/thrash.c) portable como spec a Go
+│   │   ├── throat_chop.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/throat_chop.c) portable como spec a Go
+│   │   ├── trap_both.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/trap_both.c) portable como spec a Go
+│   │   ├── tri_attack.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/tri_attack.c) portable como spec a Go
+│   │   └── wrap.c  # [backend] [core] Caso de prueba de combate (move_effect_secondary/wrap.c) portable como spec a Go
+│   ├── move_effects_combined/  # [backend] [core] Casos de prueba de interacciones combinadas entre efectos de movimientos
+│   │   ├── axe_kick.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/axe_kick.c) portable como spec a Go
+│   │   ├── barb_barrage.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/barb_barrage.c) portable como spec a Go
+│   │   ├── flinch_status.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/flinch_status.c) portable como spec a Go
+│   │   ├── hurricane.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/hurricane.c) portable como spec a Go
+│   │   ├── hyperspace_fury.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/hyperspace_fury.c) portable como spec a Go
+│   │   ├── infernal_parade.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/infernal_parade.c) portable como spec a Go
+│   │   ├── make_it_rain.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/make_it_rain.c) portable como spec a Go
+│   │   ├── mind_blown.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/mind_blown.c) portable como spec a Go
+│   │   ├── relic_song.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/relic_song.c) portable como spec a Go
+│   │   ├── toxic_thread.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/toxic_thread.c) portable como spec a Go
+│   │   └── triple_arrows.c  # [backend] [core] Caso de prueba de combate (move_effects_combined/triple_arrows.c) portable como spec a Go
+│   ├── move_flags/  # [backend] [core] Casos de prueba de flags de movimientos (contacto, sonido, pulso, protección, etc.)
+│   │   ├── accuracy_50_in_sun.c  # [backend] [core] Caso de prueba de combate (move_flags/accuracy_50_in_sun.c) portable como spec a Go
+│   │   ├── always_hits_in_hail_snow.c  # [backend] [core] Caso de prueba de combate (move_flags/always_hits_in_hail_snow.c) portable como spec a Go
+│   │   ├── always_hits_in_rain.c  # [backend] [core] Caso de prueba de combate (move_flags/always_hits_in_rain.c) portable como spec a Go
+│   │   ├── cant_use_twice.c  # [backend] [core] Caso de prueba de combate (move_flags/cant_use_twice.c) portable como spec a Go
+│   │   ├── critical_hit_stage.c  # [backend] [core] Caso de prueba de combate (move_flags/critical_hit_stage.c) portable como spec a Go
+│   │   ├── damages_airborne_double_damage.c  # [backend] [core] Caso de prueba de combate (move_flags/damages_airborne_double_damage.c) portable como spec a Go
+│   │   ├── damages_underground.c  # [backend] [core] Caso de prueba de combate (move_flags/damages_underground.c) portable como spec a Go
+│   │   ├── damages_underwater.c  # [backend] [core] Caso de prueba de combate (move_flags/damages_underwater.c) portable como spec a Go
+│   │   ├── explosion.c  # [backend] [core] Caso de prueba de combate (move_flags/explosion.c) portable como spec a Go
+│   │   ├── ignore_type_if_flying_and_ungrounded.c  # [backend] [core] Caso de prueba de combate (move_flags/ignore_type_if_flying_and_ungrounded.c) portable como spec a Go
+│   │   ├── ignores_target_ability.c  # [backend] [core] Caso de prueba de combate (move_flags/ignores_target_ability.c) portable como spec a Go
+│   │   ├── minimize_double_damage.c  # [backend] [core] Caso de prueba de combate (move_flags/minimize_double_damage.c) portable como spec a Go
+│   │   ├── move_has_no_effect_on_same_type.c  # [backend] [core] Caso de prueba de combate (move_flags/move_has_no_effect_on_same_type.c) portable como spec a Go
+│   │   ├── powder.c  # [backend] [core] Caso de prueba de combate (move_flags/powder.c) portable como spec a Go
+│   │   ├── recoil.c  # [backend] [core] Caso de prueba de combate (move_flags/recoil.c) portable como spec a Go
+│   │   └── strike_count.c  # [backend] [core] Caso de prueba de combate (move_flags/strike_count.c) portable como spec a Go
+│   ├── sleep_clause.c  # [backend] [extendido] Pruebas de regla competitiva Sleep Clause
+│   ├── spread_moves.c  # [backend] [core] Pruebas de movimientos múltiples en combates dobles (portable a Go)
+│   ├── starting_status/  # [backend] [core] Casos de prueba de estados iniciales al comenzar combate
+│   │   ├── hazards.c  # [backend] [core] Caso de prueba de combate (starting_status/hazards.c) portable como spec a Go
+│   │   └── terrain.c  # [backend] [core] Caso de prueba de combate (starting_status/terrain.c) portable como spec a Go
+│   ├── status1/  # [backend] [core] Casos de prueba de problemas de estado primarios (parálisis, quemadura, sueño, veneno, hielo)
+│   │   ├── bad_poison.c  # [backend] [core] Caso de prueba de combate (status1/bad_poison.c) portable como spec a Go
+│   │   ├── burn.c  # [backend] [core] Caso de prueba de combate (status1/burn.c) portable como spec a Go
+│   │   ├── freeze.c  # [backend] [core] Caso de prueba de combate (status1/freeze.c) portable como spec a Go
+│   │   ├── frostbite.c  # [backend] [core] Caso de prueba de combate (status1/frostbite.c) portable como spec a Go
+│   │   ├── paralysis.c  # [backend] [core] Caso de prueba de combate (status1/paralysis.c) portable como spec a Go
+│   │   ├── poison.c  # [backend] [core] Caso de prueba de combate (status1/poison.c) portable como spec a Go
+│   │   └── sleep.c  # [backend] [core] Caso de prueba de combate (status1/sleep.c) portable como spec a Go
+│   ├── switch_in_abilities.c  # [backend] [core] Pruebas de orden de activación de habilidades al entrar al campo (portable a Go)
+│   ├── test_runner_features.c  # [descartar] Pruebas internas de macros del harness mGBA; no aplica a Go
+│   ├── trainer_control.c  # [backend] [core] Pruebas de control de equipo y turnos de entrenadores
+│   ├── trainer_control.party  # [data] [core] Fixture de equipo entrenador usado por test/battle/trainer_control.c
+│   ├── trainer_slides.c  # [backend+client] [extendido] Pruebas de diálogos/slides mid-battle de entrenadores
+│   ├── trainer_slides.h  # [backend+client] [extendido] Cabecera de fixture para pruebas de trainer slides
+│   ├── volatiles/  # [backend] [core] Casos de prueba de estados volátiles en combate (confusión, drenadoras, etc.)
+│   │   └── confusion.c  # [backend] [core] Caso de prueba de combate (volatiles/confusion.c) portable como spec a Go
+│   └── weather/  # [backend] [core] Casos de prueba de efectos de clima en combate (sol, lluvia, arena, granizo/nieve)
+│       ├── hail.c  # [backend] [core] Caso de prueba de combate (weather/hail.c) portable como spec a Go
+│       ├── rain.c  # [backend] [core] Caso de prueba de combate (weather/rain.c) portable como spec a Go
+│       ├── sandstorm.c  # [backend] [core] Caso de prueba de combate (weather/sandstorm.c) portable como spec a Go
+│       ├── snow.c  # [backend] [core] Caso de prueba de combate (weather/snow.c) portable como spec a Go
+│       ├── strong_winds.c  # [backend] [core] Caso de prueba de combate (weather/strong_winds.c) portable como spec a Go
+│       └── sunlight.c  # [backend] [core] Caso de prueba de combate (weather/sunlight.c) portable como spec a Go
+├── compression/  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── complex_battle_sprite.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── gossifleur.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_0.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_1.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_2.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_3.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_4.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── large_mode_5.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── ledian.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_0.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_1.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_2.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_3.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_4.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── medium_mode_5.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── mr_mime.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── secondary_tileset.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── simple_battle_sprite.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_bubbles.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_0.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_1.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_2.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_3.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_4.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── small_mode_5.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── smol.c  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_32_32.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_33_31.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_34_30.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_35_29.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_36_28.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_37_27.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_38_26.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_39_25.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_40_24.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_41_23.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_42_22.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_43_21.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_44_20.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_45_19.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_46_18.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_47_17.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_48_16.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_49_15.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_50_14.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_51_13.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_52_12.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_53_11.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_54_10.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_55_9.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_56_8.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_57_7.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_58_6.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_59_5.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_60_4.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_61_3.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_62_2.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── table_63_1.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── tilemap.bin  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   ├── tilemapLarge.bin  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+│   └── tilesetTest.png  # [descartar] Pruebas unitarias del compresor compresSmol/LZ77 propietario de ROM GBA
+├── daycare.c  # [backend] [core] Pruebas unitarias de Guardería y crianza (especificación portable a Go *_test.go)
+├── fpmath.c  # [backend] [core] Pruebas de aritmética de punto fijo (referencia de precisión determinista en Go)
+├── pokemon.c  # [backend] [core] Pruebas unitarias de generación, stats, IVs/EVs y estructura Pokémon (portable a Go)
+├── pokerus.c  # [backend] [extendido] Pruebas unitarias de contagio y duración de Pokérus (portable a Go)
+├── random.c  # [backend] [core] Pruebas del PRNG determinista (referencia para reproducibilidad en Go)
+├── save.c  # [backend+database] [core] Pruebas de integridad de guardado/carga (referencia para persistencia PostgreSQL)
+├── script.c  # [backend] [core] Pruebas del intérprete de scripts de eventos (especificación portable a Go)
+├── species.c  # [backend] [core] Pruebas de integridad de tabla de especies y evoluciones (portable a Go)
+├── sprite.c  # [descartar] Pruebas del sistema de sprites/OAM de hardware GBA; LibGDX usa su propio motor gráfico
+├── test_runner.c  # [descartar] Harness C del ejecutor de tests dentro de ROM/mGBA; Go usa 'go test'
+├── test_runner_args.c  # [descartar] Parser de argumentos CLI del test runner mGBA
+├── test_runner_battle.c  # [descartar] Harness de pruebas de combate específico de mGBA/ROM GBA
+├── test_test_runner.c  # [descartar] Autotests del propio harness mGBA de pokeemerald-expansion
+└── text.c  # [descartar] Pruebas del renderizador de texto bitmap GBA; LibGDX gestiona tipografía y UI
+
+tools/
+├── aif2pcm/  # [descartar] Herramienta C de conversión de audio AIFF a PCM crudo para ROM GBA
+│   └── aif2pcm  # [descartar] Herramienta C de conversión de audio AIFF a PCM crudo para ROM GBA
+├── bin2c/  # [descartar] Herramienta C para incrustar binarios como arrays C en compilación GBA
+│   ├── .gitignore  # [descartar] Herramienta C para incrustar binarios como arrays C en compilación GBA
+│   ├── LICENSE  # [descartar] Herramienta C para incrustar binarios como arrays C en compilación GBA
+│   ├── Makefile  # [descartar] Herramienta C para incrustar binarios como arrays C en compilación GBA
+│   └── bin2c.c  # [descartar] Herramienta C para incrustar binarios como arrays C en compilación GBA
+├── compresSmol/  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── Makefile  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── compresSmol.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── compressAlgo.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── compressAlgo.h  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── compressSmolTiles.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── compressSmolTiles.h  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── fileDispatcher.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── fileDispatcher.h  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── mainTiles.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   ├── tANS.cpp  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+│   └── tANS.h  # [descartar] Compresor propietario de tiles/sprites para ROM GBA
+├── gbafix/  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+│   ├── .gitignore  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+│   ├── COPYING  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+│   ├── Makefile  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+│   ├── elf.h  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+│   └── gbafix.c  # [descartar] Utilidad para parchar cabeceras y checksum de archivos .gba
+├── gbagfx/  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── .gitignore  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── LICENSE  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── Makefile  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── convert_png.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── convert_png.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── font.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── font.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── gfx.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── gfx.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── global.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── huff.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── huff.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── jasc_pal.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── jasc_pal.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── lz.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── lz.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── main.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── options.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── rl.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── rl.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   ├── util.c  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+│   └── util.h  # [descartar] Conversor de PNG/PAL a formatos binarios 4bpp/8bpp/gbapal de GBA
+├── jsonproc/  # [data] [extendido] Referencia de procesador de plantillas JSON de PBH (útil para diseñar el extractor a JSON)
+│   ├── .gitignore  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+│   ├── Makefile  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+│   ├── inja.hpp  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+│   ├── jsonproc.cpp  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+│   ├── jsonproc.h  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+│   └── nlohmann/  # [data] [extendido] Subcarpeta de herramienta de referencia jsonproc (nlohmann)
+│       └── json.hpp  # [data] [extendido] Archivo de herramienta de referencia jsonproc (esquema/parser de datos PBH)
+├── learnset_helpers/  # [data] [extendido] Scripts Python de referencia para estructura y validación de learnsets de especies
+│   ├── make_learnables.py  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│   ├── make_teachables.py  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│   ├── make_teaching_types.py  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│   ├── make_tutors.py  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│   └── porymoves_files/  # [data] [extendido] Subcarpeta de herramienta de referencia learnset_helpers (porymoves_files)
+│       ├── b2w2.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── bdsp.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── bw.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── c.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── dp.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── frlg.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── gs.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── hgss.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── la.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── lgpe.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── oras.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── pt.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── rgb.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── rse.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── sm.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── sv.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── swsh.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── usum.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── xd.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── xy.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       ├── y.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+│       └── za.json  # [data] [extendido] Archivo de herramienta de referencia learnset_helpers (esquema/parser de datos PBH)
+├── mapjson/  # [data] [extendido] Referencia del esquema y parser de data/maps/*/map.json y map_groups.json
+│   ├── .gitignore  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   ├── Makefile  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   ├── json11.cpp  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   ├── json11.h  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   ├── mapjson.cpp  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   ├── mapjson.h  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+│   └── required_map_defines.json  # [data] [extendido] Archivo de herramienta de referencia mapjson (esquema/parser de datos PBH)
+├── mgba/  # [descartar] Scripts/configuración del emulador mGBA para correr la ROM
+│   ├── README.md  # [descartar] Scripts/configuración del emulador mGBA para correr la ROM
+│   ├── mgba-rom-test  # [descartar] Scripts/configuración del emulador mGBA para correr la ROM
+│   ├── mgba-rom-test-mac  # [descartar] Scripts/configuración del emulador mGBA para correr la ROM
+│   └── mgba-rom-test.exe  # [descartar] Scripts/configuración del emulador mGBA para correr la ROM
+├── mgba-rom-test-hydra/  # [descartar] Orquestador paralelo de tests en emulador mGBA
+│   ├── .gitignore  # [descartar] Orquestador paralelo de tests en emulador mGBA
+│   ├── Makefile  # [descartar] Orquestador paralelo de tests en emulador mGBA
+│   ├── elf.h  # [descartar] Orquestador paralelo de tests en emulador mGBA
+│   └── main.c  # [descartar] Orquestador paralelo de tests en emulador mGBA
+├── mid2agb/  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── .gitignore  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── LICENSE  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── Makefile  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── agb.cpp  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── agb.h  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── error.cpp  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── error.h  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── main.cpp  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── main.h  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── midi.cpp  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── midi.h  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   ├── tables.cpp  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+│   └── tables.h  # [descartar] Compilador de archivos MIDI a ensamblador M4A para ROM GBA
+├── misc/  # [descartar] Utilidades menores del toolchain de compilación GBA
+│   └── make_scr_cmd_constants.py  # [descartar] Utilidades menores del toolchain de compilación GBA
+├── patchelf/  # [descartar] Utilidad de parcheo de binarios ELF del entorno de build
+│   ├── .gitignore  # [descartar] Utilidad de parcheo de binarios ELF del entorno de build
+│   ├── Makefile  # [descartar] Utilidad de parcheo de binarios ELF del entorno de build
+│   ├── elf.h  # [descartar] Utilidad de parcheo de binarios ELF del entorno de build
+│   └── patchelf.c  # [descartar] Utilidad de parcheo de binarios ELF del entorno de build
+├── preproc/  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── .gitignore  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── LICENSE  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── Makefile  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── asm_file.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── asm_file.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── c_file.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── c_file.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── char_util.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── charmap.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── charmap.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── io.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── io.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── preproc.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── preproc.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── string_parser.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── string_parser.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   ├── utf8.cpp  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+│   └── utf8.h  # [descartar] Preprocesador de charmap y strings de compilación ROM GBA
+├── ramscrgen/  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── .gitignore  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── LICENSE  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── Makefile  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── char_util.h  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── elf.cpp  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── elf.h  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── main.cpp  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── ramscrgen.h  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   ├── sym_file.cpp  # [descartar] Generador de linker scripts de RAM del hardware GBA
+│   └── sym_file.h  # [descartar] Generador de linker scripts de RAM del hardware GBA
+├── rsfont/  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── .gitignore  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── LICENSE  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── Makefile  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── convert_png.c  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── convert_png.h  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── font.c  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── font.h  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── gfx.h  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── global.h  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── main.c  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   ├── util.c  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+│   └── util.h  # [descartar] Herramienta de fuentes bitmap propietarias de GBA
+├── scaninc/  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── .gitignore  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── LICENSE  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── Makefile  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── asm_file.cpp  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── asm_file.h  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── c_file.cpp  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── c_file.h  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── scaninc.cpp  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── scaninc.h  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   ├── source_file.cpp  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+│   └── source_file.h  # [descartar] Escáner de dependencias .inc para Makefile de compilación GBA
+├── trainerproc/  # [data] [extendido] Referencia del parser de archivos .party (trainers.party) para el extractor de datos
+│   ├── .gitignore  # [data] [extendido] Archivo de herramienta de referencia trainerproc (esquema/parser de datos PBH)
+│   ├── Makefile  # [data] [extendido] Archivo de herramienta de referencia trainerproc (esquema/parser de datos PBH)
+│   └── main.c  # [data] [extendido] Archivo de herramienta de referencia trainerproc (esquema/parser de datos PBH)
+├── wav2agb/  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── .gitignore  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── LICENSE  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── Makefile  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── README.md  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── converter.cpp  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── converter.h  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── test_fast_compress.sh  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── wav2agb.cpp  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   ├── wav_file.cpp  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+│   └── wav_file.h  # [descartar] Conversor de WAV a formato DirectSound ensamblador de GBA
+└── wild_encounters/  # [data] [extendido] Referencia de esquema y generación de tablas de encuentros salvajes
+    └── wild_encounters_to_header.py  # [data] [extendido] Archivo de herramienta de referencia wild_encounters (esquema/parser de datos PBH)

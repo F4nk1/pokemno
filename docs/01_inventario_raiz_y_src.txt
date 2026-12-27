@@ -1,0 +1,634 @@
+# INVENTARIO EXHAUSTIVO POKEEMERALD-BASE-HISPANA (PBH)
+# BLOQUE 1: RAÍZ (41 entradas) + src/ COMPLETO (561 entradas) = 602 líneas anotadas
+# Commit de referencia PBH: 74c8121f (https://github.com/ivaantxo/Pokeemerald-Base-Hispana)
+# Comando equivalente en local para comparar 1:1:
+#   Raíz: LC_ALL=C tree -a -L 1 -I .git
+#   src/: LC_ALL=C tree -a src
+#
+# Convención de etiquetas tras '#':
+#   Destino:   [backend] | [client] | [backend+client] | [database] | [data] | [descartar]
+#   Prioridad: [core] | [extendido] | [omitir]  (omitida en [descartar], que siempre lleva motivo)
+#
+# Resumen exacto de src/ (561 entradas):
+#   Destino [data]                  : 145
+#   Destino [descartar]             : 136
+#   Destino [client]                : 133
+#   Destino [backend]               : 74
+#   Destino [backend+client]        : 47
+#   Destino [backend+database]      : 21
+#   Destino [backend+client+database]: 5
+#   Prioridad [core]                : 193
+#   Prioridad [omitir]              : 117
+#   Prioridad [extendido]           : 115
+
+================================================================================
+SECCIÓN 1: RAÍZ DEL REPOSITORIO (LC_ALL=C tree -a -L 1 -I .git)
+================================================================================
+.
+├── .all-contributorsrc  # [descartar] Metadatos de contribuidores del repo PBH en GitHub
+├── .gitattributes  # [descartar] Configuración Git específica del repo PBH
+├── .github  # [descartar] Workflows CI/templates propios del repo PBH (se revisará en bloque de cierre)
+├── .gitignore  # [descartar] Reglas de archivos ignorados de compilación GBA/devkitARM
+├── CHANGELOG.md  # [descartar] Historial de versiones de pokeemerald-expansion/PBH (solo referencia)
+├── CONTRIBUTING.md  # [descartar] Guía de contribución al repo PBH
+├── CREDITS.md  # [data] [core] Créditos de sprites, código y traducción hispana a conservar en créditos del MMO
+├── FEATURES.md  # [descartar] Lista documental de features de pokeemerald-expansion (solo referencia)
+├── INSTALL.md  # [descartar] Instrucciones de compilación de ROM GBA con devkitARM/agbcc
+├── Makefile  # [descartar] Build system de ROM GBA (.gba); reemplazado por Go/Gradle/Makefile del MMO
+├── README.md  # [descartar] README original de pokeemerald-expansion
+├── README_PBH.md  # [descartar] README de Pokeemerald-Base-Hispana
+├── asm  # [descartar] Código ensamblador ARM/Thumb de GBA (se auditará archivo por archivo en bloque siguiente)
+├── asmdiff.ps1  # [descartar] Script PowerShell para comparar binario ROM GBA contra baserom
+├── asmdiff.sh  # [descartar] Script Bash para comparar binario ROM GBA contra baserom
+├── audio_rules.mk  # [descartar] Reglas Make de compilación de audio MIDI/WAV a formato GBA M4A
+├── build_tools.sh  # [descartar] Script para compilar herramientas C/C++ nativas de build GBA (tools/)
+├── charmap.txt  # [data] [core] Tabla de codificación de caracteres GBA a UTF-8 español; referencia del extractor de textos
+├── check_history.sh  # [descartar] Script auxiliar de verificación de commits en Git de PBH
+├── config.mk  # [descartar] Variables de entorno de toolchain GBA (devkitARM, modern/agbcc)
+├── constants  # [data] [core] Constantes de ensamblador/macros de PBH (se auditará en bloque siguiente)
+├── data  # [data] [core] Mapas, scripts de eventos, textos y layouts de Hoenn (se auditará carpeta por carpeta)
+├── dev_scripts  # [descartar] Scripts internos de mantenimiento del equipo de pokeemerald-expansion
+├── docs  # [descartar] Documentación interna de pokeemerald-expansion y tutoriales de ROM-hacking
+├── graphics  # [data] [core] Sprites, tilesets, paletas e iconos fuente del cliente (se auditará en su bloque)
+├── graphics_file_rules.mk  # [descartar] Reglas Make para empaquetar PNG a 4bpp/gbapal de GBA
+├── include  # [backend+client] [core] Cabeceras C, constantes, enums y structs del motor (siguiente bloque a auditar)
+├── json_data_rules.mk  # [descartar] Reglas Make que invocan jsonproc sobre plantillas GBA
+├── ld_script_modern.ld  # [descartar] Linker script de mapa de memoria ROM/EWRAM/IWRAM de GBA (GCC modern)
+├── ld_script_test.ld  # [descartar] Linker script GBA para ROM de tests en mGBA
+├── libagbsyscall  # [descartar] Wrappers de syscalls BIOS del hardware GBA (SWI)
+├── make_tools.mk  # [descartar] Reglas Make para construir binarios auxiliares de tools/
+├── map_data_rules.mk  # [descartar] Reglas Make para compilar mapas JSON con mapjson a ensamblador GBA
+├── migration_scripts  # [descartar] Scripts de migración entre versiones antiguas de pokeemerald-expansion
+├── rom.sha1  # [descartar] Checksum SHA-1 de la ROM original de Pokémon Esmeralda GBA
+├── sound  # [data] [core] Música MIDI, efectos de sonido y gritos Pokémon (se auditará en su bloque)
+├── spritesheet_rules.mk  # [descartar] Reglas Make para convertir spritesheets a formato GBA
+├── src  # [backend+client] [core] Código fuente C principal y tablas src/data/ (auditado completo abajo)
+├── test  # [backend] [extendido] Suite de tests de mecánicas de batalla/habilidades/ítems (referencia de casos borde)
+├── tools  # [descartar] Herramientas C/Python de build GBA (preproc, gbagfx, mapjson, ramscrgen)
+└── trainer_rules.mk  # [descartar] Reglas Make para compilar trainers.party a cabeceras C de GBA
+
+================================================================================
+SECCIÓN 2: CARPETA src/ COMPLETA (LC_ALL=C tree -a src)
+================================================================================
+src
+├── AgbRfu_LinkManager.c  # [descartar] Driver del Wireless Adapter GBA (RFU); reemplazado por WebSocket/Protobuf
+├── agb_flash.c  # [descartar] Driver de memoria Flash física del cartucho GBA; reemplazado por PostgreSQL
+├── agb_flash_1m.c  # [descartar] Identificación de chip Flash 1Mbit de cartucho GBA
+├── agb_flash_le.c  # [descartar] Tabla de comandos Flash chip LE de cartucho GBA
+├── agb_flash_mx.c  # [descartar] Programación de sectores Flash chip MX de cartucho GBA
+├── apprentice.c  # [backend] [omitir] Sistema de Aprendiz de la Torre Batalla (Frente Batalla)
+├── apricorn_tree.c  # [backend+database] [extendido] Árboles de Bonguris diarios (recolección y reset diario)
+├── assertf.c  # [descartar] Implementación printf/assert para consola de debug mGBA
+├── bard_music.c  # [client] [omitir] Opcional (baja prioridad): melodías personalizables del Bardo de Malvalona (requiere desacoplar de Easy Chat)
+├── battle_ai_field_statuses.c  # [backend] [core] Evaluación de IA para clima, terrenos y estados de campo
+├── battle_ai_items.c  # [backend] [core] Decisión de IA de entrenadores para usar objetos curativos/estado en combate
+├── battle_ai_main.c  # [backend] [core] Motor principal de puntuación y selección de movimientos de la IA de combate
+├── battle_ai_switch.c  # [backend] [core] Lógica de IA para cambios de Pokémon y cálculo de hazards al entrar
+├── battle_ai_util.c  # [backend] [core] Utilidades de IA: simulación de daño, velocidades, inmunidades y efectos
+├── battle_anim.c  # [client] [extendido] Motor de reproducción de animaciones de ataques en combate
+├── battle_anim_bug.c  # [client] [extendido] Animaciones visuales de movimientos tipo Bicho
+├── battle_anim_dark.c  # [client] [extendido] Animaciones visuales de movimientos tipo Siniestro
+├── battle_anim_dragon.c  # [client] [extendido] Animaciones visuales de movimientos tipo Dragón
+├── battle_anim_effects_1.c  # [client] [extendido] Partículas y efectos genéricos de animación de combate (lote 1)
+├── battle_anim_effects_2.c  # [client] [extendido] Partículas y efectos genéricos de animación de combate (lote 2)
+├── battle_anim_effects_3.c  # [client] [extendido] Partículas y efectos genéricos de animación de combate (lote 3)
+├── battle_anim_electric.c  # [client] [extendido] Animaciones visuales de movimientos tipo Eléctrico
+├── battle_anim_fight.c  # [client] [extendido] Animaciones visuales de movimientos tipo Lucha
+├── battle_anim_fire.c  # [client] [extendido] Animaciones visuales de movimientos tipo Fuego
+├── battle_anim_flying.c  # [client] [extendido] Animaciones visuales de movimientos tipo Volador
+├── battle_anim_ghost.c  # [client] [extendido] Animaciones visuales de movimientos tipo Fantasma
+├── battle_anim_ground.c  # [client] [extendido] Animaciones visuales de movimientos tipo Tierra
+├── battle_anim_ice.c  # [client] [extendido] Animaciones visuales de movimientos tipo Hielo
+├── battle_anim_mon_movement.c  # [client] [core] Animaciones básicas de sacudida/retroceso/desplazamiento del sprite en combate
+├── battle_anim_mons.c  # [client] [extendido] Trayectorias de proyectiles y trazas de sprites en combate
+├── battle_anim_new.c  # [client] [extendido] Animaciones de movimientos modernos (Gen 4–9 y mecánicas nuevas)
+├── battle_anim_normal.c  # [client] [extendido] Animaciones visuales de movimientos tipo Normal y mezclas de paleta
+├── battle_anim_poison.c  # [client] [extendido] Animaciones visuales de movimientos tipo Veneno
+├── battle_anim_psychic.c  # [client] [extendido] Animaciones visuales de movimientos tipo Psíquico
+├── battle_anim_rock.c  # [client] [extendido] Animaciones visuales de movimientos tipo Roca
+├── battle_anim_smokescreen.c  # [client] [extendido] Efecto específico de Pantalla de Humo
+├── battle_anim_sound_tasks.c  # [client] [extendido] Tareas de SFX y paneo estéreo sincronizados con ataques
+├── battle_anim_status_effects.c  # [client] [core] Efectos visuales de estados alterados (quemado, congelado, veneno, parálisis)
+├── battle_anim_throw.c  # [client] [core] Animación de lanzamiento de Poké Ball, captura y flash de subida de nivel
+├── battle_anim_utility_funcs.c  # [client] [extendido] Helpers de blending y fades de sprites en animaciones de combate
+├── battle_anim_water.c  # [client] [extendido] Animaciones visuales de movimientos tipo Agua
+├── battle_arena.c  # [backend] [omitir] Reglas del Dojo Batalla (Frente Batalla)
+├── battle_bg.c  # [client] [core] Selección y carga de fondo de combate según bioma/mapa
+├── battle_controller_link_opponent.c  # [descartar] Controlador de oponente por Cable Link GBA; reemplazado por PvP WebSocket
+├── battle_controller_link_partner.c  # [descartar] Controlador de compañero por Cable Link GBA; reemplazado por protocolo MMO
+├── battle_controller_oak_old_man.c  # [descartar] Controlador de tutorial de captura de FRLG (no usado en Hoenn MMO)
+├── battle_controller_opponent.c  # [backend] [core] Controlador de decisiones de rival salvaje/entrenador NPC
+├── battle_controller_player.c  # [client] [core] Interfaz/controlador de acciones del jugador en combate (luchar/bolsa/equipo/huir)
+├── battle_controller_player_partner.c  # [backend] [extendido] Controlador de compañero IA en combates dobles cooperativos
+├── battle_controller_recorded_opponent.c  # [client] [extendido] Referencia de controlador de oponente para modo replay de combates
+├── battle_controller_recorded_partner.c  # [client] [extendido] Referencia de controlador de compañero para modo replay de combates
+├── battle_controller_recorded_player.c  # [client] [extendido] Referencia de controlador de jugador para modo replay de combates
+├── battle_controller_safari.c  # [backend+client] [extendido] Controlador de acciones especiales de la Zona Safari (cebo/roca/ball)
+├── battle_controller_wally.c  # [backend+client] [extendido] Referencia del tutorial guionizado de captura de Blasco en Ruta 102
+├── battle_controllers.c  # [backend+client] [core] Referencia del contrato de comandos motor <-> controlador de combate (base para diseñar eventos Protobuf; se descarta el transporte Link GBA)
+├── battle_debug.c  # [descartar] Menú de depuración in-game de combates en ROM GBA
+├── battle_dome.c  # [backend] [omitir] Torneo de la Cúpula Batalla (Frente Batalla)
+├── battle_dynamax.c  # [backend] [omitir] Mecánica Dynamax/Gigamax (fuera de alcance base Esmeralda + Mega)
+├── battle_end_turn.c  # [backend] [core] Resolución de fin de turno: clima, terrenos, veneno, drenadoras, restos, trampas
+├── battle_factory.c  # [backend] [omitir] Lógica de renta de equipos de la Fábrica Batalla (Frente Batalla)
+├── battle_factory_screen.c  # [client] [omitir] Pantalla de selección de Pokémon de la Fábrica Batalla
+├── battle_frontier.c  # [backend] [omitir] Orquestador general de instalaciones del Frente Batalla
+├── battle_gfx_sfx_util.c  # [client] [core] Utilidades de sprites de entrenadores, sustituto y SFX durante combate
+├── battle_gimmick.c  # [backend+client] [core] Marco común de activación de mecánicas especiales (Megaevolución)
+├── battle_hold_effects.c  # [backend] [core] Activación de objetos equipados (bayas, hierbas, vidasfera, cinta elegida, etc.)
+├── battle_interface.c  # [client] [core] HUD de combate: barras de HP/EXP, iconos de estado, cajas de salud y equipo
+├── battle_intro.c  # [client] [core] Secuencia de entrada de cámara/sprites al iniciar combate
+├── battle_main.c  # [backend] [core] Ciclo principal de combate: orden de turnos, velocidades, daño, críticos y victoria/derrota
+├── battle_message.c  # [backend+client] [core] Construcción/expansión de mensajes de combate en español (eventos -> texto)
+├── battle_move_resolution.c  # [backend] [core] Resolución paso a paso de movimientos: precisión, protección, contacto, cargas
+├── battle_palace.c  # [backend] [omitir] Reglas del Palacio Batalla según naturaleza (Frente Batalla)
+├── battle_partner.c  # [backend] [extendido] Construcción de equipo de compañero IA en combates multi
+├── battle_pike.c  # [backend] [omitir] Lógica de salas aleatorias de la Sierpe Batalla (Frente Batalla)
+├── battle_pyramid.c  # [backend] [omitir] Generador de pisos oscuros de la Pirámide Batalla (Frente Batalla)
+├── battle_pyramid_bag.c  # [client] [omitir] Mochila separada de la Pirámide Batalla
+├── battle_records.c  # [client] [omitir] Pantalla de récords de Torre/Colina Entrenador
+├── battle_script_commands.c  # [backend] [core] Reglas y efectos concretos de los ~300 efectos de movimientos, stats, captura y EXP
+├── battle_setup.c  # [backend] [core] Inicialización de combates (salvaje, entrenador, revancha, líder, estático, doble)
+├── battle_special.c  # [descartar] Exclusivo del periférico físico e-Reader GBA (checksum/mensajes de tarjetas); en MMO cualquier entrenador especial usa battle_setup.c + trainers.party
+├── battle_switch_in.c  # [backend] [core] Eventos al entrar al campo: Intimidación, clima, púas, trampa rocas, habilidades
+├── battle_tent.c  # [backend] [omitir] Reglas de las Tiendas de Batalla de Hoenn
+├── battle_terastal.c  # [backend] [omitir] Mecánica Teracristalización (fuera de alcance base)
+├── battle_tower.c  # [backend] [omitir] Lógica de rachas y oponentes de la Torre Batalla
+├── battle_transition.c  # [client] [core] Transiciones visuales de pantalla del overworld hacia combate
+├── battle_transition_frontier.c  # [client] [omitir] Transición especial con logo del Frente Batalla
+├── battle_tv.c  # [backend] [extendido] Generación de noticias de TV tras combates destacados (complemento directo de tv.c)
+├── battle_util.c  # [backend] [core] Motor central de reglas: habilidades, tipos, pantallas, estados, clima y chequeos de combate
+├── battle_util2.c  # [backend] [core] Helpers de recursos de combate, amistad al debilitarse y orden de equipo
+├── battle_z_move.c  # [backend] [omitir] Mecánica Movimientos Z (fuera de alcance base)
+├── berry.c  # [backend+database] [extendido] Crecimiento por etapas, riego y cosecha de árboles de bayas
+├── berry_blender.c  # [client] [omitir] Minijuego Licuabayas de Concursos
+├── berry_crush.c  # [backend+client] [extendido] Minijuego cooperativo Machacabayas adaptado a salas multijugador MMO
+├── berry_fix_graphics.c  # [descartar] Gráficos del parche histórico Berry Glitch de Rubí/Zafiro GBA
+├── berry_fix_program.c  # [descartar] Programa multiboot del parche Berry Glitch para GBA
+├── berry_powder.c  # [backend+database] [extendido] Moneda Polvo Baya y canje de premios de Machacabayas
+├── berry_tag_screen.c  # [client] [extendido] Pantalla de ficha informativa de cada baya
+├── bg.c  # [descartar] Driver de capas de fondo hardware BG0–BG3 de GBA; reemplazado por LibGDX
+├── bike.c  # [backend+client] [core] Física y estados de Bici Carrera y Bici Acrobática (velocidad, rampas, saltos)
+├── birch_pc.c  # [backend] [extendido] Evaluación de progreso de la Pokédex por el Prof. Abedul
+├── blit.c  # [descartar] Blitting de bitmaps 4bpp/8bpp en VRAM GBA; reemplazado por LibGDX
+├── braille.c  # [client] [extendido] Renderizado de fuente Braille para cámaras de los Regis
+├── braille_puzzles.c  # [backend] [extendido] Validación de puzzles Braille (Cámara Sellada y tumbas de Regirock/Regice/Registeel)
+├── cable_car.c  # [client] [extendido] Escena animada del Teleférico del Monte Cenizo
+├── cable_club.c  # [backend+client] [extendido] Referencia del flujo de salas multijugador en Centros Pokémon (PvP, intercambios y minijuegos sobre WebSocket)
+├── caps.c  # [backend] [core] Level cap dinámico por medallas y soft cap de EXP/EVs (base para Randomlocke)
+├── chooseboxmon.c  # [client] [core] Filtros de selección de Pokémon desde cajas del PC
+├── clear_save_data_screen.c  # [descartar] Pantalla de borrado de cartucho Flash GBA; gestionado por cuentas/BD
+├── clock.c  # [backend+database] [core] Reloj del mundo y disparadores de eventos diarios/por minuto
+├── coins.c  # [backend+database] [omitir] Monedero de fichas del Casino de Malvalona
+├── confetti_util.c  # [client] [omitir] Partículas de confeti para Concursos y Salón de la Fama
+├── contest.c  # [backend] [omitir] Motor principal de Concursos Pokémon
+├── contest_ai.c  # [backend] [omitir] IA de oponentes en Concursos Pokémon
+├── contest_effect.c  # [backend] [omitir] Efectos de exhibición de movimientos en Concursos
+├── contest_link.c  # [descartar] Sincronización Link Cable de Concursos multijugador GBA
+├── contest_link_util.c  # [descartar] Utilidades de paquetes Link para Concursos GBA
+├── contest_painting.c  # [client] [omitir] Cuadros de ganadores de Concursos en el Museo de Calagua
+├── contest_util.c  # [client] [omitir] Utilidades gráficas y cálculo de rondas de Concursos
+├── coord_event_weather.c  # [backend+client] [core] Triggers de cambio de clima por coordenadas del mapa
+├── credits.c  # [client] [extendido] Secuencia final de créditos tras el Salón de la Fama
+├── credits_frlg.c  # [descartar] Créditos de FireRed/LeafGreen (no aplica a Hoenn)
+├── crt0.s  # [descartar] Rutina de arranque ARM y vectores de interrupción de CPU GBA
+├── data  # [data] [core] Tablas de datos compilables del juego (especies, ataques, ítems, entrenadores, encuentros, gráficos)
+│   ├── .gitignore  # [descartar] Reglas Git de archivos autogenerados de src/data/
+│   ├── abilities.h  # [data] [core] Catálogo maestro de habilidades (nombre en español, descripción y flags)
+│   ├── apricorns.h  # [data] [extendido] Tabla de Bonguris y Poké Balls artesanales
+│   ├── bard_music  # [data] [omitir] Opcional (baja prioridad): tablas de melodías del Bardo de Malvalona
+│   │   ├── actions.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'actions'
+│   │   ├── adjectives.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'adjectives'
+│   │   ├── battle.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'battle'
+│   │   ├── conditions.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'conditions'
+│   │   ├── endings.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'endings'
+│   │   ├── events.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'events'
+│   │   ├── feelings.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'feelings'
+│   │   ├── greetings.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'greetings'
+│   │   ├── hobbies.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'hobbies'
+│   │   ├── lifestyle.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'lifestyle'
+│   │   ├── misc.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'misc'
+│   │   ├── moves.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'moves'
+│   │   ├── people.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'people'
+│   │   ├── pokemon.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'pokemon'
+│   │   ├── speech.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'speech'
+│   │   ├── status.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'status'
+│   │   ├── time.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'time'
+│   │   ├── trainer.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'trainer'
+│   │   ├── trendysaying.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'trendysaying'
+│   │   └── voices.h  # [data] [omitir] Opcional (baja prioridad): melodías del Bardo de Malvalona categoría 'voices'
+│   ├── battle_anim.h  # [data] [extendido] Tabla de metadatos y secuencias de animaciones de combate
+│   ├── battle_environment.h  # [data] [core] Definición de entornos de combate (terreno, clima/camuflaje, fondo)
+│   ├── battle_frontier  # [data] [omitir] Tablas de entrenadores, equipos y salas del Frente Batalla
+│   │   ├── apprentice.h  # [data] [omitir] Datos del Aprendiz del Frente Batalla
+│   │   ├── battle_frontier_exchange_corner.h  # [data] [omitir] Premios por PB del Frente Batalla
+│   │   ├── battle_frontier_mons.h  # [data] [omitir] Pool de Pokémon del Frente Batalla
+│   │   ├── battle_frontier_trainer_mons.h  # [data] [omitir] Equipos asignados a entrenadores del Frente Batalla
+│   │   ├── battle_frontier_trainers.h  # [data] [omitir] Entrenadores del Frente Batalla
+│   │   ├── battle_pyramid_level_50_wild_mons.h  # [data] [omitir] Salvajes nivel 50 de la Pirámide Batalla
+│   │   ├── battle_pyramid_open_level_wild_mons.h  # [data] [omitir] Salvajes nivel libre de la Pirámide Batalla
+│   │   ├── battle_pyramid_wild_requirements.h  # [data] [omitir] Requisitos de encuentro por piso de la Pirámide Batalla
+│   │   ├── battle_tent.h  # [data] [omitir] Entrenadores y pools de Tiendas de Batalla
+│   │   └── trainer_hill.h  # [data] [omitir] Pisos y entrenadores de Colina Entrenador
+│   ├── battle_move_effects.h  # [data] [core] Tabla de metadatos por efecto de movimiento de combate
+│   ├── battle_partners.party  # [data] [extendido] Equipos de compañeros IA en combates dobles cooperativos
+│   ├── battle_pool_rules.h  # [data] [extendido] Reglas de selección de equipos desde pools de entrenadores
+│   ├── contest_moves.h  # [data] [omitir] Estadísticas de movimientos para Concursos Pokémon
+│   ├── contest_opponents.h  # [data] [omitir] Oponentes predefinidos de Concursos Pokémon
+│   ├── contest_text_tables.h  # [data] [omitir] Textos de evaluación de Concursos Pokémon
+│   ├── credits.h  # [data] [extendido] Entradas de créditos del juego
+│   ├── debug_trainers.party  # [descartar] Entrenadores de prueba para menú debug GBA
+│   ├── decoration  # [data] [omitir] Tablas de decoraciones de Bases Secretas
+│   │   ├── description.h  # [data] [omitir] Descripciones de decoraciones de Bases Secretas
+│   │   ├── header.h  # [data] [omitir] Metadatos y precios de decoraciones de Bases Secretas
+│   │   ├── icon.h  # [data] [omitir] Iconos de decoraciones de Bases Secretas
+│   │   ├── tilemaps.h  # [data] [omitir] Tilemaps de decoraciones de Bases Secretas
+│   │   └── tiles.h  # [data] [omitir] Tiles gráficos de decoraciones de Bases Secretas
+│   ├── easy_chat  # [descartar] Vocabularios prefabricados de Easy Chat GBA; el MMO usa chat libre
+│   │   ├── easy_chat_group_actions.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_actions); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_adjectives.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_adjectives); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_battle.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_battle); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_conditions.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_conditions); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_endings.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_endings); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_events.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_events); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_feelings.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_feelings); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_greetings.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_greetings); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_hobbies.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_hobbies); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_lifestyle.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_lifestyle); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_misc.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_misc); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_move_1.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_move_1); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_move_2.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_move_2); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_people.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_people); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_pokemon.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_pokemon); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_pokemon2.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_pokemon2); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_speech.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_speech); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_status.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_status); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_time.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_time); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_trainer.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_trainer); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_trendy_saying.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_trendy_saying); reemplazado por chat libre MMO
+│   │   ├── easy_chat_group_voices.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_group_voices); reemplazado por chat libre MMO
+│   │   ├── easy_chat_groups.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_groups); reemplazado por chat libre MMO
+│   │   └── easy_chat_words_by_letter.h  # [descartar] Vocabulario Easy Chat GBA (easy_chat_words_by_letter); reemplazado por chat libre MMO
+│   ├── field_effects  # [data] [core] Plantillas de sprites de efectos visuales en el overworld
+│   │   ├── field_effect_object_template_pointers.h  # [data] [core] Punteros de plantillas de efectos visuales del overworld
+│   │   └── field_effect_objects.h  # [data] [core] Definiciones de sprites de efectos de campo (hierba, agua, polvo, surf)
+│   ├── gimmicks.h  # [data] [core] Configuración de mecánicas especiales (Megaevolución)
+│   ├── graphics  # [data] [core] Mapeo de rutas de sprites/paletas (Pokémon, ítems, entrenadores, pokéballs, entornos)
+│   │   ├── battle_environment.h  # [data] [core] Rutas de fondos y plataformas de combate por entorno
+│   │   ├── berries.h  # [data] [extendido] Rutas de sprites de bayas y árboles de bayas
+│   │   ├── berry_fix.h  # [descartar] Gráficos del programa Berry Fix GBA
+│   │   ├── decorations.h  # [data] [omitir] Rutas de gráficos de decoraciones de Bases Secretas
+│   │   ├── gimmicks.h  # [data] [core] Rutas de iconos/efectos de Megaevolución
+│   │   ├── intro_scene.h  # [data] [omitir] Rutas de gráficos de la cinemática de intro
+│   │   ├── items.h  # [data] [core] Rutas de iconos y paletas de todos los objetos
+│   │   ├── mail.h  # [data] [omitir] Rutas de fondos gráficos de Cartas Pokémon
+│   │   ├── pokeballs.h  # [data] [core] Rutas de sprites y paletas de cada tipo de Poké Ball
+│   │   ├── pokemon.h  # [data] [core] Rutas de sprites front/back/shiny/iconos y paletas de todas las especies
+│   │   ├── rayquaza_scene.h  # [data] [extendido] Rutas de gráficos de la escena de Rayquaza
+│   │   ├── slot_machine.h  # [data] [omitir] Rutas de gráficos de tragaperras del Casino
+│   │   └── trainers.h  # [data] [core] Rutas de sprites front/back y paletas de todos los entrenadores
+│   ├── heal_locations.constants.json.txt  # [descartar] Plantilla jsonproc GBA para generar constantes de heal_locations
+│   ├── heal_locations.json  # [data] [core] Coordenadas exactas de todos los puntos de curación/whiteout de Hoenn
+│   ├── heal_locations.json.txt  # [descartar] Plantilla jsonproc GBA para generar tabla C de heal_locations
+│   ├── hold_effects.h  # [data] [core] Mapeo de efectos de objetos equipados en combate
+│   ├── item_icon_table.h  # [data] [core] Tabla de asociación ítem -> sprite/paleta de icono
+│   ├── items.h  # [data] [core] Catálogo completo de objetos (precios, bolsillos, curación, captura, efectos, descripciones ES)
+│   ├── lilycove_lady.h  # [data] [omitir] Datos de las damas del Centro Pokémon de Calagua
+│   ├── moves_info.h  # [data] [core] Catálogo completo de movimientos (tipo, potencia, precisión, PP, prioridad, categoría, efectos, textos ES)
+│   ├── object_events  # [data] [core] Tablas de gráficos, animaciones y tipos de movimiento de NPCs y jugador
+│   │   ├── base_oam.h  # [descartar] Estructuras OAM de hardware GBA para sprites de mapa
+│   │   ├── berry_tree_graphics_tables.h  # [data] [extendido] Sprites de etapas de crecimiento de árboles de bayas
+│   │   ├── movement_action_func_tables.h  # [backend+client] [core] Catálogo de acciones de movimiento de NPCs (caminar, correr, girar, saltar)
+│   │   ├── movement_type_func_tables.h  # [backend+client] [core] Catálogo de patrones de patrulla/deambulación de NPCs
+│   │   ├── object_event_anims.h  # [data] [core] Secuencias de frames de animación de personajes en overworld
+│   │   ├── object_event_graphics.h  # [data] [core] Rutas de hojas de sprites de jugador, NPCs, objetos y Pokémon overworld
+│   │   ├── object_event_graphics_info.h  # [data] [core] Dimensiones, paletas y metadatos de cada sprite de overworld
+│   │   ├── object_event_graphics_info_followers.h  # [data] [extendido] Metadatos de sprites de Pokémon acompañantes
+│   │   ├── object_event_graphics_info_pointers.h  # [data] [core] Índice de ID gráfico -> metadatos de sprite overworld
+│   │   ├── object_event_pic_tables.h  # [data] [core] Tablas de frames/slices de sprites overworld
+│   │   ├── object_event_pic_tables_followers.h  # [data] [extendido] Tablas de frames de Pokémon acompañantes
+│   │   └── object_event_subsprites.h  # [descartar] Partición en subsprites OAM de hardware GBA
+│   ├── partner_parties.h  # [descartar] Cabecera autogenerada por build GBA desde battle_partners.party
+│   ├── party_menu.h  # [data] [core] Disposición y coordenadas de elementos de la pantalla de equipo
+│   ├── pointillism_points.h  # [descartar] Tabla de puntos del filtro puntillismo de cuadros de Concursos GBA
+│   ├── pokedex_area_glow.h  # [data] [extendido] Coordenadas de brillo por zona en el mapa de hábitats de la Pokédex
+│   ├── pokemon  # [data] [core] Datos maestros de especies, learnsets, evoluciones, formas, experiencia y orden Pokédex
+│   │   ├── all_learnables.json  # [data] [core] Catálogo completo de movimientos aprendibles por MT/MO/Tutor por especie
+│   │   ├── egg_data.h  # [data] [extendido] Datos auxiliares de grupos huevo y crianza
+│   │   ├── egg_moves.h  # [data] [extendido] Movimientos huevo heredables por especie
+│   │   ├── experience_tables.h  # [data] [core] Las 6 curvas oficiales de experiencia (niveles 1–100)
+│   │   ├── form_change_table_pointers.h  # [data] [core] Índice de tablas de cambio de forma por especie (Megas, clima, combate)
+│   │   ├── form_change_tables.h  # [data] [core] Reglas de cambio de forma (Mega Piedras, objetos, habilidades, estado)
+│   │   ├── form_species_tables.h  # [data] [core] Grupos de especies que comparten formas alternativas/regionales
+│   │   ├── item_effects.h  # [data] [core] Tabla de efectos de ítems curativos/vitaminas/piedras sobre un Pokémon
+│   │   ├── level_up_learnsets  # [data] [core] Movimientos aprendidos por nivel para todas las especies (Gen 1–9)
+│   │   │   ├── gen_1.h  # [data] [core] Movimientos por nivel de especies GEN 1
+│   │   │   ├── gen_2.h  # [data] [core] Movimientos por nivel de especies GEN 2
+│   │   │   ├── gen_3.h  # [data] [core] Movimientos por nivel de especies GEN 3
+│   │   │   ├── gen_4.h  # [data] [core] Movimientos por nivel de especies GEN 4
+│   │   │   ├── gen_5.h  # [data] [core] Movimientos por nivel de especies GEN 5
+│   │   │   ├── gen_6.h  # [data] [core] Movimientos por nivel de especies GEN 6
+│   │   │   ├── gen_7.h  # [data] [core] Movimientos por nivel de especies GEN 7
+│   │   │   ├── gen_8.h  # [data] [core] Movimientos por nivel de especies GEN 8
+│   │   │   └── gen_9.h  # [data] [core] Movimientos por nivel de especies GEN 9
+│   │   ├── pokedex_orders.h  # [data] [core] Ordenamiento de la Pokédex (nacional, Hoenn, alfabético, peso, altura)
+│   │   ├── special_movesets.json  # [data] [extendido] Sets de movimientos especiales de evento
+│   │   ├── species_info  # [data] [core] Fichas completas de especies por generación (stats base, tipos, habilidades, evoluciones, megas)
+│   │   │   ├── gen_1_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 1
+│   │   │   ├── gen_2_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 2
+│   │   │   ├── gen_3_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 3
+│   │   │   ├── gen_4_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 4
+│   │   │   ├── gen_5_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 5
+│   │   │   ├── gen_6_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 6
+│   │   │   ├── gen_7_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 7
+│   │   │   ├── gen_8_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 8
+│   │   │   ├── gen_9_families.h  # [data] [core] Fichas completas de especies y evoluciones GEN 9
+│   │   │   ├── shared_dex_text.h  # [data] [core] Textos compartidos de descripciones Pokédex en español
+│   │   │   └── shared_front_pic_anims.h  # [data] [extendido] Animaciones compartidas de sprites frontales de especies
+│   │   ├── species_info.h  # [data] [core] Cabecera agregadora de todas las fichas de especies (Gen 1–9)
+│   │   └── trainer_class_lookups.h  # [data] [core] Mapeo de clases de entrenador a nombres en español y música
+│   ├── region_map  # [data] [core] Secciones del mapa regional de Hoenn, nombres en español y layout
+│   │   ├── city_map_entries.h  # [data] [core] Mapeo de ciudades a mapas detallados del mapa regional
+│   │   ├── city_map_tilemaps.h  # [descartar] Tilemaps binarios GBA del zoom de ciudades en el mapa regional
+│   │   ├── region_map_layout.h  # [data] [core] Grilla 2D de qué MAPSEC ocupa cada celda del mapa de Hoenn
+│   │   ├── region_map_sections.constants.json.txt  # [descartar] Plantilla jsonproc GBA para constantes MAPSEC
+│   │   ├── region_map_sections.json  # [data] [core] Nombres en español y coordenadas de todas las secciones/rutas de Hoenn
+│   │   └── region_map_sections.json.txt  # [descartar] Plantilla jsonproc GBA para tabla C de MAPSEC
+│   ├── script_menu.h  # [data] [core] Listas de opciones de menús multichoice usados por eventos/NPCs
+│   ├── speaker_names.h  # [data] [core] Tabla de nombres de hablantes para cajas de diálogo
+│   ├── text  # [data] [extendido] Tablas de textos auxiliares (acompañante, cintas, Match Call)
+│   │   ├── follower_messages.h  # [data] [extendido] Frases de estado del Pokémon acompañante en español
+│   │   ├── gift_ribbon_descriptions.h  # [data] [omitir] Descripciones de cintas de regalo de evento
+│   │   ├── match_call_messages.h  # [data] [omitir] Diálogos de llamadas Match Call del PokéNav
+│   │   └── ribbon_descriptions.h  # [data] [extendido] Descripciones de cintas (Campeón, Esfuerzo, etc.)
+│   ├── tilesets  # [data] [core] Definiciones de gráficos, cabeceras y comportamientos de metatiles por tileset
+│   │   ├── graphics.h  # [data] [core] Rutas de imágenes y paletas de cada tileset de Hoenn
+│   │   ├── headers.h  # [data] [core] Cabeceras de tilesets vinculando gráficos, metatiles y animaciones
+│   │   └── metatiles.h  # [data] [core] Definición de capas de metatiles y atributos/comportamientos de colisión
+│   ├── trade.h  # [data] [extendido] Intercambios in-game con NPCs de Hoenn
+│   ├── trainer_parties.h  # [descartar] Cabecera autogenerada por build GBA desde trainers.party
+│   ├── trainers.party  # [data] [core] Catálogo maestro de entrenadores de Hoenn (líderes, Alto Mando, rutas, equipos, IV/EV, objetos)
+│   ├── trainers_frlg.party  # [descartar] Catálogo de entrenadores de FireRed/LeafGreen (no aplica a Hoenn)
+│   ├── types_info.h  # [data] [core] Tabla de tipos elementales, nombres en español y matriz de efectividades
+│   ├── union_room.h  # [data] [extendido] Referencia de textos y estados de interfaz de Sala Unión
+│   ├── wallpapers.h  # [data] [extendido] Fondos de pantalla de cajas del PC
+│   └── wild_encounters.json  # [data] [core] Tablas de encuentros salvajes por mapa (hierba, agua, pesca, golpe roca, pesos y niveles)
+├── data.c  # [descartar] Wrappers INCBIN de gráficos/offsets de heap GBA
+├── datetime.c  # [backend] [core] Aritmética de fechas/horas (en Go se usa time.Time estándar)
+├── daycare.c  # [backend+database] [extendido] Guardería: ganancia de EXP por pasos, compatibilidad y generación/herencia de huevos
+├── debug.c  # [descartar] Menú de debug de desarrollador in-game en ROM GBA
+├── decompress.c  # [descartar] Descompresión LZ77/Smol de VRAM GBA; LibGDX carga PNG directamente
+├── decompress_asm.s  # [descartar] Descompresión en ensamblador ARM para GBA
+├── decompress_error_handler.c  # [descartar] Manejador de fallo de descompresión GBA
+├── decoration.c  # [client] [omitir] Menú y colocación de decoraciones en Bases Secretas
+├── decoration_inventory.c  # [backend+database] [omitir] Inventario de decoraciones de Bases Secretas
+├── dewford_trend.c  # [backend+database] [extendido] Frase de moda de Pueblo Azuliza compartida entre jugadores (semilla casillas de Feebas)
+├── dexnav.c  # [backend+client] [extendido] Sistema DexNav: búsqueda dirigida, cadena de encuentros y bonos de IV/shiny
+├── difficulty.c  # [backend] [extendido] Selector de nivel de dificultad global
+├── digit_obj_util.c  # [descartar] Dibujo de dígitos numéricos en hardware OAM GBA
+├── diploma.c  # [client] [omitir] Pantalla de diploma por completar la Pokédex
+├── dma3_manager.c  # [descartar] Cola de transferencias DMA3 de hardware GBA
+├── dodrio_berry_picking.c  # [backend+client] [extendido] Minijuego multijugador Dodrio Recogebayas adaptado a salas MMO
+├── dynamic_placeholder_text_util.c  # [client] [core] Sustitución de placeholders dinámicos en textos/diálogos
+├── easy_chat.c  # [descartar] Sistema de frases prefabricadas Easy Chat de GBA; el MMO tiene chat libre
+├── egg_hatch.c  # [backend+client] [extendido] Eclosión de huevos por pasos y escena de nacimiento
+├── ereader_helpers.c  # [descartar] Protocolo hardware del periférico e-Reader GBA
+├── ereader_screen.c  # [descartar] Pantalla de transferencia del periférico e-Reader GBA
+├── event_data.c  # [backend+database] [core] Gestión de flags y variables de historia en 4 ámbitos (temp, diario, entrenador, persistente)
+├── event_object_lock.c  # [client] [core] Bloqueo de movimiento de jugador/NPCs durante diálogos y cinemáticas
+├── event_object_movement.c  # [backend+client] [core] Movimiento de entidades en grilla, colisiones, elevaciones, saltos y patrones de NPCs
+├── evolution_graphics.c  # [client] [core] Efectos visuales de partículas y siluetas durante evolución
+├── evolution_scene.c  # [backend+client] [core] Secuencia de evolución por nivel/piedra/intercambio y cancelación
+├── expansion_intro.c  # [descartar] Intro promocional de RHH/pokeemerald-expansion
+├── fake_rtc.c  # [descartar] Emulador de reloj por software cuando el cartucho GBA no tiene pila RTC
+├── fame_checker.c  # [descartar] Memorín de FireRed/LeafGreen (no existe en Hoenn)
+├── faraway_island.c  # [backend] [omitir] Lógica de movimiento esquivo de Mew en Isla Suprema
+├── field_camera.c  # [client] [core] Cámara ortográfica 2D siguiendo al jugador con bordes y sacudidas
+├── field_control_avatar.c  # [backend+client] [core] Resolución de interacción frontal (A), triggers al pisar, warps y encuentros
+├── field_door.c  # [client] [core] Animación de apertura/cierre de puertas al atravesar warps
+├── field_effect.c  # [client] [core] Efectos visuales del overworld: curación PC, salto, surf, corte, golpe roca, vuelo
+├── field_effect_helpers.c  # [client] [core] Reflejos en agua, sombras, huellas en arena y salpicaduras de hierba
+├── field_message_box.c  # [client] [core] Caja de diálogo del overworld con paginación y velocidad de texto
+├── field_move.c  # [backend] [core] Verificación de desbloqueo y ejecución de MOs (Corte, Destello, Golpe Roca, Fuerza, Surf, Buceo, Cascada, Vuelo)
+├── field_name_box.c  # [client] [core] Etiqueta con nombre del hablante sobre la caja de diálogo
+├── field_player_avatar.c  # [backend+client] [core] Estados del avatar (pie, correr, bici, surf, buceo, pesca) y consumo de input
+├── field_poison.c  # [backend] [core] Daño por veneno cada 4 pasos en el overworld y desmayo/regreso al Centro Pokémon
+├── field_region_map.c  # [client] [core] Visor de mapa de Hoenn desde el overworld/mochila
+├── field_screen_effect.c  # [client] [core] Fades y transiciones de pantalla al cambiar de mapa o salir de puertas
+├── field_special_scene.c  # [client] [omitir] Cinemática inicial del camión en Villa Raíz
+├── field_specials.c  # [backend] [core] Lógica especial de mapas/gimnasios (interruptores Malvalona, teletransportes, tiendas, barcos, etc.)
+├── field_tasks.c  # [backend] [core] Callbacks por paso: hielo fino Arrecípolis, puentes Arboleda/Oromar, ceniza Ruta 113, niebla
+├── field_weather.c  # [client] [core] Controlador de clima visual en el overworld y tintes día/noche
+├── field_weather_effect.c  # [client] [core] Renderizado de partículas climáticas (lluvia, tormenta arena, ceniza, nieve, sol, niebla)
+├── fieldmap.c  # [backend+client] [core] Carga de grilla de mapa, conexiones entre mapas vecinos y consulta de metatiles/elevación
+├── fishing.c  # [backend+client] [core] Mecánica de pesca con Caña Vieja/Buena/Súper y minijuego de picada
+├── fldeff_cut.c  # [backend+client] [core] Acción y efecto de MO Corte sobre arbustos y hierba
+├── fldeff_defog.c  # [backend+client] [extendido] Acción y efecto de Despejar niebla
+├── fldeff_dig.c  # [backend+client] [core] Acción y efecto de Excavar/Cuerda Huida para salir de cuevas
+├── fldeff_escalator.c  # [client] [core] Animación de escaleras mecánicas en Centros Pokémon/edificios
+├── fldeff_flash.c  # [backend+client] [core] Acción y efecto de MO Destello en cuevas oscuras (radio de visibilidad)
+├── fldeff_misc.c  # [client] [core] Efectos varios de campo (encendido PC, polvo ceniza, flechas)
+├── fldeff_rocksmash.c  # [backend+client] [core] Acción y efecto de MO Golpe Roca y encuentro salvaje posible
+├── fldeff_softboiled.c  # [backend] [extendido] Uso de Amortiguador/Batido fuera de combate para transferir HP
+├── fldeff_strength.c  # [backend+client] [core] Acción y efecto de MO Fuerza para empujar rocas
+├── fldeff_sweetscent.c  # [backend] [extendido] Uso de Dulce Aroma para forzar encuentro salvaje inmediato
+├── fldeff_teleport.c  # [backend+client] [extendido] Acción de Teletransporte al último Centro Pokémon
+├── follower_helper.c  # [client] [extendido] Mensajes condicionales y reacciones del Pokémon acompañante
+├── follower_npc.c  # [backend+client] [extendido] Lógica de NPC/Pokémon acompañante siguiendo coordenadas del jugador
+├── fonts.c  # [descartar] Glifos bitmap 1bpp/2bpp de fuentes GBA; LibGDX usa FreeType/BitmapFont
+├── frontier_pass.c  # [client] [omitir] Tarjeta del Pase del Frente Batalla
+├── frontier_util.c  # [backend] [omitir] Utilidades y persistencia de rachas del Frente Batalla
+├── generational_changes.c  # [backend] [core] Tabla de configuración de reglas por generación (críticos, quemadura, tipo Hada, etc.)
+├── gpu_regs.c  # [descartar] Buffer de registros de video PPU GBA (DISPCNT/BGCNT/BLDCNT)
+├── graphics.c  # [descartar] Tabla maestra de punteros INCBIN de gráficos comprimidos para ROM GBA
+├── gym_leader_rematch.c  # [backend+database] [extendido] Reglas y escalado de revanchas contra Líderes de Gimnasio
+├── hall_of_fame.c  # [backend+client+database] [core] Registro y ceremonia del Salón de la Fama tras vencer al Campeón
+├── hall_of_fame_frlg.c  # [descartar] Salón de la Fama de FireRed/LeafGreen (duplicado FRLG)
+├── heal_location.c  # [backend] [core] Resolución del último punto de curación/whiteout por mapa
+├── hof_pc.c  # [client] [extendido] Visor del historial de equipos del Salón de la Fama en el PC
+├── image_processing_effects.c  # [descartar] Filtros de imagen por software para cuadros de Concursos GBA
+├── international_string_util.c  # [descartar] Alineación de píxeles en fuentes bitmap GBA
+├── intro.c  # [client] [omitir] Cinemática de introducción de Pokémon Esmeralda
+├── intro_credits_graphics.c  # [client] [omitir] Sprites de bicicleta/paisaje de intro y créditos GBA
+├── intro_frlg.c  # [descartar] Cinemática de introducción de FireRed/LeafGreen
+├── io_reg.c  # [descartar] Constantes de registros BLDCNT de hardware GBA
+├── item.c  # [backend+database] [core] Inventario/Mochila: bolsillos, añadir/quitar/contar ítems y límites de stack
+├── item_ball.c  # [backend] [core] Lectura de ítem y cantidad desde plantilla de Poké Ball en el suelo
+├── item_icon.c  # [client] [core] Carga y visualización de iconos de objetos en mochila y tiendas
+├── item_menu.c  # [client] [core] Pantalla interactiva de la Mochila por bolsillos
+├── item_menu_icons.c  # [client] [extendido] Animaciones de sacudida de mochila y cambio de bolsillo
+├── item_use.c  # [backend+client] [core] Lógica de uso de objetos en overworld (pociones, repels, piedras, MTs, bici, cañas, buscapelea)
+├── landmark.c  # [data] [extendido] Nombres de lugares destacados del mapa de Hoenn desbloqueados por flag
+├── libgcnmultiboot.s  # [descartar] Protocolo multiboot GBA-GameCube (Colosseum/XD/Box)
+├── libisagbprn.c  # [descartar] Salida de debug IS-AGB-EMULATOR de hardware devkit GBA
+├── librfu_intr.c  # [descartar] Interrupciones de hardware del Wireless Adapter GBA
+├── librfu_rfu.c  # [descartar] Librería de bajo nivel del Wireless Adapter GBA (RFU)
+├── librfu_sio32id.c  # [descartar] Detección de periférico SIO32 de GBA
+├── librfu_stwi.c  # [descartar] Protocolo STWI del Wireless Adapter GBA
+├── lilycove_lady.c  # [backend] [omitir] NPCs aleatorios del Centro Pokémon de Calagua (Record Mixing)
+├── line_break.c  # [client] [core] Ajuste automático de saltos de línea para cajas de diálogo
+├── link.c  # [descartar] Protocolo multijugador síncrono Cable Link GBA; reemplazado por WebSocket MMO
+├── link_rfu_2.c  # [descartar] Gestor de paquetes del Wireless Adapter GBA
+├── link_rfu_3.c  # [descartar] Colas de envío/recepción RFU GBA
+├── list_menu.c  # [client] [core] Componente reutilizable de menús de lista con scroll en UI
+├── load_save.c  # [descartar] Carga/cifrado de SaveBlock1/2/3 en SRAM/Flash GBA; reemplazado por PostgreSQL
+├── lottery_corner.c  # [backend+database] [omitir] Lotería diaria del Centro Comercial de Calagua por ID de entrenador
+├── m4a.c  # [descartar] Motor de síntesis de audio hardware M4A de GBA; reemplazado por LibGDX Audio
+├── m4a_1.s  # [descartar] Mezclador de audio M4A en ensamblador ARM
+├── m4a_tables.c  # [descartar] Tablas de frecuencias/notas del sintetizador M4A de GBA
+├── mail.c  # [client] [omitir] Lector/editor gráfico de Cartas Pokémon
+├── mail_data.c  # [backend+database] [omitir] Datos de Cartas equipadas en Pokémon
+├── main.c  # [descartar] Bucle principal VBlank/HBlank y despacho de interrupciones de GBA
+├── main_menu.c  # [client] [core] Menú principal / pantalla de login y selección de partida del cliente
+├── malloc.c  # [descartar] Allocator de heap manual en EWRAM de 256 KB de GBA
+├── map_name_popup.c  # [client] [core] Banner emergente con el nombre del mapa al cruzar de zona
+├── map_preview_screen.c  # [client] [omitir] Vista previa de bosques/cuevas estilo FRLG
+├── match_call.c  # [backend] [omitir] Sistema de llamadas telefónicas del PokéNav
+├── math_util.c  # [descartar] Multiplicación/división punto fijo 16-bit para CPU ARM sin FPU
+├── mauville_old_man.c  # [backend] [omitir] Ancianos del Centro Pokémon de Malvalona (Bardo, Cuentacuentos, etc.)
+├── menu.c  # [client] [core] Ventanas, marcos y cursores estándar de UI del juego
+├── menu_helpers.c  # [client] [core] Helpers de confirmación Sí/No y espera de texto en UI
+├── menu_specialized.c  # [client] [extendido] Widgets especializados (recordador de movimientos, gráficos de condición)
+├── metatile_behavior.c  # [backend+client] [core] Predicados exactos de comportamiento de metatiles (hierba, agua, buceo, hielo, saltos, puertas, rampas)
+├── mini_printf.c  # [descartar] Implementación mínima de printf para debug GBA
+├── minigame_countdown.c  # [client] [omitir] Cuenta regresiva de minijuegos inalámbricos GBA
+├── mining_game.c  # [backend+client] [omitir] Minijuego de excavación del Subsuelo (feature extra PBH)
+├── mirage_tower.c  # [backend+client] [extendido] Derrumbe de la Torre Espejismo en Ruta 111 y fósiles
+├── mon_markings.c  # [client] [extendido] Marcas geométricas de organización en cajas del PC
+├── money.c  # [backend+database] [core] Gestión autoritativa de Pokédólares (topes, validación, suma/resta)
+├── move.c  # [data] [core] Wrapper C que incluye src/data/moves_info.h
+├── move_relearner.c  # [backend+client] [core] Recordador de movimientos por nivel previo y pantalla de selección
+├── multiboot.c  # [descartar] Protocolo multiboot por Cable Link GBA
+├── mystery_event_menu.c  # [descartar] Menú de Evento Misterioso e-Reader GBA
+├── mystery_event_msg.c  # [descartar] Mensajes de Evento Misterioso GBA
+├── mystery_event_script.c  # [descartar] Intérprete de scripts de Evento Misterioso GBA
+├── mystery_gift.c  # [backend+database] [extendido] Referencia de Regalo Misterioso / Wonder Cards para eventos y recompensas del servidor MMO
+├── mystery_gift_client.c  # [descartar] Solo máquina de estados del protocolo RFU/Wireless GBA; en MMO el reclamo va por API/WebSocket directo
+├── mystery_gift_link.c  # [descartar] Solo transporte binario de paquetes sobre Cable Link/RFU GBA; no aporta lógica de dominio
+├── mystery_gift_menu.c  # [client] [extendido] Referencia de menú de reclamo de Regalo Misterioso / eventos
+├── mystery_gift_scripts.c  # [data] [extendido] Referencia de scripts de entrega de recompensas de Regalo Misterioso
+├── mystery_gift_server.c  # [descartar] Solo emisor RFU GBA de eventos locales; en MMO los eventos viven en PostgreSQL y el backend Go
+├── mystery_gift_view.c  # [client] [extendido] Referencia de visor gráfico de tarjetas de evento / Wonder Cards
+├── naming_screen.c  # [client] [core] Pantalla de entrada de texto para apodos de Pokémon y nombre de personaje
+├── new_game.c  # [backend+database] [core] Inicialización de personaje nuevo (spawn, dinero, flags base, PC)
+├── oak_speech.c  # [client] [extendido] Secuencia inicial de bienvenida/creación de personaje (Prof. Abedul)
+├── option_menu.c  # [client] [core] Menú de opciones locales del cliente (velocidad texto, audio, controles)
+├── oras_dowse.c  # [backend+client] [extendido] Zahorí estilo ORAS para localizar ítems ocultos
+├── overworld.c  # [backend+client] [core] Ciclo del overworld: carga de mapa, warps, whiteout, cambio de clima/música y reset de flags temporales
+├── ow_abilities.c  # [backend] [core] Efectos de habilidades fuera de combate (Sincronía, Gran Encanto, Ojo Compuesto, Cuerpo Llama, etc.)
+├── palette.c  # [descartar] Gestor de paletas 15-bit en PRAM de GBA; LibGDX usa shaders/textures RGBA
+├── palette_util.c  # [descartar] Utilidades de flash de paleta GBA para la Ruleta del Casino
+├── party_menu.c  # [client] [core] Pantalla de Equipo Pokémon (ordenar, resumen, usar ítems/MOs, cambios en combate)
+├── play_time.c  # [backend+database] [extendido] Contador de tiempo jugado por personaje
+├── player_pc.c  # [backend+client+database] [extendido] PC personal de la casa (almacén de objetos)
+├── pokeball.c  # [client] [core] Animaciones y sprites de apertura/lanzamiento de cada tipo de Poké Ball
+├── pokeblock.c  # [client] [omitir] Caja de Pokécubos para Concursos
+├── pokeblock_feed.c  # [client] [omitir] Escena de alimentar Pokécubos
+├── pokedex.c  # [backend+client+database] [core] Pokédex: registro de vistos/capturados, búsqueda y fichas de especie
+├── pokedex_area_region_map.c  # [client] [extendido] Mapa de hábitats dentro de la Pokédex
+├── pokedex_area_screen.c  # [backend+client] [extendido] Cálculo y resaltado de rutas donde aparece cada especie
+├── pokedex_cry_screen.c  # [client] [omitir] Visualizador de onda de gritos en la Pokédex
+├── pokedex_plus_hgss.c  # [client] [extendido] Interfaz ampliada de Pokédex estilo HGSS incluida en PBH
+├── pokemon.c  # [backend] [core] Núcleo de modelo Pokémon: creación, cálculo de stats, IV/EV, naturaleza, EXP, aprendizaje de ataques, evolución y amistad
+├── pokemon_animation.c  # [client] [extendido] Animaciones de entrada de sprites frontales Pokémon en combate
+├── pokemon_icon.c  # [client] [core] Carga y animación de mini-iconos de Pokémon en equipo/cajas/HUD
+├── pokemon_jump.c  # [backend+client] [extendido] Minijuego multijugador Salto Pokémon adaptado a salas MMO
+├── pokemon_size_record.c  # [backend] [omitir] Récords de tamaño de Seedot/Lotad/Barboach
+├── pokemon_sprite_visualizer.c  # [descartar] Herramienta in-game de depuración de coordenadas de sprites
+├── pokemon_storage_system.c  # [backend+client+database] [core] Sistema de Cajas del PC (mover, depositar, retirar, liberar, filtros y persistencia)
+├── pokemon_summary_screen.c  # [client] [core] Pantalla de Resumen de Pokémon (stats, IV/EV, habilidad, objeto, movimientos, cinta)
+├── pokenav.c  # [client] [omitir] Contenedor del menú PokéNav
+├── pokenav_conditions.c  # [client] [omitir] Submenú de condiciones de Concurso en PokéNav
+├── pokenav_conditions_gfx.c  # [client] [omitir] Gráficos de condiciones en PokéNav
+├── pokenav_conditions_search_results.c  # [client] [omitir] Búsqueda de condiciones en PokéNav
+├── pokenav_list.c  # [client] [omitir] Listas gráficas internas del PokéNav
+├── pokenav_main_menu.c  # [client] [omitir] Menú principal del PokéNav
+├── pokenav_match_call_data.c  # [backend] [omitir] Datos de entrenadores del Match Call en PokéNav
+├── pokenav_match_call_gfx.c  # [client] [omitir] Gráficos del Match Call en PokéNav
+├── pokenav_match_call_list.c  # [client] [omitir] Lista de contactos del Match Call en PokéNav
+├── pokenav_menu_handler.c  # [client] [omitir] Navegación de submenús del PokéNav
+├── pokenav_menu_handler_gfx.c  # [client] [omitir] Animaciones de transición del PokéNav
+├── pokenav_region_map.c  # [client] [extendido] Mapa regional de Hoenn integrado en PokéNav
+├── pokenav_ribbons_list.c  # [client] [omitir] Lista de cintas en PokéNav
+├── pokenav_ribbons_summary.c  # [client] [omitir] Detalle de cintas en PokéNav
+├── pokerus.c  # [backend] [extendido] Contagio, cepas y curación diaria de Pokérus
+├── post_battle_event_funcs.c  # [backend] [core] Transiciones post-combate: whiteout, GameClear y entrada al Salón de la Fama
+├── random.c  # [backend] [core] Generador PRNG (SFC32) y semillas deterministas para combate/encuentros/Randomlocke
+├── rayquaza_scene.c  # [client] [extendido] Cinemática de Rayquaza descendiendo en Arrecípolis
+├── record_mixing.c  # [backend+database] [extendido] Referencia de sincronización social entre jugadores (TV, frase Azuliza, récords, damas de Calagua) hecha nativa en servidor
+├── recorded_battle.c  # [backend+client] [extendido] Referencia de grabación y replay determinista de combates PvP/PvE (semilla PRNG + log de acciones)
+├── region_map.c  # [backend+client] [core] Mapa regional de Hoenn, destinos de Vuelo y nombres de sección
+├── regions.c  # [descartar] Tabla de subregiones Kanto/Islas Sete de FRLG (no usada en Hoenn)
+├── reload_save.c  # [descartar] Reinicio suave de carga de cartucho GBA
+├── reset_rtc_screen.c  # [descartar] Pantalla de reseteo de reloj RTC de cartucho GBA
+├── reshow_battle_screen.c  # [client] [core] Restauración de la escena de combate tras cerrar bolsa/equipo
+├── roamer.c  # [backend+database] [extendido] Pokémon errantes (Latias/Latios): movimiento entre rutas y persistencia de HP/estado
+├── rom_header.s  # [descartar] Cabecera binaria obligatoria de cartucho ROM GBA
+├── rom_header_gf.c  # [descartar] Metadatos internos de ROM Game Freak para GBA
+├── rom_header_rhh.c  # [descartar] Metadatos internos de versión RHH/pokeemerald-expansion
+├── rotating_gate.c  # [backend+client] [core] Puzzle de puertas giratorias del Gimnasio de Ciudad Arborada
+├── rotating_tile_puzzle.c  # [backend+client] [core] Puzzle de baldosas giratorias e interruptores del Gimnasio de Ciudad Algaria
+├── roulette.c  # [client] [omitir] Minijuego de la Ruleta del Casino de Malvalona
+├── rtc.c  # [descartar] Driver de reloj hardware RTC del cartucho GBA; en backend se usa reloj del servidor
+├── safari_zone.c  # [backend] [extendido] Contador de pasos, Poké Balls Safari y lógica de la Zona Safari
+├── save.c  # [descartar] Serialización en sectores Flash 4KB con checksum GBA; reemplazado por PostgreSQL
+├── save_failed_screen.c  # [descartar] Pantalla de error de escritura Flash GBA
+├── save_location.c  # [backend] [core] Reglas de mapas especiales de guardado/recarga (Centros Pokémon)
+├── scanline_effect.c  # [descartar] Efectos por interrupción HBlank/scanline de PPU GBA; LibGDX usa shaders
+├── scrcmd.c  # [backend] [core] Catálogo de comandos de scripting de eventos (dar ítem, combate, flags, warps, diálogos, curar) como referencia para eventos declarativos
+├── script.c  # [backend] [extendido] Motor de contexto de ejecución de scripts de mapa/historia
+├── script_menu.c  # [client] [core] Menús dinámicos de opción múltiple y Sí/No disparados por eventos/NPCs
+├── script_movement.c  # [backend+client] [core] Secuencias de movimiento guionizado de NPCs/jugador en eventos de historia
+├── script_pokemon_util.c  # [backend] [core] Operaciones de equipo desde eventos: curar equipo/cajas, entregar Pokémon/huevo, validar equipo
+├── seagallop.c  # [descartar] Escena de ferry Surcamar de Kanto/Islas Sete (FRLG)
+├── secret_base.c  # [backend+client+database] [omitir] Sistema de Bases Secretas
+├── shop.c  # [backend+client] [core] Lógica de Tiendas Pokémon (compra, venta, stock por medallas, validación de dinero e inventario)
+├── siirtc.c  # [descartar] Driver GPIO del chip reloj Seiko S-3511A en cartucho GBA
+├── slot_machine.c  # [client] [omitir] Minijuego de tragaperras del Casino de Malvalona
+├── sound.c  # [client] [core] Controlador de música de mapa (BGM), fanfarrias, efectos (SE) y gritos Pokémon
+├── sprays.c  # [backend] [core] Lógica de Repelentes (pasos restantes y reutilización automática)
+├── sprite.c  # [descartar] Gestor de sprites hardware OAM (128 objetos max) de GBA; reemplazado por LibGDX SpriteBatch
+├── ss_anne.c  # [descartar] Escena del S.S. Anne de FRLG (no existe en Hoenn)
+├── start_menu.c  # [client] [core] Menú de pausa del overworld (Pokédex, Equipo, Mochila, Mapa, Ficha, Opciones)
+├── starter_choose.c  # [backend+client] [core] Selección de Pokémon inicial en el maletín del Prof. Abedul (y soporte Randomlocke)
+├── string_util.c  # [descartar] Utilidades de cadenas terminadas en 0xFF de GBA; reemplazado por strings UTF-8 de Go/Kotlin
+├── strings.c  # [data] [core] Textos de interfaz en español de PBH (referencia para i18n del cliente y mensajes del backend)
+├── task.c  # [descartar] Planificador cooperativo de tareas por frame de GBA; reemplazado por goroutines/corutinas
+├── test_runner_stub.c  # [descartar] Stub de runner de tests headless en emulador mGBA
+├── text.c  # [descartar] Motor de renderizado de texto tile-by-tile en VRAM GBA; reemplazado por LibGDX
+├── text_input_strings.c  # [descartar] Layouts de teclado virtual GBA para Easy Chat/Naming Screen; en PC se usa teclado físico
+├── text_window.c  # [client] [core] Estilos y marcos de ventanas de texto/carteles/diálogos
+├── tileset_anims.c  # [client] [core] Animaciones cíclicas de tilesets (agua, flores, lava, cascadas)
+├── tilesets.c  # [data] [core] Wrapper C que incluye gráficos, metatiles y cabeceras de tilesets
+├── time_events.c  # [backend] [extendido] Eventos basados en tiempo (Isla Espejismo diaria y semillas diarias)
+├── title_screen.c  # [client] [core] Pantalla de título del juego
+├── title_screen_frlg.c  # [descartar] Pantalla de título de FireRed/LeafGreen (duplicado FRLG)
+├── trade.c  # [backend+client] [core] Reglas de intercambio de Pokémon entre jugadores (evolución por intercambio, validación y animación)
+├── trader.c  # [backend] [omitir] Intercambiador de decoraciones del Centro Pokémon de Malvalona
+├── trainer_card.c  # [client] [extendido] Ficha de Entrenador (medallas, dinero, tiempo, Pokédex, estrellas)
+├── trainer_fan_club.c  # [backend] [omitir] Club de Fans de Entrenadores de Calagua
+├── trainer_hill.c  # [backend] [omitir] Colina Entrenador (desafío contrarreloj)
+├── trainer_pokemon_sprites.c  # [client] [core] Carga de sprites de entrenadores y Pokémon en pantallas/combate
+├── trainer_pools.c  # [backend] [extendido] Selección aleatoria ponderada de equipos de entrenadores desde pools
+├── trainer_see.c  # [backend] [core] Línea de visión de entrenadores en el overworld, obstáculos y disparo de combate
+├── trainer_slide.c  # [client] [extendido] Diálogos dinámicos de entrenadores a mitad de combate (primer crítico, último Pokémon)
+├── trainer_tower.c  # [descartar] Torre Entrenador de FireRed/LeafGreen (no existe en Hoenn)
+├── trainer_tower_sets.c  # [descartar] Datos de equipos de Torre Entrenador FRLG
+├── trig.c  # [descartar] Tablas trigonométricas sin/cos de punto fijo para GBA; Go/Kotlin usan math estándar
+├── tutoriales  # [descartar] Carpeta de ejemplos/tutoriales de ROM-hacking incluidos en PBH
+│   └── minijuego_zubat.c  # [descartar] Minijuego de ejemplo del tutorial de PBH; no forma parte del juego
+├── tv.c  # [backend+database] [extendido] Programas de TV, noticias globales del servidor y brotes masivos en Hoenn
+├── type_icons.c  # [client] [core] Iconos visuales de tipos elementales en combate y resumen
+├── union_room.c  # [backend+client] [extendido] Referencia de Sala Unión: lobby social, solicitudes de PvP/intercambio y gestión de salas MMO
+├── union_room_battle.c  # [backend+client] [extendido] Referencia de flujo de combate rápido PvP desde lobby social
+├── union_room_chat.c  # [client] [extendido] Referencia de interfaz de chat en sala social (adaptado a texto libre en MMO)
+├── union_room_player_avatar.c  # [client] [extendido] Referencia de renderizado y sincronización de avatares remotos en salas sociales
+├── use_pokeblock.c  # [client] [omitir] Menú de uso de Pokécubos
+├── util.c  # [descartar] Helpers misceláneos de registros OAM/BG de GBA
+├── vs_seeker.c  # [backend] [extendido] Buscapelea: contador de pasos y selección de entrenadores para revancha
+├── walda_phrase.c  # [client] [omitir] Opcional (baja prioridad): personalización de fondos especiales del PC por frase secreta
+├── wallclock.c  # [descartar] Reloj de pared de la habitación para configurar RTC GBA
+├── wild_encounter.c  # [backend] [core] Generación de encuentros salvajes (hierba, agua, pesca, golpe roca, Feebas, Repelente, flautas)
+├── window.c  # [descartar] Gestor de ventanas en tilemaps VRAM de GBA; reemplazado por Scene2D/UI de LibGDX
+├── wireless_communication_status_screen.c  # [descartar] Pantalla de estado de señal del Wireless Adapter GBA
+└── wonder_news.c  # [backend+database] [extendido] Referencia de noticias y recompensas de eventos globales del servidor
