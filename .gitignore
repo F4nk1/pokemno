@@ -1,0 +1,46 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+coverage.html
+go.work.sum
+/bin/
+/dist/
+/backend/bin/
+
+# Kotlin / Gradle / LibGDX (client/)
+.gradle/
+build/
+**/build/
+*.class
+*.jar
+*.war
+*.ear
+local.properties
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# IDEs y editores
+.idea/
+*.iml
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

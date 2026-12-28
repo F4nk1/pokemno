@@ -25,7 +25,7 @@ const (
 	// Stat settings
 	ConfigBBadgeBoost
 	ConfigBFriendshipBoost // TODO: use in tests
-	ConfigBMaxLevelEvGains // TODO: use in tests
+	ConfigBMaxLevelEVGains // TODO: use in tests
 	ConfigBRecalculateStats // TODO: use in tests
 	// Damage settings
 	ConfigBBurnDamage
@@ -86,7 +86,7 @@ const (
 	ConfigBFellStingerStatRaise
 	ConfigBKingsShieldLowerAtk // TODO: use in tests
 	ConfigBSpeedBuffingRapidSpin // TODO: use in tests
-	ConfigBChargeSpdefRaise // TODO: use in tests
+	ConfigBChargeSpDefRaise // TODO: use in tests
 	ConfigBMinimizeEvasion
 	ConfigBGrowthStatRaise // TODO: use in tests
 	ConfigBFocusEnergyCritRatio
@@ -199,7 +199,7 @@ const (
 	ConfigBIronBall
 	// Weather settings
 	ConfigBAbilityWeather
-	ConfigBSandstormSpdefBoost
+	ConfigBSandstormSpDefBoost
 	ConfigBOverworldFog // TODO: use in tests
 	ConfigBOverworldSnow // TODO: use in tests
 	ConfigBSnowWarning
