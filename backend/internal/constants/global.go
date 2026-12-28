@@ -1,12 +1,6 @@
 // PBH Ref: include/constants/global.h
 package constants
 
-// GameVersion identifica la versión de juego de origen (usado en metadatos de Pokémon y compatibilidad).
-// Invalid Versions show as "----------" in Gen 4 and Gen 5's summary screen.
-// In Gens 6 and 7, invalid versions instead show "a distant land" in the summary screen.
-// In Gen 4 only, migrated Pokémon with Diamond, Pearl, or Platinum's ID show as "----------".
-// Gen 5 and up read Diamond, Pearl, or Platinum's ID as "Sinnoh".
-// In Gen 4 and up, migrated Pokémon with HeartGold or SoulSilver's ID show the otherwise unused "Johto" string.
 // PBH Ref: include/config/general.h (constantes de generación promovidas a constants)
 type Gen uint8
 
@@ -25,6 +19,12 @@ const (
 	GenLatest = Gen9
 )
 
+// GameVersion identifica la versión de juego de origen (usado en metadatos de Pokémon y compatibilidad).
+// Invalid Versions show as "----------" in Gen 4 and Gen 5's summary screen.
+// In Gens 6 and 7, invalid versions instead show "a distant land" in the summary screen.
+// In Gen 4 only, migrated Pokémon with Diamond, Pearl, or Platinum's ID show as "----------".
+// Gen 5 and up read Diamond, Pearl, or Platinum's ID as "Sinnoh".
+// In Gen 4 and up, migrated Pokémon with HeartGold or SoulSilver's ID show the otherwise unused "Johto" string.
 type GameVersion uint8
 
 const (

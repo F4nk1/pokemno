@@ -62,7 +62,7 @@ type OverworldConfig struct {
 	FollowersEnabled        bool   // Habilita Pokémon seguidores (estilo HGSS)
 	FollowersWeatherForms   bool   // Castform y Cherrim cambian de forma según el clima en OW
 	FollowersCopyWildPkmn   bool   // Seguidores con Transformación o Ilusión/Impostor copian Pokémon salvajes
-	FlagFollowersDisabled   uint16 // Flag que deshabilita temporalmente seguidores (0 = sin asignar)
+	FlagFollowersDisabled   constants.FlagID // Flag que deshabilita temporalmente seguidores (0 = sin asignar)
 	FollowersScriptMovement bool   // Colisiones por script ocultan al seguidor (FLAG_SAFE_FOLLOWER_MOVEMENT)
 	FollowersAllowedSpecies uint16 // Especie o VarID permitida como seguidor (0 = sin restricción)
 	FollowersAllowedMetLvl  uint16 // Nivel de encuentro o VarID permitida como seguidor (0 = sin restricción)
@@ -86,10 +86,10 @@ type OverworldConfig struct {
 	TimeOfDayFallback        constants.TimeOfDay // Franja horaria por defecto para respaldo
 
 	// Flags de control del mundo exterior (0 = sin asignar)
-	FlagPauseTime    uint16 // Pausa el avance de tiempo cuando UseFakeRTC está activo
-	FlagNoEncounter  uint16 // Deshabilita encuentros salvajes
-	FlagNoTrainerSee uint16 // Los entrenadores no inician combate al ver al jugador (solo al hablarles)
-	FlagPokeRider    uint16 // Habilita Vuelo rápido desde el mapa de región
+	FlagPauseTime    constants.FlagID // Pausa el avance de tiempo cuando UseFakeRTC está activo
+	FlagNoEncounter  constants.FlagID // Deshabilita encuentros salvajes
+	FlagNoTrainerSee constants.FlagID // Los entrenadores no inician combate al ver al jugador (solo al hablarles)
+	FlagPokeRider    constants.FlagID // Habilita Vuelo rápido desde el mapa de región
 
 	// Pirámide Batalla
 	BattlePyramidRandomEncounters bool // Genera encuentros salvajes de la Pirámide aleatoriamente por ronda
@@ -97,7 +97,7 @@ type OverworldConfig struct {
 	// Centro Pokémon
 	IgnoreEggsOnHeal       constants.Gen // Gen 4+: la enfermera no cura Huevos
 	UnionDisableCheck      bool          // Omite comprobación de entrenadores esperando en Sala Unión
-	FlagMoveUnionRoomCheck uint16        // Flag para comprobar Sala Unión solo al curar (0 = sin asignar)
+	FlagMoveUnionRoomCheck constants.FlagID // Flag para comprobar Sala Unión solo al curar (0 = sin asignar)
 
 	// Revanchas de entrenadores
 	RematchBadgeCount int // Medallas necesarias para habilitar revanchas (Match Call / VS Seeker)

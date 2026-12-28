@@ -1055,19 +1055,19 @@ const (
 
 // NationalDexCountForGen devuelve el último índice de la Pokédex Nacional
 // según la generación máxima habilitada (desacoplado de P_GEN_X_POKEMON en config).
-func NationalDexCountForGen(maxGen uint8) NationalDexOrder {
+func NationalDexCountForGen(maxGen Gen) NationalDexOrder {
 	switch {
-	case maxGen >= 9:
+	case maxGen >= Gen9:
 		return NationalDexPecharunt
-	case maxGen >= 8:
+	case maxGen >= Gen8:
 		return NationalDexEnamorus
-	case maxGen >= 7:
+	case maxGen >= Gen7:
 		return NationalDexMelmetal
-	case maxGen >= 6:
+	case maxGen >= Gen6:
 		return NationalDexVolcanion
-	case maxGen >= 5:
+	case maxGen >= Gen5:
 		return NationalDexGenesect
-	case maxGen >= 4:
+	case maxGen >= Gen4:
 		return NationalDexArceus
 	default:
 		return NationalDexDeoxys
@@ -1076,7 +1076,7 @@ func NationalDexCountForGen(maxGen uint8) NationalDexOrder {
 
 // PokemonSlotsNumberForGen devuelve el número total de slots de la Pokédex Nacional
 // (NationalDexCountForGen(maxGen) + 1).
-func PokemonSlotsNumberForGen(maxGen uint8) uint16 {
+func PokemonSlotsNumberForGen(maxGen Gen) uint16 {
 	return uint16(NationalDexCountForGen(maxGen)) + 1
 }
 

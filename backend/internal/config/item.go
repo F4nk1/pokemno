@@ -37,7 +37,7 @@ type ItemConfig struct {
 	ReusableTMs bool // Si true, todas las MTs estándar son reutilizables
 
 	// Experiencia Compartida
-	ExpShareFlag uint16        // ID de flag (0 = deshabilitado); si está activa, todo el equipo gana EXP
+	ExpShareFlag constants.FlagID // ID de flag (0 = deshabilitado); si está activa, todo el equipo gana EXP
 	ExpShareItem constants.Gen // Gen 6+: Repartir Exp pasa de objeto equipado a Objeto Clave
 
 	// Repelentes / Atrayentes
@@ -45,10 +45,10 @@ type ItemConfig struct {
 	RepelLureMenu        bool            // Permite elegir qué Repelente/Atrayente usar al agotarse el anterior
 
 	// Buscapelea (VS Seeker)
-	VSSeekerChargingFlag uint16 // ID de flag que habilita el Buscapelea (0 = deshabilitado)
+	VSSeekerChargingFlag constants.FlagID // ID de flag que habilita el Buscapelea (0 = deshabilitado)
 
 	// Zahorí ORAS (Dowsing Machine)
-	ORASDowsingFlag uint16 // ID de flag que habilita la mecánica de Zahorí de ORAS (0 = deshabilitado)
+	ORASDowsingFlag constants.FlagID // ID de flag que habilita la mecánica de Zahorí de ORAS (0 = deshabilitado)
 }
 
 // DefaultItemConfig devuelve la configuración de objetos por defecto de PBH.

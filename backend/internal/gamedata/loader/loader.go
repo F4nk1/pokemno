@@ -277,7 +277,10 @@ func loadSpeciesDir(dir string, snap *catalog.CatalogSnapshot) error {
 			return err
 		}
 		for id, fcs := range fcMap {
-			sp := snap.Species[id]
+			sp, ok := snap.Species[id]
+			if !ok {
+				return fmt.Errorf("loader: %q references unknown species %d", f, id)
+			}
 			sp.FormChangeTable = fcs
 			snap.Species[id] = sp
 		}
@@ -309,7 +312,10 @@ func loadLearnsetsDir(dir string, snap *catalog.CatalogSnapshot) error {
 			return err
 		}
 		for id, moves := range chunk {
-			sp := snap.Species[id]
+			sp, ok := snap.Species[id]
+			if !ok {
+				return fmt.Errorf("loader: %q references unknown species %d", f, id)
+			}
 			sp.LevelUpLearnset = moves
 			snap.Species[id] = sp
 		}
@@ -322,7 +328,10 @@ func loadLearnsetsDir(dir string, snap *catalog.CatalogSnapshot) error {
 			return err
 		}
 		for id, moves := range eggMap {
-			sp := snap.Species[id]
+			sp, ok := snap.Species[id]
+			if !ok {
+				return fmt.Errorf("loader: %q references unknown species %d", eggPath, id)
+			}
 			sp.EggMoveLearnset = moves
 			snap.Species[id] = sp
 		}
@@ -335,7 +344,10 @@ func loadLearnsetsDir(dir string, snap *catalog.CatalogSnapshot) error {
 			return err
 		}
 		for id, moves := range teachMap {
-			sp := snap.Species[id]
+			sp, ok := snap.Species[id]
+			if !ok {
+				return fmt.Errorf("loader: %q references unknown species %d", teachablePath, id)
+			}
 			sp.TeachableLearnset = moves
 			snap.Species[id] = sp
 		}

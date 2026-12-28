@@ -2,6 +2,8 @@
 
 package config
 
+import "github.com/F4nk1/pokemno/backend/internal/constants"
+
 // SummaryScreenConfig agrupa las reglas de gameplay y permisos autoritativos
 // asociados a la pantalla de resumen y al Recordador de Movimientos (Move Relearner).
 //
@@ -28,8 +30,8 @@ type SummaryScreenConfig struct {
 	EnableAllTMMoves bool // Permite aprender todas las MTs compatibles aunque no estén en la bolsa
 
 	// Flags de desbloqueo de recordadores (0 = sin asignar; redundantes si EnableMoveRelearners es true)
-	FlagEggMoves   uint16 // Flag que habilita el recordador de movimientos huevo
-	FlagTutorMoves uint16 // Flag que habilita el recordador de movimientos de tutor
+	FlagEggMoves   constants.FlagID // Flag que habilita el recordador de movimientos huevo
+	FlagTutorMoves constants.FlagID // Flag que habilita el recordador de movimientos de tutor
 
 	// Recordador desde resumen y equipo
 	SummaryScreenMoveRelearner bool // Permite recordar movimientos desde la pantalla de resumen

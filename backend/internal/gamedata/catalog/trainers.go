@@ -149,9 +149,6 @@ func (s *CatalogSnapshot) GetTrainerBattleType(trainerID constants.TrainerID, ct
 // GetTrainerPartySizeFromID devuelve el tamaño del equipo del entrenador (PBH: GetTrainerPartySizeFromId).
 func (s *CatalogSnapshot) GetTrainerPartySizeFromID(trainerID constants.TrainerID, ctx TrainerLookupContext) uint8 {
 	tr, _ := s.GetTrainerStructFromID(trainerID, ctx)
-	if tr.PartySize == 0 && len(tr.Party) > 0 {
-		return uint8(len(tr.Party))
-	}
 	return tr.PartySize
 }
 

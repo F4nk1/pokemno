@@ -32,7 +32,7 @@ type PokerusConfig struct {
 	InfectEgg bool
 
 	// FlagInfection restringe la infección directa hasta que esta flag esté activa (0 = sin restricción; no afecta propagación).
-	FlagInfection uint16
+	FlagInfection constants.FlagID
 
 	// HerdImmunity emula el comportamiento de Esmeralda vanilla donde Pokémon ya inmunes en el equipo pueden
 	// ser elegidos como objetivo de infección y reducir así la probabilidad efectiva del equipo.

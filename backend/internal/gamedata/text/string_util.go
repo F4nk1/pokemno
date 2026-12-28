@@ -108,11 +108,16 @@ func StringLength(str string) uint16 {
 }
 
 // StringLineLength devuelve el número de runas hasta el primer salto de línea o pausa
-// ('\n', '\l' representado como \f o literal "\l", '\p') (StringLineLength en src/string_util.c).
+// ('\n', '\f', '\v' o las secuencias literales PBH `\l` y `\p`) (StringLineLength en src/string_util.c).
 func StringLineLength(str string) uint16 {
 	var length uint16
-	for _, r := range str {
+	runes := []rune(str)
+	for i := 0; i < len(runes); i++ {
+		r := runes[i]
 		if r == '\n' || r == '\f' || r == '\v' {
+			return length
+		}
+		if r == '\\' && i+1 < len(runes) && (runes[i+1] == 'l' || runes[i+1] == 'p') {
 			return length
 		}
 		length++

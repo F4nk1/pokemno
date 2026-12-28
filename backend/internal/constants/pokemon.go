@@ -273,9 +273,9 @@ const (
 	AffectionFiveHearts                         // Max friendship
 )
 
-// StandardFriendship devuelve la amistad base estándar según P_UPDATED_FRIENDSHIP (Gen >= 8 -> 50, si no 70).
-func StandardFriendship(updatedFriendshipGen uint8) uint8 {
-	if updatedFriendshipGen >= 8 {
+// StandardFriendship devuelve la amistad base estándar según P_UPDATED_FRIENDSHIP (Gen8+ -> 50, si no 70).
+func StandardFriendship(updatedFriendshipGen Gen) uint8 {
+	if updatedFriendshipGen >= Gen8 {
 		return 50
 	}
 	return 70
@@ -293,17 +293,17 @@ const (
 	MaxTotalEVs   = 510
 )
 
-// MaxPerStatEVs devuelve el tope de EVs por stat según P_EV_CAP (Gen >= 6 -> 252, si no 255).
-func MaxPerStatEVs(evCapGen uint8) uint8 {
-	if evCapGen >= 6 {
+// MaxPerStatEVs devuelve el tope de EVs por stat según P_EV_CAP (Gen6+ -> 252, si no 255).
+func MaxPerStatEVs(evCapGen Gen) uint8 {
+	if evCapGen >= Gen6 {
 		return 252
 	}
 	return 255
 }
 
 // EVItemRaiseLimit devuelve el tope de EVs alcanzable con vitaminas según I_VITAMIN_EV_CAP y P_EV_CAP.
-func EVItemRaiseLimit(vitaminEVCapGen, evCapGen uint8) uint8 {
-	if vitaminEVCapGen >= 8 {
+func EVItemRaiseLimit(vitaminEVCapGen, evCapGen Gen) uint8 {
+	if vitaminEVCapGen >= Gen8 {
 		return MaxPerStatEVs(evCapGen)
 	}
 	return 100
@@ -489,9 +489,9 @@ const (
 )
 
 // LegendaryPerfectIVCount devuelve la cantidad de IVs perfectos (31) garantizados en legendarios
-// según P_LEGENDARY_PERFECT_IVS (Gen >= 6 -> 3, si no 0).
-func LegendaryPerfectIVCount(legendaryPerfectIVsGen uint8) uint8 {
-	if legendaryPerfectIVsGen >= 6 {
+// según P_LEGENDARY_PERFECT_IVS (Gen6+ -> 3, si no 0).
+func LegendaryPerfectIVCount(legendaryPerfectIVsGen Gen) uint8 {
+	if legendaryPerfectIVsGen >= Gen6 {
 		return 3
 	}
 	return 0

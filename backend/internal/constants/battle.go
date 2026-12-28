@@ -122,12 +122,12 @@ const (
 	BattleTypeFrontier          = BattleTypeBattleTower | BattleTypeDome | BattleTypePalace | BattleTypeArena | BattleTypeFactory | BattleTypePike | BattleTypePyramid
 	BattleTypeFrontierNoPyramid = BattleTypeBattleTower | BattleTypeDome | BattleTypePalace | BattleTypeArena | BattleTypeFactory | BattleTypePike
 	BattleTypeRecordedInvalid   = BattleTypeLink | BattleTypeSafari | BattleTypeFirstBattle |
-		BattleTypeCatchTutorial | BattleTypeRoamer | BattleTypeEReaderTrainer |
-		BattleTypeLegendary | BattleTypeRecorded | BattleTypeTrainerHill | BattleTypeSecretBase
+	BattleTypeCatchTutorial | BattleTypeRoamer | BattleTypeEReaderTrainer |
+	BattleTypeLegendary | BattleTypeRecorded | BattleTypeTrainerHill | BattleTypeSecretBase
 
-	BattleTypeHasAI              = BattleTypeTrainer | BattleTypeFirstBattle | BattleTypeSafari | BattleTypeRoamer | BattleTypeIngamePartner
-	BattleTypeMoreThanTwoBattler = BattleTypeDouble | BattleTypeMulti | BattleTypeIngamePartner | BattleTypeTwoOpponents
-	BattleTypePlayerHasPartner   = BattleTypeMulti | BattleTypeIngamePartner | BattleTypeTowerLinkMulti
+	BattleTypeHasAI               = BattleTypeTrainer | BattleTypeFirstBattle | BattleTypeSafari | BattleTypeRoamer | BattleTypeIngamePartner
+	BattleTypeMoreThanTwoBattlers = BattleTypeDouble | BattleTypeMulti | BattleTypeIngamePartner | BattleTypeTwoOpponents
+	BattleTypePlayerHasPartner    = BattleTypeMulti | BattleTypeIngamePartner | BattleTypeTowerLinkMulti
 
 	// Multibattle test composite flags
 	BattleMultiTest    = BattleTypeIsMaster | BattleTypeTrainer | BattleTypeIngamePartner | BattleTypeMulti | BattleTypeTwoOpponents
@@ -327,29 +327,35 @@ const (
 	VolatileActivateDancer
 )
 
-// VolatileBatonPassable preserva la etiqueta V_BATON_PASSABLE de VOLATILE_DEFINITIONS.
-var VolatileBatonPassable = map[Volatile]bool{
-	VolatileConfusion:         true,
-	VolatileSubstitute:        true,
-	VolatileEscapePrevention:  true,
-	VolatileCursed:            true,
-	VolatileDragonCheer:       true,
-	VolatileFocusEnergy:       true,
-	VolatileMudSport:          true,
-	VolatileWaterSport:        true,
-	VolatileInfiniteConfusion: true,
-	VolatileLeechSeed:         true,
-	VolatileLockOn:            true,
-	VolatilePerishSong:        true,
-	VolatileRoot:              true,
-	VolatileGastroAcid:        true,
-	VolatileEmbargo:           true,
-	VolatileTelekinesis:       true,
-	VolatileMagnetRise:        true,
-	VolatileHealBlock:         true,
-	VolatileAquaRing:          true,
-	VolatilePowerTrick:        true,
-	VolatileNoRetreat:         true,
+// IsVolatileBatonPassable informa si un Volatile tiene la etiqueta V_BATON_PASSABLE
+// en VOLATILE_DEFINITIONS (sin estado global mutable).
+func IsVolatileBatonPassable(v Volatile) bool {
+	switch v {
+	case VolatileConfusion,
+		VolatileSubstitute,
+		VolatileEscapePrevention,
+		VolatileCursed,
+		VolatileDragonCheer,
+		VolatileFocusEnergy,
+		VolatileMudSport,
+		VolatileWaterSport,
+		VolatileInfiniteConfusion,
+		VolatileLeechSeed,
+		VolatileLockOn,
+		VolatilePerishSong,
+		VolatileRoot,
+		VolatileGastroAcid,
+		VolatileEmbargo,
+		VolatileTelekinesis,
+		VolatileMagnetRise,
+		VolatileHealBlock,
+		VolatileAquaRing,
+		VolatilePowerTrick,
+		VolatileNoRetreat:
+		return true
+	default:
+		return false
+	}
 }
 
 func InfatuatedWith(battler BattlerID) uint8 { return uint8(battler) + 1 }

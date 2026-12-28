@@ -276,15 +276,15 @@ type BattleConfig struct {
 	FlagNoWhiteout      constants.FlagID
 
 	// Variables de batalla (0 = deshabilitada)
-	VarStartingStatus      uint16
-	VarStartingStatusTimer uint16
-	VarWildAIFlags         uint16
-	VarDifficulty          uint16
-	VarNoBagUse            uint16
+	VarStartingStatus      constants.VarID
+	VarStartingStatusTimer constants.VarID
+	VarWildAIFlags         constants.VarID
+	VarDifficulty          constants.VarID
+	VarNoBagUse            constants.VarID
 
 	// Batallas en el cielo
 	FlagSkyBattle              constants.FlagID
-	VarSkyBattle               uint16
+	VarSkyBattle               constants.VarID
 	SkyBattleStrictEligibility bool
 
 	// Reset de flags y variables tras whiteout

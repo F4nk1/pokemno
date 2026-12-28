@@ -45,7 +45,7 @@ func TestSpeciesEnabledConfig() SpeciesEnabledConfig {
 // de testing activadas (equivalente a include/config/test.h).
 func TestBattleConfig() BattleConfig {
 	cfg := DefaultBattleConfig()
-	cfg.VarDifficulty = uint16(constants.TestingVarDifficulty)
+	cfg.VarDifficulty = constants.TestingVarDifficulty
 	cfg.FlagSleepClause = constants.TestingFlagSleepClause
 	cfg.FlagInverseBattle = constants.TestingFlagInverseBattle
 	return cfg

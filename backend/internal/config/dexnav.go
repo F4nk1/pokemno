@@ -25,8 +25,8 @@ type DexNavConfig struct {
 	FlagSearching    constants.FlagID // Buscando Pokémon
 	FlagDexNavGet    constants.FlagID // DexNav disponible en el menú
 	FlagDetectorMode constants.FlagID // Permite detectar Pokémon ocultos
-	VarSpecies       uint16           // Especie registrada en DexNav
-	VarStepCounter   uint16           // Contador de pasos para encontrar Pokémon ocultos
+	VarSpecies       constants.VarID  // Especie registrada en DexNav
+	VarStepCounter   constants.VarID  // Contador de pasos para encontrar Pokémon ocultos
 
 	// Parámetros de búsqueda
 	TimeoutSeconds    uint16 // Tiempo límite en segundos (por defecto 15; máximo 1092)

@@ -14,7 +14,7 @@ const (
 )
 
 const (
-	// DomeTournamentTrainersCount (16) se define en include/constants/global.h.
+	// DomeTournamentTrainersCount (16) se define en include/global.h:446.
 	DomeTournamentTrainersCount = 16
 	DomeTournamentMatchesCount = DomeTournamentTrainersCount - 1
 	DomeBattlePartySize        = 2

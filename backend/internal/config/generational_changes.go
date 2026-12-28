@@ -465,7 +465,7 @@ func DefaultGenChanges() GenChanges {
 		OverworldFog: uint32(constants.GenLatest),
 		OverworldSnow: uint32(constants.GenLatest),
 		SnowWarning: uint32(constants.GenLatest),
-		PreferredIceWeather: 0, // B_ICE_WEATHER_BOTH (ver promoción a constants)
+		PreferredIceWeather: uint32(IceWeatherBoth), // B_ICE_WEATHER_BOTH
 
 		// Terrain settings
 		TerrainTypeBoost: uint32(constants.GenLatest),
@@ -989,7 +989,7 @@ func GetClampedValue(configTag constants.ConfigTag, newValue uint32) uint32 {
 		constants.ConfigBCounterTryHitPartner, constants.ConfigPokerusSpreadAdjacency, constants.ConfigPokerusSpreadDaysLeft, constants.ConfigPokerusInfectAgain:
 		return min(uint32(constants.GenCount - 1), newValue)
 	case constants.ConfigBPreferredIceWeather:
-		return min(2, newValue)
+		return min(uint32(IceWeatherSnow), newValue)
 	case constants.ConfigBWildNaturalEnemies, constants.ConfigBAffectionMechanics, constants.ConfigPokerusEnabled, constants.ConfigPokerusInfectEgg,
 		constants.ConfigPokerusHerdImmunity, constants.ConfigPokerusWeakVariant:
 		return min(1, newValue)

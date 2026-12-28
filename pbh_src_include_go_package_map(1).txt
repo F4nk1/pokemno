@@ -8,13 +8,13 @@ Total archivos mapeados: 996 (src/: 546 | include/: 450)
 ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   Tip: filtra por fase con grep "\[P01\]" ... grep "\[P12\]" sobre este archivo.
   [P01] [pkg:constants]     (101 archivos) — Enums y constantes tipadas (sin dependencias internas)
-  [P02] [pkg:config]        ( 19 archivos) — Reglas y toggles configurables (depende de: P01)
+  [P02] [pkg:config]        ( 17 archivos) — Reglas y toggles configurables (depende de: P01)
   [P03] [pkg:core/*]        (  9 archivos) — Primitivas puras sin dependencias internas: core/rng, core/mathutil
-  [P04] [data:json / gamedata/*] (119 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
+  [P04] [data:json / gamedata/*] (117 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
   [P05] [pkg:mon/*]         ( 32 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
   [P06] [pkg:economy/*]     ( 24 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
   [P07] [pkg:battle/*]      ( 67 archivos) — Combate: battle/state, engine, effects, gimmicks, ai, actor, setup (depende de: P01-P06)
-  [P08] [pkg:world/* + ...] (165 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state), scriptvm, social/(lobby, tv, events), minigames (depende de: P01-P07)
+  [P08] [pkg:world/* + ...] (167 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state), scriptvm, social/(lobby, tv, events), minigames (depende de: P01-P07)
   [P09] [pkg:player/persistence] ( 20 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
   [P10] [pkg:frontier]      ( 29 archivos) — Frente de Batalla e instalaciones competitivas (depende de: P01-P09)
   [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokéblocks (depende de: P01-P06, P09)
@@ -24,8 +24,8 @@ ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [data:json]            Tablas estáticas de src/data/ extraídas a data/*.json por tools/pbh-extractor
   [mixto-grafico]        Junto a [P##] [pkg:...]: rescatar lógica y descartar UI/render GBA
   [frlg-pendiente]       ( 19 archivos) — Contenido de FireRed/LeafGreen excluido de momento; evaluar/mapear a futuro
-  [descartar]            (117 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
-  [descartar] [grafico]  (269 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
+  [descartar]            (116 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
+  [descartar] [grafico]  (272 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
 
 ================================================================================
 src/  (546 archivos)
@@ -33,26 +33,26 @@ src/  (546 archivos)
 src/
 ├── data/
 │   ├── bard_music/
-│   │   ├── actions.h                                   # [descartar]
-│   │   ├── adjectives.h                                # [descartar]
-│   │   ├── battle.h                                    # [descartar]
-│   │   ├── conditions.h                                # [descartar]
-│   │   ├── endings.h                                   # [descartar]
-│   │   ├── events.h                                    # [descartar]
-│   │   ├── feelings.h                                  # [descartar]
-│   │   ├── greetings.h                                 # [descartar]
-│   │   ├── hobbies.h                                   # [descartar]
-│   │   ├── lifestyle.h                                 # [descartar]
-│   │   ├── misc.h                                      # [descartar]
-│   │   ├── moves.h                                     # [descartar]
-│   │   ├── people.h                                    # [descartar]
-│   │   ├── pokemon.h                                   # [descartar]
-│   │   ├── speech.h                                    # [descartar]
-│   │   ├── status.h                                    # [descartar]
-│   │   ├── time.h                                      # [descartar]
-│   │   ├── trainer.h                                   # [descartar]
-│   │   ├── trendysaying.h                              # [descartar]
-│   │   └── voices.h                                    # [descartar]
+│   │   ├── actions.h                                   # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── adjectives.h                                # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── battle.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── conditions.h                                # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── endings.h                                   # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── events.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── feelings.h                                  # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── greetings.h                                 # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── hobbies.h                                   # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── lifestyle.h                                 # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── misc.h                                      # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── moves.h                                     # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── people.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── pokemon.h                                   # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── speech.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── status.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── time.h                                      # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── trainer.h                                   # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── trendysaying.h                              # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
+│   │   └── voices.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla de fonemas de audio m4a del Bardo GBA; cuidado revisar por ser implementacion de IA
 │   ├── battle_frontier/
 │   │   ├── apprentice.h                                # [P04] [data:json]
 │   │   ├── battle_frontier_exchange_corner.h           # [P04] [data:json]
@@ -67,9 +67,9 @@ src/
 │   ├── decoration/
 │   │   ├── description.h                               # [P04] [data:json]
 │   │   ├── header.h                                    # [P04] [data:json]
-│   │   ├── icon.h                                      # [descartar] [grafico]
-│   │   ├── tilemaps.h                                  # [descartar] [grafico]
-│   │   └── tiles.h                                     # [descartar] [grafico]
+│   │   ├── icon.h                                      # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): iconos, tiles y tilemaps graficos de decoraciones GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── tilemaps.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): iconos, tiles y tilemaps graficos de decoraciones GBA; cuidado revisar por ser implementacion de IA
+│   │   └── tiles.h                                     # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): iconos, tiles y tilemaps graficos de decoraciones GBA; cuidado revisar por ser implementacion de IA
 │   ├── easy_chat/
 │   │   ├── easy_chat_group_actions.h                   # [P04] [data:json]
 │   │   ├── easy_chat_group_adjectives.h                # [P04] [data:json]
@@ -96,35 +96,35 @@ src/
 │   │   ├── easy_chat_groups.h                          # [P04] [data:json]
 │   │   └── easy_chat_words_by_letter.h                 # [P04] [data:json]
 │   ├── field_effects/
-│   │   ├── field_effect_object_template_pointers.h     # [descartar] [grafico]
-│   │   └── field_effect_objects.h                      # [descartar] [grafico]
+│   │   ├── field_effect_object_template_pointers.h     # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): plantillas y paletas de sprites de efectos de campo GBA; cuidado revisar por ser implementacion de IA
+│   │   └── field_effect_objects.h                      # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): plantillas y paletas de sprites de efectos de campo GBA; cuidado revisar por ser implementacion de IA
 │   ├── graphics/
-│   │   ├── battle_environment.h                        # [descartar] [grafico]
-│   │   ├── berries.h                                   # [descartar] [grafico]
-│   │   ├── berry_fix.h                                 # [descartar] [grafico]
-│   │   ├── decorations.h                               # [descartar] [grafico]
-│   │   ├── gimmicks.h                                  # [descartar] [grafico]
-│   │   ├── intro_scene.h                               # [descartar] [grafico]
-│   │   ├── items.h                                     # [descartar] [grafico]
-│   │   ├── mail.h                                      # [descartar] [grafico]
-│   │   ├── pokeballs.h                                 # [descartar] [grafico]
-│   │   ├── pokemon.h                                   # [descartar] [grafico]
-│   │   ├── rayquaza_scene.h                            # [descartar] [grafico]
-│   │   ├── slot_machine.h                              # [descartar] [grafico]
-│   │   └── trainers.h                                  # [descartar] [grafico]
+│   │   ├── battle_environment.h                        # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── berries.h                                   # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── berry_fix.h                                 # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── decorations.h                               # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── gimmicks.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── intro_scene.h                               # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── items.h                                     # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── mail.h                                      # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── pokeballs.h                                 # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── pokemon.h                                   # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── rayquaza_scene.h                            # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   ├── slot_machine.h                              # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
+│   │   └── trainers.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): assets binarios INCBIN 4bpp/gbapal GBA; cuidado revisar por ser implementacion de IA
 │   ├── object_events/
-│   │   ├── base_oam.h                                  # [descartar] [grafico]
-│   │   ├── berry_tree_graphics_tables.h                # [descartar] [grafico]
+│   │   ├── base_oam.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── berry_tree_graphics_tables.h                # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
 │   │   ├── movement_action_func_tables.h               # [P08] [pkg:world/movement]
 │   │   ├── movement_type_func_tables.h                 # [P08] [pkg:world/movement]
-│   │   ├── object_event_anims.h                        # [descartar] [grafico]
-│   │   ├── object_event_graphics.h                     # [descartar] [grafico]
-│   │   ├── object_event_graphics_info.h                # [descartar] [grafico]
-│   │   ├── object_event_graphics_info_followers.h      # [descartar] [grafico]
-│   │   ├── object_event_graphics_info_pointers.h       # [descartar] [grafico]
-│   │   ├── object_event_pic_tables.h                   # [descartar] [grafico]
-│   │   ├── object_event_pic_tables_followers.h         # [descartar] [grafico]
-│   │   └── object_event_subsprites.h                   # [descartar] [grafico]
+│   │   ├── object_event_anims.h                        # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_graphics.h                     # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_graphics_info.h                # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_graphics_info_followers.h      # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_graphics_info_pointers.h       # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_pic_tables.h                   # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   ├── object_event_pic_tables_followers.h         # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
+│   │   └── object_event_subsprites.h                   # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): datos OAM/animaciones/dimensiones de culling visual 240x160 GBA (verificado en event_object_movement.c sin impacto en colision de tiles); cuidado revisar por ser implementacion de IA
 │   ├── pokemon/
 │   │   ├── level_up_learnsets/
 │   │   │   ├── gen_1.h                                 # [P04] [data:json]
@@ -147,11 +147,11 @@ src/
 │   │   │   ├── gen_8_families.h                        # [P04] [data:json]
 │   │   │   ├── gen_9_families.h                        # [P04] [data:json]
 │   │   │   ├── shared_dex_text.h                       # [P04] [data:json]
-│   │   │   └── shared_front_pic_anims.h                # [descartar] [grafico]
+│   │   │   └── shared_front_pic_anims.h                # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   │   ├── all_learnables.json                         # [P04] [data:json]
-│   │   ├── egg_data.h                                  # [P04] [data:json]
+│   │   ├── egg_data.h                                  # [descartar] [grafico] --- AUDITORIA OK (reclasificado desde P04): struct EggData contiene solo punteros a sprites/paletas GBA de eclosion; cuidado revisar por ser implementacion de IA
 │   │   ├── egg_moves.h                                 # [P04] [data:json]
-│   │   ├── experience_tables.h                         # [P04] [data:json]
+│   │   ├── experience_tables.h                         # [P04] [data:json] --- AUDITORIA OK: 6 curvas de experiencia implementadas con aritmetica entera exacta en P04 gamedata/model/species.go (CalcExperienceForLevel); cuidado revisar por ser implementacion de IA
 │   │   ├── form_change_table_pointers.h                # [P04] [data:json]
 │   │   ├── form_change_tables.h                        # [P04] [data:json]
 │   │   ├── form_species_tables.h                       # [P04] [data:json]
@@ -162,7 +162,7 @@ src/
 │   │   └── trainer_class_lookups.h                     # [P04] [data:json]
 │   ├── region_map/
 │   │   ├── city_map_entries.h                          # [P04] [data:json]
-│   │   ├── city_map_tilemaps.h                         # [descartar] [grafico]
+│   │   ├── city_map_tilemaps.h                         # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   │   ├── region_map_layout.h                         # [P04] [data:json]
 │   │   ├── region_map_sections.constants.json.txt      # [P04] [data:json]
 │   │   ├── region_map_sections.json                    # [P04] [data:json]
@@ -173,13 +173,13 @@ src/
 │   │   ├── match_call_messages.h                       # [P04] [data:json]
 │   │   └── ribbon_descriptions.h                       # [P04] [data:json]
 │   ├── tilesets/
-│   │   ├── graphics.h                                  # [descartar] [grafico]
+│   │   ├── graphics.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   │   ├── headers.h                                   # [P04] [data:json]
 │   │   └── metatiles.h                                 # [P04] [data:json]
-│   ├── .gitignore                                      # [descartar]
+│   ├── .gitignore                                      # [descartar] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── abilities.h                                     # [P04] [data:json]
 │   ├── apricorns.h                                     # [P04] [data:json]
-│   ├── battle_anim.h                                   # [descartar] [grafico]
+│   ├── battle_anim.h                                   # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── battle_environment.h                            # [P04] [data:json]
 │   ├── battle_move_effects.h                           # [P04] [data:json]
 │   ├── battle_partners.party                           # [P04] [data:json]
@@ -187,21 +187,21 @@ src/
 │   ├── contest_moves.h                                 # [P04] [data:json]
 │   ├── contest_opponents.h                             # [P04] [data:json]
 │   ├── contest_text_tables.h                           # [P04] [data:json]
-│   ├── credits.h                                       # [descartar] [grafico]
+│   ├── credits.h                                       # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── debug_trainers.party                            # [P04] [data:json]
-│   ├── gimmicks.h                                      # [P04] [data:json]
+│   ├── gimmicks.h                                      # [descartar] [grafico] --- AUDITORIA OK (reclasificado desde P04): struct GimmickInfo contiene solo sprites UI + punteros a funciones C (logica en P07 battle/gimmicks); cuidado revisar por ser implementacion de IA
 │   ├── heal_locations.constants.json.txt               # [P04] [data:json]
 │   ├── heal_locations.json                             # [P04] [data:json]
 │   ├── heal_locations.json.txt                         # [P04] [data:json]
 │   ├── hold_effects.h                                  # [P04] [data:json]
-│   ├── item_icon_table.h                               # [descartar] [grafico]
+│   ├── item_icon_table.h                               # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── items.h                                         # [P04] [data:json]
 │   ├── lilycove_lady.h                                 # [P04] [data:json]
 │   ├── moves_info.h                                    # [P04] [data:json]
 │   ├── partner_parties.h                               # [P04] [data:json]
-│   ├── party_menu.h                                    # [descartar] [grafico]
-│   ├── pointillism_points.h                            # [descartar] [grafico]
-│   ├── pokedex_area_glow.h                             # [descartar] [grafico]
+│   ├── party_menu.h                                    # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── pointillism_points.h                            # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── pokedex_area_glow.h                             # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── script_menu.h                                   # [P04] [data:json]
 │   ├── speaker_names.h                                 # [P04] [data:json]
 │   ├── trade.h                                         # [P04] [data:json]
@@ -209,8 +209,8 @@ src/
 │   ├── trainers.party                                  # [P04] [data:json]
 │   ├── trainers_frlg.party                             # [P04] [data:json] [frlg-pendiente]
 │   ├── types_info.h                                    # [P04] [data:json]
-│   ├── union_room.h                                    # [descartar]
-│   ├── wallpapers.h                                    # [descartar] [grafico]
+│   ├── union_room.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── wallpapers.h                                    # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   └── wild_encounters.json                            # [P04] [data:json]
 ├── tutoriales/
 │   └── minijuego_zubat.c                               # [descartar]
@@ -335,7 +335,7 @@ src/
 ├── credits.c                                           # [descartar] [grafico]
 ├── credits_frlg.c                                      # [descartar] [grafico]
 ├── crt0.s                                              # [descartar]
-├── data.c                                              # [P04] [pkg:gamedata/catalog] --- unificado con include/data.h en gamedata/model/trainers.go + gamedata/catalog/{trainers,snapshot}.go (tablas gráficas de sprites/affine GBA descartadas); cuidado revisar por ser implementacion de IA
+├── data.c                                              # [P04] [pkg:gamedata/catalog] --- unificado con include/data.h en gamedata/model/trainers.go + gamedata/catalog/{trainers,snapshot}.go (tablas gráficas de sprites/affine GBA descartadas) | AUDITORIA OK: tablas graficas de sprites/affine GBA descartadas; datos unificados con include/data.h; cuidado revisar por ser implementacion de IA
 ├── datetime.c                                          # [P08] [pkg:world/clock]
 ├── daycare.c                                           # [P05] [pkg:mon/breeding]
 ├── debug.c                                             # [P12] [pkg:test] [mixto-grafico]
@@ -351,7 +351,7 @@ src/
 ├── diploma.c                                           # [descartar] [grafico]
 ├── dma3_manager.c                                      # [descartar]
 ├── dodrio_berry_picking.c                              # [P08] [pkg:minigames] [mixto-grafico]
-├── dynamic_placeholder_text_util.c                     # [P04] [pkg:gamedata/text] --- unificado con include/dynamic_placeholder_text_util.h en gamedata/text/dynamic_placeholder_text_util.go (sin global mutable); cuidado revisar por ser implementacion de IA
+├── dynamic_placeholder_text_util.c                     # [P04] [pkg:gamedata/text] --- unificado con include/dynamic_placeholder_text_util.h en gamedata/text/dynamic_placeholder_text_util.go (sin global mutable) | AUDITORIA OK: 4/4 funciones verificadas 100% fieles a PBH; cuidado revisar por ser implementacion de IA
 ├── easy_chat.c                                         # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── egg_hatch.c                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
 ├── ereader_helpers.c                                   # [descartar]
@@ -400,7 +400,7 @@ src/
 ├── fonts.c                                             # [descartar] [grafico]
 ├── frontier_pass.c                                     # [P10] [pkg:frontier] [mixto-grafico]
 ├── frontier_util.c                                     # [P10] [pkg:frontier]
-├── generational_changes.c                              # [P02] [pkg:config]
+├── generational_changes.c                              # [P02] [pkg:config] --- AUDITORIA OK (corregido): unificado con include/generational_changes.h en config/generational_changes.go (207/207 exactas; usando IceWeatherBoth/IceWeatherSnow); cuidado revisar por ser implementacion de IA
 ├── gpu_regs.c                                          # [descartar] [grafico]
 ├── graphics.c                                          # [descartar] [grafico]
 ├── gym_leader_rematch.c                                # [P08] [pkg:world/fieldops]
@@ -409,7 +409,7 @@ src/
 ├── heal_location.c                                     # [P08] [pkg:world/fieldops]
 ├── hof_pc.c                                            # [P09] [pkg:player] [mixto-grafico]
 ├── image_processing_effects.c                          # [descartar] [grafico]
-├── international_string_util.c                         # [P04] [pkg:gamedata/text] --- unificado con include/international_string_util.h en gamedata/text/international_string_util.go (funciones gráficas de píxeles/fuentes/ventanas GBA descartadas); cuidado revisar por ser implementacion de IA
+├── international_string_util.c                         # [P04] [pkg:gamedata/text] --- unificado con include/international_string_util.h en gamedata/text/international_string_util.go (funciones gráficas de píxeles/fuentes/ventanas GBA descartadas) | AUDITORIA OK: funciones logicas UTF-8 fieles a PBH y prototipos huerfanos verificados; cuidado revisar por ser implementacion de IA
 ├── intro.c                                             # [descartar] [grafico]
 ├── intro_credits_graphics.c                            # [descartar] [grafico]
 ├── intro_frlg.c                                        # [descartar] [grafico]
@@ -446,7 +446,7 @@ src/
 ├── map_name_popup.c                                    # [descartar] [grafico]
 ├── map_preview_screen.c                                # [descartar] [grafico]
 ├── match_call.c                                        # [P08] [pkg:social/lobby]
-├── math_util.c                                         # [P03] [pkg:core/mathutil] --- espejo 1:1 en math_util.go; ISqrt/Factorial/SafeDiv/DivRoundUp/RoundBitsToBytes separados en core/mathutil/helpers.go; cuidado revisar por ser implementacion de IA
+├── math_util.c                                         # [P03] [pkg:core/mathutil] --- espejo 1:1 en math_util.go; ISqrt/Factorial/SafeDiv/DivRoundUp/RoundBitsToBytes separados en core/mathutil/helpers.go | AUDITORIA OK: 10/10 funciones 100% fieles a PBH con guardas div-by-zero; cuidado revisar por ser implementacion de IA
 ├── mauville_old_man.c                                  # [P08] [pkg:social/lobby]
 ├── menu.c                                              # [descartar] [grafico]
 ├── menu_helpers.c                                      # [descartar] [grafico]
@@ -462,7 +462,7 @@ src/
 ├── move_relearner.c                                    # [P05] [pkg:mon/growth] [mixto-grafico]
 ├── multiboot.c                                         # [descartar]
 ├── mystery_event_menu.c                                # [descartar] [grafico]
-├── mystery_event_msg.c                                 # [P04] [pkg:gamedata/text] --- unificado con include/mystery_event_msg.h en gamedata/text/mystery_event_msg.go (11 cadenas UTF-8 ES; escape \\l preservado); cuidado revisar por ser implementacion de IA
+├── mystery_event_msg.c                                 # [P04] [pkg:gamedata/text] --- unificado con include/mystery_event_msg.h en gamedata/text/mystery_event_msg.go (11 cadenas UTF-8 ES; escape \\l preservado) | AUDITORIA OK: 11/11 cadenas verificadas caracter por caracter contra PBH; cuidado revisar por ser implementacion de IA
 ├── mystery_event_script.c                              # [P08] [pkg:social/events]
 ├── mystery_gift.c                                      # [P08] [pkg:social/events]
 ├── mystery_gift_client.c                               # [P08] [pkg:social/events]
@@ -515,7 +515,7 @@ src/
 ├── pokenav_ribbons_summary.c                           # [descartar] [grafico]
 ├── pokerus.c                                           # [P05] [pkg:mon/entity]
 ├── post_battle_event_funcs.c                           # [P07] [pkg:battle/setup]
-├── random.c                                            # [P03] [pkg:core/rng] --- cuidado revisar por ser implementacion de IA
+├── random.c                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con include/random.h en core/rng/random.go (streams SFC32, LCG ISO, 118 RandomTag, shuffles, uniform/weighted/chance/percentage/element/bit/minmax 100% fieles y 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.c                                    # [descartar] [grafico]
 ├── record_mixing.c                                     # [P08] [pkg:social/events]
 ├── recorded_battle.c                                   # [P07] [pkg:battle/setup]
@@ -531,7 +531,7 @@ src/
 ├── rotating_gate.c                                     # [P08] [pkg:world/movement]
 ├── rotating_tile_puzzle.c                              # [P08] [pkg:world/movement]
 ├── roulette.c                                          # [P08] [pkg:minigames] [mixto-grafico]
-├── rtc.c                                               # [descartar]
+├── rtc.c                                               # [P08] [pkg:world/clock] --- AUDITORIA OK (rescatado desde descartar): rescatar logica pura de reloj/calendario/TimeOfDay (sNumDaysInMonths, IsLeapYear, ConvertDateToDayCount, IsBetweenHours, GetTimeOfDay*, GenConfigTimeOfDay, TryIncrement/DecrementTimeOfDay, CalcTimeDifference) en P08 world/clock; descartar wrappers hardware SiiRTC; cuidado revisar por ser implementacion de IA
 ├── safari_zone.c                                       # [P08] [pkg:world/encounter]
 ├── save.c                                              # [P09] [pkg:persistence]
 ├── save_failed_screen.c                                # [descartar] [grafico]
@@ -545,7 +545,7 @@ src/
 ├── seagallop.c                                         # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── secret_base.c                                       # [P08] [pkg:world/secretbase] [mixto-grafico]
 ├── shop.c                                              # [P06] [pkg:economy/shop] [mixto-grafico]
-├── siirtc.c                                            # [descartar]
+├── siirtc.c                                            # [descartar] --- AUDITORIA OK (descartar confirmado): driver bit-banging GPIO del chip fisico Seiko S-3511A de cartucho GBA; cuidado revisar por ser implementacion de IA
 ├── slot_machine.c                                      # [P08] [pkg:minigames] [mixto-grafico]
 ├── sound.c                                             # [descartar]
 ├── sprays.c                                            # [P06] [pkg:economy/bag]
@@ -553,12 +553,12 @@ src/
 ├── ss_anne.c                                           # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── start_menu.c                                        # [descartar] [grafico]
 ├── starter_choose.c                                    # [P05] [pkg:mon/storage] [mixto-grafico]
-├── string_util.c                                       # [P04] [pkg:gamedata/text] --- unificado con include/string_util.h en gamedata/text/string_util.go (incluye placeholders de género ES y expansión recursiva sin globales mutables); cuidado revisar por ser implementacion de IA
-├── strings.c                                           # [P04] [pkg:gamedata/text] --- unificado con include/strings.h en gamedata/text/strings.go (constantes de placeholders ES + StringTable inmutable para data/i18n/es/); cuidado revisar por ser implementacion de IA
+├── string_util.c                                       # [P04] [pkg:gamedata/text] --- unificado con include/string_util.h en gamedata/text/string_util.go (incluye placeholders de género ES y expansión recursiva sin globales mutables) | AUDITORIA OK (corregido): StringLineLength ahora corta tambien en secuencias literales \l y \p fiel a PBH; cuidado revisar por ser implementacion de IA
+├── strings.c                                           # [P04] [pkg:gamedata/text] --- unificado con include/strings.h en gamedata/text/strings.go (constantes de placeholders ES + StringTable inmutable para data/i18n/es/) | AUDITORIA OK: 29 constantes de placeholders/regiones verificadas identicas a PBH + StringTable inmutable; cuidado revisar por ser implementacion de IA
 ├── task.c                                              # [descartar]
 ├── test_runner_stub.c                                  # [P12] [pkg:test]
 ├── text.c                                              # [descartar] [grafico]
-├── text_input_strings.c                                # [descartar] [grafico] --- layouts de teclado en pantalla GBA con {CLEAR 11}; cliente MMO usa teclado UTF-8 libre; cuidado revisar por ser implementacion de IA
+├── text_input_strings.c                                # [descartar] [grafico] --- layouts de teclado en pantalla GBA con {CLEAR 11}; cliente MMO usa teclado UTF-8 libre | AUDITORIA OK (descartar/grafico confirmado): layouts de teclado en pantalla GBA; cuidado revisar por ser implementacion de IA
 ├── text_window.c                                       # [descartar] [grafico]
 ├── tileset_anims.c                                     # [descartar] [grafico]
 ├── tilesets.c                                          # [descartar] [grafico]
@@ -576,7 +576,7 @@ src/
 ├── trainer_slide.c                                     # [descartar] [grafico]
 ├── trainer_tower.c                                     # [P10] [pkg:frontier] [frlg-pendiente]
 ├── trainer_tower_sets.c                                # [P04] [data:json] [frlg-pendiente]
-├── trig.c                                              # [P03] [pkg:core/mathutil] --- cuidado revisar por ser implementacion de IA
+├── trig.c                                              # [P03] [pkg:core/mathutil] --- AUDITORIA OK: tablas gSineTable (320) y gSineDegreeTable (180) + Sin/Cos/Sin2/Cos2 verificadas bit a bit (0 diferencias); cuidado revisar por ser implementacion de IA
 ├── tv.c                                                # [P08] [pkg:social/tv]
 ├── type_icons.c                                        # [descartar] [grafico]
 ├── union_room.c                                        # [descartar]
@@ -584,7 +584,7 @@ src/
 ├── union_room_chat.c                                   # [descartar]
 ├── union_room_player_avatar.c                          # [descartar] [grafico]
 ├── use_pokeblock.c                                     # [P11] [pkg:contest] [mixto-grafico]
-├── util.c                                              # [P03] [pkg:core/mathutil]
+├── util.c                                              # [P03] [pkg:core/mathutil] --- AUDITORIA OK: unificado con include/util.h en core/mathutil/util.go (tabla CRC16 256/256 + 7 funciones logicas 100% fieles; funciones graficas/paletas GBA descartadas); cuidado revisar por ser implementacion de IA
 ├── vs_seeker.c                                         # [P08] [pkg:world/fieldops] [frlg-pendiente]
 ├── walda_phrase.c                                      # [P08] [pkg:social/lobby]
 ├── wallclock.c                                         # [P08] [pkg:world/clock] [mixto-grafico]
@@ -598,155 +598,155 @@ include/  (450 archivos)
 ================================================================================
 include/
 ├── config/
-│   ├── ai.h                                            # [P02] [pkg:config]
-│   ├── battle.h                                        # [P02] [pkg:config]
-│   ├── caps.h                                          # [P02] [pkg:config]
-│   ├── contest.h                                       # [P02] [pkg:config]
-│   ├── debug.h                                         # [P02] [pkg:config]  --- tiene que ver con macros para gba
-│   ├── dexnav.h                                        # [P02] [pkg:config]
-│   ├── fishing.h                                       # [P02] [pkg:config]
-│   ├── follower_npc.h                                  # [P02] [pkg:config]
-│   ├── general.h                                       # [P02] [pkg:config]  --- pasamos variables gen a global de constants
-│   ├── item.h                                          # [P02] [pkg:config]
-│   ├── name_box.h                                      # [descartar] [grafico]
-│   ├── overworld.h                                     # [P02] [pkg:config]
-│   ├── pbh.h                                           # [P02] [pkg:config]  --- grafico
-│   ├── pokedex_plus_hgss.h                             # [descartar] [grafico]
-│   ├── pokemon.h                                       # [P02] [pkg:config]  --- revisar config faltan un par de cosas
-│   ├── pokerus.h                                       # [P02] [pkg:config]
-│   ├── save.h                                          # [P02] [pkg:config]  --- revisar para temas de guardado con database
-│   ├── species_enabled.h                               # [P02] [pkg:config]
-│   ├── summary_screen.h                                # [descartar] [grafico]
-│   ├── test.h                                          # [P02] [pkg:config]
-│   ├── text.h                                          # [descartar] [grafico]
-│   └── tutoriales.h                                    # [descartar]
+│   ├── ai.h                                            # [P02] [pkg:config] --- AUDITORIA OK: 89/89 campos y valores por defecto 100% fieles a PBH en config/ai.go (AITypeMatchupThreshold=8192 en UQ_4_12); cuidado revisar por ser implementacion de IA
+│   ├── battle.h                                        # [P02] [pkg:config] --- AUDITORIA OK (corregido): 277/277 campos y defaults exactos en config/battle.go; 6 campos Var* actualizados a constants.VarID; cuidado revisar por ser implementacion de IA
+│   ├── caps.h                                          # [P02] [pkg:config] --- AUDITORIA OK: 100% de campos, tipos (constants.VarID) y defaults (incl. EVCapVariable=8) fieles a PBH en config/caps.go; cuidado revisar por ser implementacion de IA
+│   ├── contest.h                                       # [P02] [pkg:config] --- AUDITORIA OK: 100% fiel a PBH en config/contest.go (constants.Gen); cuidado revisar por ser implementacion de IA
+│   ├── debug.h                                         # [descartar] [grafico] --- tiene que ver con macros para gba | AUDITORIA OK (reclasificado desde P02): 100% menus/botones debug GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── dexnav.h                                        # [P02] [pkg:config] --- AUDITORIA OK (corregido): defaults y 36 probs exactos; VarSpecies y VarStepCounter actualizados a constants.VarID; cuidado revisar por ser implementacion de IA
+│   ├── fishing.h                                       # [P02] [pkg:config] --- AUDITORIA OK: 8/8 campos y defaults 100% fieles a PBH en config/fishing.go; cuidado revisar por ser implementacion de IA
+│   ├── follower_npc.h                                  # [P02] [pkg:config] --- AUDITORIA OK: 7/7 campos, tipos (constants.FlagID) y defaults 100% fieles a PBH en config/follower_npc.go; cuidado revisar por ser implementacion de IA
+│   ├── general.h                                       # [P02] [pkg:config] --- pasamos variables gen a global de constants | AUDITORIA OK: 100% fiel a PBH en config/general.go (skips de compilacion/UI GBA documentados); cuidado revisar por ser implementacion de IA
+│   ├── item.h                                          # [P02] [pkg:config] --- AUDITORIA OK (corregido): 26/26 defaults exactos; ExpShareFlag, VSSeekerChargingFlag y ORASDowsingFlag actualizados a constants.FlagID; cuidado revisar por ser implementacion de IA
+│   ├── name_box.h                                      # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): geometria, colores y flag UI del cuadro de nombre en cliente; cuidado revisar por ser implementacion de IA
+│   ├── overworld.h                                     # [P02] [pkg:config] --- AUDITORIA OK (corregido): 56/56 defaults exactos; 6 campos Flag* actualizados a constants.FlagID; cuidado revisar por ser implementacion de IA
+│   ├── pbh.h                                           # [descartar] [grafico] --- grafico | AUDITORIA OK (reclasificado desde P02): 5 toggles exclusivamente visuales/UI de PBH sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── pokedex_plus_hgss.h                             # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): 7 toggles visuales/ordenamiento UI de Pokedex HGSS en cliente; cuidado revisar por ser implementacion de IA
+│   ├── pokemon.h                                       # [P02] [pkg:config] --- revisar config faltan un par de cosas | AUDITORIA: 32/32 configs de gameplay, tipos y defaults exactos en config/pokemon.go; confirmar si se descartan tambien las 3 de UI/flujo (P_SHOW_TERA_TYPE, P_ASK_MOVE_CONFIRMATION, P_SHOW_DYNAMIC_TYPES) junto a las 12 graficas/audio/build; cuidado revisar por ser implementacion de IA
+│   ├── pokerus.h                                       # [P02] [pkg:config] --- AUDITORIA OK (corregido): 12/12 defaults exactos; FlagInfection actualizado a constants.FlagID; cuidado revisar por ser implementacion de IA
+│   ├── save.h                                          # [descartar] --- revisar para temas de guardado con database | AUDITORIA OK (reclasificado desde P02): 12 macros FREE_* de ahorro RAM SaveBlock1/2 GBA + SKIP_SAVE_CONFIRMATION, inaplicables a PostgreSQL; cuidado revisar por ser implementacion de IA
+│   ├── species_enabled.h                               # [P02] [pkg:config] --- AUDITORIA OK: 539 familias + 23 toggles globales/formas/cross-evos 100% exactos en config/species_enabled.go; cuidado revisar por ser implementacion de IA
+│   ├── summary_screen.h                                # [P02] [pkg:config] [mixto-grafico] --- AUDITORIA OK (rescatado desde descartar/grafico y corregido): 11 configs gameplay Move Relearner en config/summary_screen.go; FlagEggMoves y FlagTutorMoves actualizados a constants.FlagID; cuidado revisar por ser implementacion de IA
+│   ├── test.h                                          # [P02] [pkg:config] --- AUDITORIA OK (corregido): fiel a PBH en config/test.go; eliminado cast uint16 en VarDifficulty; cuidado revisar por ser implementacion de IA
+│   ├── text.h                                          # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): delays en frames de auto-scroll y velocidad de impresion de texto UI en cliente; cuidado revisar por ser implementacion de IA
+│   └── tutoriales.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): toggles de tutoriales educativos GBA de PBH (TUTORIAL_ICONOS_DE_TIPOS, TUTORIAL_MINIJUEGO_ZUBAT); cuidado revisar por ser implementacion de IA
 ├── constants/
-│   ├── .gitignore                                      # [descartar]
-│   ├── abilities.h                                     # [P01] [pkg:constants]
-│   ├── apprentice.h                                    # [P01] [pkg:constants]
-│   ├── apricorn_tree.h                                 # [P01] [pkg:constants]
-│   ├── battle.h                                        # [P01] [pkg:constants]
-│   ├── battle_ai.h                                     # [P01] [pkg:constants]
-│   ├── battle_anim.h                                   # [descartar] [grafico]
-│   ├── battle_anim_scripts.h                           # [descartar] [grafico]
-│   ├── battle_arena.h                                  # [P01] [pkg:constants]
-│   ├── battle_dome.h                                   # [P01] [pkg:constants]
-│   ├── battle_end_turn.h                               # [P01] [pkg:constants]
-│   ├── battle_factory.h                                # [P01] [pkg:constants]
-│   ├── battle_frontier.h                               # [P01] [pkg:constants]
-│   ├── battle_frontier_mons.h                          # [P01] [pkg:constants]
-│   ├── battle_frontier_trainers.h                      # [P01] [pkg:constants]
-│   ├── battle_move_effects.h                           # [P01] [pkg:constants]
-│   ├── battle_move_resolution.h                        # [P01] [pkg:constants]
-│   ├── battle_palace.h                                 # [P01] [pkg:constants]
-│   ├── battle_partner.h                                # [P01] [pkg:constants]
-│   ├── battle_pike.h                                   # [P01] [pkg:constants]
-│   ├── battle_pyramid.h                                # [P01] [pkg:constants]
-│   ├── battle_script_commands.h                        # [P01] [pkg:constants]
-│   ├── battle_setup.h                                  # [P01] [pkg:constants]
-│   ├── battle_special.h                                # [P01] [pkg:constants]
-│   ├── battle_string_ids.h                             # [P01] [pkg:constants]
-│   ├── battle_switch_in.h                              # [P01] [pkg:constants]
-│   ├── battle_tent.h                                   # [P01] [pkg:constants]
-│   ├── battle_tent_mons.h                              # [P01] [pkg:constants]
-│   ├── battle_tent_trainers.h                          # [P01] [pkg:constants]
-│   ├── battle_tower.h                                  # [P01] [pkg:constants]
-│   ├── battle_z_move_effects.h                         # [P01] [pkg:constants]
-│   ├── berry.h                                         # [P01] [pkg:constants]
-│   ├── cable_club.h                                    # [descartar]
-│   ├── characters.h                                    # [P01] [pkg:constants] --- rescatado desde [descartar]: PlaceholderID en constants/characters.go (incluye placeholders ES PBH y colisión 0xE REGION/OA); glifos/charmap GBA descartados; cuidado revisar por ser implementacion de IA
-│   ├── coins.h                                         # [P01] [pkg:constants] --- a implementar en servidor y DB
-│   ├── contest.h                                       # [P01] [pkg:constants]
-│   ├── cries.h                                         # [descartar]
-│   ├── daycare.h                                       # [P01] [pkg:constants]
-│   ├── decorations.h                                   # [P01] [pkg:constants]
-│   ├── difficulty.h                                    # [P01] [pkg:constants]
-│   ├── easy_chat.h                                     # [P01] [pkg:constants]
-│   ├── egg_hatch.h                                     # [P01] [pkg:constants] --- parte grafico
-│   ├── egg_ids.h                                       # [P01] [pkg:constants]
-│   ├── event_bg.h                                      # [descartar] [grafico]
-│   ├── event_object_movement.h                         # [P01] [pkg:constants]
-│   ├── event_objects.h                                 # [P01] [pkg:constants]
-│   ├── expansion.h                                     # [P01] [pkg:constants]
-│   ├── fame_checker.h                                  # [P01] [pkg:constants] [frlg-pendiente]
-│   ├── field_effects.h                                 # [descartar] [grafico]
-│   ├── field_move.h                                    # [P01] [pkg:constants]
-│   ├── field_poison.h                                  # [P01] [pkg:constants]
-│   ├── field_specials.h                                # [P01] [pkg:constants]
-│   ├── field_tasks.h                                   # [P01] [pkg:constants]
-│   ├── field_weather.h                                 # [P01] [pkg:constants] --- grafico
-│   ├── flags.h                                         # [P01] [pkg:constants]
-│   ├── flags_frlg.h                                    # [P01] [pkg:constants] [frlg-pendiente] --- pendiente un plan para unir con el proyecto
-│   ├── follower_npc.h                                  # [P01] [pkg:constants]
-│   ├── followers.h                                     # [P01] [pkg:constants]
-│   ├── form_change_types.h                             # [P01] [pkg:constants]
-│   ├── frontier_util.h                                 # [P01] [pkg:constants]
-│   ├── game_stat.h                                     # [P01] [pkg:constants]
-│   ├── generational_changes.h                          # [P01] [pkg:constants] --- cuidado revisar por ser implementacion de IA
-│   ├── global.h                                        # [P01] [pkg:constants] --- paso de la variable de DomeTournamentTrainersCount
-│   ├── hold_effects.h                                  # [P01] [pkg:constants]
-│   ├── item.h                                          # [P01] [pkg:constants]
-│   ├── item_effects.h                                  # [P01] [pkg:constants]
-│   ├── items.h                                         # [P01] [pkg:constants]
-│   ├── lilycove_lady.h                                 # [P01] [pkg:constants]
-│   ├── map_scripts.h                                   # [P01] [pkg:constants]
-│   ├── map_types.h                                     # [P01] [pkg:constants]
-│   ├── maps.h                                          # [P01] [pkg:constants]
-│   ├── mauville_old_man.h                              # [P01] [pkg:constants]
-│   ├── metatile_behaviors.h                            # [P01] [pkg:constants]
-│   ├── metatile_behaviors_frlg.h                       # [P01] [pkg:constants] [frlg-pendiente]
-│   ├── metatile_labels.h                               # [P01] [pkg:constants]
-│   ├── move_relearner.h                                # [P01] [pkg:constants]
-│   ├── moves.h                                         # [P01] [pkg:constants]
-│   ├── mystery_gift.h                                  # [P01] [pkg:constants]
-│   ├── opponents.h                                     # [P01] [pkg:constants]
-│   ├── party_menu.h                                    # [P01] [pkg:constants]
-│   ├── pokeball.h                                      # [P01] [pkg:constants]
-│   ├── pokedex.h                                       # [P01] [pkg:constants]
-│   ├── pokemon.h                                       # [P01] [pkg:constants]
-│   ├── pokemon_icon.h                                  # [descartar] [grafico]
-│   ├── pokemon_sprite_visualizer.h                     # [descartar] [grafico]
-│   ├── regions.h                                       # [P01] [pkg:constants]
-│   ├── rematches.h                                     # [P01] [pkg:constants]
-│   ├── rgb.h                                           # [descartar] [grafico]
-│   ├── roulette.h                                      # [P01] [pkg:constants]
-│   ├── rtc.h                                           # [P01] [pkg:constants] --- TimeOfDay en constants/rtc.go; rangos #if OW_TIMES_OF_DAY en config/rtc.go; cuidado revisar por ser implementacion de IA
-│   ├── script_menu.h                                   # [P01] [pkg:constants]
-│   ├── seagallop.h                                     # [P01] [pkg:constants] [frlg-pendiente] --- pendiente para rojo fuejo
-│   ├── secret_bases.h                                  # [P01] [pkg:constants]
-│   ├── siirtc.h                                        # [P01] [pkg:constants] --- cuidado revisar por ser implementacion de IA
-│   ├── slot_machine.h                                  # [P01] [pkg:constants]
-│   ├── songs.h                                         # [descartar]
-│   ├── sound.h                                         # [descartar]
-│   ├── speaker_names.h                                 # [P01] [pkg:constants]
-│   ├── species.h                                       # [P01] [pkg:constants]
-│   ├── teaching_types.h                                # [P01] [pkg:constants]
-│   ├── tms_hms.h                                       # [P01] [pkg:constants]
-│   ├── trade.h                                         # [P01] [pkg:constants]
-│   ├── trainer_card.h                                  # [P01] [pkg:constants]
-│   ├── trainer_fan_club.h                              # [P01] [pkg:constants]
-│   ├── trainer_hill.h                                  # [P01] [pkg:constants]
-│   ├── trainer_slide.h                                 # [descartar] [grafico] -- contiene logica
-│   ├── trainer_tower.h                                 # [P01] [pkg:constants] [frlg-pendiente]
-│   ├── trainer_types.h                                 # [P01] [pkg:constants]
-│   ├── trainers.h                                      # [P01] [pkg:constants]
-│   ├── tv.h                                            # [P01] [pkg:constants]
-│   ├── union_room.h                                    # [descartar]
-│   ├── vars.h                                          # [P01] [pkg:constants]
-│   ├── vars_frlg.h                                     # [P01] [pkg:constants] [frlg-pendiente]
-│   ├── weather.h                                       # [P01] [pkg:constants]
-│   └── wild_encounter.h                                # [P01] [pkg:constants]
+│   ├── .gitignore                                      # [descartar] --- AUDITORIA OK (descartar confirmado): lista de headers autogenerados por build (map_groups, layouts, region_map_sections, map_event_ids, heal_locations); cuidado revisar por ser implementacion de IA
+│   ├── abilities.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── apprentice.h                                    # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── apricorn_tree.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle.h                                        # [P01] [pkg:constants] --- AUDITORIA OK (corregido): 457 consts + 116 Volatile + 46 StartingStatus + 15 helpers 100% exactos vs GCC; corregido typo BattleTypeMoreThanTwoBattlers y reemplazada global mutable VolatileBatonPassable por IsVolatileBatonPassable; cuidado revisar por ser implementacion de IA
+│   ├── battle_ai.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_anim.h                                   # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): tags de sprites/particulas ANIM_TAG_*, B_ANIM_* y paletas F_PAL_* de animacion cliente GBA; cuidado revisar por ser implementacion de IA
+│   ├── battle_anim_scripts.h                           # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): coordenadas en pixeles y duraciones en frames de animaciones concretas GBA; cuidado revisar por ser implementacion de IA
+│   ├── battle_arena.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_dome.h                                   # [P01] [pkg:constants] --- AUDITORIA OK (corregido): valores exactos vs GCC y comentario de origen actualizado a include/global.h:446; cuidado revisar por ser implementacion de IA
+│   ├── battle_end_turn.h                               # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_factory.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_frontier.h                               # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_frontier_mons.h                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_frontier_trainers.h                      # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_move_effects.h                           # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_move_resolution.h                        # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_palace.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_partner.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_pike.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_pyramid.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_script_commands.h                        # [P01] [pkg:constants] --- AUDITORIA OK: 371/371 consts y offsets gBattleScripting/gBattleCommunication verificados 100% exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_setup.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_special.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_string_ids.h                             # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_switch_in.h                              # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_tent.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_tent_mons.h                              # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_tent_trainers.h                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_tower.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── battle_z_move_effects.h                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── berry.h                                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── cable_club.h                                    # [descartar] --- AUDITORIA MATIZ: LINKUP_* y CABLE_SEAT_* son Link Cable GBA (descartar), pero USING_* (1..9) son estados de VAR_CABLE_CLUB_STATE en vars.go para scripts 2F (confirmar descartar en MMO WebSocket o rescatar USING_*); cuidado revisar por ser implementacion de IA
+│   ├── characters.h                                    # [P01] [pkg:constants] --- rescatado desde descartar: PlaceholderID en constants/characters.go (incluye placeholders ES PBH y colisión 0xE REGION/OA); glifos/charmap GBA descartados | AUDITORIA OK: 24/24 PlaceholderID verificados exactos vs GCC (colision 0xE REGION/OA preservada; 288 glifos/charmap GBA descartados); cuidado revisar por ser implementacion de IA
+│   ├── coins.h                                         # [P01] [pkg:constants] --- a implementar en servidor y DB | AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── contest.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── cries.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): enum PokemonCry de IDs de audio de gritos Pokemon exclusivos del cliente; cuidado revisar por ser implementacion de IA
+│   ├── daycare.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── decorations.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── difficulty.h                                    # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── easy_chat.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── egg_hatch.h                                     # [descartar] [grafico] --- parte grafico | AUDITORIA OK (reclasificado desde P01): 100% grafico GBA (GFXTAG_EGG*, PALTAG_EGG*, EGG_X/Y), sin archivo .go; cuidado revisar por ser implementacion de IA
+│   ├── egg_ids.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── event_bg.h                                      # [P01] [pkg:constants] --- AUDITORIA OK (rescatado desde descartar/grafico): triggers logicos de mapa ya implementados 7/7 exactos en constants/event_bg.go; cuidado revisar por ser implementacion de IA
+│   ├── event_object_movement.h                         # [P01] [pkg:constants] --- AUDITORIA OK: 279/279 consts de gameplay exactas vs GCC (75 ANIM_* de sprites GBA omitidos intencionalmente); cuidado revisar por ser implementacion de IA
+│   ├── event_objects.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 438 consts + 26 helpers exactos vs GCC (76 tags de paletas/tiles GBA omitidos y documentados); cuidado revisar por ser implementacion de IA
+│   ├── expansion.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── fame_checker.h                                  # [P01] [pkg:constants] [frlg-pendiente] --- AUDITORIA MAP_MISMATCH: ya existe constants/fame_checker.go (20/20 exactas vs GCC) pese a etiqueta frlg-pendiente; decidir si eliminar por regla FRLG o conservar documentado; cuidado revisar por ser implementacion de IA
+│   ├── field_effects.h                                 # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): IDs visuales FLDEFF_*, FLDEFFOBJ_* y tags de paletas/tiles VRAM GBA; cuidado revisar por ser implementacion de IA
+│   ├── field_move.h                                    # [P01] [pkg:constants] --- AUDITORIA OK: 18/18 consts + IsFieldMoveEnabled verificados (FieldMoveRockClimb y FieldMoveDefog fijos para IDs estables, FieldMovesCount=17 documentado); cuidado revisar por ser implementacion de IA
+│   ├── field_poison.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── field_specials.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── field_tasks.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── field_weather.h                                 # [descartar] [grafico] --- grafico | AUDITORIA OK (reclasificado desde P01): 100% grafico GBA (ColorMapType, conteos de sprites de clima, fade y sombras), sin archivo .go; cuidado revisar por ser implementacion de IA
+│   ├── flags.h                                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── flags_frlg.h                                    # [P01] [pkg:constants] [frlg-pendiente] --- pendiente un plan para unir con el proyecto | AUDITORIA OK (frlg-pendiente confirmado): sin archivo .go implementado; cuidado revisar por ser implementacion de IA
+│   ├── follower_npc.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── followers.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── form_change_types.h                             # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── frontier_util.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── game_stat.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── generational_changes.h                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── global.h                                        # [P01] [pkg:constants] --- paso de la variable de DomeTournamentTrainersCount | AUDITORIA OK (corregido): 129/129 consts + Gen1..Gen9 exactos vs GCC; DomeTournamentTrainersCount en battle_dome.go y doc comment GameVersion reubicado; cuidado revisar por ser implementacion de IA
+│   ├── hold_effects.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── item.h                                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── item_effects.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── items.h                                         # [P01] [pkg:constants] --- AUDITORIA OK (corregido): 1033/1033 consts exactas vs GCC; corregido off-by-one en ConfuseBerryHealFraction y ConfuseBerryHPFraction usando constants.Gen (Gen8/Gen7); cuidado revisar por ser implementacion de IA
+│   ├── lilycove_lady.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── map_scripts.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── map_types.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 26/26 consts exactas vs GCC (implementado en constants/maps_types.go); cuidado revisar por ser implementacion de IA
+│   ├── maps.h                                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── mauville_old_man.h                              # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── metatile_behaviors.h                            # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── metatile_behaviors_frlg.h                       # [P01] [pkg:constants] [frlg-pendiente] --- AUDITORIA OK (frlg-pendiente confirmado): sin archivo .go implementado; cuidado revisar por ser implementacion de IA
+│   ├── metatile_labels.h                               # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── move_relearner.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── moves.h                                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── mystery_gift.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── opponents.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── party_menu.h                                    # [P01] [pkg:constants] --- AUDITORIA OK: 96/96 consts de gameplay exactas vs GCC (12 PARTY_LAYOUT_*/SELECTWINDOW_* de UI GBA omitidos intencionalmente); cuidado revisar por ser implementacion de IA
+│   ├── pokeball.h                                      # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── pokedex.h                                       # [P01] [pkg:constants] --- AUDITORIA OK (corregido): 1447/1447 consts exactas vs GCC; corregido off-by-one en NationalDexCountForGen y PokemonSlotsNumberForGen usando constants.Gen (Gen9..Gen4); cuidado revisar por ser implementacion de IA
+│   ├── pokemon.h                                       # [P01] [pkg:constants] --- AUDITORIA OK (corregido): 269/269 consts exactas vs GCC; corregido off-by-one en StandardFriendship, MaxPerStatEVs, EVItemRaiseLimit y LegendaryPerfectIVCount usando constants.Gen (Gen8/Gen6); cuidado revisar por ser implementacion de IA
+│   ├── pokemon_icon.h                                  # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): solo POKE_ICON_BASE_PAL_TAG 56000 de sprite GBA; cuidado revisar por ser implementacion de IA
+│   ├── pokemon_sprite_visualizer.h                     # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): coordenadas UI y registros BG del visor debug de sprites GBA; cuidado revisar por ser implementacion de IA
+│   ├── regions.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── rematches.h                                     # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── rgb.h                                           # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): macros de color RGB555 de 15 bits GBA; cuidado revisar por ser implementacion de IA
+│   ├── roulette.h                                      # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── rtc.h                                           # [P01] [pkg:constants] --- TimeOfDay en constants/rtc.go; rangos #if OW_TIMES_OF_DAY en config/rtc.go | AUDITORIA OK: TimeOfDay y rangos horarios de las 6 ramas OW_TIMES_OF_DAY 100% exactos (flags de error hardware SiiRTC omitidos y documentados); cuidado revisar por ser implementacion de IA
+│   ├── script_menu.h                                   # [P01] [pkg:constants] --- AUDITORIA OK: 196/196 consts exactas vs GCC (MAX_MULTICHOICE_WIDTH=28 de ventana UI GBA omitido intencionalmente); cuidado revisar por ser implementacion de IA
+│   ├── seagallop.h                                     # [P01] [pkg:constants] [frlg-pendiente] --- pendiente para rojo fuejo | AUDITORIA OK (frlg-pendiente confirmado): sin archivo .go implementado; cuidado revisar por ser implementacion de IA
+│   ├── secret_bases.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── siirtc.h                                        # [P01] [pkg:constants] --- AUDITORIA OK: 24/24 consts de calendario/tiempo exactas vs GCC (bits de registro hardware SIIRTCINFO_* omitidos y documentados); cuidado revisar por ser implementacion de IA
+│   ├── slot_machine.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── songs.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): IDs de musica/SFX MUS_* y SE_* exclusivos del cliente; cuidado revisar por ser implementacion de IA
+│   ├── sound.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): FANFARE_*, CRY_MODE_* y volumen de audio m4a exclusivos del cliente; cuidado revisar por ser implementacion de IA
+│   ├── speaker_names.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── species.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── teaching_types.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── tms_hms.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 50 TMs + 8 HMs en orden exacto de PBH; incluye extensiones Go (TMHMID, TMMoves, HMMoves, TMHMMoves, TMHMMove) para sustituir X-macros C; cuidado revisar por ser implementacion de IA
+│   ├── trade.h                                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── trainer_card.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── trainer_fan_club.h                              # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── trainer_hill.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── trainer_slide.h                                 # [P01] [pkg:constants] --- contiene logica | AUDITORIA OK (rescatado desde descartar/grafico): logica de triggers de batalla implementada 27/27 exacta en constants/trainer_slide.go; cuidado revisar por ser implementacion de IA
+│   ├── trainer_tower.h                                 # [P01] [pkg:constants] [frlg-pendiente] --- AUDITORIA MAP_MISMATCH: ya existe constants/trainer_tower.go (51/51 exactas vs GCC) pese a etiqueta frlg-pendiente; decidir si eliminar por regla FRLG o conservar documentado; cuidado revisar por ser implementacion de IA
+│   ├── trainer_types.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── trainers.h                                      # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── tv.h                                            # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── union_room.h                                    # [descartar] --- AUDITORIA MATIZ: RFU y UR_INTERACT_* son hardware Wireless GBA (descartar), pero UNION_ROOM_MAX_LEVEL=30, ACTIVITY_*, LINK_GROUP_* y UR_TRADE_* son constantes de actividades/intercambio (confirmar descartar en MMO WebSocket o rescatar subconjunto); cuidado revisar por ser implementacion de IA
+│   ├── vars.h                                          # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   ├── vars_frlg.h                                     # [P01] [pkg:constants] [frlg-pendiente] --- AUDITORIA OK (frlg-pendiente confirmado): sin archivo .go implementado; cuidado revisar por ser implementacion de IA
+│   ├── weather.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
+│   └── wild_encounter.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
 ├── gba/
-│   ├── defines.h                                       # [descartar]
-│   ├── flash_internal.h                                # [descartar]
-│   ├── gba.h                                           # [descartar]
-│   ├── io_reg.h                                        # [descartar]
-│   ├── isagbprint.h                                    # [descartar]
-│   ├── m4a_internal.h                                  # [descartar]
-│   ├── macro.h                                         # [descartar]
-│   ├── multiboot.h                                     # [descartar]
-│   ├── syscall.h                                       # [descartar]
-│   └── types.h                                         # [descartar]
+│   ├── defines.h                                       # [descartar] --- AUDITORIA OK (descartar confirmado): atributos de secciones IWRAM/EWRAM y macros de hardware GBA; cuidado revisar por ser implementacion de IA
+│   ├── flash_internal.h                                # [descartar] --- AUDITORIA OK (descartar confirmado): registros y comandos de memoria Flash de cartucho GBA; cuidado revisar por ser implementacion de IA
+│   ├── gba.h                                           # [descartar] --- AUDITORIA OK (descartar confirmado): cabecera agregadora de hardware GBA; cuidado revisar por ser implementacion de IA
+│   ├── io_reg.h                                        # [descartar] --- AUDITORIA OK (descartar confirmado): direcciones MMIO de registros de hardware GBA; cuidado revisar por ser implementacion de IA
+│   ├── isagbprint.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): interfaz de logging de emulador mGBA/No$GBA; cuidado revisar por ser implementacion de IA
+│   ├── m4a_internal.h                                  # [descartar] --- AUDITORIA OK (descartar confirmado): estructuras internas del mezclador de audio m4a GBA; cuidado revisar por ser implementacion de IA
+│   ├── macro.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): macros DMA/CpuSet/CpuFastSet de hardware GBA; cuidado revisar por ser implementacion de IA
+│   ├── multiboot.h                                     # [descartar] --- AUDITORIA OK (descartar confirmado): parametros BIOS MultiBoot por cable GBA; cuidado revisar por ser implementacion de IA
+│   ├── syscall.h                                       # [descartar] --- AUDITORIA OK (descartar confirmado): syscalls BIOS GBA (Sqrt ya rescatado de forma determinista como ISqrt en core/mathutil/helpers.go); cuidado revisar por ser implementacion de IA
+│   └── types.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): typedefs primitivos C (u8..s64, vu8..vs64); cuidado revisar por ser implementacion de IA
 ├── test/
 │   ├── battle.h                                        # [P12] [pkg:test]
 │   ├── overworld_script.h                              # [P12] [pkg:test]
@@ -776,13 +776,13 @@ include/
 ├── battle_dome.h                                       # [P10] [pkg:frontier]
 ├── battle_dynamax.h                                    # [P07] [pkg:battle/gimmicks]
 ├── battle_end_turn.h                                   # [P07] [pkg:battle/engine]
-├── battle_environment.h                                # [P07] [pkg:battle/state]
+├── battle_environment.h                                # [P07] [pkg:battle/state] --- AUDITORIA TRAZABILIDAD: struct BattleEnvironment modelado en P04 gamedata/model/world_data.go (campos graficos GBA omitidos); cuidado revisar por ser implementacion de IA
 ├── battle_factory.h                                    # [P10] [pkg:frontier]
 ├── battle_factory_screen.h                             # [descartar] [grafico]
-├── battle_frontier.h                                   # [P10] [pkg:frontier]
+├── battle_frontier.h                                   # [P10] [pkg:frontier] --- AUDITORIA TRAZABILIDAD: struct BattleFrontierTrainer modelado en P04 gamedata/model/frontier_contest.go; cuidado revisar por ser implementacion de IA
 ├── battle_gfx_sfx_util.h                               # [descartar] [grafico]
 ├── battle_gimmick.h                                    # [P07] [pkg:battle/gimmicks]
-├── battle_hold_effects.h                               # [P07] [pkg:battle/effects]
+├── battle_hold_effects.h                               # [P07] [pkg:battle/effects] --- AUDITORIA TRAZABILIDAD: struct HoldEffectInfo (16 bitfields) modelado 1:1 en P04 gamedata/model/items.go; cuidado revisar por ser implementacion de IA
 ├── battle_interface.h                                  # [descartar] [grafico]
 ├── battle_main.h                                       # [P07] [pkg:battle/engine]
 ├── battle_message.h                                    # [P07] [pkg:battle/engine] [mixto-grafico]
@@ -824,9 +824,9 @@ include/
 ├── clock.h                                             # [P08] [pkg:world/clock]
 ├── coins.h                                             # [P06] [pkg:economy/shop]
 ├── confetti_util.h                                     # [descartar] [grafico]
-├── contest.h                                           # [P11] [pkg:contest] [mixto-grafico]
+├── contest.h                                           # [P11] [pkg:contest] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: struct ContestPokemon modelado 1:1 como ContestOpponent en P04 gamedata/model/frontier_contest.go; cuidado revisar por ser implementacion de IA
 ├── contest_ai.h                                        # [P11] [pkg:contest]
-├── contest_effect.h                                    # [P11] [pkg:contest]
+├── contest_effect.h                                    # [P11] [pkg:contest] --- AUDITORIA TRAZABILIDAD: MAX_COMBO_MOVES y struct ContestEffect modelados 1:1 en P04 gamedata/model/{moves,frontier_contest}.go; cuidado revisar por ser implementacion de IA
 ├── contest_link.h                                      # [descartar]
 ├── contest_painting.h                                  # [descartar] [grafico]
 ├── contest_util.h                                      # [P11] [pkg:contest]
@@ -834,13 +834,13 @@ include/
 ├── credits.h                                           # [descartar] [grafico]
 ├── credits_frlg.h                                      # [descartar] [grafico]
 ├── crt0.h                                              # [descartar]
-├── data.h                                              # [P04] [pkg:gamedata/catalog] --- unificado con src/data.c en gamedata/model/trainers.go (TrainerMon, StartingStatuses, Trainer, TrainerClass, TypeInfo, FollowerMsgInfo) + gamedata/catalog/{trainers,snapshot}.go + gamedata/loader/loader.go; cuidado revisar por ser implementacion de IA
+├── data.h                                              # [P04] [pkg:gamedata/catalog] --- unificado con src/data.c en gamedata/model/trainers.go (TrainerMon, StartingStatuses, Trainer, TrainerClass, TypeInfo, FollowerMsgInfo) + gamedata/catalog/{trainers,snapshot}.go + gamedata/loader/loader.go | AUDITORIA OK (corregido): GetTrainerPartySizeFromID fiel a include/data.h:322, decodeJSONPreservingNumbers valida io.EOF y loader rechaza SpeciesID inexistentes en form_changes/learnsets; cuidado revisar por ser implementacion de IA
 ├── datetime.h                                          # [P08] [pkg:world/clock]
 ├── daycare.h                                           # [P05] [pkg:mon/breeding]
 ├── debug.h                                             # [P12] [pkg:test] [mixto-grafico]
 ├── decompress.h                                        # [descartar]
 ├── decompress_error_handler.h                          # [descartar]
-├── decoration.h                                        # [P08] [pkg:world/secretbase] [mixto-grafico]
+├── decoration.h                                        # [P08] [pkg:world/secretbase] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: enums DecorationPermission/Shape/Category y struct Decoration modelados 1:1 en P04 gamedata/model/world_data.go; cuidado revisar por ser implementacion de IA
 ├── decoration_inventory.h                              # [P08] [pkg:world/secretbase]
 ├── dewford_trend.h                                     # [P08] [pkg:social/events]
 ├── dexnav.h                                            # [P08] [pkg:world/encounter] [mixto-grafico]
@@ -849,7 +849,7 @@ include/
 ├── diploma.h                                           # [descartar] [grafico]
 ├── dma3.h                                              # [descartar]
 ├── dodrio_berry_picking.h                              # [P08] [pkg:minigames] [mixto-grafico]
-├── dynamic_placeholder_text_util.h                     # [P04] [pkg:gamedata/text] --- unificado con src/dynamic_placeholder_text_util.c en gamedata/text/dynamic_placeholder_text_util.go; cuidado revisar por ser implementacion de IA
+├── dynamic_placeholder_text_util.h                     # [P04] [pkg:gamedata/text] --- unificado con src/dynamic_placeholder_text_util.c en gamedata/text/dynamic_placeholder_text_util.go | AUDITORIA OK: verificado junto con src/dynamic_placeholder_text_util.c; cuidado revisar por ser implementacion de IA
 ├── easy_chat.h                                         # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── egg_hatch.h                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
 ├── ereader_helpers.h                                   # [descartar]
@@ -887,12 +887,12 @@ include/
 ├── follower_npc.h                                      # [P08] [pkg:world/movement] [mixto-grafico]
 ├── follower_npc_alternate_sprites.h                    # [descartar] [grafico]
 ├── fonts.h                                             # [descartar] [grafico]
-├── fpmath.h                                            # [P03] [pkg:core/mathutil] --- se agregaron constantes Q4_12One y UQ4_12One (no existen con nombre en PBH, reemplazan macro const UQ_4_12(1.0)); cuidado revisar por ser implementacion de IA
+├── fpmath.h                                            # [P03] [pkg:core/mathutil] --- se agregaron constantes Q4_12One y UQ4_12One (no existen con nombre en PBH, reemplazan macro const UQ_4_12(1.0)) | AUDITORIA OK: 100% fiel a PBH en core/mathutil/fpmath.go (0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── frontier_pass.h                                     # [P10] [pkg:frontier] [mixto-grafico]
 ├── frontier_util.h                                     # [P10] [pkg:frontier]
 ├── gametypes.h                                         # [descartar]
-├── generational_changes.h                              # [P02] [pkg:config] --- revisar si todo esta completo al traducir
-├── global.berry.h                                      # [P08] [pkg:world/farming]
+├── generational_changes.h                              # [P02] [pkg:config] --- revisar si todo esta completo al traducir | AUDITORIA OK: verificado completo 207/207 junto con src/generational_changes.c en config/generational_changes.go; cuidado revisar por ser implementacion de IA
+├── global.berry.h                                      # [P08] [pkg:world/farming] --- AUDITORIA TRAZABILIDAD: BERRY_NAME_LENGTH, BERRY_ITEM_EFFECT_COUNT y struct Berry modelados 1:1 en P04 gamedata/model/items.go; cuidado revisar por ser implementacion de IA
 ├── global.fieldmap.h                                   # [P08] [pkg:world/mapgrid]
 ├── global.h                                            # [P09] [pkg:persistence]      --- pasamos a otro lugar el DomeTournamentTrainerscount
 ├── global.tv.h                                         # [P08] [pkg:social/tv]
@@ -901,14 +901,14 @@ include/
 ├── gym_leader_rematch.h                                # [P08] [pkg:world/fieldops]
 ├── hall_of_fame.h                                      # [P09] [pkg:player] [mixto-grafico]
 ├── hall_of_fame_frlg.h                                 # [P09] [pkg:player] [mixto-grafico] [frlg-pendiente]
-├── heal_location.h                                     # [P08] [pkg:world/fieldops]
+├── heal_location.h                                     # [P08] [pkg:world/fieldops] --- AUDITORIA TRAZABILIDAD: struct HealLocation modelado en P04 gamedata/model/world_data.go; cuidado revisar por ser implementacion de IA
 ├── image_processing_effects.h                          # [descartar] [grafico]
-├── international_string_util.h                         # [P04] [pkg:gamedata/text] --- unificado con src/international_string_util.c en gamedata/text/international_string_util.go (prototipos huérfanos sin impl en PBH documentados); cuidado revisar por ser implementacion de IA
+├── international_string_util.h                         # [P04] [pkg:gamedata/text] --- unificado con src/international_string_util.c en gamedata/text/international_string_util.go (prototipos huérfanos sin impl en PBH documentados) | AUDITORIA OK: verificado junto con src/international_string_util.c; cuidado revisar por ser implementacion de IA
 ├── intro.h                                             # [descartar] [grafico]
 ├── intro_credits_graphics.h                            # [descartar] [grafico]
 ├── intro_frlg.h                                        # [descartar] [grafico]
 ├── io_reg.h                                            # [descartar]
-├── item.h                                              # [P06] [pkg:economy/bag]
+├── item.h                                              # [P06] [pkg:economy/bag] --- AUDITORIA TRAZABILIDAD: ItemSortType (36 valores), ItemInfo y TmHmIndexKey modelados 1:1 con tipos fieles a PBH en P04 gamedata/model/items.go; cuidado revisar por ser implementacion de IA
 ├── item_ball.h                                         # [P06] [pkg:economy/bag]
 ├── item_icon.h                                         # [descartar] [grafico]
 ├── item_menu.h                                         # [P06] [pkg:economy/bag] [mixto-grafico]
@@ -932,7 +932,7 @@ include/
 ├── map_name_popup.h                                    # [descartar] [grafico]
 ├── map_preview_screen.h                                # [descartar] [grafico]
 ├── match_call.h                                        # [P08] [pkg:social/lobby]
-├── math_util.h                                         # [P03] [pkg:core/mathutil] --- cuidado revisar por ser implementacion de IA
+├── math_util.h                                         # [P03] [pkg:core/mathutil] --- AUDITORIA OK: unificado con src/math_util.c en core/mathutil/math_util.go (100% fiel a PBH); cuidado revisar por ser implementacion de IA
 ├── mauville_old_man.h                                  # [P08] [pkg:social/lobby]
 ├── menu.h                                              # [descartar] [grafico]
 ├── menu_helpers.h                                      # [descartar] [grafico]
@@ -945,12 +945,12 @@ include/
 ├── mirage_tower.h                                      # [P08] [pkg:world/mapgrid]
 ├── mon_markings.h                                      # [P05] [pkg:mon/entity] [mixto-grafico]
 ├── money.h                                             # [P06] [pkg:economy/shop]
-├── move.h                                              # [P05] [pkg:mon/growth]
+├── move.h                                              # [P05] [pkg:mon/growth] --- AUDITORIA TRAZABILIDAD: BattleMoveEffect, AdditionalEffect, Protect*, TerrainGroundCheck, MoveInfo y los 98 getters inline portados fielmente a PBH en P04 gamedata/{model,catalog}/moves.go; cuidado revisar por ser implementacion de IA
 ├── move_relearner.h                                    # [P05] [pkg:mon/growth] [mixto-grafico]
 ├── multiboot.h                                         # [descartar]
 ├── multiboot_pokemon_colosseum.h                       # [descartar]
 ├── mystery_event_menu.h                                # [descartar] [grafico]
-├── mystery_event_msg.h                                 # [P04] [pkg:gamedata/text] --- unificado con src/mystery_event_msg.c en gamedata/text/mystery_event_msg.go; cuidado revisar por ser implementacion de IA
+├── mystery_event_msg.h                                 # [P04] [pkg:gamedata/text] --- unificado con src/mystery_event_msg.c en gamedata/text/mystery_event_msg.go | AUDITORIA OK: verificado junto con src/mystery_event_msg.c; cuidado revisar por ser implementacion de IA
 ├── mystery_event_script.h                              # [P08] [pkg:social/events]
 ├── mystery_gift.h                                      # [P08] [pkg:social/events]
 ├── mystery_gift_client.h                               # [P08] [pkg:social/events]
@@ -978,7 +978,7 @@ include/
 ├── pokedex_area_screen.h                               # [descartar] [grafico]
 ├── pokedex_cry_screen.h                                # [descartar] [grafico]
 ├── pokedex_plus_hgss.h                                 # [descartar] [grafico]
-├── pokemon.h                                           # [P05] [pkg:mon/entity]
+├── pokemon.h                                           # [P05] [pkg:mon/entity] --- AUDITORIA TRAZABILIDAD: Evolution*, LevelUpMove, FormChange*, SpeciesInfo, AbilityInfo, NatureInfo y Fusion modelados fielmente a PBH en P04 gamedata/model/species.go; cuidado revisar por ser implementacion de IA
 ├── pokemon_animation.h                                 # [descartar] [grafico]
 ├── pokemon_icon.h                                      # [descartar] [grafico]
 ├── pokemon_jump.h                                      # [P08] [pkg:minigames] [mixto-grafico]
@@ -988,7 +988,7 @@ include/
 ├── pokemon_summary_screen.h                            # [descartar] [grafico]
 ├── pokenav.h                                           # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── pokerus.h                                           # [P05] [pkg:mon/entity]
-├── random.h                                            # [P03] [pkg:core/rng] --- cuidado revisar por ser implementacion de IA
+├── random.h                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con src/random.c en core/rng/random.go (100% fiel a PBH, 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.h                                    # [descartar] [grafico]
 ├── record_mixing.h                                     # [P08] [pkg:social/events]
 ├── recorded_battle.h                                   # [P07] [pkg:battle/setup]
@@ -1001,7 +1001,7 @@ include/
 ├── rotating_gate.h                                     # [P08] [pkg:world/movement]
 ├── rotating_tile_puzzle.h                              # [P08] [pkg:world/movement]
 ├── roulette.h                                          # [P08] [pkg:minigames] [mixto-grafico]
-├── rtc.h                                               # [descartar]
+├── rtc.h                                               # [P08] [pkg:world/clock] --- AUDITORIA OK (rescatado desde descartar): pareja de src/rtc.c con prototipos de logica pura de reloj/calendario/TimeOfDay para P08 world/clock; cuidado revisar por ser implementacion de IA
 ├── safari_zone.h                                       # [P08] [pkg:world/encounter]
 ├── save.h                                              # [P09] [pkg:persistence]
 ├── save_location.h                                     # [P09] [pkg:player]
@@ -1012,14 +1012,14 @@ include/
 ├── script_pokemon_util.h                               # [P08] [pkg:scriptvm]
 ├── secret_base.h                                       # [P08] [pkg:world/secretbase] [mixto-grafico]
 ├── shop.h                                              # [P06] [pkg:economy/shop] [mixto-grafico]
-├── siirtc.h                                            # [descartar]
+├── siirtc.h                                            # [descartar] --- AUDITORIA OK (descartar confirmado): struct y prototipos del driver hardware Seiko S-3511A GBA (constantes de calendario ya viven en constants/siirtc.go); cuidado revisar por ser implementacion de IA
 ├── slot_machine.h                                      # [P08] [pkg:minigames] [mixto-grafico]
 ├── sound.h                                             # [descartar]
 ├── sprite.h                                            # [descartar] [grafico]
 ├── start_menu.h                                        # [descartar] [grafico]
 ├── starter_choose.h                                    # [P05] [pkg:mon/storage] [mixto-grafico]
-├── string_util.h                                       # [P04] [pkg:gamedata/text] --- unificado con src/string_util.c en gamedata/text/string_util.go; cuidado revisar por ser implementacion de IA
-├── strings.h                                           # [P04] [pkg:gamedata/text] --- unificado con src/strings.c en gamedata/text/strings.go; cuidado revisar por ser implementacion de IA
+├── string_util.h                                       # [P04] [pkg:gamedata/text] --- unificado con src/string_util.c en gamedata/text/string_util.go | AUDITORIA OK (corregido): verificado 100% fiel junto con src/string_util.c; cuidado revisar por ser implementacion de IA
+├── strings.h                                           # [P04] [pkg:gamedata/text] --- unificado con src/strings.c en gamedata/text/strings.go | AUDITORIA OK: verificado junto con src/strings.c; cuidado revisar por ser implementacion de IA
 ├── task.h                                              # [descartar]
 ├── test_result.h                                       # [P12] [pkg:test]
 ├── test_runner.h                                       # [P12] [pkg:test]
@@ -1034,22 +1034,22 @@ include/
 ├── trainer_card.h                                      # [P09] [pkg:player] [mixto-grafico]
 ├── trainer_hill.h                                      # [P10] [pkg:frontier]
 ├── trainer_pokemon_sprites.h                           # [descartar] [grafico]
-├── trainer_pools.h                                     # [P07] [pkg:battle/ai]
+├── trainer_pools.h                                     # [P07] [pkg:battle/ai] --- AUDITORIA TRAZABILIDAD: constantes, enums Pool* y struct PoolRules modelados 1:1 en P04 gamedata/model/world_data.go; cuidado revisar por ser implementacion de IA
 ├── trainer_see.h                                       # [P08] [pkg:world/fieldops]
 ├── trainer_slide.h                                     # [descartar] [grafico]
 ├── trainer_tower.h                                     # [P10] [pkg:frontier] [frlg-pendiente]
-├── trig.h                                              # [P03] [pkg:core/mathutil] --- cuidado revisar por ser implementacion de IA
+├── trig.h                                              # [P03] [pkg:core/mathutil] --- AUDITORIA OK: unificado con src/trig.c en core/mathutil/trig.go (100% fiel a PBH); cuidado revisar por ser implementacion de IA
 ├── tv.h                                                # [P08] [pkg:social/tv]
 ├── type_icons.h                                        # [descartar] [grafico]
 ├── union_room.h                                        # [descartar]
 ├── union_room_battle.h                                 # [P08] [pkg:social/lobby]
 ├── union_room_chat.h                                   # [descartar]
 ├── union_room_player_avatar.h                          # [descartar] [grafico]
-├── util.h                                              # [P03] [pkg:core/mathutil] --- HP_EMPTY incluida comentada en util.go (en PBH solo la usa UI battle_interface.c); cuidado revisar por ser implementacion de IA
+├── util.h                                              # [P03] [pkg:core/mathutil] --- HP_EMPTY incluida comentada en util.go (en PBH solo la usa UI battle_interface.c) | AUDITORIA OK: verificado 100% fiel junto con src/util.c; cuidado revisar por ser implementacion de IA
 ├── vs_seeker.h                                         # [P08] [pkg:world/fieldops] [frlg-pendiente]
 ├── walda_phrase.h                                      # [P08] [pkg:social/lobby]
 ├── wallclock.h                                         # [P08] [pkg:world/clock] [mixto-grafico]
-├── wild_encounter.h                                    # [P08] [pkg:world/encounter]
+├── wild_encounter.h                                    # [P08] [pkg:world/encounter] --- AUDITORIA TRAZABILIDAD: WildHeaderNone, WildPokemonArea y structs WildPokemon* modelados 1:1 en P04 gamedata/model/world_data.go; cuidado revisar por ser implementacion de IA
 ├── window.h                                            # [descartar] [grafico]
 └── wonder_news.h                                       # [P08] [pkg:social/events]
 

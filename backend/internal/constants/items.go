@@ -1105,12 +1105,12 @@ const (
 )
 
 // ConfuseBerryHealFraction devuelve el denominador de curación (1/N del HP máximo) de las bayas que confunden
-// según la generación configurada en B_CONFUSE_BERRIES_HEAL (Gen >= 8 -> 3, Gen 7 -> 2, Gen <= 6 -> 8).
-func ConfuseBerryHealFraction(confuseBerriesHealGen uint8) uint8 {
+// según la generación configurada en B_CONFUSE_BERRIES_HEAL (Gen8+ -> 3, Gen7 -> 2, Gen6 o menor -> 8).
+func ConfuseBerryHealFraction(confuseBerriesHealGen Gen) uint8 {
 	switch {
-	case confuseBerriesHealGen >= 8:
+	case confuseBerriesHealGen >= Gen8:
 		return 3
-	case confuseBerriesHealGen == 7:
+	case confuseBerriesHealGen == Gen7:
 		return 2
 	default:
 		return 8
@@ -1118,9 +1118,9 @@ func ConfuseBerryHealFraction(confuseBerriesHealGen uint8) uint8 {
 }
 
 // ConfuseBerryHPFraction devuelve el denominador del umbral de HP (1/N del HP máximo) para activar bayas que confunden
-// según la generación configurada en B_CONFUSE_BERRIES_HEAL (Gen >= 7 -> 4, Gen <= 6 -> 2).
-func ConfuseBerryHPFraction(confuseBerriesHealGen uint8) uint8 {
-	if confuseBerriesHealGen >= 7 {
+// según la generación configurada en B_CONFUSE_BERRIES_HEAL (Gen7+ -> 4, Gen6 o menor -> 2).
+func ConfuseBerryHPFraction(confuseBerriesHealGen Gen) uint8 {
+	if confuseBerriesHealGen >= Gen7 {
 		return 4
 	}
 	return 2
