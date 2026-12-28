@@ -7,10 +7,10 @@ Total archivos mapeados: 996 (src/: 546 | include/: 450)
 
 ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   Tip: filtra por fase con grep "\[P01\]" ... grep "\[P12\]" sobre este archivo.
-  [P01] [pkg:constants]     (100 archivos) — Enums y constantes tipadas (sin dependencias internas)
+  [P01] [pkg:constants]     (101 archivos) — Enums y constantes tipadas (sin dependencias internas)
   [P02] [pkg:config]        ( 19 archivos) — Reglas y toggles configurables (depende de: P01)
   [P03] [pkg:core/*]        (  9 archivos) — Primitivas puras sin dependencias internas: core/rng, core/mathutil
-  [P04] [data:json / gamedata/*] (120 archivos) — Tablas extraídas a data/*.json + gamedata/catalog, gamedata/text (depende de: P01, P02)
+  [P04] [data:json / gamedata/*] (119 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
   [P05] [pkg:mon/*]         ( 32 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
   [P06] [pkg:economy/*]     ( 24 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
   [P07] [pkg:battle/*]      ( 67 archivos) — Combate: battle/state, engine, effects, gimmicks, ai, actor, setup (depende de: P01-P06)
@@ -24,8 +24,8 @@ ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [data:json]            Tablas estáticas de src/data/ extraídas a data/*.json por tools/pbh-extractor
   [mixto-grafico]        Junto a [P##] [pkg:...]: rescatar lógica y descartar UI/render GBA
   [frlg-pendiente]       ( 19 archivos) — Contenido de FireRed/LeafGreen excluido de momento; evaluar/mapear a futuro
-  [descartar]            (118 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
-  [descartar] [grafico]  (268 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
+  [descartar]            (117 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
+  [descartar] [grafico]  (269 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
 
 ================================================================================
 src/  (546 archivos)
@@ -335,7 +335,7 @@ src/
 ├── credits.c                                           # [descartar] [grafico]
 ├── credits_frlg.c                                      # [descartar] [grafico]
 ├── crt0.s                                              # [descartar]
-├── data.c                                              # [P04] [pkg:gamedata/catalog]
+├── data.c                                              # [P04] [pkg:gamedata/catalog] --- unificado con include/data.h en gamedata/model/trainers.go + gamedata/catalog/{trainers,snapshot}.go (tablas gráficas de sprites/affine GBA descartadas); cuidado revisar por ser implementacion de IA
 ├── datetime.c                                          # [P08] [pkg:world/clock]
 ├── daycare.c                                           # [P05] [pkg:mon/breeding]
 ├── debug.c                                             # [P12] [pkg:test] [mixto-grafico]
@@ -351,7 +351,7 @@ src/
 ├── diploma.c                                           # [descartar] [grafico]
 ├── dma3_manager.c                                      # [descartar]
 ├── dodrio_berry_picking.c                              # [P08] [pkg:minigames] [mixto-grafico]
-├── dynamic_placeholder_text_util.c                     # [P04] [pkg:gamedata/text]
+├── dynamic_placeholder_text_util.c                     # [P04] [pkg:gamedata/text] --- unificado con include/dynamic_placeholder_text_util.h en gamedata/text/dynamic_placeholder_text_util.go (sin global mutable); cuidado revisar por ser implementacion de IA
 ├── easy_chat.c                                         # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── egg_hatch.c                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
 ├── ereader_helpers.c                                   # [descartar]
@@ -409,7 +409,7 @@ src/
 ├── heal_location.c                                     # [P08] [pkg:world/fieldops]
 ├── hof_pc.c                                            # [P09] [pkg:player] [mixto-grafico]
 ├── image_processing_effects.c                          # [descartar] [grafico]
-├── international_string_util.c                         # [P04] [pkg:gamedata/text]
+├── international_string_util.c                         # [P04] [pkg:gamedata/text] --- unificado con include/international_string_util.h en gamedata/text/international_string_util.go (funciones gráficas de píxeles/fuentes/ventanas GBA descartadas); cuidado revisar por ser implementacion de IA
 ├── intro.c                                             # [descartar] [grafico]
 ├── intro_credits_graphics.c                            # [descartar] [grafico]
 ├── intro_frlg.c                                        # [descartar] [grafico]
@@ -462,7 +462,7 @@ src/
 ├── move_relearner.c                                    # [P05] [pkg:mon/growth] [mixto-grafico]
 ├── multiboot.c                                         # [descartar]
 ├── mystery_event_menu.c                                # [descartar] [grafico]
-├── mystery_event_msg.c                                 # [P04] [pkg:gamedata/text]
+├── mystery_event_msg.c                                 # [P04] [pkg:gamedata/text] --- unificado con include/mystery_event_msg.h en gamedata/text/mystery_event_msg.go (11 cadenas UTF-8 ES; escape \\l preservado); cuidado revisar por ser implementacion de IA
 ├── mystery_event_script.c                              # [P08] [pkg:social/events]
 ├── mystery_gift.c                                      # [P08] [pkg:social/events]
 ├── mystery_gift_client.c                               # [P08] [pkg:social/events]
@@ -553,12 +553,12 @@ src/
 ├── ss_anne.c                                           # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── start_menu.c                                        # [descartar] [grafico]
 ├── starter_choose.c                                    # [P05] [pkg:mon/storage] [mixto-grafico]
-├── string_util.c                                       # [P04] [pkg:gamedata/text]
-├── strings.c                                           # [P04] [pkg:gamedata/text]
+├── string_util.c                                       # [P04] [pkg:gamedata/text] --- unificado con include/string_util.h en gamedata/text/string_util.go (incluye placeholders de género ES y expansión recursiva sin globales mutables); cuidado revisar por ser implementacion de IA
+├── strings.c                                           # [P04] [pkg:gamedata/text] --- unificado con include/strings.h en gamedata/text/strings.go (constantes de placeholders ES + StringTable inmutable para data/i18n/es/); cuidado revisar por ser implementacion de IA
 ├── task.c                                              # [descartar]
 ├── test_runner_stub.c                                  # [P12] [pkg:test]
 ├── text.c                                              # [descartar] [grafico]
-├── text_input_strings.c                                # [P04] [pkg:gamedata/text]
+├── text_input_strings.c                                # [descartar] [grafico] --- layouts de teclado en pantalla GBA con {CLEAR 11}; cliente MMO usa teclado UTF-8 libre; cuidado revisar por ser implementacion de IA
 ├── text_window.c                                       # [descartar] [grafico]
 ├── tileset_anims.c                                     # [descartar] [grafico]
 ├── tilesets.c                                          # [descartar] [grafico]
@@ -654,7 +654,7 @@ include/
 │   ├── battle_z_move_effects.h                         # [P01] [pkg:constants]
 │   ├── berry.h                                         # [P01] [pkg:constants]
 │   ├── cable_club.h                                    # [descartar]
-│   ├── characters.h                                    # [descartar]
+│   ├── characters.h                                    # [P01] [pkg:constants] --- rescatado desde [descartar]: PlaceholderID en constants/characters.go (incluye placeholders ES PBH y colisión 0xE REGION/OA); glifos/charmap GBA descartados; cuidado revisar por ser implementacion de IA
 │   ├── coins.h                                         # [P01] [pkg:constants] --- a implementar en servidor y DB
 │   ├── contest.h                                       # [P01] [pkg:constants]
 │   ├── cries.h                                         # [descartar]
@@ -834,7 +834,7 @@ include/
 ├── credits.h                                           # [descartar] [grafico]
 ├── credits_frlg.h                                      # [descartar] [grafico]
 ├── crt0.h                                              # [descartar]
-├── data.h                                              # [P04] [pkg:gamedata/catalog]
+├── data.h                                              # [P04] [pkg:gamedata/catalog] --- unificado con src/data.c en gamedata/model/trainers.go (TrainerMon, StartingStatuses, Trainer, TrainerClass, TypeInfo, FollowerMsgInfo) + gamedata/catalog/{trainers,snapshot}.go + gamedata/loader/loader.go; cuidado revisar por ser implementacion de IA
 ├── datetime.h                                          # [P08] [pkg:world/clock]
 ├── daycare.h                                           # [P05] [pkg:mon/breeding]
 ├── debug.h                                             # [P12] [pkg:test] [mixto-grafico]
@@ -849,7 +849,7 @@ include/
 ├── diploma.h                                           # [descartar] [grafico]
 ├── dma3.h                                              # [descartar]
 ├── dodrio_berry_picking.h                              # [P08] [pkg:minigames] [mixto-grafico]
-├── dynamic_placeholder_text_util.h                     # [P04] [pkg:gamedata/text]
+├── dynamic_placeholder_text_util.h                     # [P04] [pkg:gamedata/text] --- unificado con src/dynamic_placeholder_text_util.c en gamedata/text/dynamic_placeholder_text_util.go; cuidado revisar por ser implementacion de IA
 ├── easy_chat.h                                         # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── egg_hatch.h                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
 ├── ereader_helpers.h                                   # [descartar]
@@ -903,7 +903,7 @@ include/
 ├── hall_of_fame_frlg.h                                 # [P09] [pkg:player] [mixto-grafico] [frlg-pendiente]
 ├── heal_location.h                                     # [P08] [pkg:world/fieldops]
 ├── image_processing_effects.h                          # [descartar] [grafico]
-├── international_string_util.h                         # [P04] [pkg:gamedata/text]
+├── international_string_util.h                         # [P04] [pkg:gamedata/text] --- unificado con src/international_string_util.c en gamedata/text/international_string_util.go (prototipos huérfanos sin impl en PBH documentados); cuidado revisar por ser implementacion de IA
 ├── intro.h                                             # [descartar] [grafico]
 ├── intro_credits_graphics.h                            # [descartar] [grafico]
 ├── intro_frlg.h                                        # [descartar] [grafico]
@@ -950,7 +950,7 @@ include/
 ├── multiboot.h                                         # [descartar]
 ├── multiboot_pokemon_colosseum.h                       # [descartar]
 ├── mystery_event_menu.h                                # [descartar] [grafico]
-├── mystery_event_msg.h                                 # [P04] [pkg:gamedata/text]
+├── mystery_event_msg.h                                 # [P04] [pkg:gamedata/text] --- unificado con src/mystery_event_msg.c en gamedata/text/mystery_event_msg.go; cuidado revisar por ser implementacion de IA
 ├── mystery_event_script.h                              # [P08] [pkg:social/events]
 ├── mystery_gift.h                                      # [P08] [pkg:social/events]
 ├── mystery_gift_client.h                               # [P08] [pkg:social/events]
@@ -1018,8 +1018,8 @@ include/
 ├── sprite.h                                            # [descartar] [grafico]
 ├── start_menu.h                                        # [descartar] [grafico]
 ├── starter_choose.h                                    # [P05] [pkg:mon/storage] [mixto-grafico]
-├── string_util.h                                       # [P04] [pkg:gamedata/text]
-├── strings.h                                           # [P04] [pkg:gamedata/text]
+├── string_util.h                                       # [P04] [pkg:gamedata/text] --- unificado con src/string_util.c en gamedata/text/string_util.go; cuidado revisar por ser implementacion de IA
+├── strings.h                                           # [P04] [pkg:gamedata/text] --- unificado con src/strings.c en gamedata/text/strings.go; cuidado revisar por ser implementacion de IA
 ├── task.h                                              # [descartar]
 ├── test_result.h                                       # [P12] [pkg:test]
 ├── test_runner.h                                       # [P12] [pkg:test]
