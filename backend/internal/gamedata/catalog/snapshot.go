@@ -38,64 +38,72 @@ type CatalogSnapshot struct {
 	Version  string
 	Manifest model.Manifest
 
-	Species               map[constants.SpeciesID]model.SpeciesInfo
-	Moves                 map[constants.Move]model.MoveInfo
-	MoveEffects           map[constants.BattleMoveEffects]model.BattleMoveEffect
-	NotDoneYetDescription string
-	Abilities             map[constants.Ability]model.AbilityInfo
-	Natures               map[constants.Nature]model.NatureInfo
-	Items                 map[constants.Item]model.ItemInfo
-	HoldEffects           map[constants.HoldEffect]model.HoldEffectInfo
-	Berries               map[uint8]model.BerryInfo
-	ApricornTrees         map[uint16]model.ApricornTree
-	Types                 map[constants.Type]model.TypeInfo
-	Trainers              map[constants.DifficultyLevel]map[constants.TrainerID]model.Trainer
-	BattlePartners        map[constants.DifficultyLevel]map[constants.BattlePartnerID]model.Trainer
-	TrainerClasses        map[constants.TrainerClassID]model.TrainerClass
-	WildEncounters        []model.WildPokemonHeader
-	HealLocations         []model.HealLocation
-	Decorations           map[constants.DecorationID]model.Decoration
-	BattleEnvironments    map[constants.BattleEnvironments]model.BattleEnvironmentInfo
-	PoolRules             map[model.PoolRuleset]model.PoolRules
-	ContestEffects        map[constants.ContestEffectID]model.ContestEffectInfo
-	ContestOpponents      []model.ContestOpponent
-	FrontierMons          map[constants.FrontierMonID]model.TrainerMon
-	FrontierTrainers      map[constants.FrontierTrainerID]model.BattleFrontierTrainer
-	Fusions               map[constants.SpeciesID][]model.Fusion
-	ExperienceTables      map[constants.GrowthRate]model.ExperienceTable
-	FollowerMessages      map[string]model.FollowerMessagePool
-	Strings               text.StringTable
-	ActiveOverrides       []Override
+	Species                  map[constants.SpeciesID]model.SpeciesInfo
+	Moves                    map[constants.Move]model.MoveInfo
+	MoveEffects              map[constants.BattleMoveEffects]model.BattleMoveEffect
+	NotDoneYetDescription    string
+	Abilities                map[constants.Ability]model.AbilityInfo
+	Natures                  map[constants.Nature]model.NatureInfo
+	Items                    map[constants.Item]model.ItemInfo
+	HoldEffects              map[constants.HoldEffect]model.HoldEffectInfo
+	Berries                  map[uint8]model.BerryInfo
+	ApricornTrees            map[uint16]model.ApricornTree
+	Types                    map[constants.Type]model.TypeInfo
+	Trainers                 map[constants.DifficultyLevel]map[constants.TrainerID]model.Trainer
+	BattlePartners           map[constants.DifficultyLevel]map[constants.BattlePartnerID]model.Trainer
+	TrainerClasses           map[constants.TrainerClassID]model.TrainerClass
+	WildEncounters           []model.WildPokemonHeader
+	HealLocations            []model.HealLocation
+	Decorations              map[constants.DecorationID]model.Decoration
+	BattleEnvironments       map[constants.BattleEnvironments]model.BattleEnvironmentInfo
+	PoolRules                map[model.PoolRuleset]model.PoolRules
+	ContestEffects           map[constants.ContestEffectID]model.ContestEffectInfo
+	ContestOpponents         []model.ContestOpponent
+	FrontierMons             map[constants.FrontierMonID]model.TrainerMon
+	FrontierTrainers         map[constants.FrontierTrainerID]model.BattleFrontierTrainer
+	Fusions                  map[constants.SpeciesID][]model.Fusion
+	KyuremWhiteSwapMoveTable []model.MoveSwapPair
+	KyuremBlackSwapMoveTable []model.MoveSwapPair
+	TutorMoves               []constants.Move // PBH: gTutorMoves (generado en src/data/tutor_moves.h)
+	PokedexOrderAlphabetical []constants.NationalDexOrder
+	PokedexOrderWeight       []constants.NationalDexOrder
+	PokedexOrderHeight       []constants.NationalDexOrder
+	ExperienceTables         map[constants.GrowthRate]model.ExperienceTable
+	FollowerMessages         map[string]model.FollowerMessagePool
+	Strings                  text.StringTable
+	ActiveOverrides          []Override
 }
 
 // NewEmptySnapshot inicializa un CatalogSnapshot con todos los mapas instanciados
 // y las tablas de experiencia calculadas de PBH por defecto.
 func NewEmptySnapshot(version string) *CatalogSnapshot {
 	return &CatalogSnapshot{
-		Version:            version,
-		Species:            make(map[constants.SpeciesID]model.SpeciesInfo),
-		Moves:              make(map[constants.Move]model.MoveInfo),
-		MoveEffects:        make(map[constants.BattleMoveEffects]model.BattleMoveEffect),
-		Abilities:          make(map[constants.Ability]model.AbilityInfo),
-		Natures:            make(map[constants.Nature]model.NatureInfo),
-		Items:              make(map[constants.Item]model.ItemInfo),
-		HoldEffects:        make(map[constants.HoldEffect]model.HoldEffectInfo),
-		Berries:            make(map[uint8]model.BerryInfo),
-		ApricornTrees:      make(map[uint16]model.ApricornTree),
-		Types:              make(map[constants.Type]model.TypeInfo),
-		Trainers:           make(map[constants.DifficultyLevel]map[constants.TrainerID]model.Trainer),
-		BattlePartners:     make(map[constants.DifficultyLevel]map[constants.BattlePartnerID]model.Trainer),
-		TrainerClasses:     make(map[constants.TrainerClassID]model.TrainerClass),
-		Decorations:        make(map[constants.DecorationID]model.Decoration),
-		BattleEnvironments: make(map[constants.BattleEnvironments]model.BattleEnvironmentInfo),
-		PoolRules:          make(map[model.PoolRuleset]model.PoolRules),
-		ContestEffects:     make(map[constants.ContestEffectID]model.ContestEffectInfo),
-		FrontierMons:       make(map[constants.FrontierMonID]model.TrainerMon),
-		FrontierTrainers:   make(map[constants.FrontierTrainerID]model.BattleFrontierTrainer),
-		Fusions:            make(map[constants.SpeciesID][]model.Fusion),
-		ExperienceTables:   model.DefaultExperienceTables(),
-		FollowerMessages:   make(map[string]model.FollowerMessagePool),
-		Strings:            text.NewStringTable(nil),
+		Version:                  version,
+		Species:                  make(map[constants.SpeciesID]model.SpeciesInfo),
+		Moves:                    make(map[constants.Move]model.MoveInfo),
+		MoveEffects:              make(map[constants.BattleMoveEffects]model.BattleMoveEffect),
+		Abilities:                make(map[constants.Ability]model.AbilityInfo),
+		Natures:                  make(map[constants.Nature]model.NatureInfo),
+		Items:                    make(map[constants.Item]model.ItemInfo),
+		HoldEffects:              make(map[constants.HoldEffect]model.HoldEffectInfo),
+		Berries:                  make(map[uint8]model.BerryInfo),
+		ApricornTrees:            make(map[uint16]model.ApricornTree),
+		Types:                    make(map[constants.Type]model.TypeInfo),
+		Trainers:                 make(map[constants.DifficultyLevel]map[constants.TrainerID]model.Trainer),
+		BattlePartners:           make(map[constants.DifficultyLevel]map[constants.BattlePartnerID]model.Trainer),
+		TrainerClasses:           make(map[constants.TrainerClassID]model.TrainerClass),
+		Decorations:              make(map[constants.DecorationID]model.Decoration),
+		BattleEnvironments:       make(map[constants.BattleEnvironments]model.BattleEnvironmentInfo),
+		PoolRules:                make(map[model.PoolRuleset]model.PoolRules),
+		ContestEffects:           make(map[constants.ContestEffectID]model.ContestEffectInfo),
+		FrontierMons:             make(map[constants.FrontierMonID]model.TrainerMon),
+		FrontierTrainers:         make(map[constants.FrontierTrainerID]model.BattleFrontierTrainer),
+		Fusions:                  make(map[constants.SpeciesID][]model.Fusion),
+		KyuremWhiteSwapMoveTable: model.DefaultKyuremWhiteSwapMoveTable(),
+		KyuremBlackSwapMoveTable: model.DefaultKyuremBlackSwapMoveTable(),
+		ExperienceTables:         model.DefaultExperienceTables(),
+		FollowerMessages:         make(map[string]model.FollowerMessagePool),
+		Strings:                  text.NewStringTable(nil),
 	}
 }
 
@@ -288,6 +296,8 @@ func (s *CatalogSnapshot) Validate() error {
 	}
 
 	// 5. Validar fusiones
+	usesKyuremWhiteSwap := false
+	usesKyuremBlackSwap := false
 	for spID, fusionList := range s.Fusions {
 		if hasSpecies && spID != constants.SpeciesNone {
 			if _, ok := s.Species[spID]; !ok {
@@ -295,6 +305,12 @@ func (s *CatalogSnapshot) Validate() error {
 			}
 		}
 		for i, f := range fusionList {
+			if f.ExtraMoveHandling == model.SwapExtraMovesKyuremWhite {
+				usesKyuremWhiteSwap = true
+			}
+			if f.ExtraMoveHandling == model.SwapExtraMovesKyuremBlack {
+				usesKyuremBlackSwap = true
+			}
 			if hasSpecies {
 				if f.TargetSpecies1 != constants.SpeciesNone {
 					if _, ok := s.Species[f.TargetSpecies1]; !ok {
@@ -320,6 +336,39 @@ func (s *CatalogSnapshot) Validate() error {
 			if hasMoves && f.FusionMove != constants.MoveNone {
 				if _, ok := s.Moves[f.FusionMove]; !ok {
 					errs = append(errs, fmt.Errorf("fusions[%d][%d]: unknown fusion_move %d", spID, i, f.FusionMove))
+				}
+			}
+		}
+	}
+
+	// 6. Validar movimientos de tutor y tablas de intercambio Kyurem (solo si alguna fusión las usa, igual que #if P_FUSION_FORMS/P_FAMILY_KYUREM en PBH)
+	if hasMoves {
+		for i, mv := range s.TutorMoves {
+			if mv != constants.MoveNone && mv != constants.MoveUnavailable {
+				if _, ok := s.Moves[mv]; !ok {
+					errs = append(errs, fmt.Errorf("tutor_moves[%d]: unknown move %d", i, mv))
+				}
+			}
+		}
+		if usesKyuremWhiteSwap {
+			for i, pair := range s.KyuremWhiteSwapMoveTable {
+				for j, mv := range pair {
+					if mv != constants.MoveNone {
+						if _, ok := s.Moves[mv]; !ok {
+							errs = append(errs, fmt.Errorf("kyurem_white_swap_move_table[%d][%d]: unknown move %d", i, j, mv))
+						}
+					}
+				}
+			}
+		}
+		if usesKyuremBlackSwap {
+			for i, pair := range s.KyuremBlackSwapMoveTable {
+				for j, mv := range pair {
+					if mv != constants.MoveNone {
+						if _, ok := s.Moves[mv]; !ok {
+							errs = append(errs, fmt.Errorf("kyurem_black_swap_move_table[%d][%d]: unknown move %d", i, j, mv))
+						}
+					}
 				}
 			}
 		}

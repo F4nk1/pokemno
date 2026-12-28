@@ -1,4 +1,4 @@
-// PBH Ref: include/strings.h, src/strings.c
+// PBH Ref: include/strings.h, src/strings.c, src/battle_message.c (gText_BadEgg)
 //
 // Notas de port:
 //   - Se incluyen aquí como constantes UTF-8 las cadenas de placeholders expandidos y
@@ -27,6 +27,7 @@ const (
 	TextExpandedPlaceholderRed      = "Rojo"
 	TextExpandedPlaceholderGreen    = "Hoja"
 	TextEggNickname                 = "Huevo"
+	TextBadEgg                      = "Huevo malo" // PBH: src/battle_message.c:1423 (gText_BadEgg)
 	TextPokemon                     = "Pokémon"
 
 	// Placeholders de género en español propios de PBH (src/strings.c:26-37).

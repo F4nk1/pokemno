@@ -1,4 +1,4 @@
-// PBH Ref: include/constants/tms_hms.h
+// PBH Ref: include/constants/tms_hms.h, include/item.h (GetItemTMHMIndex/GetItemTMHMMoveId/GetTMHMItemIdFromMoveId/GetTMHMItemId/GetTMHMMoveId), src/item.c (gTMHMItemMoveIds)
 package constants
 
 // TMHMID identifica las 50 MTs (TM01..TM50) y 8 MOs (HM01..HM08) en orden canónico de PBH.
@@ -162,4 +162,73 @@ func TMHMMove(id TMHMID) Move {
 	}
 	all := TMHMMoves()
 	return all[id]
+}
+
+// tmHMItems devuelve los 58 objetos de MT (TM01..TM50) y MO (HM01..HM08) en orden canónico de PBH.
+func tmHMItems() [58]Item {
+	var all [58]Item
+	for i := 0; i < int(NumTMs); i++ {
+		all[i] = ItemTM01 + Item(i)
+	}
+	for i := 0; i < int(NumHMs); i++ {
+		all[int(NumTMs)+i] = ItemHM01 + Item(i)
+	}
+	return all
+}
+
+// GetItemTMHMIndex devuelve el índice 1-based de una MT (1..50) o MO (51..58) en gTMHMItemMoveIds,
+// o 0 si item no corresponde a ninguna MT/MO activa (PBH: include/item.h:GetItemTMHMIndex).
+func GetItemTMHMIndex(item Item) uint8 {
+	if item >= ItemTM01 && item < ItemTM01+Item(NumTMs) {
+		return uint8(item-ItemTM01) + 1
+	}
+	if item >= ItemHM01 && item < ItemHM01+Item(NumHMs) {
+		return NumTMs + uint8(item-ItemHM01) + 1
+	}
+	return 0
+}
+
+// GetItemTMHMMoveId devuelve el movimiento enseñado por una MT o MO, o MoveNone si no es MT/MO
+// (PBH: include/item.h:GetItemTMHMMoveId).
+func GetItemTMHMMoveId(item Item) Move {
+	idx := GetItemTMHMIndex(item)
+	if idx == 0 {
+		return MoveNone
+	}
+	return TMHMMove(TMHMID(idx - 1))
+}
+
+// GetTMHMItemIdFromMoveId devuelve el objeto MT/MO que enseña move, o ItemNone si no existe
+// (PBH: include/item.h:GetTMHMItemIdFromMoveId).
+func GetTMHMItemIdFromMoveId(move Move) Item {
+	if move == MoveNone {
+		return ItemNone
+	}
+	moves := TMHMMoves()
+	items := tmHMItems()
+	for i, m := range moves {
+		if m == move {
+			return items[i]
+		}
+	}
+	return ItemNone
+}
+
+// GetTMHMItemId devuelve el objeto MT/MO para un índice 1-based (1..NumTMHMs),
+// o ItemNone para 0 o fuera de rango (PBH: include/item.h:GetTMHMItemId).
+func GetTMHMItemId(index uint8) Item {
+	if index == 0 || index > uint8(NumTMHMs) {
+		return ItemNone
+	}
+	items := tmHMItems()
+	return items[index-1]
+}
+
+// GetTMHMMoveId devuelve el movimiento MT/MO para un índice 1-based (1..NumTMHMs),
+// o MoveNone para 0 o fuera de rango (PBH: include/item.h:GetTMHMMoveId).
+func GetTMHMMoveId(index uint8) Move {
+	if index == 0 || index > uint8(NumTMHMs) {
+		return MoveNone
+	}
+	return TMHMMove(TMHMID(index - 1))
 }

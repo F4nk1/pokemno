@@ -183,6 +183,28 @@ type Fusion struct {
 	ExtraMoveHandling  FusionExtraMoveHandling `json:"extra_move_handling,omitempty"`
 }
 
+// MoveSwapPair representa un par {movimientoBase, movimientoFusionado} para intercambio
+// al fusionar/desfusionar Kyurem (PBH: src/data/pokemon/form_change_table_pointers.h:41-52).
+type MoveSwapPair [2]constants.Move
+
+// DefaultKyuremWhiteSwapMoveTable devuelve la tabla de intercambio de movimientos de Kyurem Blanco
+// (PBH: gKyuremWhiteSwapMoveTable en src/data/pokemon/form_change_table_pointers.h:41-45).
+func DefaultKyuremWhiteSwapMoveTable() []MoveSwapPair {
+	return []MoveSwapPair{
+		{constants.MoveScaryFace, constants.MoveFusionFlare},
+		{constants.MoveGlaciate, constants.MoveIceBurn},
+	}
+}
+
+// DefaultKyuremBlackSwapMoveTable devuelve la tabla de intercambio de movimientos de Kyurem Negro
+// (PBH: gKyuremBlackSwapMoveTable en src/data/pokemon/form_change_table_pointers.h:48-52).
+func DefaultKyuremBlackSwapMoveTable() []MoveSwapPair {
+	return []MoveSwapPair{
+		{constants.MoveScaryFace, constants.MoveFusionBolt},
+		{constants.MoveGlaciate, constants.MoveFreezeShock},
+	}
+}
+
 // ExperienceTable almacena la experiencia acumulada requerida para cada nivel 0..MaxLevel.
 type ExperienceTable [constants.MaxLevel + 1]uint32
 

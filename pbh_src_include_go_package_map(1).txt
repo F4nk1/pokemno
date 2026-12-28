@@ -11,8 +11,8 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P02] [pkg:config]        ( 17 archivos) — Reglas y toggles configurables (depende de: P01)
   [P03] [pkg:core/*]        (  9 archivos) — Primitivas puras sin dependencias internas: core/rng, core/mathutil
   [P04] [data:json / gamedata/*] (117 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
-  [P05] [pkg:mon/*]         ( 32 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
-  [P06] [pkg:economy/*]     ( 24 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
+  [P05] [pkg:mon/*]         ( 35 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
+  [P06] [pkg:economy/*]     ( 22 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
   [P07] [pkg:battle/*]      ( 67 archivos) — Combate: battle/state, engine, effects, gimmicks, ai, actor, setup (depende de: P01-P06)
   [P08] [pkg:world/* + ...] (167 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state), scriptvm, social/(lobby, tv, events), minigames (depende de: P01-P07)
   [P09] [pkg:player/persistence] ( 20 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
@@ -25,7 +25,7 @@ ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [mixto-grafico]        Junto a [P##] [pkg:...]: rescatar lógica y descartar UI/render GBA
   [frlg-pendiente]       ( 19 archivos) — Contenido de FireRed/LeafGreen excluido de momento; evaluar/mapear a futuro
   [descartar]            (116 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
-  [descartar] [grafico]  (272 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
+  [descartar] [grafico]  (271 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
 
 ================================================================================
 src/  (546 archivos)
@@ -152,14 +152,14 @@ src/
 │   │   ├── egg_data.h                                  # [descartar] [grafico] --- AUDITORIA OK (reclasificado desde P04): struct EggData contiene solo punteros a sprites/paletas GBA de eclosion; cuidado revisar por ser implementacion de IA
 │   │   ├── egg_moves.h                                 # [P04] [data:json]
 │   │   ├── experience_tables.h                         # [P04] [data:json] --- AUDITORIA OK: 6 curvas de experiencia implementadas con aritmetica entera exacta en P04 gamedata/model/species.go (CalcExperienceForLevel); cuidado revisar por ser implementacion de IA
-│   │   ├── form_change_table_pointers.h                # [P04] [data:json]
+│   │   ├── form_change_table_pointers.h                # [P04] [data:json] --- gKyuremWhiteSwapMoveTable y gKyuremBlackSwapMoveTable portadas en gamedata/model/species.go y CatalogSnapshot; cuidado revisar por ser implementacion de IA
 │   │   ├── form_change_tables.h                        # [P04] [data:json]
 │   │   ├── form_species_tables.h                       # [P04] [data:json]
 │   │   ├── item_effects.h                              # [P04] [data:json]
-│   │   ├── pokedex_orders.h                            # [P04] [data:json]
+│   │   ├── pokedex_orders.h                            # [P04] [data:json] --- PokedexOrderAlphabetical/Weight/Height añadidos a CatalogSnapshot y consumidos por mon/pokedex/pokedex.go (CreatePokedexList); cuidado revisar por ser implementacion de IA
 │   │   ├── special_movesets.json                       # [P04] [data:json]
 │   │   ├── species_info.h                              # [P04] [data:json]
-│   │   └── trainer_class_lookups.h                     # [P04] [data:json]
+│   │   └── trainer_class_lookups.h                     # [P04] [data:json] --- gFacilityClassToTrainerClass encapsulada en mon/entity/pokemon.go (FacilityClassToTrainerClass); cuidado revisar por ser implementacion de IA
 │   ├── region_map/
 │   │   ├── city_map_entries.h                          # [P04] [data:json]
 │   │   ├── city_map_tilemaps.h                         # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
@@ -199,7 +199,7 @@ src/
 │   ├── lilycove_lady.h                                 # [P04] [data:json]
 │   ├── moves_info.h                                    # [P04] [data:json]
 │   ├── partner_parties.h                               # [P04] [data:json]
-│   ├── party_menu.h                                    # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── party_menu.h                                    # [descartar] [grafico] --- RESCATE PARCIAL: RotomBaseMove..RotomMowMove y sRotomFormChangeMoves rescatados en mon/storage/party_items.go (resto es UI/tiles GBA); cuidado revisar por ser implementacion de IA
 │   ├── pointillism_points.h                            # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── pokedex_area_glow.h                             # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── script_menu.h                                   # [P04] [data:json]
@@ -210,7 +210,7 @@ src/
 │   ├── trainers_frlg.party                             # [P04] [data:json] [frlg-pendiente]
 │   ├── types_info.h                                    # [P04] [data:json]
 │   ├── union_room.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
-│   ├── wallpapers.h                                    # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
+│   ├── wallpapers.h                                    # [descartar] [grafico] --- RESCATE PARCIAL: WallpaperID, MaxDefaultWallpaper=3, WallpaperCount=17, WaldaPatternCount=16 y WaldaIconCount=30 rescatados en constants/wallpapers.go (resto es graficos GBA); cuidado revisar por ser implementacion de IA
 │   └── wild_encounters.json                            # [P04] [data:json]
 ├── tutoriales/
 │   └── minijuego_zubat.c                               # [descartar]
@@ -282,7 +282,7 @@ src/
 ├── battle_interface.c                                  # [descartar] [grafico]
 ├── battle_intro.c                                      # [descartar] [grafico]
 ├── battle_main.c                                       # [P07] [pkg:battle/engine]
-├── battle_message.c                                    # [P07] [pkg:battle/engine] [mixto-grafico]
+├── battle_message.c                                    # [P07] [pkg:battle/engine] [mixto-grafico] --- RESCATE PARCIAL: gText_BadEgg ("Huevo malo") rescatado en gamedata/text/strings.go para mon/entity; cuidado revisar por ser implementacion de IA
 ├── battle_move_resolution.c                            # [P07] [pkg:battle/effects]
 ├── battle_palace.c                                     # [P10] [pkg:frontier]
 ├── battle_partner.c                                    # [P07] [pkg:battle/ai]
@@ -312,14 +312,14 @@ src/
 ├── berry_tag_screen.c                                  # [descartar] [grafico]
 ├── bg.c                                                # [descartar] [grafico]
 ├── bike.c                                              # [P08] [pkg:world/movement]
-├── birch_pc.c                                          # [P05] [pkg:mon/storage]
+├── birch_pc.c                                          # [P05] [pkg:mon/storage] --- unificado con include/birch_pc.h en mon/storage/birch_pc.go (GetPokedexInfo, GetBirchPokedexRatingIndex con exclusion de singulares; funciones exclusivas FRLG excluidas); cuidado revisar por ser implementacion de IA
 ├── blit.c                                              # [descartar] [grafico]
 ├── braille.c                                           # [descartar] [grafico]
 ├── braille_puzzles.c                                   # [P08] [pkg:world/movement]
 ├── cable_car.c                                         # [P08] [pkg:world/mapgrid] [mixto-grafico]
 ├── cable_club.c                                        # [descartar]
-├── caps.c                                              # [P05] [pkg:mon/growth]
-├── chooseboxmon.c                                      # [P05] [pkg:mon/storage] [mixto-grafico]
+├── caps.c                                              # [P05] [pkg:mon/growth] --- unificado con include/caps.h en mon/growth/caps.go (ValidateCapsConfig, GetCurrentLevelCap, GetSoftLevelCapExpValue, GetCurrentEVCap y tablas encapsuladas sin globales mutables); cuidado revisar por ser implementacion de IA
+├── chooseboxmon.c                                      # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/chooseboxmon.h en mon/storage/chooseboxmon.go (6 filtros de seleccion autoritativos + LearnBoxMonMove; UI visual GBA descartada); cuidado revisar por ser implementacion de IA
 ├── clear_save_data_screen.c                            # [descartar] [grafico]
 ├── clock.c                                             # [P08] [pkg:world/clock]
 ├── coins.c                                             # [P06] [pkg:economy/shop]
@@ -337,7 +337,7 @@ src/
 ├── crt0.s                                              # [descartar]
 ├── data.c                                              # [P04] [pkg:gamedata/catalog] --- unificado con include/data.h en gamedata/model/trainers.go + gamedata/catalog/{trainers,snapshot}.go (tablas gráficas de sprites/affine GBA descartadas) | AUDITORIA OK: tablas graficas de sprites/affine GBA descartadas; datos unificados con include/data.h; cuidado revisar por ser implementacion de IA
 ├── datetime.c                                          # [P08] [pkg:world/clock]
-├── daycare.c                                           # [P05] [pkg:mon/breeding]
+├── daycare.c                                           # [P05] [pkg:mon/breeding] --- unificado con include/daycare.h en mon/breeding/daycare.go (crianza completa, flujo completo de Mail con entity.MailStorage, StepCounter u32, compactacion equipo/PC, getters apodo/compatibilidad, tablas encapsuladas; menus GBA y Route 5 FRLG excluidos); cuidado revisar por ser implementacion de IA
 ├── debug.c                                             # [P12] [pkg:test] [mixto-grafico]
 ├── decompress.c                                        # [descartar]
 ├── decompress_asm.s                                    # [descartar]
@@ -353,14 +353,14 @@ src/
 ├── dodrio_berry_picking.c                              # [P08] [pkg:minigames] [mixto-grafico]
 ├── dynamic_placeholder_text_util.c                     # [P04] [pkg:gamedata/text] --- unificado con include/dynamic_placeholder_text_util.h en gamedata/text/dynamic_placeholder_text_util.go (sin global mutable) | AUDITORIA OK: 4/4 funciones verificadas 100% fieles a PBH; cuidado revisar por ser implementacion de IA
 ├── easy_chat.c                                         # [P08] [pkg:social/lobby] [mixto-grafico]
-├── egg_hatch.c                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
+├── egg_hatch.c                                         # [P05] [pkg:mon/breeding] [mixto-grafico] --- unificado con include/egg_hatch.h en mon/breeding/egg_hatch.go (GetEggCyclesToSubtract, CreateHatchedMon fiel 1:1 a PBH sin copiar AbilityNum, HatchEggInParty, CheckDaycareMonReceivedMail + CountPartyAndStorageAliveNonEggMons en mon/storage/party.go; animacion GBA descartada); cuidado revisar por ser implementacion de IA
 ├── ereader_helpers.c                                   # [descartar]
 ├── ereader_screen.c                                    # [descartar] [grafico]
 ├── event_data.c                                        # [P08] [pkg:world/state]
 ├── event_object_lock.c                                 # [P08] [pkg:world/movement]
 ├── event_object_movement.c                             # [P08] [pkg:world/movement] [mixto-grafico]
 ├── evolution_graphics.c                                # [descartar] [grafico]
-├── evolution_scene.c                                   # [P05] [pkg:mon/growth] [mixto-grafico]
+├── evolution_scene.c                                   # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con include/evolution_scene.h en mon/growth/evolution.go (ExecuteEvolution, ApplyEvolutionMoveReplace, FinalizeEvolution/CreateShedinja tras reemplazos, ExecuteTradeEvolution sin Shedinja; animacion GBA descartada); cuidado revisar por ser implementacion de IA
 ├── expansion_intro.c                                   # [descartar] [grafico]
 ├── fake_rtc.c                                          # [P08] [pkg:world/clock]
 ├── fame_checker.c                                      # [P08] [pkg:social/lobby] [mixto-grafico] [frlg-pendiente]
@@ -391,7 +391,7 @@ src/
 ├── fldeff_flash.c                                      # [descartar] [grafico]
 ├── fldeff_misc.c                                       # [descartar] [grafico]
 ├── fldeff_rocksmash.c                                  # [descartar] [grafico]
-├── fldeff_softboiled.c                                 # [descartar] [grafico]
+├── fldeff_softboiled.c                                 # [P05] [pkg:mon/storage] [mixto-grafico] --- RESCATADO desde descartar/grafico: logica autoritativa MaxHP/5 de Amortiguador/Batido portada en mon/storage/party_items.go (CanUseSoftboiled, UseSoftboiledOrMilkDrink); tareas UI GBA descartadas; cuidado revisar por ser implementacion de IA
 ├── fldeff_strength.c                                   # [descartar] [grafico]
 ├── fldeff_sweetscent.c                                 # [descartar] [grafico]
 ├── fldeff_teleport.c                                   # [descartar] [grafico]
@@ -439,7 +439,7 @@ src/
 ├── m4a_1.s                                             # [descartar]
 ├── m4a_tables.c                                        # [descartar]
 ├── mail.c                                              # [P06] [pkg:economy/bag] [mixto-grafico]
-├── mail_data.c                                         # [P06] [pkg:economy/bag]
+├── mail_data.c                                         # [P05] [pkg:mon/entity] --- MOVIDO desde P06 economy/bag (cero dependencias de bolsa/economia): unificado con include/mail.h y struct Mail de include/global.h en mon/entity/mail.go (incluye GetUnownLetterByPersonality rescatado de src/pokemon_icon.c); cuidado revisar por ser implementacion de IA
 ├── main.c                                              # [descartar]
 ├── main_menu.c                                         # [descartar] [grafico]
 ├── malloc.c                                            # [descartar]
@@ -456,10 +456,10 @@ src/
 ├── minigame_countdown.c                                # [descartar] [grafico]
 ├── mining_game.c                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── mirage_tower.c                                      # [P08] [pkg:world/mapgrid]
-├── mon_markings.c                                      # [P05] [pkg:mon/entity] [mixto-grafico]
+├── mon_markings.c                                      # [P05] [pkg:mon/entity] [mixto-grafico] --- unificado con include/mon_markings.h en mon/entity/mon_markings.go (modelo y helpers de mascara de 4 marcas; sprites/tiles/DMA GBA descartados); cuidado revisar por ser implementacion de IA
 ├── money.c                                             # [P06] [pkg:economy/shop]
-├── move.c                                              # [P05] [pkg:mon/growth]
-├── move_relearner.c                                    # [P05] [pkg:mon/growth] [mixto-grafico]
+├── move.c                                              # [P05] [pkg:mon/growth] --- en PBH solo incluye data/moves_info.h (6 lineas); datos y getters de movimientos ya unificados en gamedata/{model,catalog}/moves.go sin duplicacion; cuidado revisar por ser implementacion de IA
+├── move_relearner.c                                    # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con include/move_relearner.h en mon/growth/move_relearner.go (usa SummaryCfg.SortMoves y Snap.TutorMoves, cortocircuito en HasRelearner*Moves, RemoveRelearnerTMFromBag y CannotForgetMove en TeachRelearnedMove; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── multiboot.c                                         # [descartar]
 ├── mystery_event_menu.c                                # [descartar] [grafico]
 ├── mystery_event_msg.c                                 # [P04] [pkg:gamedata/text] --- unificado con include/mystery_event_msg.h en gamedata/text/mystery_event_msg.go (11 cadenas UTF-8 ES; escape \\l preservado) | AUDITORIA OK: 11/11 cadenas verificadas caracter por caracter contra PBH; cuidado revisar por ser implementacion de IA
@@ -480,24 +480,24 @@ src/
 ├── ow_abilities.c                                      # [P08] [pkg:world/encounter]
 ├── palette.c                                           # [descartar] [grafico]
 ├── palette_util.c                                      # [descartar] [grafico]
-├── party_menu.c                                        # [P05] [pkg:mon/storage] [mixto-grafico]
+├── party_menu.c                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/party_menu.h en mon/storage/{party,party_items}.go (Party, dolencias, ItemUseCB_* completos incl. RareCandy/Dynamax/ReduceEV/ResetEVs/PP/TMHM/FormChange/RotomCatalog/ZygardeCube/Fusion/Unfuse/Softboiled, MoveHeldItem, BattlePartyOrder, MoveDeleter y Surf; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── play_time.c                                         # [P09] [pkg:player]
 ├── player_pc.c                                         # [P06] [pkg:economy/bag] [mixto-grafico]
 ├── pokeball.c                                          # [descartar] [grafico]
 ├── pokeblock.c                                         # [P11] [pkg:contest]
 ├── pokeblock_feed.c                                    # [P11] [pkg:contest] [mixto-grafico]
-├── pokedex.c                                           # [P05] [pkg:mon/pokedex] [mixto-grafico]
+├── pokedex.c                                           # [P05] [pkg:mon/pokedex] [mixto-grafico] --- unificado con include/pokedex.h en mon/pokedex/pokedex.go (NumDexFlagBytes con PokemonSlotsNumber, State, conteos, HasAll*, GetPokedexMonPersonality, CreatePokedexList con pokedex_orders, medidas y GetUnknownMon*String; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── pokedex_area_region_map.c                           # [descartar] [grafico]
 ├── pokedex_area_screen.c                               # [descartar] [grafico]
 ├── pokedex_cry_screen.c                                # [descartar] [grafico]
 ├── pokedex_plus_hgss.c                                 # [descartar] [grafico]
-├── pokemon.c                                           # [P05] [pkg:mon/entity]
+├── pokemon.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokemon.h en mon/entity/{pokemon,moveset,progression,dex_order}.go (EffectiveNickname con TextBadEgg, SetEvolutionTracker 10b, KnownMovesMask, CreateEnemyEventMon, SetWildMonHeldItem/AlteringCave, TryScript/OverworldEvo, 16 getters SpeciesInfo, tablas encapsuladas) + mon/storage/{party,party_items,storage_system}.go (GiveScriptedMonToPlayer, GetSelectedBoxMonFromPcOrParty, GetItemEffectParamOffset, CopyMonToPC) + mon/pokedex/pokedex.go (HandleSetPokedexFlag*); cuidado revisar por ser implementacion de IA
 ├── pokemon_animation.c                                 # [descartar] [grafico]
-├── pokemon_icon.c                                      # [descartar] [grafico]
+├── pokemon_icon.c                                      # [descartar] [grafico] --- RESCATE PARCIAL: GetUnownLetterByPersonality rescatado en mon/entity/mail.go (resto es sprites/paletas GBA); cuidado revisar por ser implementacion de IA
 ├── pokemon_jump.c                                      # [P08] [pkg:minigames] [mixto-grafico]
-├── pokemon_size_record.c                               # [P05] [pkg:mon/pokedex]
+├── pokemon_size_record.c                               # [P05] [pkg:mon/pokedex] --- unificado con include/pokemon_size_record.h en mon/pokedex/pokemon_size_record.go (BigMonSizeTable encapsulada, GetBoxMonSizeHash, GetMonSize, CompareMonSize, GetMonSizeRecordInfo, 6 wrappers Hoenn Seedot/Lotad, GiveGiftRibbonToParty); cuidado revisar por ser implementacion de IA
 ├── pokemon_sprite_visualizer.c                         # [descartar] [grafico]
-├── pokemon_storage_system.c                            # [P05] [pkg:mon/storage] [mixto-grafico]
+├── pokemon_storage_system.c                            # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/pokemon_storage_system.h en mon/storage/storage_system.go (DefaultWallpaperCount=4 con constants.WallpaperID, Deposit/Withdraw/Move/Swap/MultiMove/Release anti-softlock/MoveItem/RemoveSelectedPcMon, nombres/fondos/marcas, Walda completo; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── pokemon_summary_screen.c                            # [descartar] [grafico]
 ├── pokenav.c                                           # [P08] [pkg:social/lobby] [mixto-grafico]
 ├── pokenav_conditions.c                                # [P11] [pkg:contest] [mixto-grafico]
@@ -513,7 +513,7 @@ src/
 ├── pokenav_region_map.c                                # [descartar] [grafico]
 ├── pokenav_ribbons_list.c                              # [descartar] [grafico]
 ├── pokenav_ribbons_summary.c                           # [descartar] [grafico]
-├── pokerus.c                                           # [P05] [pkg:mon/entity]
+├── pokerus.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokerus.h en mon/entity/pokerus.go (cepas ponderadas por generacion, infeccion, propagacion Gen2/Gen3+, WeakVariant, actualizacion diaria con cepa 0 a 1 sin globales mutables); cuidado revisar por ser implementacion de IA
 ├── post_battle_event_funcs.c                           # [P07] [pkg:battle/setup]
 ├── random.c                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con include/random.h en core/rng/random.go (streams SFC32, LCG ISO, 118 RandomTag, shuffles, uniform/weighted/chance/percentage/element/bit/minmax 100% fieles y 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.c                                    # [descartar] [grafico]
@@ -552,7 +552,7 @@ src/
 ├── sprite.c                                            # [descartar] [grafico]
 ├── ss_anne.c                                           # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── start_menu.c                                        # [descartar] [grafico]
-├── starter_choose.c                                    # [P05] [pkg:mon/storage] [mixto-grafico]
+├── starter_choose.c                                    # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/starter_choose.h en mon/storage/starter_choose.go (StarterMonCount y GetStarterPokemon; escena grafica de la bolsa de Abedul GBA descartada); cuidado revisar por ser implementacion de IA
 ├── string_util.c                                       # [P04] [pkg:gamedata/text] --- unificado con include/string_util.h en gamedata/text/string_util.go (incluye placeholders de género ES y expansión recursiva sin globales mutables) | AUDITORIA OK (corregido): StringLineLength ahora corta tambien en secuencias literales \l y \p fiel a PBH; cuidado revisar por ser implementacion de IA
 ├── strings.c                                           # [P04] [pkg:gamedata/text] --- unificado con include/strings.h en gamedata/text/strings.go (constantes de placeholders ES + StringTable inmutable para data/i18n/es/) | AUDITORIA OK: 29 constantes de placeholders/regiones verificadas identicas a PBH + StringTable inmutable; cuidado revisar por ser implementacion de IA
 ├── task.c                                              # [descartar]
@@ -616,7 +616,7 @@ include/
 │   ├── pokerus.h                                       # [P02] [pkg:config] --- AUDITORIA OK (corregido): 12/12 defaults exactos; FlagInfection actualizado a constants.FlagID; cuidado revisar por ser implementacion de IA
 │   ├── save.h                                          # [descartar] --- revisar para temas de guardado con database | AUDITORIA OK (reclasificado desde P02): 12 macros FREE_* de ahorro RAM SaveBlock1/2 GBA + SKIP_SAVE_CONFIRMATION, inaplicables a PostgreSQL; cuidado revisar por ser implementacion de IA
 │   ├── species_enabled.h                               # [P02] [pkg:config] --- AUDITORIA OK: 539 familias + 23 toggles globales/formas/cross-evos 100% exactos en config/species_enabled.go; cuidado revisar por ser implementacion de IA
-│   ├── summary_screen.h                                # [P02] [pkg:config] [mixto-grafico] --- AUDITORIA OK (rescatado desde descartar/grafico y corregido): 11 configs gameplay Move Relearner en config/summary_screen.go; FlagEggMoves y FlagTutorMoves actualizados a constants.FlagID; cuidado revisar por ser implementacion de IA
+│   ├── summary_screen.h                                # [P02] [pkg:config] [mixto-grafico] --- AUDITORIA OK (rescatado P_SORT_MOVES -> SortMoves): 12 configs gameplay Move Relearner en config/summary_screen.go; FlagEggMoves y FlagTutorMoves como constants.FlagID; cuidado revisar por ser implementacion de IA
 │   ├── test.h                                          # [P02] [pkg:config] --- AUDITORIA OK (corregido): fiel a PBH en config/test.go; eliminado cast uint16 en VarDifficulty; cuidado revisar por ser implementacion de IA
 │   ├── text.h                                          # [descartar] [grafico] --- AUDITORIA OK (descartar/grafico confirmado): delays en frames de auto-scroll y velocidad de impresion de texto UI en cliente; cuidado revisar por ser implementacion de IA
 │   └── tutoriales.h                                    # [descartar] --- AUDITORIA OK (descartar confirmado): toggles de tutoriales educativos GBA de PBH (TUTORIAL_ICONOS_DE_TIPOS, TUTORIAL_MINIJUEGO_ZUBAT); cuidado revisar por ser implementacion de IA
@@ -721,7 +721,7 @@ include/
 │   ├── speaker_names.h                                 # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
 │   ├── species.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
 │   ├── teaching_types.h                                # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
-│   ├── tms_hms.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 50 TMs + 8 HMs en orden exacto de PBH; incluye extensiones Go (TMHMID, TMMoves, HMMoves, TMHMMoves, TMHMMove) para sustituir X-macros C; cuidado revisar por ser implementacion de IA
+│   ├── tms_hms.h                                       # [P01] [pkg:constants] --- AUDITORIA OK: 50 TMs + 8 HMs en orden exacto + GetItemTMHMIndex/GetItemTMHMMoveId/GetTMHMItemIdFromMoveId/GetTMHMItemId/GetTMHMMoveId rescatados de include/item.h; cuidado revisar por ser implementacion de IA
 │   ├── trade.h                                         # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
 │   ├── trainer_card.h                                  # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
 │   ├── trainer_fan_club.h                              # [P01] [pkg:constants] --- AUDITORIA OK: 100% constantes y valores verificados exactos vs GCC; cuidado revisar por ser implementacion de IA
@@ -814,12 +814,12 @@ include/
 ├── berry_tag_screen.h                                  # [descartar] [grafico]
 ├── bg.h                                                # [descartar] [grafico]
 ├── bike.h                                              # [P08] [pkg:world/movement]
-├── birch_pc.h                                          # [P05] [pkg:mon/storage]
+├── birch_pc.h                                          # [P05] [pkg:mon/storage] --- unificado con src/birch_pc.c en mon/storage/birch_pc.go; cuidado revisar por ser implementacion de IA
 ├── blit.h                                              # [descartar] [grafico]
 ├── braille_puzzles.h                                   # [P08] [pkg:world/movement]
 ├── cable_club.h                                        # [descartar]
-├── caps.h                                              # [P05] [pkg:mon/growth]
-├── chooseboxmon.h                                      # [P05] [pkg:mon/storage] [mixto-grafico]
+├── caps.h                                              # [P05] [pkg:mon/growth] --- unificado con src/caps.c en mon/growth/caps.go; cuidado revisar por ser implementacion de IA
+├── chooseboxmon.h                                      # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/chooseboxmon.c en mon/storage/chooseboxmon.go; cuidado revisar por ser implementacion de IA
 ├── clear_save_data_menu.h                              # [descartar] [grafico]
 ├── clock.h                                             # [P08] [pkg:world/clock]
 ├── coins.h                                             # [P06] [pkg:economy/shop]
@@ -836,7 +836,7 @@ include/
 ├── crt0.h                                              # [descartar]
 ├── data.h                                              # [P04] [pkg:gamedata/catalog] --- unificado con src/data.c en gamedata/model/trainers.go (TrainerMon, StartingStatuses, Trainer, TrainerClass, TypeInfo, FollowerMsgInfo) + gamedata/catalog/{trainers,snapshot}.go + gamedata/loader/loader.go | AUDITORIA OK (corregido): GetTrainerPartySizeFromID fiel a include/data.h:322, decodeJSONPreservingNumbers valida io.EOF y loader rechaza SpeciesID inexistentes en form_changes/learnsets; cuidado revisar por ser implementacion de IA
 ├── datetime.h                                          # [P08] [pkg:world/clock]
-├── daycare.h                                           # [P05] [pkg:mon/breeding]
+├── daycare.h                                           # [P05] [pkg:mon/breeding] --- unificado con src/daycare.c en mon/breeding/daycare.go; cuidado revisar por ser implementacion de IA
 ├── debug.h                                             # [P12] [pkg:test] [mixto-grafico]
 ├── decompress.h                                        # [descartar]
 ├── decompress_error_handler.h                          # [descartar]
@@ -851,7 +851,7 @@ include/
 ├── dodrio_berry_picking.h                              # [P08] [pkg:minigames] [mixto-grafico]
 ├── dynamic_placeholder_text_util.h                     # [P04] [pkg:gamedata/text] --- unificado con src/dynamic_placeholder_text_util.c en gamedata/text/dynamic_placeholder_text_util.go | AUDITORIA OK: verificado junto con src/dynamic_placeholder_text_util.c; cuidado revisar por ser implementacion de IA
 ├── easy_chat.h                                         # [P08] [pkg:social/lobby] [mixto-grafico]
-├── egg_hatch.h                                         # [P05] [pkg:mon/breeding] [mixto-grafico]
+├── egg_hatch.h                                         # [P05] [pkg:mon/breeding] [mixto-grafico] --- unificado con src/egg_hatch.c en mon/breeding/egg_hatch.go; cuidado revisar por ser implementacion de IA
 ├── ereader_helpers.h                                   # [descartar]
 ├── ereader_screen.h                                    # [descartar] [grafico]
 ├── event_data.h                                        # [P08] [pkg:world/state]
@@ -859,7 +859,7 @@ include/
 ├── event_object_movement.h                             # [P08] [pkg:world/movement] [mixto-grafico]
 ├── event_scripts.h                                     # [P08] [pkg:scriptvm]
 ├── evolution_graphics.h                                # [descartar] [grafico]
-├── evolution_scene.h                                   # [P05] [pkg:mon/growth] [mixto-grafico]
+├── evolution_scene.h                                   # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con src/evolution_scene.c en mon/growth/evolution.go; cuidado revisar por ser implementacion de IA
 ├── expansion_intro.h                                   # [descartar] [grafico]
 ├── fake_rtc.h                                          # [P08] [pkg:world/clock]
 ├── fame_checker.h                                      # [P08] [pkg:social/lobby] [mixto-grafico] [frlg-pendiente]
@@ -908,7 +908,7 @@ include/
 ├── intro_credits_graphics.h                            # [descartar] [grafico]
 ├── intro_frlg.h                                        # [descartar] [grafico]
 ├── io_reg.h                                            # [descartar]
-├── item.h                                              # [P06] [pkg:economy/bag] --- AUDITORIA TRAZABILIDAD: ItemSortType (36 valores), ItemInfo y TmHmIndexKey modelados 1:1 con tipos fieles a PBH en P04 gamedata/model/items.go; cuidado revisar por ser implementacion de IA
+├── item.h                                              # [P06] [pkg:economy/bag] --- AUDITORIA TRAZABILIDAD: ItemSortType/ItemInfo/TmHmIndexKey en P04 gamedata/model/items.go y lookups TM/HM (GetItemTMHMIndex/GetTMHMItemIdFromMoveId/etc.) rescatados en P01 constants/tms_hms.go; cuidado revisar por ser implementacion de IA
 ├── item_ball.h                                         # [P06] [pkg:economy/bag]
 ├── item_icon.h                                         # [descartar] [grafico]
 ├── item_menu.h                                         # [P06] [pkg:economy/bag] [mixto-grafico]
@@ -925,7 +925,7 @@ include/
 ├── load_save.h                                         # [P09] [pkg:persistence]
 ├── lottery_corner.h                                    # [P08] [pkg:social/events]
 ├── m4a.h                                               # [descartar]
-├── mail.h                                              # [P06] [pkg:economy/bag] [mixto-grafico]
+├── mail.h                                              # [P05] [pkg:mon/entity] [mixto-grafico] --- MOVIDO desde P06 economy/bag y unificado con src/mail_data.c en mon/entity/mail.go (ReadMail UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── main.h                                              # [descartar]
 ├── main_menu.h                                         # [descartar] [grafico]
 ├── malloc.h                                            # [descartar]
@@ -943,10 +943,10 @@ include/
 ├── minigame_countdown.h                                # [descartar] [grafico]
 ├── mining_game.h                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── mirage_tower.h                                      # [P08] [pkg:world/mapgrid]
-├── mon_markings.h                                      # [P05] [pkg:mon/entity] [mixto-grafico]
+├── mon_markings.h                                      # [P05] [pkg:mon/entity] [mixto-grafico] --- unificado con src/mon_markings.c en mon/entity/mon_markings.go; cuidado revisar por ser implementacion de IA
 ├── money.h                                             # [P06] [pkg:economy/shop]
-├── move.h                                              # [P05] [pkg:mon/growth] --- AUDITORIA TRAZABILIDAD: BattleMoveEffect, AdditionalEffect, Protect*, TerrainGroundCheck, MoveInfo y los 98 getters inline portados fielmente a PBH en P04 gamedata/{model,catalog}/moves.go; cuidado revisar por ser implementacion de IA
-├── move_relearner.h                                    # [P05] [pkg:mon/growth] [mixto-grafico]
+├── move.h                                              # [P05] [pkg:mon/growth] --- AUDITORIA TRAZABILIDAD: BattleMoveEffect, AdditionalEffect, Protect*, TerrainGroundCheck, MoveInfo y los 98 getters inline portados fielmente a PBH en P04 gamedata/{model,catalog}/moves.go (pareja de src/move.c sin duplicacion en mon/growth); cuidado revisar por ser implementacion de IA
+├── move_relearner.h                                    # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con src/move_relearner.c en mon/growth/move_relearner.go; cuidado revisar por ser implementacion de IA
 ├── multiboot.h                                         # [descartar]
 ├── multiboot_pokemon_colosseum.h                       # [descartar]
 ├── mystery_event_menu.h                                # [descartar] [grafico]
@@ -967,27 +967,27 @@ include/
 ├── ow_synchronize.h                                    # [P08] [pkg:world/encounter]
 ├── palette.h                                           # [descartar] [grafico]
 ├── palette_util.h                                      # [descartar] [grafico]
-├── party_menu.h                                        # [P05] [pkg:mon/storage] [mixto-grafico]
+├── party_menu.h                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/party_menu.c en mon/storage/{party,party_items}.go; cuidado revisar por ser implementacion de IA
 ├── pc_screen_effect.h                                  # [descartar] [grafico]
 ├── play_time.h                                         # [P09] [pkg:player]
 ├── player_pc.h                                         # [P06] [pkg:economy/bag] [mixto-grafico]
 ├── pokeball.h                                          # [descartar] [grafico]
 ├── pokeblock.h                                         # [P11] [pkg:contest]
-├── pokedex.h                                           # [P05] [pkg:mon/pokedex] [mixto-grafico]
+├── pokedex.h                                           # [P05] [pkg:mon/pokedex] [mixto-grafico] --- unificado con src/pokedex.c en mon/pokedex/pokedex.go; cuidado revisar por ser implementacion de IA
 ├── pokedex_area_region_map.h                           # [descartar] [grafico]
 ├── pokedex_area_screen.h                               # [descartar] [grafico]
 ├── pokedex_cry_screen.h                                # [descartar] [grafico]
 ├── pokedex_plus_hgss.h                                 # [descartar] [grafico]
-├── pokemon.h                                           # [P05] [pkg:mon/entity] --- AUDITORIA TRAZABILIDAD: Evolution*, LevelUpMove, FormChange*, SpeciesInfo, AbilityInfo, NatureInfo y Fusion modelados fielmente a PBH en P04 gamedata/model/species.go; cuidado revisar por ser implementacion de IA
+├── pokemon.h                                           # [P05] [pkg:mon/entity] --- unificado con src/pokemon.c en mon/entity/{pokemon,moveset,progression,dex_order}.go (structs de datos estaticos Evolution*, LevelUpMove, FormChange*, SpeciesInfo, AbilityInfo, NatureInfo y Fusion en P04 gamedata/model/species.go); cuidado revisar por ser implementacion de IA
 ├── pokemon_animation.h                                 # [descartar] [grafico]
 ├── pokemon_icon.h                                      # [descartar] [grafico]
 ├── pokemon_jump.h                                      # [P08] [pkg:minigames] [mixto-grafico]
-├── pokemon_size_record.h                               # [P05] [pkg:mon/pokedex]
+├── pokemon_size_record.h                               # [P05] [pkg:mon/pokedex] --- unificado con src/pokemon_size_record.c en mon/pokedex/pokemon_size_record.go; cuidado revisar por ser implementacion de IA
 ├── pokemon_sprite_visualizer.h                         # [descartar] [grafico]
-├── pokemon_storage_system.h                            # [P05] [pkg:mon/storage] [mixto-grafico]
+├── pokemon_storage_system.h                            # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/pokemon_storage_system.c en mon/storage/storage_system.go; cuidado revisar por ser implementacion de IA
 ├── pokemon_summary_screen.h                            # [descartar] [grafico]
 ├── pokenav.h                                           # [P08] [pkg:social/lobby] [mixto-grafico]
-├── pokerus.h                                           # [P05] [pkg:mon/entity]
+├── pokerus.h                                           # [P05] [pkg:mon/entity] --- unificado con src/pokerus.c en mon/entity/pokerus.go; cuidado revisar por ser implementacion de IA
 ├── random.h                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con src/random.c en core/rng/random.go (100% fiel a PBH, 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.h                                    # [descartar] [grafico]
 ├── record_mixing.h                                     # [P08] [pkg:social/events]
@@ -1017,7 +1017,7 @@ include/
 ├── sound.h                                             # [descartar]
 ├── sprite.h                                            # [descartar] [grafico]
 ├── start_menu.h                                        # [descartar] [grafico]
-├── starter_choose.h                                    # [P05] [pkg:mon/storage] [mixto-grafico]
+├── starter_choose.h                                    # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/starter_choose.c en mon/storage/starter_choose.go; cuidado revisar por ser implementacion de IA
 ├── string_util.h                                       # [P04] [pkg:gamedata/text] --- unificado con src/string_util.c en gamedata/text/string_util.go | AUDITORIA OK (corregido): verificado 100% fiel junto con src/string_util.c; cuidado revisar por ser implementacion de IA
 ├── strings.h                                           # [P04] [pkg:gamedata/text] --- unificado con src/strings.c en gamedata/text/strings.go | AUDITORIA OK: verificado junto con src/strings.c; cuidado revisar por ser implementacion de IA
 ├── task.h                                              # [descartar]

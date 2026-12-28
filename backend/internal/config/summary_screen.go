@@ -8,18 +8,19 @@ import "github.com/F4nk1/pokemno/backend/internal/constants"
 // asociados a la pantalla de resumen y al Recordador de Movimientos (Move Relearner).
 //
 // Notas de port ([mixto-grafico]):
-//   - Se descartan las 10 opciones puramente visuales/UI/tileset de GBA:
+//   - Se descartan las 9 opciones puramente visuales/UI/tileset de GBA:
 //     P_SUMMARY_SCREEN_NATURE_COLORS, P_SUMMARY_SCREEN_IV_EV_INFO,
 //     P_SUMMARY_SCREEN_IV_EV_BOX_ONLY, P_SUMMARY_SCREEN_IV_HYPERTRAIN,
 //     P_SUMMARY_SCREEN_IV_EV_TILESET, P_SUMMARY_SCREEN_IV_EV_VALUES,
-//     P_SUMMARY_SCREEN_IV_ONLY, P_SUMMARY_SCREEN_EV_ONLY,
-//     P_FLAG_SUMMARY_SCREEN_IV_EV_INFO y P_SORT_MOVES.
+//     P_SUMMARY_SCREEN_IV_ONLY, P_SUMMARY_SCREEN_EV_ONLY y
+//     P_FLAG_SUMMARY_SCREEN_IV_EV_INFO.
 type SummaryScreenConfig struct {
 	// Permite cambiar el mote del Pokémon directamente desde la pantalla de resumen.
 	SummaryScreenRename bool
 
 	// Recordador de movimientos (reglas generales)
 	EnableMoveRelearners bool // Habilita recordadores de movimientos huevo, MT y tutor
+	SortMoves            bool // P_SORT_MOVES: ordena alfabéticamente la lista del recordador de movimientos
 
 	// Recordador por nivel
 	PreEvoMoves           bool // Permite recordar movimientos de preevoluciones
@@ -44,6 +45,7 @@ func DefaultSummaryScreenConfig() SummaryScreenConfig {
 	return SummaryScreenConfig{
 		SummaryScreenRename:        true,
 		EnableMoveRelearners:       false,
+		SortMoves:                  false,
 		PreEvoMoves:                false,
 		EnableAllLevelUpMoves:      false,
 		TMMovesRelearner:           false,
