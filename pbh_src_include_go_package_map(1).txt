@@ -13,9 +13,9 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P04] [data:json / gamedata/*] (117 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
   [P05] [pkg:mon/*]         ( 35 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
   [P06] [pkg:economy/*]     ( 21 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
-  [P07] [pkg:battle/*]      ( 67 archivos) — Combate: battle/state, engine, effects, gimmicks, ai, actor, setup (depende de: P01-P06)
+  [P07] [pkg:battle/*]      ( 64 archivos) — Combate: battle/state, engine (unifica engine+effects+gimmicks + VM scripts_gen.go de tools/pbh-battle-scripts), ai, actor, setup (depende de: P01-P06; 63 activos portados + 1 [frlg-pendiente]) --- cuidado revisar por ser implementacion de IA
   [P08] [pkg:world/* + ...] (167 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state), scriptvm, social/(lobby, tv, events), minigames (depende de: P01-P07)
-  [P09] [pkg:player/persistence] ( 20 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
+  [P09] [pkg:player/persistence] ( 21 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
   [P10] [pkg:frontier]      ( 29 archivos) — Frente de Batalla e instalaciones competitivas (depende de: P01-P09)
   [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokéblocks (depende de: P01-P06, P09)
   [P12] [pkg:test]          (  9 archivos) — Arneses de pruebas de integración (*_test.go) (valida: P01-P11)
@@ -25,7 +25,7 @@ ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [mixto-grafico]        Junto a [P##] [pkg:...]: rescatar lógica y descartar UI/render GBA
   [frlg-pendiente]       ( 19 archivos) — Contenido de FireRed/LeafGreen excluido de momento; evaluar/mapear a futuro
   [descartar]            (116 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
-  [descartar] [grafico]  (272 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
+  [descartar] [grafico]  (274 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
 
 ================================================================================
 src/  (546 archivos)
@@ -189,7 +189,7 @@ src/
 │   ├── contest_text_tables.h                           # [P04] [data:json]
 │   ├── credits.h                                       # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── debug_trainers.party                            # [P04] [data:json]
-│   ├── gimmicks.h                                      # [descartar] [grafico] --- AUDITORIA OK (reclasificado desde P04): struct GimmickInfo contiene solo sprites UI + punteros a funciones C (logica en P07 battle/gimmicks); cuidado revisar por ser implementacion de IA
+│   ├── gimmicks.h                                      # [descartar] [grafico] --- AUDITORIA OK (reclasificado desde P04) + RESCATE PARCIAL en P07: tabla de despacho GimmickInfo (CanActivate/Activate/ModifyMove) rescatada en battle/engine/gimmicks.go (sprites UI GBA descartados); cuidado revisar por ser implementacion de IA
 │   ├── heal_locations.constants.json.txt               # [P04] [data:json]
 │   ├── heal_locations.json                             # [P04] [data:json]
 │   ├── heal_locations.json.txt                         # [P04] [data:json]
@@ -223,11 +223,11 @@ src/
 ├── apricorn_tree.c                                     # [P08] [pkg:world/farming]
 ├── assertf.c                                           # [descartar]
 ├── bard_music.c                                        # [descartar]
-├── battle_ai_field_statuses.c                          # [P07] [pkg:battle/ai]
-├── battle_ai_items.c                                   # [P07] [pkg:battle/ai]
-├── battle_ai_main.c                                    # [P07] [pkg:battle/ai]
-├── battle_ai_switch.c                                  # [P07] [pkg:battle/ai]
-├── battle_ai_util.c                                    # [P07] [pkg:battle/ai]
+├── battle_ai_field_statuses.c                          # [P07] [pkg:battle/ai] --- unificado con include/battle_ai_field_statuses.h en battle/ai/ai_field_statuses.go (evaluacion de climas, terrenos, hazards y campos); cuidado revisar por ser implementacion de IA
+├── battle_ai_items.c                                   # [P07] [pkg:battle/ai] --- unificado con include/battle_ai_items.h en battle/ai/ai_items.go (IA de objetos de entrenador, curacion, status, X-items y revivir); cuidado revisar por ser implementacion de IA
+├── battle_ai_main.c                                    # [P07] [pkg:battle/ai] --- unificado con include/battle_ai_main.h en battle/ai/ai_main.go (Controller implementando state.AIHooks, SetupItems/Flags, ComputeBattlerDecisions y puntuacion de movimientos); cuidado revisar por ser implementacion de IA
+├── battle_ai_switch.c                                  # [P07] [pkg:battle/ai] --- unificado con include/battle_ai_switch.h en battle/ai/ai_switch.go (ShouldSwitch, GetMostSuitableMonToSwitchInto, Revival Blessing y reglas de cambio mid-battle/post-KO); cuidado revisar por ser implementacion de IA
+├── battle_ai_util.c                                    # [P07] [pkg:battle/ai] --- unificado con include/battle_ai_util.h en battle/ai/ai_util.go (simulacion de dano, KO, speeds, memoria AiPartyData/AiLogicData, GetAIPartyIndexes en battle/state/state.go); cuidado revisar por ser implementacion de IA
 ├── battle_anim.c                                       # [descartar] [grafico]
 ├── battle_anim_bug.c                                   # [descartar] [grafico]
 ├── battle_anim_dark.c                                  # [descartar] [grafico]
@@ -257,52 +257,52 @@ src/
 ├── battle_anim_water.c                                 # [descartar] [grafico]
 ├── battle_arena.c                                      # [P10] [pkg:frontier]
 ├── battle_bg.c                                         # [descartar] [grafico]
-├── battle_controller_link_opponent.c                   # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_link_partner.c                    # [P07] [pkg:battle/actor] [mixto-grafico]
+├── battle_controller_link_opponent.c                   # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (PlayerActor PvP autoritativo; protocolos Link/RFU/sprites GBA descartados); cuidado revisar por ser implementacion de IA
+├── battle_controller_link_partner.c                    # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (PlayerActor PvP autoritativo; protocolos Link/RFU/sprites GBA descartados); cuidado revisar por ser implementacion de IA
 ├── battle_controller_oak_old_man.c                     # [P07] [pkg:battle/actor] [mixto-grafico] [frlg-pendiente]
-├── battle_controller_opponent.c                        # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_player.c                          # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_player_partner.c                  # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_recorded_opponent.c               # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_recorded_partner.c                # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_recorded_player.c                 # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_safari.c                          # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controller_wally.c                           # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_controllers.c                                # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_debug.c                                      # [P07] [pkg:battle/engine] [mixto-grafico]
+├── battle_controller_opponent.c                        # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (AIActor + WildActor con enemigos naturales/roamer/safari; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_player.c                          # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (PlayerActor) y battle/actor/controllers.go (HandleExpUpdate con Dynamax HP, StatusXor, CancelPartnerRefund, MoveSwapGen3; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_player_partner.c                  # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (AIActor IsPartner=true; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_recorded_opponent.c               # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (ReplayActor sobre ReplayByteReader; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_recorded_partner.c                # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (ReplayActor sobre ReplayByteReader; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_recorded_player.c                 # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (ReplayActor sobre ReplayByteReader; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_safari.c                          # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (SafariActor con las 4 acciones de Zona Safari; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controller_wally.c                           # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado en battle/actor/actors.go (WallyActor maquina determinista de 5 pasos; UI GBA descartada); cuidado revisar por ser implementacion de IA
+├── battle_controllers.c                                # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado con include/battle_controllers.h en battle/actor/controllers.go (helpers IsAIVsAIBattle, BattlerHasAI, IsValidForBattle*, HandleSwitchInState, HandleExpUpdate, HandleCancelPartnerRefund, HandleMoveSwapGen3; buffers binarios GBA reemplazados por state.Actor); cuidado revisar por ser implementacion de IA
+├── battle_debug.c                                      # [descartar] [grafico] --- reclasificado desde P07 (menu visual/debug GBA para pruebas manuales en consola; sustituido por tests Go en P12); cuidado revisar por ser implementacion de IA
 ├── battle_dome.c                                       # [P10] [pkg:frontier]
-├── battle_dynamax.c                                    # [P07] [pkg:battle/gimmicks]
-├── battle_end_turn.c                                   # [P07] [pkg:battle/engine]
+├── battle_dynamax.c                                    # [P07] [pkg:battle/engine] --- unificado con include/battle_dynamax.h en battle/engine/dynamax.go (unificacion engine+effects+gimmicks para DAG aciclico: multiplicador PS Dynamax, Max Moves, G-Max, turnos); cuidado revisar por ser implementacion de IA
+├── battle_end_turn.c                                   # [P07] [pkg:battle/engine] --- unificado con include/battle_end_turn.h en battle/engine/end_turn.go (pipeline completo EndTurnResolutionOrder, clima, terrenos, estados, objetos, habilidades, Perish Song, futuros); cuidado revisar por ser implementacion de IA
 ├── battle_factory.c                                    # [P10] [pkg:frontier]
 ├── battle_factory_screen.c                             # [descartar] [grafico]
 ├── battle_frontier.c                                   # [P10] [pkg:frontier]
 ├── battle_gfx_sfx_util.c                               # [descartar] [grafico]
-├── battle_gimmick.c                                    # [P07] [pkg:battle/gimmicks]
-├── battle_hold_effects.c                               # [P07] [pkg:battle/effects]
+├── battle_gimmick.c                                    # [P07] [pkg:battle/engine] --- unificado con include/battle_gimmick.h y src/data/gimmicks.h en battle/engine/gimmicks.go (Mega, Ultra Burst, Z-Move, Dynamax, Tera; UI/sprites GBA descartados); cuidado revisar por ser implementacion de IA
+├── battle_hold_effects.c                               # [P07] [pkg:battle/engine] --- unificado con include/battle_hold_effects.h en battle/engine/hold_effects.go (ItemBattleEffects, bayas, hierbas, gemas, Booster Energy, objetos de combate); cuidado revisar por ser implementacion de IA
 ├── battle_interface.c                                  # [descartar] [grafico]
 ├── battle_intro.c                                      # [descartar] [grafico]
-├── battle_main.c                                       # [P07] [pkg:battle/engine]
-├── battle_message.c                                    # [P07] [pkg:battle/engine] [mixto-grafico] --- RESCATE PARCIAL: gText_BadEgg ("Huevo malo") rescatado en gamedata/text/strings.go para mon/entity; cuidado revisar por ser implementacion de IA
-├── battle_move_resolution.c                            # [P07] [pkg:battle/effects]
+├── battle_main.c                                       # [P07] [pkg:battle/engine] --- unificado con include/battle_main.h en battle/engine/engine.go y vm_hooks.go (maquina de estados cooperativa StartBattle/Step/RunUntilInputOrEnd, orden de turno, velocidades, limpieza y acciones); cuidado revisar por ser implementacion de IA
+├── battle_message.c                                    # [P07] [pkg:battle/state] [mixto-grafico] --- RESCATE PARCIAL: gText_BadEgg ("Huevo malo") en gamedata/text/strings.go + eventos estructurados BattleEvent/EventSink y TextBuffValue en battle/state/events.go (impresora/ventanas GBA descartadas); cuidado revisar por ser implementacion de IA
+├── battle_move_resolution.c                            # [P07] [pkg:battle/engine] --- unificado con include/battle_move_resolution.h en battle/engine/move_resolution.go (AtkCanceler, precision, protecciones, DoMoveEnd, efectos secundarios/adicionales, redirecciones); cuidado revisar por ser implementacion de IA
 ├── battle_palace.c                                     # [P10] [pkg:frontier]
-├── battle_partner.c                                    # [P07] [pkg:battle/ai]
+├── battle_partner.c                                    # [P07] [pkg:battle/ai] --- unificado con include/battle_partner.h en battle/ai/battle_partner.go (FillPartnerParty slots 3..5, calculo OTID de Steven/compañeros y construccion de Pokémon); cuidado revisar por ser implementacion de IA
 ├── battle_pike.c                                       # [P10] [pkg:frontier]
 ├── battle_pyramid.c                                    # [P10] [pkg:frontier]
 ├── battle_pyramid_bag.c                                # [P10] [pkg:frontier] [mixto-grafico]
-├── battle_records.c                                    # [P07] [pkg:battle/setup] [mixto-grafico]
-├── battle_script_commands.c                            # [P07] [pkg:battle/effects]
-├── battle_setup.c                                      # [P07] [pkg:battle/setup]
-├── battle_special.c                                    # [P07] [pkg:battle/effects]
-├── battle_switch_in.c                                  # [P07] [pkg:battle/engine]
+├── battle_records.c                                    # [P07] [pkg:battle/setup] [mixto-grafico] --- unificado con include/battle_records.h en battle/setup/records.go (ClearPlayerLinkBattleRecords, UpdatePlayerLinkBattleRecords, ordenamiento top-5, tope 9999, GameStats y omision Sala Union; ventanas/tilesets GBA descartados); cuidado revisar por ser implementacion de IA
+├── battle_script_commands.c                            # [P07] [pkg:battle/engine] --- unificado con include/battle_script_commands.h en battle/engine/script_vm.go, script_vars.go, script_cmds_{flow,combat,effects,natives_a,natives_b}.go + scripts_gen.go generado por tools/pbh-battle-scripts desde data/battle_scripts_{1,2}.s (6481 instr, 173 BS_*); cuidado revisar por ser implementacion de IA
+├── battle_setup.c                                      # [P07] [pkg:battle/setup] --- unificado con include/battle_setup.h en battle/setup/setup.go (BattleSession, Wild/Double/Trainer/TwoTrainers/Multi/Safari/Wally, DowngradeBadPoison, IsPlayerDefeated, Sky Battle) y battle/setup/rematch.go (78 entradas exactas de gRematchTable y logica completa de revanchas); cuidado revisar por ser implementacion de IA
+├── battle_special.c                                    # [P07] [pkg:battle/setup] --- reclasificado desde battle/effects y unificado con include/battle_special.h en battle/setup/special.go (SpecialBattleSecretBase respaldo/restauracion held items, SpecialBattleMulti 2vWild/2v1/2v2; hardware GBA e-Reader descartado); cuidado revisar por ser implementacion de IA
+├── battle_switch_in.c                                  # [P07] [pkg:battle/engine] --- unificado con include/battle_switch_in.h en battle/engine/switch_in.go (DoSwitchInEvents 13 etapas en orden estricto PBH); cuidado revisar por ser implementacion de IA
 ├── battle_tent.c                                       # [P10] [pkg:frontier]
-├── battle_terastal.c                                   # [P07] [pkg:battle/gimmicks]
+├── battle_terastal.c                                   # [P07] [pkg:battle/engine] --- unificado con include/battle_terastal.h en battle/engine/terastal.go (Teracristalizacion, tipo Stellar, Tera Shell/Shift, multiplicadores STAB/daño); cuidado revisar por ser implementacion de IA
 ├── battle_tower.c                                      # [P10] [pkg:frontier]
 ├── battle_transition.c                                 # [descartar] [grafico]
 ├── battle_transition_frontier.c                        # [descartar] [grafico]
 ├── battle_tv.c                                         # [P08] [pkg:social/tv]
-├── battle_util.c                                       # [P07] [pkg:battle/engine]
-├── battle_util2.c                                      # [P07] [pkg:battle/engine]
-├── battle_z_move.c                                     # [P07] [pkg:battle/gimmicks]
+├── battle_util.c                                       # [P07] [pkg:battle/engine] --- unificado con include/battle_util.h en battle/engine/damage.go, stats_speed.go, abilities.go, util_status.go y engine.go (daño Q4.12, crits, efectividad, stats, AbilityBattleEffects, estados, escape/Pursuit); cuidado revisar por ser implementacion de IA
+├── battle_util2.c                                      # [P07] [pkg:battle/engine] --- unificado con include/battle_util2.h en battle/engine/util2.go (resets/allocators de estado, GetBattleResource, TrySaveBattleState); cuidado revisar por ser implementacion de IA
+├── battle_z_move.c                                     # [P07] [pkg:battle/engine] --- unificado con include/battle_z_move.h en battle/engine/z_move.go (GetUsableZMove, potencia/efecto de Movimientos Z de estado y ofensivos); cuidado revisar por ser implementacion de IA
 ├── berry.c                                             # [P08] [pkg:world/farming]
 ├── berry_blender.c                                     # [P11] [pkg:contest] [mixto-grafico]
 ├── berry_crush.c                                       # [P08] [pkg:minigames] [mixto-grafico]
@@ -514,11 +514,11 @@ src/
 ├── pokenav_ribbons_list.c                              # [descartar] [grafico]
 ├── pokenav_ribbons_summary.c                           # [descartar] [grafico]
 ├── pokerus.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokerus.h en mon/entity/pokerus.go (cepas ponderadas por generacion, infeccion, propagacion Gen2/Gen3+, WeakVariant, actualizacion diaria con cepa 0 a 1 sin globales mutables); cuidado revisar por ser implementacion de IA
-├── post_battle_event_funcs.c                           # [P07] [pkg:battle/setup]
+├── post_battle_event_funcs.c                           # [P09] [pkg:player] --- reclasificado desde P07 (Hall of Fame, Diploma y secuencia post-Liga); cuidado revisar por ser implementacion de IA
 ├── random.c                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con include/random.h en core/rng/random.go (streams SFC32, LCG ISO, 118 RandomTag, shuffles, uniform/weighted/chance/percentage/element/bit/minmax 100% fieles y 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.c                                    # [descartar] [grafico]
 ├── record_mixing.c                                     # [P08] [pkg:social/events]
-├── recorded_battle.c                                   # [P07] [pkg:battle/setup]
+├── recorded_battle.c                                   # [P07] [pkg:battle/setup] --- unificado con include/recorded_battle.h en battle/setup/recorded_battle.go (RecordedBattleSave, checksum mathutil.CalcByteArraySum, RecordedBattleSession, RecordingActor, PlayRecordedBattle conectado a actor.ReplayActor y CheckMovesetChanges); cuidado revisar por ser implementacion de IA
 ├── region_map.c                                        # [P08] [pkg:world/mapgrid] [mixto-grafico]
 ├── regions.c                                           # [P08] [pkg:world/mapgrid]
 ├── reload_save.c                                       # [P09] [pkg:persistence]
@@ -571,7 +571,7 @@ src/
 ├── trainer_fan_club.c                                  # [P08] [pkg:social/lobby]
 ├── trainer_hill.c                                      # [P10] [pkg:frontier]
 ├── trainer_pokemon_sprites.c                           # [descartar] [grafico]
-├── trainer_pools.c                                     # [P07] [pkg:battle/ai]
+├── trainer_pools.c                                     # [P07] [pkg:battle/ai] --- unificado con include/trainer_pools.h y src/data/battle_pool_rules.h en battle/ai/trainer_pools.go (DoTrainerPartyPool, reglas Species/Item/Mega/Z-Crystal/Tags y seleccion determinista); cuidado revisar por ser implementacion de IA
 ├── trainer_see.c                                       # [P08] [pkg:world/fieldops]
 ├── trainer_slide.c                                     # [descartar] [grafico]
 ├── trainer_tower.c                                     # [P10] [pkg:frontier] [frlg-pendiente]
@@ -760,52 +760,52 @@ include/
 ├── apricorn_tree.h                                     # [P08] [pkg:world/farming]
 ├── assertf.h                                           # [descartar]
 ├── bard_music.h                                        # [descartar]
-├── battle.h                                            # [P07] [pkg:battle/state]
-├── battle_ai_field_statuses.h                          # [P07] [pkg:battle/ai]
-├── battle_ai_items.h                                   # [P07] [pkg:battle/ai]
-├── battle_ai_main.h                                    # [P07] [pkg:battle/ai]
-├── battle_ai_switch.h                                  # [P07] [pkg:battle/ai]
-├── battle_ai_util.h                                    # [P07] [pkg:battle/ai]
+├── battle.h                                            # [P07] [pkg:battle/state] --- portado en battle/state/{state,structs,battle_mon,history,ports}.go (BattleState sin globales mutables, BattlePokemon, Volatiles, BattleStruct, BattleScripting, helpers inline); cuidado revisar por ser implementacion de IA
+├── battle_ai_field_statuses.h                          # [P07] [pkg:battle/ai] --- unificado con src/battle_ai_field_statuses.c en battle/ai/ai_field_statuses.go; cuidado revisar por ser implementacion de IA
+├── battle_ai_items.h                                   # [P07] [pkg:battle/ai] --- unificado con src/battle_ai_items.c en battle/ai/ai_items.go; cuidado revisar por ser implementacion de IA
+├── battle_ai_main.h                                    # [P07] [pkg:battle/ai] --- unificado con src/battle_ai_main.c en battle/ai/ai_main.go (AiThinkingStruct/AiLogicData/AiBattleData en battle/state/history.go); cuidado revisar por ser implementacion de IA
+├── battle_ai_switch.h                                  # [P07] [pkg:battle/ai] --- unificado con src/battle_ai_switch.c en battle/ai/ai_switch.go; cuidado revisar por ser implementacion de IA
+├── battle_ai_util.h                                    # [P07] [pkg:battle/ai] --- unificado con src/battle_ai_util.c en battle/ai/ai_util.go; cuidado revisar por ser implementacion de IA
 ├── battle_anim.h                                       # [descartar] [grafico]
 ├── battle_anim_internal.h                              # [descartar] [grafico]
 ├── battle_anim_scripts.h                               # [descartar] [grafico]
 ├── battle_arena.h                                      # [P10] [pkg:frontier]
 ├── battle_bg.h                                         # [descartar] [grafico]
-├── battle_controllers.h                                # [P07] [pkg:battle/actor] [mixto-grafico]
-├── battle_debug.h                                      # [P07] [pkg:battle/engine] [mixto-grafico]
+├── battle_controllers.h                                # [P07] [pkg:battle/actor] [mixto-grafico] --- unificado con src/battle_controllers.c en battle/actor/controllers.go + interfaz state.Actor en battle/state/ports.go; cuidado revisar por ser implementacion de IA
+├── battle_debug.h                                      # [descartar] [grafico] --- reclasificado desde P07 (cabecera de herramienta visual/debug GBA); cuidado revisar por ser implementacion de IA
 ├── battle_dome.h                                       # [P10] [pkg:frontier]
-├── battle_dynamax.h                                    # [P07] [pkg:battle/gimmicks]
-├── battle_end_turn.h                                   # [P07] [pkg:battle/engine]
-├── battle_environment.h                                # [P07] [pkg:battle/state] --- AUDITORIA TRAZABILIDAD: struct BattleEnvironment modelado en P04 gamedata/model/world_data.go (campos graficos GBA omitidos); cuidado revisar por ser implementacion de IA
+├── battle_dynamax.h                                    # [P07] [pkg:battle/engine] --- unificado con src/battle_dynamax.c en battle/engine/dynamax.go; cuidado revisar por ser implementacion de IA
+├── battle_end_turn.h                                   # [P07] [pkg:battle/engine] --- unificado con src/battle_end_turn.c en battle/engine/end_turn.go; cuidado revisar por ser implementacion de IA
+├── battle_environment.h                                # [P07] [pkg:battle/state] --- AUDITORIA TRAZABILIDAD: struct BattleEnvironment en P04 gamedata/model/world_data.go + helpers de consulta de entorno en battle/state/environment.go; cuidado revisar por ser implementacion de IA
 ├── battle_factory.h                                    # [P10] [pkg:frontier]
 ├── battle_factory_screen.h                             # [descartar] [grafico]
 ├── battle_frontier.h                                   # [P10] [pkg:frontier] --- AUDITORIA TRAZABILIDAD: struct BattleFrontierTrainer modelado en P04 gamedata/model/frontier_contest.go; cuidado revisar por ser implementacion de IA
 ├── battle_gfx_sfx_util.h                               # [descartar] [grafico]
-├── battle_gimmick.h                                    # [P07] [pkg:battle/gimmicks]
-├── battle_hold_effects.h                               # [P07] [pkg:battle/effects] --- AUDITORIA TRAZABILIDAD: struct HoldEffectInfo (16 bitfields) modelado 1:1 en P04 gamedata/model/items.go; cuidado revisar por ser implementacion de IA
+├── battle_gimmick.h                                    # [P07] [pkg:battle/engine] --- unificado con src/battle_gimmick.c en battle/engine/gimmicks.go (enum Gimmick y BattleGimmickData en battle/state/structs.go); cuidado revisar por ser implementacion de IA
+├── battle_hold_effects.h                               # [P07] [pkg:battle/engine] --- AUDITORIA TRAZABILIDAD: struct HoldEffectInfo en P04 gamedata/model/items.go + logica unificada con src/battle_hold_effects.c en battle/engine/hold_effects.go; cuidado revisar por ser implementacion de IA
 ├── battle_interface.h                                  # [descartar] [grafico]
-├── battle_main.h                                       # [P07] [pkg:battle/engine]
-├── battle_message.h                                    # [P07] [pkg:battle/engine] [mixto-grafico]
-├── battle_move_resolution.h                            # [P07] [pkg:battle/effects]
-├── battle_partner.h                                    # [P07] [pkg:battle/ai]
+├── battle_main.h                                       # [P07] [pkg:battle/engine] --- unificado con src/battle_main.c en battle/engine/engine.go (enums BattleIntroState/FirstTurnEventsState en battle/state/structs.go); cuidado revisar por ser implementacion de IA
+├── battle_message.h                                    # [P07] [pkg:battle/state] [mixto-grafico] --- portado en battle/state/events.go (BattleEvent, EventSink y TextBuffValue; buffers de texto GBA descartados); cuidado revisar por ser implementacion de IA
+├── battle_move_resolution.h                            # [P07] [pkg:battle/engine] --- unificado con src/battle_move_resolution.c en battle/engine/move_resolution.go; cuidado revisar por ser implementacion de IA
+├── battle_partner.h                                    # [P07] [pkg:battle/ai] --- unificado con src/battle_partner.c en battle/ai/battle_partner.go; cuidado revisar por ser implementacion de IA
 ├── battle_pike.h                                       # [P10] [pkg:frontier]
 ├── battle_pyramid.h                                    # [P10] [pkg:frontier]
 ├── battle_pyramid_bag.h                                # [P10] [pkg:frontier] [mixto-grafico]
-├── battle_records.h                                    # [P07] [pkg:battle/setup] [mixto-grafico]
-├── battle_script_commands.h                            # [P07] [pkg:battle/effects]
-├── battle_scripts.h                                    # [P07] [pkg:battle/state]
-├── battle_setup.h                                      # [P07] [pkg:battle/setup]
-├── battle_special.h                                    # [P07] [pkg:battle/effects]
-├── battle_switch_in.h                                  # [P07] [pkg:battle/engine]
+├── battle_records.h                                    # [P07] [pkg:battle/setup] [mixto-grafico] --- unificado con src/battle_records.c en battle/setup/records.go (LinkBattleRecord/LinkBattleRecords en battle/state/ports.go); cuidado revisar por ser implementacion de IA
+├── battle_script_commands.h                            # [P07] [pkg:battle/engine] --- unificado con src/battle_script_commands.c en battle/engine/script_vm.go y script_cmds_*.go; cuidado revisar por ser implementacion de IA
+├── battle_scripts.h                                    # [P07] [pkg:battle/state] --- portado en battle/state/script_id.go y script_ids_gen.go (173 ScriptIDs + generador determinista tools/pbh-battle-scripts para data/battle_scripts_{1,2}.s); cuidado revisar por ser implementacion de IA
+├── battle_setup.h                                      # [P07] [pkg:battle/setup] --- unificado con src/battle_setup.c en battle/setup/setup.go y battle/setup/rematch.go (TrainerBattleParameter en battle/state/structs.go); cuidado revisar por ser implementacion de IA
+├── battle_special.h                                    # [P07] [pkg:battle/setup] --- reclasificado desde battle/effects y unificado con src/battle_special.c en battle/setup/special.go; cuidado revisar por ser implementacion de IA
+├── battle_switch_in.h                                  # [P07] [pkg:battle/engine] --- unificado con src/battle_switch_in.c en battle/engine/switch_in.go; cuidado revisar por ser implementacion de IA
 ├── battle_tent.h                                       # [P10] [pkg:frontier]
-├── battle_terastal.h                                   # [P07] [pkg:battle/gimmicks]
+├── battle_terastal.h                                   # [P07] [pkg:battle/engine] --- unificado con src/battle_terastal.c en battle/engine/terastal.go; cuidado revisar por ser implementacion de IA
 ├── battle_tower.h                                      # [P10] [pkg:frontier]
 ├── battle_transition.h                                 # [descartar] [grafico]
 ├── battle_transition_frontier.h                        # [descartar] [grafico]
 ├── battle_tv.h                                         # [P08] [pkg:social/tv]
-├── battle_util.h                                       # [P07] [pkg:battle/engine]
-├── battle_util2.h                                      # [P07] [pkg:battle/engine]
-├── battle_z_move.h                                     # [P07] [pkg:battle/gimmicks]
+├── battle_util.h                                       # [P07] [pkg:battle/engine] --- unificado con src/battle_util.c en battle/engine/{damage,stats_speed,abilities,util_status,engine}.go (enums/BattleContext en battle/state/structs.go); cuidado revisar por ser implementacion de IA
+├── battle_util2.h                                      # [P07] [pkg:battle/engine] --- unificado con src/battle_util2.c en battle/engine/util2.go; cuidado revisar por ser implementacion de IA
+├── battle_z_move.h                                     # [P07] [pkg:battle/engine] --- unificado con src/battle_z_move.c en battle/engine/z_move.go; cuidado revisar por ser implementacion de IA
 ├── berry.h                                             # [P08] [pkg:world/farming]
 ├── berry_blender.h                                     # [P11] [pkg:contest] [mixto-grafico]
 ├── berry_crush.h                                       # [P08] [pkg:minigames] [mixto-grafico]
@@ -991,7 +991,7 @@ include/
 ├── random.h                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con src/random.c en core/rng/random.go (100% fiel a PBH, 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.h                                    # [descartar] [grafico]
 ├── record_mixing.h                                     # [P08] [pkg:social/events]
-├── recorded_battle.h                                   # [P07] [pkg:battle/setup]
+├── recorded_battle.h                                   # [P07] [pkg:battle/setup] --- unificado con src/recorded_battle.c en battle/setup/recorded_battle.go; cuidado revisar por ser implementacion de IA
 ├── region_map.h                                        # [P08] [pkg:world/mapgrid] [mixto-grafico]
 ├── regions.h                                           # [P08] [pkg:world/mapgrid]
 ├── reload_save.h                                       # [P09] [pkg:persistence]
@@ -1034,9 +1034,9 @@ include/
 ├── trainer_card.h                                      # [P09] [pkg:player] [mixto-grafico]
 ├── trainer_hill.h                                      # [P10] [pkg:frontier]
 ├── trainer_pokemon_sprites.h                           # [descartar] [grafico]
-├── trainer_pools.h                                     # [P07] [pkg:battle/ai] --- AUDITORIA TRAZABILIDAD: constantes, enums Pool* y struct PoolRules modelados 1:1 en P04 gamedata/model/world_data.go; cuidado revisar por ser implementacion de IA
+├── trainer_pools.h                                     # [P07] [pkg:battle/ai] --- AUDITORIA TRAZABILIDAD: constantes, enums Pool* y struct PoolRules en P04 gamedata/model/world_data.go + logica unificada con src/trainer_pools.c en battle/ai/trainer_pools.go; cuidado revisar por ser implementacion de IA
 ├── trainer_see.h                                       # [P08] [pkg:world/fieldops]
-├── trainer_slide.h                                     # [descartar] [grafico]
+├── trainer_slide.h                                     # [descartar] [grafico] --- RESCATE PARCIAL en P07: struct MessageStatus rescatado en battle/state/structs.go para SlideMessageStatus; cuidado revisar por ser implementacion de IA
 ├── trainer_tower.h                                     # [P10] [pkg:frontier] [frlg-pendiente]
 ├── trig.h                                              # [P03] [pkg:core/mathutil] --- AUDITORIA OK: unificado con src/trig.c en core/mathutil/trig.go (100% fiel a PBH); cuidado revisar por ser implementacion de IA
 ├── tv.h                                                # [P08] [pkg:social/tv]
