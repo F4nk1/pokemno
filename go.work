@@ -3,4 +3,5 @@ go 1.27.5
 use (
 	./backend
 	./tools/pbh-battle-scripts
+	./tools/pbh-world-data
 )

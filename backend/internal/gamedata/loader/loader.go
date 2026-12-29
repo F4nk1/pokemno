@@ -118,6 +118,12 @@ func LoadFromDir(rootDir string, opts Options) (*catalog.CatalogSnapshot, error)
 	if err := loadFollowerMessagesDir(filepath.Join(rootDir, "follower_messages"), snap); err != nil {
 		return nil, err
 	}
+	if err := loadWorldDir(filepath.Join(rootDir, "world"), snap); err != nil {
+		return nil, err
+	}
+	if err := loadSocialDir(filepath.Join(rootDir, "social"), snap); err != nil {
+		return nil, err
+	}
 
 	i18nMap := make(map[string]string)
 	if err := loadI18nDir(filepath.Join(rootDir, "i18n", "es"), i18nMap); err != nil {
@@ -667,6 +673,79 @@ func loadFollowerMessagesDir(dir string, snap *catalog.CatalogSnapshot) error {
 		}
 		for key, pool := range chunk {
 			snap.FollowerMessages[key] = pool
+		}
+	}
+	return nil
+}
+
+func loadWorldDir(dir string, snap *catalog.CatalogSnapshot) error {
+	if !exists(dir) {
+		return nil
+	}
+	if p := filepath.Join(dir, "maps.json"); exists(p) {
+		var maps []model.MapHeader
+		if err := decodeStrictFile(p, &maps); err != nil {
+			return err
+		}
+		for _, m := range maps {
+			snap.Maps[m.MapID] = m
+			if m.ID != "" {
+				snap.MapsByID[m.ID] = m.MapID
+			}
+		}
+	}
+	if p := filepath.Join(dir, "layouts.json"); exists(p) {
+		var layouts []model.MapLayout
+		if err := decodeStrictFile(p, &layouts); err != nil {
+			return err
+		}
+		for _, l := range layouts {
+			snap.MapLayouts[l.LayoutID] = l
+		}
+	}
+	if p := filepath.Join(dir, "tilesets.json"); exists(p) {
+		var tilesets []model.Tileset
+		if err := decodeStrictFile(p, &tilesets); err != nil {
+			return err
+		}
+		for _, ts := range tilesets {
+			snap.Tilesets[ts.Name] = ts
+		}
+	}
+	if p := filepath.Join(dir, "region_map.json"); exists(p) {
+		if err := decodeStrictFile(p, &snap.RegionMap); err != nil {
+			return err
+		}
+	}
+	if p := filepath.Join(dir, "multichoice.json"); exists(p) {
+		var lists []model.MultichoiceList
+		if err := decodeStrictFile(p, &lists); err != nil {
+			return err
+		}
+		for _, mc := range lists {
+			snap.MultichoiceLists[mc.ID] = mc
+		}
+	}
+	return nil
+}
+
+func loadSocialDir(dir string, snap *catalog.CatalogSnapshot) error {
+	if !exists(dir) {
+		return nil
+	}
+	if p := filepath.Join(dir, "easy_chat.json"); exists(p) {
+		if err := decodeStrictFile(p, &snap.EasyChatGroups); err != nil {
+			return err
+		}
+	}
+	if p := filepath.Join(dir, "lilycove_lady.json"); exists(p) {
+		if err := decodeStrictFile(p, &snap.LilycoveLady); err != nil {
+			return err
+		}
+	}
+	if p := filepath.Join(dir, "match_call.json"); exists(p) {
+		if err := decodeStrictFile(p, &snap.MatchCallDirectory); err != nil {
+			return err
 		}
 	}
 	return nil

@@ -201,3 +201,191 @@ type PoolRules struct {
 	TagMaxMembers        [PoolNumTags]uint8 `json:"tag_max_members,omitempty"`
 	TagRequired          [PoolNumTags]bool  `json:"tag_required,omitempty"`
 }
+
+// =========================================================================
+// Modelos de mundo (P08): Mapas, Layouts, Tilesets, Mapa Regional, Multichoice y Social
+// =========================================================================
+
+// MapConnection define una conexión cardinal entre dos mapas del overworld (PBH: struct MapConnection).
+type MapConnection struct {
+	Map       string `json:"map"`
+	Offset    int32  `json:"offset"`
+	Direction string `json:"direction"`
+}
+
+// ObjectEventTemplate define una plantilla estática de NPC/objeto en un mapa (PBH: struct ObjectEventTemplate).
+type ObjectEventTemplate struct {
+	LocalID           string `json:"local_id,omitempty"`
+	Type              string `json:"type,omitempty"`
+	GraphicsID        string `json:"graphics_id,omitempty"`
+	X                 int16  `json:"x"`
+	Y                 int16  `json:"y"`
+	Elevation         uint8  `json:"elevation"`
+	MovementType      string `json:"movement_type,omitempty"`
+	MovementRangeX    uint8  `json:"movement_range_x,omitempty"`
+	MovementRangeY    uint8  `json:"movement_range_y,omitempty"`
+	TrainerType       string `json:"trainer_type,omitempty"`
+	TrainerSightBerry string `json:"trainer_sight_or_berry_tree_id,omitempty"`
+	Script            string `json:"script,omitempty"`
+	Flag              string `json:"flag,omitempty"`
+	TargetLocalID     string `json:"target_local_id,omitempty"`
+	TargetMap         string `json:"target_map,omitempty"`
+}
+
+// WarpEvent define un punto de teletransporte/puerta en un mapa (PBH: struct WarpEvent).
+type WarpEvent struct {
+	WarpID     string `json:"warp_id,omitempty"`
+	X          int16  `json:"x"`
+	Y          int16  `json:"y"`
+	Elevation  uint8  `json:"elevation"`
+	DestMap    string `json:"dest_map"`
+	DestWarpID string `json:"dest_warp_id"`
+}
+
+// CoordEvent define un disparador de script o cambio de clima al pisar (x, y) (PBH: struct CoordEvent).
+type CoordEvent struct {
+	Type      string `json:"type"`
+	X         int16  `json:"x"`
+	Y         int16  `json:"y"`
+	Elevation uint8  `json:"elevation"`
+	Var       string `json:"var,omitempty"`
+	VarValue  string `json:"var_value,omitempty"`
+	Script    string `json:"script,omitempty"`
+	Weather   string `json:"weather,omitempty"`
+}
+
+// BgEvent define un letrero, objeto oculto o entrada de Base Secreta en un mapa (PBH: struct BgEvent).
+type BgEvent struct {
+	Type            string `json:"type"`
+	X               int16  `json:"x"`
+	Y               int16  `json:"y"`
+	Elevation       uint8  `json:"elevation"`
+	PlayerFacingDir string `json:"player_facing_dir,omitempty"`
+	Script          string `json:"script,omitempty"`
+	Item            string `json:"item,omitempty"`
+	Flag            string `json:"flag,omitempty"`
+	SecretBaseID    string `json:"secret_base_id,omitempty"`
+}
+
+// MapHeader define los metadatos autoritativos de servidor de un mapa (PBH: struct MapHeader).
+type MapHeader struct {
+	ID               string                `json:"id"`
+	MapID            constants.MapID       `json:"map_id"`
+	Group            uint8                 `json:"group"`
+	Num              uint8                 `json:"num"`
+	Name             string                `json:"name"`
+	Layout           string                `json:"layout"`
+	LayoutID         constants.LayoutID    `json:"layout_id"`
+	Music            string                `json:"music,omitempty"`
+	RegionMapSection string                `json:"region_map_section"`
+	MapSecID         constants.MapSection  `json:"map_sec_id"`
+	RequiresFlash    bool                  `json:"requires_flash,omitempty"`
+	Weather          string                `json:"weather,omitempty"`
+	MapType          string                `json:"map_type,omitempty"`
+	AllowCycling     bool                  `json:"allow_cycling,omitempty"`
+	AllowEscaping    bool                  `json:"allow_escaping,omitempty"`
+	AllowRunning     bool                  `json:"allow_running,omitempty"`
+	ShowMapName      bool                  `json:"show_map_name,omitempty"`
+	BattleScene      string                `json:"battle_scene,omitempty"`
+	Connections      []MapConnection       `json:"connections,omitempty"`
+	ObjectEvents     []ObjectEventTemplate `json:"object_events,omitempty"`
+	WarpEvents       []WarpEvent           `json:"warp_events,omitempty"`
+	CoordEvents      []CoordEvent          `json:"coord_events,omitempty"`
+	BgEvents         []BgEvent             `json:"bg_events,omitempty"`
+}
+
+// MapLayout almacena la rejilla lógica (borde + bloques uint16) de un diseño de mapa (PBH: struct MapLayout).
+type MapLayout struct {
+	ID               string             `json:"id"`
+	LayoutID         constants.LayoutID `json:"layout_id"`
+	Name             string             `json:"name"`
+	Width            uint16             `json:"width"`
+	Height           uint16             `json:"height"`
+	BorderWidth      uint8              `json:"border_width"`
+	BorderHeight     uint8              `json:"border_height"`
+	PrimaryTileset   string             `json:"primary_tileset"`
+	SecondaryTileset string             `json:"secondary_tileset"`
+	Border           []uint16           `json:"border"`
+	Blockdata        []uint16           `json:"blockdata"`
+}
+
+// Tileset almacena únicamente los atributos lógicos de metatile (behavior + layer) usados por el servidor
+// (PBH: struct Tileset, omitiendo píxeles/paletas/metatiles.bin visuales del cliente).
+type Tileset struct {
+	Name               string   `json:"name"`
+	IsSecondary        bool     `json:"is_secondary"`
+	MetatileAttributes []uint16 `json:"metatile_attributes"`
+}
+
+// RegionMapSection describe una sección del mapa regional (PBH: struct RegionMapLocation).
+type RegionMapSection struct {
+	ID     string               `json:"id"`
+	MapSec constants.MapSection `json:"map_sec"`
+	Name   string               `json:"name,omitempty"`
+	X      uint8                `json:"x"`
+	Y      uint8                `json:"y"`
+	Width  uint8                `json:"width"`
+	Height uint8                `json:"height"`
+}
+
+// RegionMapData agrupa las secciones y la cuadrícula 15x28 de Hoenn (PBH: region_map_sections.json + region_map_layout.h).
+type RegionMapData struct {
+	Sections  []RegionMapSection       `json:"sections"`
+	HoennGrid [][]constants.MapSection `json:"hoenn_grid"`
+}
+
+// MultichoiceList almacena una lista estática MULTI_* de opciones (PBH: src/data/script_menu.h).
+type MultichoiceList struct {
+	ID      string   `json:"id"`
+	Options []string `json:"options"`
+}
+
+// EasyChatGroupData describe un grupo del vocabulario Easy Chat (PBH: src/data/easy_chat/easy_chat_groups.h).
+type EasyChatGroupData struct {
+	ID              string   `json:"id"`
+	Name            string   `json:"name"`
+	NumWords        int      `json:"num_words"`
+	NumEnabledWords int      `json:"num_enabled_words"`
+	Symbols         []string `json:"symbols,omitempty"`
+	Words           []string `json:"words,omitempty"`
+}
+
+// LilycoveContestLady describe los valores de la Dama de los Concursos por categoría.
+type LilycoveContestLady struct {
+	Category     string `json:"category"`
+	Species      string `json:"species"`
+	MonName      string `json:"mon_name"`
+	CategoryName string `json:"category_name"`
+}
+
+// LilycoveQuizQuestion describe una pregunta predefinida de la Dama de las Preguntas.
+type LilycoveQuizQuestion struct {
+	Question []string `json:"question"`
+	Answer   string   `json:"answer"`
+	Prize    string   `json:"prize"`
+}
+
+// LilycoveFavorRequest describe una petición predefinida de la Dama de los Favores.
+type LilycoveFavorRequest struct {
+	Request       string   `json:"request"`
+	AcceptedItems []string `json:"accepted_items"`
+	Prize         string   `json:"prize"`
+}
+
+// LilycoveLadyData agrupa las tablas estáticas de las 3 Damas de Calagua (PBH: src/data/lilycove_lady.h).
+type LilycoveLadyData struct {
+	Contest []LilycoveContestLady  `json:"contest"`
+	Quizzes []LilycoveQuizQuestion `json:"quizzes"`
+	Favors  []LilycoveFavorRequest `json:"favors"`
+}
+
+// MatchCallDirectoryEntry describe un contacto especial del PokéNav Match Call (PBH: src/pokenav_match_call_data.c).
+type MatchCallDirectoryEntry struct {
+	HeaderID string `json:"header_id"`
+	Symbol   string `json:"symbol"`
+	Type     string `json:"type"`
+	MapSec   string `json:"map_sec"`
+	Flag     string `json:"flag"`
+	Name     string `json:"name,omitempty"`
+	Desc     string `json:"desc,omitempty"`
+}

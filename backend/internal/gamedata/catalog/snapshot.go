@@ -70,6 +70,15 @@ type CatalogSnapshot struct {
 	PokedexOrderHeight       []constants.NationalDexOrder
 	ExperienceTables         map[constants.GrowthRate]model.ExperienceTable
 	FollowerMessages         map[string]model.FollowerMessagePool
+	Maps                     map[constants.MapID]model.MapHeader
+	MapsByID                 map[string]constants.MapID
+	MapLayouts               map[constants.LayoutID]model.MapLayout
+	Tilesets                 map[string]model.Tileset
+	RegionMap                model.RegionMapData
+	MultichoiceLists         map[string]model.MultichoiceList
+	EasyChatGroups           []model.EasyChatGroupData
+	LilycoveLady             model.LilycoveLadyData
+	MatchCallDirectory       []model.MatchCallDirectoryEntry
 	Strings                  text.StringTable
 	ActiveOverrides          []Override
 }
@@ -103,6 +112,11 @@ func NewEmptySnapshot(version string) *CatalogSnapshot {
 		KyuremBlackSwapMoveTable: model.DefaultKyuremBlackSwapMoveTable(),
 		ExperienceTables:         model.DefaultExperienceTables(),
 		FollowerMessages:         make(map[string]model.FollowerMessagePool),
+		Maps:                     make(map[constants.MapID]model.MapHeader),
+		MapsByID:                 make(map[string]constants.MapID),
+		MapLayouts:               make(map[constants.LayoutID]model.MapLayout),
+		Tilesets:                 make(map[string]model.Tileset),
+		MultichoiceLists:         make(map[string]model.MultichoiceList),
 		Strings:                  text.NewStringTable(nil),
 	}
 }
@@ -340,6 +354,36 @@ func (s *CatalogSnapshot) Validate() error {
 			}
 		}
 	}
+
+	// 6. Validar referencias cruzadas de mundo (Maps -> MapLayouts -> Tilesets)
+	hasLayouts := len(s.MapLayouts) > 0
+	hasTilesets := len(s.Tilesets) > 0
+	if hasLayouts {
+		for mapID, mh := range s.Maps {
+			if mh.LayoutID != constants.LayoutNone {
+				if _, ok := s.MapLayouts[mh.LayoutID]; !ok {
+					errs = append(errs, fmt.Errorf("map %s (%d): references unknown layout_id %d", mh.ID, mapID, mh.LayoutID))
+				}
+			}
+		}
+	}
+	if hasTilesets {
+		for layoutID, ml := range s.MapLayouts {
+			if ml.PrimaryTileset != "" {
+				if _, ok := s.Tilesets[ml.PrimaryTileset]; !ok {
+					errs = append(errs, fmt.Errorf("layout %s (%d): references unknown primary_tileset %q", ml.ID, layoutID, ml.PrimaryTileset))
+				}
+			}
+			if ml.SecondaryTileset != "" {
+				if _, ok := s.Tilesets[ml.SecondaryTileset]; !ok {
+					errs = append(errs, fmt.Errorf("layout %s (%d): references unknown secondary_tileset %q", ml.ID, layoutID, ml.SecondaryTileset))
+				}
+			}
+		}
+	}
+
+	_ = usesKyuremWhiteSwap
+	_ = usesKyuremBlackSwap
 
 	// 6. Validar movimientos de tutor y tablas de intercambio Kyurem (solo si alguna fusión las usa, igual que #if P_FUSION_FORMS/P_FAMILY_KYUREM en PBH)
 	if hasMoves {
