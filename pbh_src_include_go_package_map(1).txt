@@ -12,7 +12,7 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P03] [pkg:core/*]        (  9 archivos) — Primitivas puras sin dependencias internas: core/rng, core/mathutil
   [P04] [data:json / gamedata/*] (117 archivos) — Tablas extraídas a data/*.json + gamedata/{model,loader,catalog,text} (depende de: P01, P02)
   [P05] [pkg:mon/*]         ( 35 archivos) — Dominio Pokémon: mon/entity, mon/growth, mon/breeding, mon/storage, mon/pokedex (depende de: P01-P04)
-  [P06] [pkg:economy/*]     ( 22 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
+  [P06] [pkg:economy/*]     ( 21 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
   [P07] [pkg:battle/*]      ( 67 archivos) — Combate: battle/state, engine, effects, gimmicks, ai, actor, setup (depende de: P01-P06)
   [P08] [pkg:world/* + ...] (167 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state), scriptvm, social/(lobby, tv, events), minigames (depende de: P01-P07)
   [P09] [pkg:player/persistence] ( 20 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
@@ -25,7 +25,7 @@ ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [mixto-grafico]        Junto a [P##] [pkg:...]: rescatar lógica y descartar UI/render GBA
   [frlg-pendiente]       ( 19 archivos) — Contenido de FireRed/LeafGreen excluido de momento; evaluar/mapear a futuro
   [descartar]            (116 archivos) — Hardware GBA, BIOS, flash, RFU/Link, audio m4a, build
-  [descartar] [grafico]  (271 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
+  [descartar] [grafico]  (272 archivos) — Render visual, sprites, paletas, menús, animaciones GBA
 
 ================================================================================
 src/  (546 archivos)
@@ -204,7 +204,7 @@ src/
 │   ├── pokedex_area_glow.h                             # [descartar] [grafico] --- AUDITORIA OK (descartar confirmado): tabla grafica/UI/build GBA sin logica de servidor; cuidado revisar por ser implementacion de IA
 │   ├── script_menu.h                                   # [P04] [data:json]
 │   ├── speaker_names.h                                 # [P04] [data:json]
-│   ├── trade.h                                         # [P04] [data:json]
+│   ├── trade.h                                         # [P04] [data:json] --- tablas sIngameTrades (13 entradas) y sIngameTradeMail (4 entradas) portadas y encapsuladas via getters inmutables en economy/trade/trade.go (P06); cuidado revisar por ser implementacion de IA
 │   ├── trainer_parties.h                               # [P04] [data:json]
 │   ├── trainers.party                                  # [P04] [data:json]
 │   ├── trainers_frlg.party                             # [P04] [data:json] [frlg-pendiente]
@@ -308,7 +308,7 @@ src/
 ├── berry_crush.c                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── berry_fix_graphics.c                                # [descartar] [grafico]
 ├── berry_fix_program.c                                 # [descartar]
-├── berry_powder.c                                      # [P06] [pkg:economy/shop]
+├── berry_powder.c                                      # [P06] [pkg:economy/shop] --- unificado con include/berry_powder.h en economy/shop/berry_powder.go (Get/Set/Give/TakeBerryPowder, saturacion MaxBerryPowder y check de overflow; encriptacion XOR GBA descartada); cuidado revisar por ser implementacion de IA
 ├── berry_tag_screen.c                                  # [descartar] [grafico]
 ├── bg.c                                                # [descartar] [grafico]
 ├── bike.c                                              # [P08] [pkg:world/movement]
@@ -322,7 +322,7 @@ src/
 ├── chooseboxmon.c                                      # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/chooseboxmon.h en mon/storage/chooseboxmon.go (6 filtros de seleccion autoritativos + LearnBoxMonMove; UI visual GBA descartada); cuidado revisar por ser implementacion de IA
 ├── clear_save_data_screen.c                            # [descartar] [grafico]
 ├── clock.c                                             # [P08] [pkg:world/clock]
-├── coins.c                                             # [P06] [pkg:economy/shop]
+├── coins.c                                             # [P06] [pkg:economy/shop] --- unificado con include/coins.h en economy/shop/coins.go (Get/Set/Add/RemoveCoins, tope MaxCoins=9999; UI de ventana GBA descartada); cuidado revisar por ser implementacion de IA
 ├── confetti_util.c                                     # [descartar] [grafico]
 ├── contest.c                                           # [P11] [pkg:contest] [mixto-grafico]
 ├── contest_ai.c                                        # [P11] [pkg:contest]
@@ -414,12 +414,12 @@ src/
 ├── intro_credits_graphics.c                            # [descartar] [grafico]
 ├── intro_frlg.c                                        # [descartar] [grafico]
 ├── io_reg.c                                            # [descartar]
-├── item.c                                              # [P06] [pkg:economy/bag]
-├── item_ball.c                                         # [P06] [pkg:economy/bag]
+├── item.c                                              # [P06] [pkg:economy/bag] --- unificado con include/item.h en economy/bag/item.go (Bag, Pocket, ItemSlot, Add/Remove/Check/Compact/MoveSlot, PCItems, PyramidBag, SecretBase TV vars y GetSetItemObtained rescatado de overworld.c); cuidado revisar por ser implementacion de IA
+├── item_ball.c                                         # [P06] [pkg:economy/bag] --- unificado con include/item_ball.h en economy/bag/item_ball.go (GetItemBallAmountFromTemplate, GetItemBallIDFromTemplate, GetItemBallIDAndAmount); cuidado revisar por ser implementacion de IA
 ├── item_icon.c                                         # [descartar] [grafico]
-├── item_menu.c                                         # [P06] [pkg:economy/bag] [mixto-grafico]
+├── item_menu.c                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con include/item_menu.h en economy/bag/item_menu.go (MergeSort SortItemsInPocket en 4 modos, TossItem, DepositItemToPC, RegisterKeyItem; SellItem ubicado en economy/shop/shop.go para evitar ciclo DAG; UI/sprites GBA descartados); cuidado revisar por ser implementacion de IA
 ├── item_menu_icons.c                                   # [descartar] [grafico]
-├── item_use.c                                          # [P06] [pkg:economy/bag]
+├── item_use.c                                          # [P06] [pkg:economy/bag] --- unificado con include/item_use.h en economy/bag/item_use.go (CheckIfItemIsTMHMOrEvolutionStone, Repel/Lure, Black/White Flute, Gen6 ExpShare, EscapeRope, GetDirectionToHiddenItem, GetBallThrowableState, CannotUseItemsInBattle; animaciones/field effects GBA descartados); cuidado revisar por ser implementacion de IA
 ├── landmark.c                                          # [P08] [pkg:world/mapgrid]
 ├── libgcnmultiboot.s                                   # [descartar]
 ├── libisagbprn.c                                       # [descartar]
@@ -438,7 +438,7 @@ src/
 ├── m4a.c                                               # [descartar]
 ├── m4a_1.s                                             # [descartar]
 ├── m4a_tables.c                                        # [descartar]
-├── mail.c                                              # [P06] [pkg:economy/bag] [mixto-grafico]
+├── mail.c                                              # [descartar] [grafico] --- RECLASIFICADO desde P06: 100% render grafico GBA (ReadMail, paletas, tiles, tilemaps, sprites, OAM; cero logica de servidor, la logica de correo en mail_data.c ya fue portada en P05 mon/entity/mail.go); cuidado revisar por ser implementacion de IA
 ├── mail_data.c                                         # [P05] [pkg:mon/entity] --- MOVIDO desde P06 economy/bag (cero dependencias de bolsa/economia): unificado con include/mail.h y struct Mail de include/global.h en mon/entity/mail.go (incluye GetUnownLetterByPersonality rescatado de src/pokemon_icon.c); cuidado revisar por ser implementacion de IA
 ├── main.c                                              # [descartar]
 ├── main_menu.c                                         # [descartar] [grafico]
@@ -457,7 +457,7 @@ src/
 ├── mining_game.c                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── mirage_tower.c                                      # [P08] [pkg:world/mapgrid]
 ├── mon_markings.c                                      # [P05] [pkg:mon/entity] [mixto-grafico] --- unificado con include/mon_markings.h en mon/entity/mon_markings.go (modelo y helpers de mascara de 4 marcas; sprites/tiles/DMA GBA descartados); cuidado revisar por ser implementacion de IA
-├── money.c                                             # [P06] [pkg:economy/shop]
+├── money.c                                             # [P06] [pkg:economy/shop] --- unificado con include/money.h en economy/shop/money.go (Get/Set/Add/Remove/IsEnoughMoney, saturacion MaxMoney=999999 y underflow a 0; UI de ventana GBA descartada); cuidado revisar por ser implementacion de IA
 ├── move.c                                              # [P05] [pkg:mon/growth] --- en PBH solo incluye data/moves_info.h (6 lineas); datos y getters de movimientos ya unificados en gamedata/{model,catalog}/moves.go sin duplicacion; cuidado revisar por ser implementacion de IA
 ├── move_relearner.c                                    # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con include/move_relearner.h en mon/growth/move_relearner.go (usa SummaryCfg.SortMoves y Snap.TutorMoves, cortocircuito en HasRelearner*Moves, RemoveRelearnerTMFromBag y CannotForgetMove en TeachRelearnedMove; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── multiboot.c                                         # [descartar]
@@ -476,13 +476,13 @@ src/
 ├── oak_speech.c                                        # [descartar] [grafico]
 ├── option_menu.c                                       # [descartar] [grafico]
 ├── oras_dowse.c                                        # [P08] [pkg:world/encounter] [mixto-grafico]
-├── overworld.c                                         # [P08] [pkg:world/movement]
+├── overworld.c                                         # [P08] [pkg:world/movement] --- nota: GetSetItemObtained rescatado parcialmente en economy/bag/item.go (P06) para uso de economy/shop; cuidado revisar por ser implementacion de IA
 ├── ow_abilities.c                                      # [P08] [pkg:world/encounter]
 ├── palette.c                                           # [descartar] [grafico]
 ├── palette_util.c                                      # [descartar] [grafico]
 ├── party_menu.c                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/party_menu.h en mon/storage/{party,party_items}.go (Party, dolencias, ItemUseCB_* completos incl. RareCandy/Dynamax/ReduceEV/ResetEVs/PP/TMHM/FormChange/RotomCatalog/ZygardeCube/Fusion/Unfuse/Softboiled, MoveHeldItem, BattlePartyOrder, MoveDeleter y Surf; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── play_time.c                                         # [P09] [pkg:player]
-├── player_pc.c                                         # [P06] [pkg:economy/bag] [mixto-grafico]
+├── player_pc.c                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con include/player_pc.h en economy/bag/player_pc.go (NewGamePCItems encapsulado, NewGameInitPCItems, WithdrawPCItemToBag, TossPCItem y operaciones de Mailbox; menus/tareas GBA descartados); cuidado revisar por ser implementacion de IA
 ├── pokeball.c                                          # [descartar] [grafico]
 ├── pokeblock.c                                         # [P11] [pkg:contest]
 ├── pokeblock_feed.c                                    # [P11] [pkg:contest] [mixto-grafico]
@@ -544,11 +544,11 @@ src/
 ├── script_pokemon_util.c                               # [P08] [pkg:scriptvm]
 ├── seagallop.c                                         # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── secret_base.c                                       # [P08] [pkg:world/secretbase] [mixto-grafico]
-├── shop.c                                              # [P06] [pkg:economy/shop] [mixto-grafico]
+├── shop.c                                              # [P06] [pkg:economy/shop] [mixto-grafico] --- unificado con include/shop.h en economy/shop/shop.go (MartType, PurchaseHistory SmartShopper, GetItemUnitPrice con oferta Slateport, BuyItem con Premier Ball bonus Gen<=7 vs Gen>=8 y sold-out, BuyDecoration, SellItem desde item_menu.c; UI/camara GBA descartadas); cuidado revisar por ser implementacion de IA
 ├── siirtc.c                                            # [descartar] --- AUDITORIA OK (descartar confirmado): driver bit-banging GPIO del chip fisico Seiko S-3511A de cartucho GBA; cuidado revisar por ser implementacion de IA
 ├── slot_machine.c                                      # [P08] [pkg:minigames] [mixto-grafico]
 ├── sound.c                                             # [descartar]
-├── sprays.c                                            # [P06] [pkg:economy/bag]
+├── sprays.c                                            # [P06] [pkg:economy/bag] --- portado en economy/bag/sprays.go (Repel/Lure mask IsLastUsedLure, ResolveSprayEffect, CollectAvailableSprays, UseSprayByItem; sin .h propio en PBH; menu GBA descartado); cuidado revisar por ser implementacion de IA
 ├── sprite.c                                            # [descartar] [grafico]
 ├── ss_anne.c                                           # [P08] [pkg:world/mapgrid] [frlg-pendiente]
 ├── start_menu.c                                        # [descartar] [grafico]
@@ -565,7 +565,7 @@ src/
 ├── time_events.c                                       # [P08] [pkg:world/clock]
 ├── title_screen.c                                      # [descartar] [grafico]
 ├── title_screen_frlg.c                                 # [descartar] [grafico]
-├── trade.c                                             # [P06] [pkg:economy/trade] [mixto-grafico]
+├── trade.c                                             # [P06] [pkg:economy/trade] [mixto-grafico] --- unificado con include/trade.h y src/data/trade.h en economy/trade/trade.go (CreateInGameTradePokemon, GetInGameTradeMail, CanTradeSelectedMon, CheckValidityOfTradeMons, GetGameProgressForLinkTrade, GetUnionRoomTradeMessageID, CanRegisterMonForTradingBoard, CanSpinTradeMon, ExecuteTradeSwap; animaciones/link RFU GBA descartados); cuidado revisar por ser implementacion de IA
 ├── trader.c                                            # [P08] [pkg:social/lobby]
 ├── trainer_card.c                                      # [P09] [pkg:player] [mixto-grafico]
 ├── trainer_fan_club.c                                  # [P08] [pkg:social/lobby]
@@ -810,7 +810,7 @@ include/
 ├── berry_blender.h                                     # [P11] [pkg:contest] [mixto-grafico]
 ├── berry_crush.h                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── berry_fix_program.h                                 # [descartar]
-├── berry_powder.h                                      # [P06] [pkg:economy/shop]
+├── berry_powder.h                                      # [P06] [pkg:economy/shop] --- unificado con src/berry_powder.c en economy/shop/berry_powder.go; cuidado revisar por ser implementacion de IA
 ├── berry_tag_screen.h                                  # [descartar] [grafico]
 ├── bg.h                                                # [descartar] [grafico]
 ├── bike.h                                              # [P08] [pkg:world/movement]
@@ -822,7 +822,7 @@ include/
 ├── chooseboxmon.h                                      # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/chooseboxmon.c en mon/storage/chooseboxmon.go; cuidado revisar por ser implementacion de IA
 ├── clear_save_data_menu.h                              # [descartar] [grafico]
 ├── clock.h                                             # [P08] [pkg:world/clock]
-├── coins.h                                             # [P06] [pkg:economy/shop]
+├── coins.h                                             # [P06] [pkg:economy/shop] --- unificado con src/coins.c en economy/shop/coins.go; cuidado revisar por ser implementacion de IA
 ├── confetti_util.h                                     # [descartar] [grafico]
 ├── contest.h                                           # [P11] [pkg:contest] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: struct ContestPokemon modelado 1:1 como ContestOpponent en P04 gamedata/model/frontier_contest.go; cuidado revisar por ser implementacion de IA
 ├── contest_ai.h                                        # [P11] [pkg:contest]
@@ -908,12 +908,12 @@ include/
 ├── intro_credits_graphics.h                            # [descartar] [grafico]
 ├── intro_frlg.h                                        # [descartar] [grafico]
 ├── io_reg.h                                            # [descartar]
-├── item.h                                              # [P06] [pkg:economy/bag] --- AUDITORIA TRAZABILIDAD: ItemSortType/ItemInfo/TmHmIndexKey en P04 gamedata/model/items.go y lookups TM/HM (GetItemTMHMIndex/GetTMHMItemIdFromMoveId/etc.) rescatados en P01 constants/tms_hms.go; cuidado revisar por ser implementacion de IA
-├── item_ball.h                                         # [P06] [pkg:economy/bag]
+├── item.h                                              # [P06] [pkg:economy/bag] --- unificado con src/item.c en economy/bag/item.go (ItemSortType/ItemInfo/TmHmIndexKey en P04 gamedata/model/items.go y lookups TM/HM rescatados en P01 constants/tms_hms.go); cuidado revisar por ser implementacion de IA
+├── item_ball.h                                         # [P06] [pkg:economy/bag] --- unificado con src/item_ball.c en economy/bag/item_ball.go; cuidado revisar por ser implementacion de IA
 ├── item_icon.h                                         # [descartar] [grafico]
-├── item_menu.h                                         # [P06] [pkg:economy/bag] [mixto-grafico]
+├── item_menu.h                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con src/item_menu.c en economy/bag/item_menu.go; cuidado revisar por ser implementacion de IA
 ├── item_menu_icons.h                                   # [descartar] [grafico]
-├── item_use.h                                          # [P06] [pkg:economy/bag]
+├── item_use.h                                          # [P06] [pkg:economy/bag] --- unificado con src/item_use.c en economy/bag/item_use.go; cuidado revisar por ser implementacion de IA
 ├── landmark.h                                          # [P08] [pkg:world/mapgrid]
 ├── libgcnmultiboot.h                                   # [descartar]
 ├── librfu.h                                            # [descartar]
@@ -944,7 +944,7 @@ include/
 ├── mining_game.h                                       # [P08] [pkg:minigames] [mixto-grafico]
 ├── mirage_tower.h                                      # [P08] [pkg:world/mapgrid]
 ├── mon_markings.h                                      # [P05] [pkg:mon/entity] [mixto-grafico] --- unificado con src/mon_markings.c en mon/entity/mon_markings.go; cuidado revisar por ser implementacion de IA
-├── money.h                                             # [P06] [pkg:economy/shop]
+├── money.h                                             # [P06] [pkg:economy/shop] --- unificado con src/money.c en economy/shop/money.go; cuidado revisar por ser implementacion de IA
 ├── move.h                                              # [P05] [pkg:mon/growth] --- AUDITORIA TRAZABILIDAD: BattleMoveEffect, AdditionalEffect, Protect*, TerrainGroundCheck, MoveInfo y los 98 getters inline portados fielmente a PBH en P04 gamedata/{model,catalog}/moves.go (pareja de src/move.c sin duplicacion en mon/growth); cuidado revisar por ser implementacion de IA
 ├── move_relearner.h                                    # [P05] [pkg:mon/growth] [mixto-grafico] --- unificado con src/move_relearner.c en mon/growth/move_relearner.go; cuidado revisar por ser implementacion de IA
 ├── multiboot.h                                         # [descartar]
@@ -963,14 +963,14 @@ include/
 ├── oak_speech.h                                        # [descartar] [grafico]
 ├── option_menu.h                                       # [descartar] [grafico]
 ├── oras_dowse.h                                        # [P08] [pkg:world/encounter] [mixto-grafico]
-├── overworld.h                                         # [P08] [pkg:world/movement]
+├── overworld.h                                         # [P08] [pkg:world/movement] --- nota: prototipo/constantes GetSetItemObtained rescatados parcialmente en economy/bag/item.go (P06); cuidado revisar por ser implementacion de IA
 ├── ow_synchronize.h                                    # [P08] [pkg:world/encounter]
 ├── palette.h                                           # [descartar] [grafico]
 ├── palette_util.h                                      # [descartar] [grafico]
 ├── party_menu.h                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/party_menu.c en mon/storage/{party,party_items}.go; cuidado revisar por ser implementacion de IA
 ├── pc_screen_effect.h                                  # [descartar] [grafico]
 ├── play_time.h                                         # [P09] [pkg:player]
-├── player_pc.h                                         # [P06] [pkg:economy/bag] [mixto-grafico]
+├── player_pc.h                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con src/player_pc.c en economy/bag/player_pc.go; cuidado revisar por ser implementacion de IA
 ├── pokeball.h                                          # [descartar] [grafico]
 ├── pokeblock.h                                         # [P11] [pkg:contest]
 ├── pokedex.h                                           # [P05] [pkg:mon/pokedex] [mixto-grafico] --- unificado con src/pokedex.c en mon/pokedex/pokedex.go; cuidado revisar por ser implementacion de IA
@@ -1011,7 +1011,7 @@ include/
 ├── script_movement.h                                   # [P08] [pkg:world/movement]
 ├── script_pokemon_util.h                               # [P08] [pkg:scriptvm]
 ├── secret_base.h                                       # [P08] [pkg:world/secretbase] [mixto-grafico]
-├── shop.h                                              # [P06] [pkg:economy/shop] [mixto-grafico]
+├── shop.h                                              # [P06] [pkg:economy/shop] [mixto-grafico] --- unificado con src/shop.c en economy/shop/shop.go; cuidado revisar por ser implementacion de IA
 ├── siirtc.h                                            # [descartar] --- AUDITORIA OK (descartar confirmado): struct y prototipos del driver hardware Seiko S-3511A GBA (constantes de calendario ya viven en constants/siirtc.go); cuidado revisar por ser implementacion de IA
 ├── slot_machine.h                                      # [P08] [pkg:minigames] [mixto-grafico]
 ├── sound.h                                             # [descartar]
@@ -1029,7 +1029,7 @@ include/
 ├── tilesets.h                                          # [descartar] [grafico]
 ├── time_events.h                                       # [P08] [pkg:world/clock]
 ├── title_screen.h                                      # [descartar] [grafico]
-├── trade.h                                             # [P06] [pkg:economy/trade] [mixto-grafico]
+├── trade.h                                             # [P06] [pkg:economy/trade] [mixto-grafico] --- unificado con src/trade.c y src/data/trade.h en economy/trade/trade.go; cuidado revisar por ser implementacion de IA
 ├── trader.h                                            # [P08] [pkg:social/lobby]
 ├── trainer_card.h                                      # [P09] [pkg:player] [mixto-grafico]
 ├── trainer_hill.h                                      # [P10] [pkg:frontier]
