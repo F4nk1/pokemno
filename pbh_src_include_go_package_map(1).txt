@@ -18,7 +18,7 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P09] [pkg:player/persistence] ( 21 archivos) — player/(ports, profile, play_time, save_location, hall_of_fame, post_battle_event_funcs, trainer_card, new_game) + persistence/(snapshot, load_save, repository, save, reload_save, memory_store) (depende de: P01-P08; 19 activos portados + 2 frlg-pendiente; Opcion A contratos ACID + store en memoria; XOR RAM descartado; rescate parcial WipeTrainerNameRecords de link_rfu_3.c y tabla gUnionRoomFacilityClasses de pokemon.c) --- cuidado revisar por ser implementacion de IA
   [P10] [pkg:frontier]      ( 29 archivos) — Frente de Batalla e instalaciones competitivas: frontier/{state,battle_frontier,frontier_util,frontier_pass,battle_tower,battle_tent,battle_palace,battle_arena,battle_factory,battle_dome,battle_pike,battle_pyramid,battle_pyramid_bag,apprentice,trainer_hill,ports}.go + tools/pbh-frontier-data + extension gamedata/{model,catalog,loader} (depende de: P01-P09; 27 activos portados + 2 frlg-pendiente excluidos; rescate parcial ChooseMoveAndTargetInBattlePalace de battle_gfx_sfx_util.c; correcciones documentadas BUGFIX/UBFIX en battle_palace.c:175, battle_factory.c, battle_tower.c:1730, battle_dome.c, battle_pyramid.c:1624 y battle_gfx_sfx_util.c:236) --- cuidado revisar por ser implementacion de IA
   [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokécubos: contest/{state,pokeblock,use_pokeblock,berry_blender,pokenav_conditions,contest_effect,contest_ai,contest,contest_util,ports}.go en Go puro (sin extractores JSON; 7 scripts activos de data/contest_ai_scripts.s traducidos a Go; puertos ContestWorldPort y ContestPlayerPort + RegisterContestSpecials; correcciones documentadas BUGFIX/UBFIX en berry_blender.c:1841/2115/3824, contest.c:5940, contest_ai.c:1636/1648/1735-1750 y contest_ai_scripts.s:437/542-576) (depende de: P01-P09) --- cuidado revisar por ser implementacion de IA
-  [P12] [pkg:test]          (  9 archivos) — Arneses de pruebas de integración (*_test.go) (valida: P01-P11)
+  [P12] [pkg:test]          (  9 archivos) — Arneses de pruebas de integración y utilidades debug en backend/internal/testutil/{runner,rng_rig,battle_harness,overworld_harness,debug}.go + suites permanentes {core_mon_economy,battle_integration,world_script_integration,player_persistence_frontier_contest}_test.go en Go puro (sin JSON; implementa rng.OverrideHook, state.Actor/ScriptedActor, SceneMatcher sobre SliceEventSink, OverworldScriptBuilder sobre scriptvm y rescate no visual de debug.c/debug_trainers.party; valida: P01-P11) --- cuidado revisar por ser implementacion de IA
 
 ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
   [data:json]            Tablas estáticas de src/data/ extraídas a data/*.json por tools/pbh-extractor
@@ -338,7 +338,7 @@ src/
 ├── data.c                                              # [P04] [pkg:gamedata/catalog] --- unificado con include/data.h en gamedata/model/trainers.go + gamedata/catalog/{trainers,snapshot}.go (tablas gráficas de sprites/affine GBA descartadas) | AUDITORIA OK: tablas graficas de sprites/affine GBA descartadas; datos unificados con include/data.h; cuidado revisar por ser implementacion de IA
 ├── datetime.c                                          # [P08] [pkg:world/clock] --- P08 portado en world/clock/datetime.go; cuidado revisar por ser implementacion de IA
 ├── daycare.c                                           # [P05] [pkg:mon/breeding] --- unificado con include/daycare.h en mon/breeding/daycare.go (crianza completa, flujo completo de Mail con entity.MailStorage, StepCounter u32, compactacion equipo/PC, getters apodo/compatibilidad, tablas encapsuladas; menus GBA y Route 5 FRLG excluidos); cuidado revisar por ser implementacion de IA
-├── debug.c                                             # [P12] [pkg:test] [mixto-grafico]
+├── debug.c                                             # [P12] [pkg:test] [mixto-grafico] --- P12 unificado con include/debug.h en backend/internal/testutil/debug.go (rescate no visual: DebugPlayerTrainer, GetDebugAITrainer de debug_trainers.party, DebugBattleContext para catalog.TrainerLookupContext, GetWeatherName de field_weather.c y acciones de equipo/amistad/Pokerus/habilidades; menu/ventanas GBA descartados); cuidado revisar por ser implementacion de IA
 ├── decompress.c                                        # [descartar]
 ├── decompress_asm.s                                    # [descartar]
 ├── decompress_error_handler.c                          # [descartar]
@@ -556,7 +556,7 @@ src/
 ├── string_util.c                                       # [P04] [pkg:gamedata/text] --- unificado con include/string_util.h en gamedata/text/string_util.go (incluye placeholders de género ES y expansión recursiva sin globales mutables) | AUDITORIA OK (corregido): StringLineLength ahora corta tambien en secuencias literales \l y \p fiel a PBH; cuidado revisar por ser implementacion de IA
 ├── strings.c                                           # [P04] [pkg:gamedata/text] --- unificado con include/strings.h en gamedata/text/strings.go (constantes de placeholders ES + StringTable inmutable para data/i18n/es/) | AUDITORIA OK: 29 constantes de placeholders/regiones verificadas identicas a PBH + StringTable inmutable; cuidado revisar por ser implementacion de IA
 ├── task.c                                              # [descartar]
-├── test_runner_stub.c                                  # [P12] [pkg:test]
+├── test_runner_stub.c                                  # [P12] [pkg:test] --- P12 unificado con include/test_runner.h y include/test_result.h en backend/internal/testutil/runner.go (RunnerConfig sin globales mutables en reemplazo de gTestRunnerEnabled/Headless/SkipIsFail); cuidado revisar por ser implementacion de IA
 ├── text.c                                              # [descartar] [grafico]
 ├── text_input_strings.c                                # [descartar] [grafico] --- layouts de teclado en pantalla GBA con {CLEAR 11}; cliente MMO usa teclado UTF-8 libre | AUDITORIA OK (descartar/grafico confirmado): layouts de teclado en pantalla GBA; cuidado revisar por ser implementacion de IA
 ├── text_window.c                                       # [descartar] [grafico]
@@ -748,10 +748,10 @@ include/
 │   ├── syscall.h                                       # [descartar] --- AUDITORIA OK (descartar confirmado): syscalls BIOS GBA (Sqrt ya rescatado de forma determinista como ISqrt en core/mathutil/helpers.go); cuidado revisar por ser implementacion de IA
 │   └── types.h                                         # [descartar] --- AUDITORIA OK (descartar confirmado): typedefs primitivos C (u8..s64, vu8..vs64); cuidado revisar por ser implementacion de IA
 ├── test/
-│   ├── battle.h                                        # [P12] [pkg:test]
-│   ├── overworld_script.h                              # [P12] [pkg:test]
-│   ├── test.h                                          # [P12] [pkg:test]
-│   └── test_runner_battle.h                            # [P12] [pkg:test]
+│   ├── battle.h                                        # [P12] [pkg:test] --- P12 portado en backend/internal/testutil/{battle_harness,runner}.go (BattleTestType, ScriptedActor, SceneMatcher sobre SliceEventSink, BattleScenario, ExpectMulEq Q4.12 y battle_integration_test.go); cuidado revisar por ser implementacion de IA
+│   ├── overworld_script.h                              # [P12] [pkg:test] --- P12 portado en backend/internal/testutil/overworld_harness.go (OverworldScriptBuilder, OverworldTestRig, RunScript sobre scriptvm y world_script_integration_test.go); cuidado revisar por ser implementacion de IA
+│   ├── test.h                                          # [P12] [pkg:test] --- P12 portado en backend/internal/testutil/{runner,rng_rig}.go (RiggedRNGHook implementando core/rng.OverrideHook, TestFilterMode, ExpectFailState, Assume, Parametrize, PassesRandomly y suites *_test.go); cuidado revisar por ser implementacion de IA
+│   └── test_runner_battle.h                            # [P12] [pkg:test] --- P12 unificado con include/test/battle.h en backend/internal/testutil/battle_harness.go (IsMultibattleTest); cuidado revisar por ser implementacion de IA
 ├── tutoriales/
 │   └── minijuego_zubat.h                               # [descartar]
 ├── agb_flash.h                                         # [descartar]
@@ -837,7 +837,7 @@ include/
 ├── data.h                                              # [P04] [pkg:gamedata/catalog] --- unificado con src/data.c en gamedata/model/trainers.go (TrainerMon, StartingStatuses, Trainer, TrainerClass, TypeInfo, FollowerMsgInfo) + gamedata/catalog/{trainers,snapshot}.go + gamedata/loader/loader.go | AUDITORIA OK (corregido): GetTrainerPartySizeFromID fiel a include/data.h:322, decodeJSONPreservingNumbers valida io.EOF y loader rechaza SpeciesID inexistentes en form_changes/learnsets; cuidado revisar por ser implementacion de IA
 ├── datetime.h                                          # [P08] [pkg:world/clock] --- P08 portado en world/clock/datetime.go; cuidado revisar por ser implementacion de IA
 ├── daycare.h                                           # [P05] [pkg:mon/breeding] --- unificado con src/daycare.c en mon/breeding/daycare.go; cuidado revisar por ser implementacion de IA
-├── debug.h                                             # [P12] [pkg:test] [mixto-grafico]
+├── debug.h                                             # [P12] [pkg:test] [mixto-grafico] --- P12 unificado con src/debug.c en backend/internal/testutil/debug.go; cuidado revisar por ser implementacion de IA
 ├── decompress.h                                        # [descartar]
 ├── decompress_error_handler.h                          # [descartar]
 ├── decoration.h                                        # [P08] [pkg:world/secretbase] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: enums DecorationPermission/Shape/Category y struct Decoration modelados 1:1 en P04 gamedata/model/world_data.go | P08 portado en world/secretbase/decoration.go; cuidado revisar por ser implementacion de IA
@@ -1021,8 +1021,8 @@ include/
 ├── string_util.h                                       # [P04] [pkg:gamedata/text] --- unificado con src/string_util.c en gamedata/text/string_util.go | AUDITORIA OK (corregido): verificado 100% fiel junto con src/string_util.c; cuidado revisar por ser implementacion de IA
 ├── strings.h                                           # [P04] [pkg:gamedata/text] --- unificado con src/strings.c en gamedata/text/strings.go | AUDITORIA OK: verificado junto con src/strings.c; cuidado revisar por ser implementacion de IA
 ├── task.h                                              # [descartar]
-├── test_result.h                                       # [P12] [pkg:test]
-├── test_runner.h                                       # [P12] [pkg:test]
+├── test_result.h                                       # [P12] [pkg:test] --- P12 unificado con include/test_runner.h y src/test_runner_stub.c en backend/internal/testutil/runner.go (TestResult con los 9 estados PBH); cuidado revisar por ser implementacion de IA
+├── test_runner.h                                       # [P12] [pkg:test] --- P12 unificado con src/test_runner_stub.c e include/test/battle.h en backend/internal/testutil/{runner,battle_harness}.go; cuidado revisar por ser implementacion de IA
 ├── text.h                                              # [descartar] [grafico]
 ├── text_window.h                                       # [descartar] [grafico]
 ├── tileset_anims.h                                     # [descartar] [grafico]
