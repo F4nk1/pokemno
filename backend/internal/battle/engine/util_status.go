@@ -401,6 +401,9 @@ func (e *Engine) PrepareStringBattle(stringID constants.StringID, battler consta
 		StringID: stringID,
 		Buffs:    e.S.TextBuffs,
 	})
+	if e.S.World != nil {
+		e.S.World.OnBattleStringTV(stringID, battler)
+	}
 }
 
 // --- Protección de estados, Sleep Clause, Uproar y validación de estados no volátiles ---

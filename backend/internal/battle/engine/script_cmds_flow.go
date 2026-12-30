@@ -200,6 +200,9 @@ func (e *Engine) cmdVisualEventNoop(ins state.ScriptInstr, nextPC uint32) {
 				Target:  e.S.BattlerTarget,
 				Move:    e.S.CurrentMove,
 			})
+			if e.S.World != nil {
+				e.S.World.OnBattleMoveTV(e.S.CurrentMove, e.S.BattlerAttacker)
+			}
 		}
 	case constants.BScrOpPlayAnimation:
 		b := e.GetBattlerForBattleScript(uint8(ins.Args[0]))
@@ -208,6 +211,9 @@ func (e *Engine) cmdVisualEventNoop(ins state.ScriptInstr, nextPC uint32) {
 			Battler: b,
 			Value:   int32(ins.Args[1]),
 		})
+		if e.S.World != nil {
+			e.S.World.OnBattleAnimTV(uint8(ins.Args[1]), b)
+		}
 	case constants.BScrOpPlayAnimationVar:
 		b := e.GetBattlerForBattleScript(uint8(ins.Args[0]))
 		animID := e.readScriptVarByte(ins.Var1)
@@ -216,6 +222,9 @@ func (e *Engine) cmdVisualEventNoop(ins state.ScriptInstr, nextPC uint32) {
 			Battler: b,
 			Value:   int32(animID),
 		})
+		if e.S.World != nil {
+			e.S.World.OnBattleAnimTV(animID, b)
+		}
 	case constants.BScrOpTrainerSlideIn, constants.BScrOpTrainerSlideOut:
 		b := e.GetBattlerForBattleScript(uint8(ins.Args[0]))
 		e.S.EmitEvent(state.BattleEvent{

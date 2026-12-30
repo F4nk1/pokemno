@@ -120,6 +120,9 @@ type WorldPort interface {
 	InSafariZone() bool
 	OnBattleStringTV(stringID constants.StringID, battler constants.BattlerID)
 	OnBattleMoveTV(move constants.Move, battler constants.BattlerID)
+	OnBattleAnimTV(animID uint8, battler constants.BattlerID)
+	ClearExplosionFaintCause()
+	TryPutLinkBattleTvShowOnAir()
 }
 
 // FrontierPort desacopla dependencias de P10 (Battle Frontier: Palace, Arena, Pike, Pyramid, Tower, Hill).

@@ -810,6 +810,9 @@ func (e *Engine) HandleTurnActionSelectionState() {
 	if e.S.PendingInput != nil || e.S.ControllerExecFlags != 0 {
 		return
 	}
+	if e.S.World != nil {
+		e.S.World.ClearExplosionFaintCause()
+	}
 	for b := constants.BattlerID(0); uint8(b) < e.S.BattlersCount; b++ {
 		if e.S.ChosenActionByBattler[b] != state.BActionNone {
 			continue
@@ -2010,6 +2013,9 @@ func (e *Engine) HandleEndTurnFinishBattle() {
 		if e.S.Actors[b] != nil {
 			e.S.Actors[b].OnEndBattle(e.S, b, e.S.BattleOutcome)
 		}
+	}
+	if e.S.World != nil && (e.S.BattleTypeFlags&constants.BattleTypeLink) != 0 && e.S.BattleOutcome == constants.BOutcomeWon {
+		e.S.World.TryPutLinkBattleTvShowOnAir()
 	}
 	e.S.EmitEvent(state.BattleEvent{
 		Kind:  state.EventBattleEnd,
