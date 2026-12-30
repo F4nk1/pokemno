@@ -15,7 +15,7 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P06] [pkg:economy/*]     ( 21 archivos) — Inventario y economía: economy/bag, economy/shop, economy/trade (depende de: P01-P05)
   [P07] [pkg:battle/*]      ( 64 archivos) — Combate: battle/state, engine (unifica engine+effects+gimmicks + VM scripts_gen.go de tools/pbh-battle-scripts), ai, actor, setup (depende de: P01-P06; 63 activos portados + 1 [frlg-pendiente]) --- cuidado revisar por ser implementacion de IA
   [P08] [pkg:world/* + ...] (154 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state) + world/world_port.go, scriptvm (+ tools/pbh-world-data & tools/pbh-overworld-scripts), social/(lobby, tv, events), minigames (depende de: P01-P07; 147 activos portados + 7 [frlg-pendiente]; 13 reclasificados a [descartar] y 4 rescates parciales) --- cuidado revisar por ser implementacion de IA
-  [P09] [pkg:player/persistence] ( 21 archivos) — Identidad/progreso (player) y persistencia PostgreSQL (persistence) (depende de: P01-P08)
+  [P09] [pkg:player/persistence] ( 21 archivos) — player/(ports, profile, play_time, save_location, hall_of_fame, post_battle_event_funcs, trainer_card, new_game) + persistence/(snapshot, load_save, repository, save, reload_save, memory_store) (depende de: P01-P08; 19 activos portados + 2 frlg-pendiente; Opcion A contratos ACID + store en memoria; XOR RAM descartado; rescate parcial WipeTrainerNameRecords de link_rfu_3.c y tabla gUnionRoomFacilityClasses de pokemon.c) --- cuidado revisar por ser implementacion de IA
   [P10] [pkg:frontier]      ( 29 archivos) — Frente de Batalla e instalaciones competitivas (depende de: P01-P09)
   [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokéblocks (depende de: P01-P06, P09)
   [P12] [pkg:test]          (  9 archivos) — Arneses de pruebas de integración (*_test.go) (valida: P01-P11)
@@ -404,10 +404,10 @@ src/
 ├── gpu_regs.c                                          # [descartar] [grafico]
 ├── graphics.c                                          # [descartar] [grafico]
 ├── gym_leader_rematch.c                                # [P08] [pkg:world/fieldops] --- P08 portado en world/fieldops/gym_leader_rematch.go; cuidado revisar por ser implementacion de IA
-├── hall_of_fame.c                                      # [P09] [pkg:player] [mixto-grafico]
+├── hall_of_fame.c                                      # [P09] [pkg:player] [mixto-grafico] --- P09 unificado con include/hall_of_fame.h y src/hof_pc.c en player/hall_of_fame.go (descartados render GBA/sprites/confeti/DoDomeConfetti); cuidado revisar por ser implementacion de IA
 ├── hall_of_fame_frlg.c                                 # [P09] [pkg:player] [mixto-grafico] [frlg-pendiente]
 ├── heal_location.c                                     # [P08] [pkg:world/fieldops] --- P08 portado en world/fieldops/heal_location.go (+ constants/heal_locations_gen.go); cuidado revisar por ser implementacion de IA
-├── hof_pc.c                                            # [P09] [pkg:player] [mixto-grafico]
+├── hof_pc.c                                            # [P09] [pkg:player] [mixto-grafico] --- P09 unificado con hall_of_fame.{c,h} en player/hall_of_fame.go (HallOfFamePCState: Access/Return/navegacion pura); cuidado revisar por ser implementacion de IA
 ├── image_processing_effects.c                          # [descartar] [grafico]
 ├── international_string_util.c                         # [P04] [pkg:gamedata/text] --- unificado con include/international_string_util.h en gamedata/text/international_string_util.go (funciones gráficas de píxeles/fuentes/ventanas GBA descartadas) | AUDITORIA OK: funciones logicas UTF-8 fieles a PBH y prototipos huerfanos verificados; cuidado revisar por ser implementacion de IA
 ├── intro.c                                             # [descartar] [grafico]
@@ -431,9 +431,9 @@ src/
 ├── line_break.c                                        # [descartar] [grafico]
 ├── link.c                                              # [descartar]
 ├── link_rfu_2.c                                        # [descartar]
-├── link_rfu_3.c                                        # [descartar]
+├── link_rfu_3.c                                        # [descartar] --- rescate parcial P09: WipeTrainerNameRecords en player/profile.go (resto hardware RFU descartado); cuidado revisar por ser implementacion de IA
 ├── list_menu.c                                         # [descartar] [grafico]
-├── load_save.c                                         # [P09] [pkg:persistence]
+├── load_save.c                                         # [P09] [pkg:persistence] --- P09 unificado con include/load_save.h en persistence/load_save.go (Party/ObjectEvents/Bag sync + ClearSav1/2/3; ContinueGameWarp en player/save_location.go; hardware Flash/ASLR/XOR descartados); cuidado revisar por ser implementacion de IA
 ├── lottery_corner.c                                    # [P08] [pkg:social/events] --- P08 portado en social/events/lottery_corner.go; cuidado revisar por ser implementacion de IA
 ├── m4a.c                                               # [descartar]
 ├── m4a_1.s                                             # [descartar]
@@ -472,7 +472,7 @@ src/
 ├── mystery_gift_server.c                               # [descartar] --- reclasificado desde P08 (protocolo RFU GBA; servidor MMO usa social/events/mystery_gift.go); cuidado revisar por ser implementacion de IA
 ├── mystery_gift_view.c                                 # [descartar] [grafico]
 ├── naming_screen.c                                     # [descartar] [grafico]
-├── new_game.c                                          # [P09] [pkg:player]
+├── new_game.c                                          # [P09] [pkg:player] --- P09 unificado con include/new_game.h en player/new_game.go (+ ResetFanClub de field_specials.c:4043; ramas FRLG excluidas); cuidado revisar por ser implementacion de IA
 ├── oak_speech.c                                        # [descartar] [grafico]
 ├── option_menu.c                                       # [descartar] [grafico]
 ├── oras_dowse.c                                        # [P08] [pkg:world/encounter] [mixto-grafico] --- P08 portado en world/encounter/dowse.go (+ rescate ItemfinderCheckForHiddenItems de item_use.c); cuidado revisar por ser implementacion de IA
@@ -481,7 +481,7 @@ src/
 ├── palette.c                                           # [descartar] [grafico]
 ├── palette_util.c                                      # [descartar] [grafico]
 ├── party_menu.c                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/party_menu.h en mon/storage/{party,party_items}.go (Party, dolencias, ItemUseCB_* completos incl. RareCandy/Dynamax/ReduceEV/ResetEVs/PP/TMHM/FormChange/RotomCatalog/ZygardeCube/Fusion/Unfuse/Softboiled, MoveHeldItem, BattlePartyOrder, MoveDeleter y Surf; UI GBA descartada); cuidado revisar por ser implementacion de IA
-├── play_time.c                                         # [P09] [pkg:player]
+├── play_time.c                                         # [P09] [pkg:player] --- P09 unificado con include/play_time.h en player/play_time.go (60Hz, tope 999:59:59.59, hooks UpdateSpinData y FakeRtcTickTimeForward); cuidado revisar por ser implementacion de IA
 ├── player_pc.c                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con include/player_pc.h en economy/bag/player_pc.go (NewGamePCItems encapsulado, NewGameInitPCItems, WithdrawPCItemToBag, TossPCItem y operaciones de Mailbox; menus/tareas GBA descartados); cuidado revisar por ser implementacion de IA
 ├── pokeball.c                                          # [descartar] [grafico]
 ├── pokeblock.c                                         # [P11] [pkg:contest]
@@ -491,7 +491,7 @@ src/
 ├── pokedex_area_screen.c                               # [descartar] [grafico]
 ├── pokedex_cry_screen.c                                # [descartar] [grafico]
 ├── pokedex_plus_hgss.c                                 # [descartar] [grafico]
-├── pokemon.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokemon.h en mon/entity/{pokemon,moveset,progression,dex_order}.go (EffectiveNickname con TextBadEgg, SetEvolutionTracker 10b, KnownMovesMask, CreateEnemyEventMon, SetWildMonHeldItem/AlteringCave, TryScript/OverworldEvo, 16 getters SpeciesInfo, tablas encapsuladas) + mon/storage/{party,party_items,storage_system}.go (GiveScriptedMonToPlayer, GetSelectedBoxMonFromPcOrParty, GetItemEffectParamOffset, CopyMonToPC) + mon/pokedex/pokedex.go (HandleSetPokedexFlag*); cuidado revisar por ser implementacion de IA
+├── pokemon.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokemon.h en mon/entity/{pokemon,moveset,progression,dex_order}.go (EffectiveNickname con TextBadEgg, SetEvolutionTracker 10b, KnownMovesMask, CreateEnemyEventMon, SetWildMonHeldItem/AlteringCave, TryScript/OverworldEvo, 16 getters SpeciesInfo, tablas encapsuladas) + mon/storage/{party,party_items,storage_system}.go (GiveScriptedMonToPlayer, GetSelectedBoxMonFromPcOrParty, GetItemEffectParamOffset, CopyMonToPC) + mon/pokedex/pokedex.go (HandleSetPokedexFlag*) + P09 player/trainer_card.go (gUnionRoomFacilityClasses L1021-1041); cuidado revisar por ser implementacion de IA
 ├── pokemon_animation.c                                 # [descartar] [grafico]
 ├── pokemon_icon.c                                      # [descartar] [grafico] --- RESCATE PARCIAL: GetUnownLetterByPersonality rescatado en mon/entity/mail.go (resto es sprites/paletas GBA); cuidado revisar por ser implementacion de IA
 ├── pokemon_jump.c                                      # [P08] [pkg:minigames] [mixto-grafico] --- P08 portado en minigames/wireless_minigames.go; cuidado revisar por ser implementacion de IA
@@ -514,14 +514,14 @@ src/
 ├── pokenav_ribbons_list.c                              # [descartar] [grafico]
 ├── pokenav_ribbons_summary.c                           # [descartar] [grafico]
 ├── pokerus.c                                           # [P05] [pkg:mon/entity] --- unificado con include/pokerus.h en mon/entity/pokerus.go (cepas ponderadas por generacion, infeccion, propagacion Gen2/Gen3+, WeakVariant, actualizacion diaria con cepa 0 a 1 sin globales mutables); cuidado revisar por ser implementacion de IA
-├── post_battle_event_funcs.c                           # [P09] [pkg:player] --- reclasificado desde P07 (Hall of Fame, Diploma y secuencia post-Liga); cuidado revisar por ser implementacion de IA
+├── post_battle_event_funcs.c                           # [P09] [pkg:player] --- reclasificado desde P07; P09 portado en player/post_battle_event_funcs.go (GameClear + SetWhiteOut; EnterHallOfFame excluida como frlg-pendiente); cuidado revisar por ser implementacion de IA
 ├── random.c                                            # [P03] [pkg:core/rng] --- AUDITORIA OK: unificado con include/random.h en core/rng/random.go (streams SFC32, LCG ISO, 118 RandomTag, shuffles, uniform/weighted/chance/percentage/element/bit/minmax 100% fieles y 0 dependencias internas); cuidado revisar por ser implementacion de IA
 ├── rayquaza_scene.c                                    # [descartar] [grafico]
 ├── record_mixing.c                                     # [P08] [pkg:social/events] --- P08 portado en social/events/record_mixing.go (+ social/events/session.go); cuidado revisar por ser implementacion de IA
 ├── recorded_battle.c                                   # [P07] [pkg:battle/setup] --- unificado con include/recorded_battle.h en battle/setup/recorded_battle.go (RecordedBattleSave, checksum mathutil.CalcByteArraySum, RecordedBattleSession, RecordingActor, PlayRecordedBattle conectado a actor.ReplayActor y CheckMovesetChanges); cuidado revisar por ser implementacion de IA
 ├── region_map.c                                        # [P08] [pkg:world/mapgrid] [mixto-grafico] --- P08 portado en world/mapgrid/region_map.go; cuidado revisar por ser implementacion de IA
 ├── regions.c                                           # [P08] [pkg:world/mapgrid] --- P08 portado en world/mapgrid/regions.go; cuidado revisar por ser implementacion de IA
-├── reload_save.c                                       # [P09] [pkg:persistence]
+├── reload_save.c                                       # [P09] [pkg:persistence] --- P09 unificado con include/reload_save.h en persistence/reload_save.go (resets Hardware GBA descartados); cuidado revisar por ser implementacion de IA
 ├── reset_rtc_screen.c                                  # [descartar] [grafico]
 ├── reshow_battle_screen.c                              # [descartar] [grafico]
 ├── roamer.c                                            # [P08] [pkg:world/encounter] --- P08 portado en world/encounter/roamer.go; cuidado revisar por ser implementacion de IA
@@ -533,9 +533,9 @@ src/
 ├── roulette.c                                          # [P08] [pkg:minigames] [mixto-grafico] --- P08 portado en minigames/roulette.go; cuidado revisar por ser implementacion de IA
 ├── rtc.c                                               # [P08] [pkg:world/clock] --- AUDITORIA OK (rescatado desde descartar): rescatar logica pura de reloj/calendario/TimeOfDay (sNumDaysInMonths, IsLeapYear, ConvertDateToDayCount, IsBetweenHours, GetTimeOfDay*, GenConfigTimeOfDay, TryIncrement/DecrementTimeOfDay, CalcTimeDifference) en P08 world/clock; descartar wrappers hardware SiiRTC | P08 portado en world/clock/rtc.go; cuidado revisar por ser implementacion de IA
 ├── safari_zone.c                                       # [P08] [pkg:world/encounter] --- P08 portado en world/encounter/safari_zone.go; cuidado revisar por ser implementacion de IA
-├── save.c                                              # [P09] [pkg:persistence]
+├── save.c                                              # [P09] [pkg:persistence] --- P09 unificado con include/save.h en persistence/{save,repository,memory_store}.go (Opcion A: contratos ACID + SaveManager + MemorySaveStore; driver Flash 128KB GBA descartado); cuidado revisar por ser implementacion de IA
 ├── save_failed_screen.c                                # [descartar] [grafico]
-├── save_location.c                                     # [P09] [pkg:player]
+├── save_location.c                                     # [P09] [pkg:player] --- P09 unificado con include/save_location.h en player/save_location.go (38 mapas PokeCenter + BattleTowerLobby + gcnLinkFlags rama Emerald); cuidado revisar por ser implementacion de IA
 ├── scanline_effect.c                                   # [descartar] [grafico]
 ├── scrcmd.c                                            # [P08] [pkg:scriptvm] --- P08 portado en scriptvm/scrcmd_{flow,world,party_items,battle_warp}.go; cuidado revisar por ser implementacion de IA
 ├── script.c                                            # [P08] [pkg:scriptvm] --- P08 portado en scriptvm/script.go (+ tools/pbh-overworld-scripts -> scriptvm/script_ids_gen.go); cuidado revisar por ser implementacion de IA
@@ -567,7 +567,7 @@ src/
 ├── title_screen_frlg.c                                 # [descartar] [grafico]
 ├── trade.c                                             # [P06] [pkg:economy/trade] [mixto-grafico] --- unificado con include/trade.h y src/data/trade.h en economy/trade/trade.go (CreateInGameTradePokemon, GetInGameTradeMail, CanTradeSelectedMon, CheckValidityOfTradeMons, GetGameProgressForLinkTrade, GetUnionRoomTradeMessageID, CanRegisterMonForTradingBoard, CanSpinTradeMon, ExecuteTradeSwap; animaciones/link RFU GBA descartados); cuidado revisar por ser implementacion de IA
 ├── trader.c                                            # [P08] [pkg:social/lobby] --- P08 portado en social/lobby/trader.go; cuidado revisar por ser implementacion de IA
-├── trainer_card.c                                      # [P09] [pkg:player] [mixto-grafico]
+├── trainer_card.c                                      # [P09] [pkg:player] [mixto-grafico] --- P09 unificado con include/trainer_card.h en player/trainer_card.go (descartados BGs/paletas/flip scanline GBA; puertos P10/P11 via FrontierPlayerPort/ContestPlayerPort); cuidado revisar por ser implementacion de IA
 ├── trainer_fan_club.c                                  # [P08] [pkg:social/lobby] [frlg-pendiente] --- reclasificado a [frlg-pendiente] (Club de Fans de Ciudad Azafran FRLG; el de Calagua Emerald esta en field_specials.c:4006+); cuidado revisar por ser implementacion de IA
 ├── trainer_hill.c                                      # [P10] [pkg:frontier]
 ├── trainer_pokemon_sprites.c                           # [descartar] [grafico]
@@ -894,12 +894,12 @@ include/
 ├── generational_changes.h                              # [P02] [pkg:config] --- revisar si todo esta completo al traducir | AUDITORIA OK: verificado completo 207/207 junto con src/generational_changes.c en config/generational_changes.go; cuidado revisar por ser implementacion de IA
 ├── global.berry.h                                      # [P08] [pkg:world/farming] --- AUDITORIA TRAZABILIDAD: BERRY_NAME_LENGTH, BERRY_ITEM_EFFECT_COUNT y struct Berry modelados 1:1 en P04 gamedata/model/items.go | P08 portado en world/farming/berry.go (constantes/structs base en gamedata/model/items.go); cuidado revisar por ser implementacion de IA
 ├── global.fieldmap.h                                   # [P08] [pkg:world/mapgrid] --- P08 portado en world/mapgrid/fieldmap.go + world/movement/types.go; cuidado revisar por ser implementacion de IA
-├── global.h                                            # [P09] [pkg:persistence]      --- pasamos a otro lugar el DomeTournamentTrainerscount
+├── global.h                                            # [P09] [pkg:persistence] --- DomeTournamentTrainersCount en constants/battle_dome.go; P09 portado en player/profile.go (identidad/opciones/ExternalEvent/TrainerNameRecord) y persistence/snapshot.go (PlayerSaveSnapshot agregando tipos P05-P09 sin duplicarlos); cuidado revisar por ser implementacion de IA
 ├── global.tv.h                                         # [P08] [pkg:social/tv] --- P08 portado en social/tv/global_tv.go; cuidado revisar por ser implementacion de IA
 ├── gpu_regs.h                                          # [descartar] [grafico]
 ├── graphics.h                                          # [descartar] [grafico]
 ├── gym_leader_rematch.h                                # [P08] [pkg:world/fieldops] --- P08 portado en world/fieldops/gym_leader_rematch.go; cuidado revisar por ser implementacion de IA
-├── hall_of_fame.h                                      # [P09] [pkg:player] [mixto-grafico]
+├── hall_of_fame.h                                      # [P09] [pkg:player] [mixto-grafico] --- P09 unificado con src/hall_of_fame.c y src/hof_pc.c en player/hall_of_fame.go; cuidado revisar por ser implementacion de IA
 ├── hall_of_fame_frlg.h                                 # [P09] [pkg:player] [mixto-grafico] [frlg-pendiente]
 ├── heal_location.h                                     # [P08] [pkg:world/fieldops] --- AUDITORIA TRAZABILIDAD: struct HealLocation modelado en P04 gamedata/model/world_data.go | P08 portado en world/fieldops/heal_location.go (+ constants/heal_locations_gen.go); cuidado revisar por ser implementacion de IA
 ├── image_processing_effects.h                          # [descartar] [grafico]
@@ -922,7 +922,7 @@ include/
 ├── link.h                                              # [descartar]
 ├── link_rfu.h                                          # [descartar]
 ├── list_menu.h                                         # [descartar] [grafico]
-├── load_save.h                                         # [P09] [pkg:persistence]
+├── load_save.h                                         # [P09] [pkg:persistence] --- P09 unificado con src/load_save.c en persistence/load_save.go (+ ContinueGameWarp en player/save_location.go); cuidado revisar por ser implementacion de IA
 ├── lottery_corner.h                                    # [P08] [pkg:social/events] --- P08 portado en social/events/lottery_corner.go; cuidado revisar por ser implementacion de IA
 ├── m4a.h                                               # [descartar]
 ├── mail.h                                              # [P05] [pkg:mon/entity] [mixto-grafico] --- MOVIDO desde P06 economy/bag y unificado con src/mail_data.c en mon/entity/mail.go (ReadMail UI GBA descartada); cuidado revisar por ser implementacion de IA
@@ -959,7 +959,7 @@ include/
 ├── mystery_gift_server.h                               # [descartar] --- reclasificado desde P08 (protocolo RFU GBA); cuidado revisar por ser implementacion de IA
 ├── mystery_gift_view.h                                 # [descartar] [grafico]
 ├── naming_screen.h                                     # [descartar] [grafico]
-├── new_game.h                                          # [P09] [pkg:player]
+├── new_game.h                                          # [P09] [pkg:player] --- P09 unificado con src/new_game.c en player/new_game.go; cuidado revisar por ser implementacion de IA
 ├── oak_speech.h                                        # [descartar] [grafico]
 ├── option_menu.h                                       # [descartar] [grafico]
 ├── oras_dowse.h                                        # [P08] [pkg:world/encounter] [mixto-grafico] --- P08 portado en world/encounter/dowse.go (+ rescate ItemfinderCheckForHiddenItems de item_use.c); cuidado revisar por ser implementacion de IA
@@ -969,7 +969,7 @@ include/
 ├── palette_util.h                                      # [descartar] [grafico]
 ├── party_menu.h                                        # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con src/party_menu.c en mon/storage/{party,party_items}.go; cuidado revisar por ser implementacion de IA
 ├── pc_screen_effect.h                                  # [descartar] [grafico]
-├── play_time.h                                         # [P09] [pkg:player]
+├── play_time.h                                         # [P09] [pkg:player] --- P09 unificado con src/play_time.c en player/play_time.go; cuidado revisar por ser implementacion de IA
 ├── player_pc.h                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con src/player_pc.c en economy/bag/player_pc.go; cuidado revisar por ser implementacion de IA
 ├── pokeball.h                                          # [descartar] [grafico]
 ├── pokeblock.h                                         # [P11] [pkg:contest]
@@ -994,7 +994,7 @@ include/
 ├── recorded_battle.h                                   # [P07] [pkg:battle/setup] --- unificado con src/recorded_battle.c en battle/setup/recorded_battle.go; cuidado revisar por ser implementacion de IA
 ├── region_map.h                                        # [P08] [pkg:world/mapgrid] [mixto-grafico] --- P08 portado en world/mapgrid/region_map.go; cuidado revisar por ser implementacion de IA
 ├── regions.h                                           # [P08] [pkg:world/mapgrid] --- P08 portado en world/mapgrid/regions.go; cuidado revisar por ser implementacion de IA
-├── reload_save.h                                       # [P09] [pkg:persistence]
+├── reload_save.h                                       # [P09] [pkg:persistence] --- P09 unificado con src/reload_save.c en persistence/reload_save.go; cuidado revisar por ser implementacion de IA
 ├── reset_rtc_screen.h                                  # [descartar] [grafico]
 ├── reshow_battle_screen.h                              # [descartar] [grafico]
 ├── roamer.h                                            # [P08] [pkg:world/encounter] --- P08 portado en world/encounter/roamer.go; cuidado revisar por ser implementacion de IA
@@ -1003,8 +1003,8 @@ include/
 ├── roulette.h                                          # [P08] [pkg:minigames] [mixto-grafico] --- P08 portado en minigames/roulette.go; cuidado revisar por ser implementacion de IA
 ├── rtc.h                                               # [P08] [pkg:world/clock] --- AUDITORIA OK (rescatado desde descartar): pareja de src/rtc.c con prototipos de logica pura de reloj/calendario/TimeOfDay para P08 world/clock | P08 portado en world/clock/rtc.go; cuidado revisar por ser implementacion de IA
 ├── safari_zone.h                                       # [P08] [pkg:world/encounter] --- P08 portado en world/encounter/safari_zone.go; cuidado revisar por ser implementacion de IA
-├── save.h                                              # [P09] [pkg:persistence]
-├── save_location.h                                     # [P09] [pkg:player]
+├── save.h                                              # [P09] [pkg:persistence] --- P09 unificado con src/save.c en persistence/{save,repository,memory_store}.go; cuidado revisar por ser implementacion de IA
+├── save_location.h                                     # [P09] [pkg:player] --- P09 unificado con src/save_location.c en player/save_location.go; cuidado revisar por ser implementacion de IA
 ├── scanline_effect.h                                   # [descartar] [grafico]
 ├── script.h                                            # [P08] [pkg:scriptvm] --- P08 portado en scriptvm/script.go (+ tools/pbh-overworld-scripts -> scriptvm/script_ids_gen.go); cuidado revisar por ser implementacion de IA
 ├── script_menu.h                                       # [P08] [pkg:scriptvm] [mixto-grafico] --- P08 portado en scriptvm/script_menu.go; cuidado revisar por ser implementacion de IA
@@ -1031,7 +1031,7 @@ include/
 ├── title_screen.h                                      # [descartar] [grafico]
 ├── trade.h                                             # [P06] [pkg:economy/trade] [mixto-grafico] --- unificado con src/trade.c y src/data/trade.h en economy/trade/trade.go; cuidado revisar por ser implementacion de IA
 ├── trader.h                                            # [P08] [pkg:social/lobby] --- P08 portado en social/lobby/trader.go; cuidado revisar por ser implementacion de IA
-├── trainer_card.h                                      # [P09] [pkg:player] [mixto-grafico]
+├── trainer_card.h                                      # [P09] [pkg:player] [mixto-grafico] --- P09 unificado con src/trainer_card.c en player/trainer_card.go; cuidado revisar por ser implementacion de IA
 ├── trainer_hill.h                                      # [P10] [pkg:frontier]
 ├── trainer_pokemon_sprites.h                           # [descartar] [grafico]
 ├── trainer_pools.h                                     # [P07] [pkg:battle/ai] --- AUDITORIA TRAZABILIDAD: constantes, enums Pool* y struct PoolRules en P04 gamedata/model/world_data.go + logica unificada con src/trainer_pools.c en battle/ai/trainer_pools.go; cuidado revisar por ser implementacion de IA
