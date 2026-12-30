@@ -17,7 +17,7 @@ ORDEN DE PRIORIDAD DE IMPLEMENTACIÓN (DAG sin dependencias circulares):
   [P08] [pkg:world/* + ...] (154 archivos) — world/(mapgrid, movement, encounter, fieldops, farming, secretbase, clock, state) + world/world_port.go, scriptvm (+ tools/pbh-world-data & tools/pbh-overworld-scripts), social/(lobby, tv, events), minigames (depende de: P01-P07; 147 activos portados + 7 [frlg-pendiente]; 13 reclasificados a [descartar] y 4 rescates parciales) --- cuidado revisar por ser implementacion de IA
   [P09] [pkg:player/persistence] ( 21 archivos) — player/(ports, profile, play_time, save_location, hall_of_fame, post_battle_event_funcs, trainer_card, new_game) + persistence/(snapshot, load_save, repository, save, reload_save, memory_store) (depende de: P01-P08; 19 activos portados + 2 frlg-pendiente; Opcion A contratos ACID + store en memoria; XOR RAM descartado; rescate parcial WipeTrainerNameRecords de link_rfu_3.c y tabla gUnionRoomFacilityClasses de pokemon.c) --- cuidado revisar por ser implementacion de IA
   [P10] [pkg:frontier]      ( 29 archivos) — Frente de Batalla e instalaciones competitivas: frontier/{state,battle_frontier,frontier_util,frontier_pass,battle_tower,battle_tent,battle_palace,battle_arena,battle_factory,battle_dome,battle_pike,battle_pyramid,battle_pyramid_bag,apprentice,trainer_hill,ports}.go + tools/pbh-frontier-data + extension gamedata/{model,catalog,loader} (depende de: P01-P09; 27 activos portados + 2 frlg-pendiente excluidos; rescate parcial ChooseMoveAndTargetInBattlePalace de battle_gfx_sfx_util.c; correcciones documentadas BUGFIX/UBFIX en battle_palace.c:175, battle_factory.c, battle_tower.c:1730, battle_dome.c, battle_pyramid.c:1624 y battle_gfx_sfx_util.c:236) --- cuidado revisar por ser implementacion de IA
-  [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokéblocks (depende de: P01-P06, P09)
+  [P11] [pkg:contest]       ( 16 archivos) — Concursos Pokémon y Pokécubos: contest/{state,pokeblock,use_pokeblock,berry_blender,pokenav_conditions,contest_effect,contest_ai,contest,contest_util,ports}.go en Go puro (sin extractores JSON; 7 scripts activos de data/contest_ai_scripts.s traducidos a Go; puertos ContestWorldPort y ContestPlayerPort + RegisterContestSpecials; correcciones documentadas BUGFIX/UBFIX en berry_blender.c:1841/2115/3824, contest.c:5940, contest_ai.c:1636/1648/1735-1750 y contest_ai_scripts.s:437/542-576) (depende de: P01-P09) --- cuidado revisar por ser implementacion de IA
   [P12] [pkg:test]          (  9 archivos) — Arneses de pruebas de integración (*_test.go) (valida: P01-P11)
 
 ETIQUETAS ADICIONALES Y DESCARTE (sin prioridad de implementación):
@@ -304,7 +304,7 @@ src/
 ├── battle_util2.c                                      # [P07] [pkg:battle/engine] --- unificado con include/battle_util2.h en battle/engine/util2.go (resets/allocators de estado, GetBattleResource, TrySaveBattleState); cuidado revisar por ser implementacion de IA
 ├── battle_z_move.c                                     # [P07] [pkg:battle/engine] --- unificado con include/battle_z_move.h en battle/engine/z_move.go (GetUsableZMove, potencia/efecto de Movimientos Z de estado y ofensivos); cuidado revisar por ser implementacion de IA
 ├── berry.c                                             # [P08] [pkg:world/farming] --- P08 portado en world/farming/berry.go (+ gBerryCrush_BerryData en minigames/wireless_minigames.go); cuidado revisar por ser implementacion de IA
-├── berry_blender.c                                     # [P11] [pkg:contest] [mixto-grafico]
+├── berry_blender.c                                     # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con include/berry_blender.h en backend/internal/contest/berry_blender.go (logica completa de Licuabayas, RPM, calculo de colores/sabores/brillo, sets NPC y Maestro Bayas, records; UI/animaciones GBA descartadas; fixes BUGFIX/UBFIX L1841, L2115, L3824); cuidado revisar por ser implementacion de IA
 ├── berry_crush.c                                       # [P08] [pkg:minigames] [mixto-grafico] --- P08 portado en minigames/wireless_minigames.go; cuidado revisar por ser implementacion de IA
 ├── berry_fix_graphics.c                                # [descartar] [grafico]
 ├── berry_fix_program.c                                 # [descartar]
@@ -324,13 +324,13 @@ src/
 ├── clock.c                                             # [P08] [pkg:world/clock] --- P08 portado en world/clock/clock.go; cuidado revisar por ser implementacion de IA
 ├── coins.c                                             # [P06] [pkg:economy/shop] --- unificado con include/coins.h en economy/shop/coins.go (Get/Set/Add/RemoveCoins, tope MaxCoins=9999; UI de ventana GBA descartada); cuidado revisar por ser implementacion de IA
 ├── confetti_util.c                                     # [descartar] [grafico]
-├── contest.c                                           # [P11] [pkg:contest] [mixto-grafico]
-├── contest_ai.c                                        # [P11] [pkg:contest]
-├── contest_effect.c                                    # [P11] [pkg:contest]
+├── contest.c                                           # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con include/contest.h en backend/internal/contest/{state,contest,ports}.go (elegibilidad, Ronda 1, 5 rondas de exhibicion, entusiasmo, aplausometro, combos, repeticion, orden de turno, clasificacion final, cuadros Sala/Museo/Artista, TV flags; UI/VRAM GBA descartadas; fix BUGFIX L5940); cuidado revisar por ser implementacion de IA
+├── contest_ai.c                                        # [P11] [pkg:contest] --- P11 unificado con include/contest_ai.h y data/contest_ai_scripts.s en backend/internal/contest/contest_ai.go (motor ContestAI y 7 scripts activos traducidos a Go puro; fixes UBFIX L1636/1648, BUGFIX L1735-1750 y contest_ai_scripts.s L437/542-576); cuidado revisar por ser implementacion de IA
+├── contest_effect.c                                    # [P11] [pkg:contest] --- P11 unificado con include/contest_effect.h en backend/internal/contest/contest_effect.go (catalogo base de los 48 efectos respetando C_UPDATED_MOVE_EFFECTS, AreMovesContestCombo y los 48 manejadores completos); cuidado revisar por ser implementacion de IA
 ├── contest_link.c                                      # [descartar]
 ├── contest_link_util.c                                 # [descartar]
 ├── contest_painting.c                                  # [descartar] [grafico]
-├── contest_util.c                                      # [P11] [pkg:contest]
+├── contest_util.c                                      # [P11] [pkg:contest] --- P11 unificado con include/contest_util.h en backend/internal/contest/{contest_util,ports}.go (estrellas/corazones/barras de resultados, TryEnterContestMon, cintas de Concurso/Artista, Museo de Calagua, ContestRNG y RegisterContestSpecials; UI resultados GBA descartada); cuidado revisar por ser implementacion de IA
 ├── coord_event_weather.c                               # [P08] [pkg:world/state] --- P08 portado en world/state/weather.go; cuidado revisar por ser implementacion de IA
 ├── credits.c                                           # [descartar] [grafico]
 ├── credits_frlg.c                                      # [descartar] [grafico]
@@ -484,8 +484,8 @@ src/
 ├── play_time.c                                         # [P09] [pkg:player] --- P09 unificado con include/play_time.h en player/play_time.go (60Hz, tope 999:59:59.59, hooks UpdateSpinData y FakeRtcTickTimeForward); cuidado revisar por ser implementacion de IA
 ├── player_pc.c                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con include/player_pc.h en economy/bag/player_pc.go (NewGamePCItems encapsulado, NewGameInitPCItems, WithdrawPCItemToBag, TossPCItem y operaciones de Mailbox; menus/tareas GBA descartados); cuidado revisar por ser implementacion de IA
 ├── pokeball.c                                          # [descartar] [grafico]
-├── pokeblock.c                                         # [P11] [pkg:contest]
-├── pokeblock_feed.c                                    # [P11] [pkg:contest] [mixto-grafico]
+├── pokeblock.c                                         # [P11] [pkg:contest] --- P11 unificado con include/pokeblock.h en backend/internal/contest/pokeblock.go (40 ranuras, tabla 25x5 de afinidad naturaleza-sabor, PokeblockGetGain, nivel maximo, brillo tope 99, favorito y conversion con world/state.PokeblockData); cuidado revisar por ser implementacion de IA
+├── pokeblock_feed.c                                    # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con src/use_pokeblock.c en backend/internal/contest/use_pokeblock.go (reaccion neutral/feliz/desden segun ganancia; escena/sprites de alimentacion GBA descartados); cuidado revisar por ser implementacion de IA
 ├── pokedex.c                                           # [P05] [pkg:mon/pokedex] [mixto-grafico] --- unificado con include/pokedex.h en mon/pokedex/pokedex.go (NumDexFlagBytes con PokemonSlotsNumber, State, conteos, HasAll*, GetPokedexMonPersonality, CreatePokedexList con pokedex_orders, medidas y GetUnknownMon*String; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── pokedex_area_region_map.c                           # [descartar] [grafico]
 ├── pokedex_area_screen.c                               # [descartar] [grafico]
@@ -500,9 +500,9 @@ src/
 ├── pokemon_storage_system.c                            # [P05] [pkg:mon/storage] [mixto-grafico] --- unificado con include/pokemon_storage_system.h en mon/storage/storage_system.go (DefaultWallpaperCount=4 con constants.WallpaperID, Deposit/Withdraw/Move/Swap/MultiMove/Release anti-softlock/MoveItem/RemoveSelectedPcMon, nombres/fondos/marcas, Walda completo; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── pokemon_summary_screen.c                            # [descartar] [grafico]
 ├── pokenav.c                                           # [descartar] [grafico] --- reclasificado desde P08 (97% shell LoopedTask/VBlank GBA; AnyMonHasRibbon rescatado en social/lobby/match_call.go); cuidado revisar por ser implementacion de IA
-├── pokenav_conditions.c                                # [P11] [pkg:contest] [mixto-grafico]
+├── pokenav_conditions.c                                # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con pokenav_conditions_search_results.c en backend/internal/contest/pokenav_conditions.go (grafica de condiciones del equipo, brillo en destellos y marcas; graficos GBA descartados); cuidado revisar por ser implementacion de IA
 ├── pokenav_conditions_gfx.c                            # [descartar] [grafico]
-├── pokenav_conditions_search_results.c                 # [P11] [pkg:contest] [mixto-grafico]
+├── pokenav_conditions_search_results.c                 # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con pokenav_conditions.c en backend/internal/contest/pokenav_conditions.go (busqueda ordenada por categoria en equipo + 14 cajas PC con rangos compartidos en empates; UI lista GBA descartada); cuidado revisar por ser implementacion de IA
 ├── pokenav_list.c                                      # [descartar] [grafico]
 ├── pokenav_main_menu.c                                 # [descartar] [grafico]
 ├── pokenav_match_call_data.c                           # [P04] [data:json]
@@ -583,7 +583,7 @@ src/
 ├── union_room_battle.c                                 # [descartar] --- reclasificado desde P08 (95% handshake RFU/BG GBA; logica de seleccion cubierta en battle/setup); cuidado revisar por ser implementacion de IA
 ├── union_room_chat.c                                   # [descartar]
 ├── union_room_player_avatar.c                          # [descartar] [grafico]
-├── use_pokeblock.c                                     # [P11] [pkg:contest] [mixto-grafico]
+├── use_pokeblock.c                                     # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con src/pokeblock_feed.c en backend/internal/contest/use_pokeblock.go (IsMonSheenMaxed, CalculatePokeblockEffectiveness +/-10% redondeado, FeedPokeblockToMon y FeedPokeblockFromCase; UI GBA descartada); cuidado revisar por ser implementacion de IA
 ├── util.c                                              # [P03] [pkg:core/mathutil] --- AUDITORIA OK: unificado con include/util.h en core/mathutil/util.go (tabla CRC16 256/256 + 7 funciones logicas 100% fieles; funciones graficas/paletas GBA descartadas); cuidado revisar por ser implementacion de IA
 ├── vs_seeker.c                                         # [P08] [pkg:world/fieldops] [frlg-pendiente]
 ├── walda_phrase.c                                      # [P08] [pkg:social/lobby] --- P08 portado en social/lobby/walda_phrase.go; cuidado revisar por ser implementacion de IA
@@ -807,7 +807,7 @@ include/
 ├── battle_util2.h                                      # [P07] [pkg:battle/engine] --- unificado con src/battle_util2.c en battle/engine/util2.go; cuidado revisar por ser implementacion de IA
 ├── battle_z_move.h                                     # [P07] [pkg:battle/engine] --- unificado con src/battle_z_move.c en battle/engine/z_move.go; cuidado revisar por ser implementacion de IA
 ├── berry.h                                             # [P08] [pkg:world/farming] --- P08 portado en world/farming/berry.go (+ gBerryCrush_BerryData en minigames/wireless_minigames.go); cuidado revisar por ser implementacion de IA
-├── berry_blender.h                                     # [P11] [pkg:contest] [mixto-grafico]
+├── berry_blender.h                                     # [P11] [pkg:contest] [mixto-grafico] --- P11 unificado con src/berry_blender.c en backend/internal/contest/{state,berry_blender}.go; cuidado revisar por ser implementacion de IA
 ├── berry_crush.h                                       # [P08] [pkg:minigames] [mixto-grafico] --- P08 portado en minigames/wireless_minigames.go; cuidado revisar por ser implementacion de IA
 ├── berry_fix_program.h                                 # [descartar]
 ├── berry_powder.h                                      # [P06] [pkg:economy/shop] --- unificado con src/berry_powder.c en economy/shop/berry_powder.go; cuidado revisar por ser implementacion de IA
@@ -824,12 +824,12 @@ include/
 ├── clock.h                                             # [P08] [pkg:world/clock] --- P08 portado en world/clock/clock.go; cuidado revisar por ser implementacion de IA
 ├── coins.h                                             # [P06] [pkg:economy/shop] --- unificado con src/coins.c en economy/shop/coins.go; cuidado revisar por ser implementacion de IA
 ├── confetti_util.h                                     # [descartar] [grafico]
-├── contest.h                                           # [P11] [pkg:contest] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: struct ContestPokemon modelado 1:1 como ContestOpponent en P04 gamedata/model/frontier_contest.go; cuidado revisar por ser implementacion de IA
-├── contest_ai.h                                        # [P11] [pkg:contest]
-├── contest_effect.h                                    # [P11] [pkg:contest] --- AUDITORIA TRAZABILIDAD: MAX_COMBO_MOVES y struct ContestEffect modelados 1:1 en P04 gamedata/model/{moves,frontier_contest}.go; cuidado revisar por ser implementacion de IA
+├── contest.h                                           # [P11] [pkg:contest] [mixto-grafico] --- AUDITORIA TRAZABILIDAD: struct ContestPokemon modelado 1:1 como ContestOpponent en P04 gamedata/model/frontier_contest.go; P11 unificado con src/contest.c en backend/internal/contest/{state,contest,ports}.go (incluye ContestWorldPort y ContestPlayerPort); cuidado revisar por ser implementacion de IA
+├── contest_ai.h                                        # [P11] [pkg:contest] --- P11 unificado con src/contest_ai.c en backend/internal/contest/contest_ai.go; cuidado revisar por ser implementacion de IA
+├── contest_effect.h                                    # [P11] [pkg:contest] --- AUDITORIA TRAZABILIDAD: MAX_COMBO_MOVES y struct ContestEffect modelados 1:1 en P04 gamedata/model/{moves,frontier_contest}.go; P11 unificado con src/contest_effect.c en backend/internal/contest/contest_effect.go; cuidado revisar por ser implementacion de IA
 ├── contest_link.h                                      # [descartar]
 ├── contest_painting.h                                  # [descartar] [grafico]
-├── contest_util.h                                      # [P11] [pkg:contest]
+├── contest_util.h                                      # [P11] [pkg:contest] --- P11 unificado con src/contest_util.c en backend/internal/contest/{contest_util,ports}.go; cuidado revisar por ser implementacion de IA
 ├── coord_event_weather.h                               # [P08] [pkg:world/state] --- P08 portado en world/state/weather.go; cuidado revisar por ser implementacion de IA
 ├── credits.h                                           # [descartar] [grafico]
 ├── credits_frlg.h                                      # [descartar] [grafico]
@@ -972,7 +972,7 @@ include/
 ├── play_time.h                                         # [P09] [pkg:player] --- P09 unificado con src/play_time.c en player/play_time.go; cuidado revisar por ser implementacion de IA
 ├── player_pc.h                                         # [P06] [pkg:economy/bag] [mixto-grafico] --- unificado con src/player_pc.c en economy/bag/player_pc.go; cuidado revisar por ser implementacion de IA
 ├── pokeball.h                                          # [descartar] [grafico]
-├── pokeblock.h                                         # [P11] [pkg:contest]
+├── pokeblock.h                                         # [P11] [pkg:contest] --- P11 unificado con src/pokeblock.c en backend/internal/contest/{state,pokeblock}.go; cuidado revisar por ser implementacion de IA
 ├── pokedex.h                                           # [P05] [pkg:mon/pokedex] [mixto-grafico] --- unificado con src/pokedex.c en mon/pokedex/pokedex.go; cuidado revisar por ser implementacion de IA
 ├── pokedex_area_region_map.h                           # [descartar] [grafico]
 ├── pokedex_area_screen.h                               # [descartar] [grafico]
