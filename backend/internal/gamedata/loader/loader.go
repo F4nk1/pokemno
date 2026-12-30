@@ -658,6 +658,36 @@ func loadFrontierDir(dir string, snap *catalog.CatalogSnapshot) error {
 			snap.FrontierTrainers[id] = tr
 		}
 	}
+	apprenticesPath := filepath.Join(dir, "apprentices.json")
+	if exists(apprenticesPath) {
+		if err := decodeStrictFile(apprenticesPath, &snap.Apprentices); err != nil {
+			return err
+		}
+	}
+	tentsPath := filepath.Join(dir, "battle_tents.json")
+	if exists(tentsPath) {
+		if err := decodeStrictFile(tentsPath, &snap.BattleTents); err != nil {
+			return err
+		}
+	}
+	pyramidPath := filepath.Join(dir, "pyramid_wild_mons.json")
+	if exists(pyramidPath) {
+		if err := decodeStrictFile(pyramidPath, &snap.PyramidWildMons); err != nil {
+			return err
+		}
+	}
+	hillPath := filepath.Join(dir, "trainer_hill.json")
+	if exists(hillPath) {
+		if err := decodeStrictFile(hillPath, &snap.TrainerHill); err != nil {
+			return err
+		}
+	}
+	exchangePath := filepath.Join(dir, "exchange_corner.json")
+	if exists(exchangePath) {
+		if err := decodeStrictFile(exchangePath, &snap.FrontierExchangeCorner); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

@@ -61,6 +61,11 @@ type CatalogSnapshot struct {
 	ContestOpponents         []model.ContestOpponent
 	FrontierMons             map[constants.FrontierMonID]model.TrainerMon
 	FrontierTrainers         map[constants.FrontierTrainerID]model.BattleFrontierTrainer
+	Apprentices              []model.ApprenticeTrainer
+	BattleTents              model.BattleTentCatalog
+	PyramidWildMons          model.PyramidWildCatalog
+	TrainerHill              []model.TrainerHillModeData
+	FrontierExchangeCorner   model.FrontierExchangeCornerCatalog
 	Fusions                  map[constants.SpeciesID][]model.Fusion
 	KyuremWhiteSwapMoveTable []model.MoveSwapPair
 	KyuremBlackSwapMoveTable []model.MoveSwapPair

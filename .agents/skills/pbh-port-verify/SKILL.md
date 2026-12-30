@@ -24,6 +24,7 @@ Ejecutar desde la raíz `/home/f4nk1/Projects/pokemno_re`:
    (cd tools/pbh-world-data && go build -o /dev/null -gcflags="-e" . && go vet ./...)
    (cd tools/pbh-battle-scripts && go build -o /dev/null -gcflags="-e" . && go vet ./...)
    (cd tools/pbh-overworld-scripts && go build -o /dev/null -gcflags="-e" . && go vet ./...)
+   (cd tools/pbh-frontier-data && go build -o /dev/null -gcflags="-e" . && go vet ./...)
    ```
 3. Diagnósticos de `gopls` sobre los paquetes tocados:
    ```bash
@@ -46,6 +47,7 @@ go run ./tools/pbh-world-data --pbh /home/f4nk1/Projects/Pokeemerald-Base-Hispan
 go run ./tools/pbh-battle-scripts --pbh /home/f4nk1/Projects/Pokeemerald-Base-Hispana --check
 go run ./tools/pbh-overworld-scripts --pbh /home/f4nk1/Projects/Pokeemerald-Base-Hispana \
   --out-go /home/f4nk1/Projects/pokemno_re/backend/internal/scriptvm/script_ids_gen.go --check
+go run ./tools/pbh-frontier-data --pbh /home/f4nk1/Projects/Pokeemerald-Base-Hispana --check
 ```
 
 - Verificar **0 avisos** en `pbh-overworld-scripts`.
