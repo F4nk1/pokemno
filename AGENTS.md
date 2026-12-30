@@ -22,9 +22,12 @@ Repositorio de referencia local: `/home/f4nk1/Projects/Pokeemerald-Base-Hispana/
    - Antes de escribir código, rastrear cada constante, enum, macro, tipo y función externa que usa el `.c`/`.h` hasta su definición original en PBH.
    - Si el tipo o constante ya existe en `backend/internal/constants/` (p. ej. `constants.FlagID`, `constants.Gen`, `constants.HoursPerDay`), **importarlo y usarlo siempre**; nunca redefinirlo localmente ni degradarlo a primitivos sueltos.
    - Si el origen en PBH estaba marcado como `[descartar]` en el mapa de trabajo, **no inventar un sustituto local**: rescatarlo donde corresponda (p. ej. `constants/`), documentarlo en el `.txt` e informarlo.
+   - **Cero omisiones silenciosas:** nunca omitir un bloque de lógica de PBH (p. ej. `MonHasMail`) porque falte una dependencia; rastrear la dependencia hasta su nivel más bajo para implementarla o acordar su desacoplo vía interfaz `*Port`.
 3. **Fidelidad completa en la traducción:**
    - Traducir la lógica completa de PBH con todas sus condiciones y casos borde (p. ej. consumo exacto de tiradas RNG en `lo == hi` / `min == max`, todas las ramas `#if` configurables, aritmética de punto fijo determinista).
+   - **Corroborar siempre contra PBH antes de corregir:** nunca reportar ni modificar un supuesto error en código ya portado sin verificar la línea exacta en PBH. Si PBH contiene un bug/UB real (p. ej. lectura OOB o array sin inicializar), documentarlo explícitamente junto al fix.
    - No inventar hooks, abstracciones extra, campos muertos, globales mutables ni campos de hardware GBA descartado sin acordarlo antes.
+   - **No adelantar decisiones fuera de fase:** no introducir formatos de serialización, capas de persistencia o infraestructura correspondientes a fases futuras del plan.
    - Si una extensión de Go no existe en PBH (p. ej. una constante para sustituir una macro de C en `const`/`case`), comprobar primero que no existe en PBH, documentar explícitamente que fue agregada en Go y anotarlo en el `.txt`.
 
 ## 4. Arquitectura de paquetes y documentación de control
@@ -32,7 +35,9 @@ Repositorio de referencia local: `/home/f4nk1/Projects/Pokeemerald-Base-Hispana/
   - `backend/internal/constants/`: única fuente de verdad para constantes y enums de `include/constants/`.
   - `backend/internal/config/`: reglas configurables (`include/config/` y configuraciones derivadas explícitamente acordadas).
   - `backend/internal/core/`: primitivas puras **sin dependencias internas** (`core/rng`, `core/mathutil`).
+  - **Cero globales mutables exportadas (`^var [A-Z]`):** encapsular estado por sesión/jugador en structs y resolver dependencias hacia capas futuras mediante interfaces `*Port` (p. ej. `battle/state/ports.go`, `world/state/ports.go`).
 - **Trazabilidad en `pbh_src_include_go_package_map(1).txt`:**
   - Documentar en este archivo toda unión `.h`/`.c`, rescate desde `[descartar]`, extensión Go o decisión especial (como constantes incluidas comentadas).
   - Marcar toda implementación o modificación hecha por IA con `--- cuidado revisar por ser implementacion de IA`.
-- **Alcance FRLG:** todo archivo exclusivo de FireRed/LeafGreen permanece marcado como `[frlg-pendiente]` y excluido de implementación hasta evaluación futura.
+- **Alcance FRLG:** todo archivo exclusivo de FireRed/LeafGreen permanece marcado como `[frlg-pendiente]` y excluido de implementación hasta evaluación futura. En extractores/compiladores Emerald, excluir siempre `flags_frlg.h` y `metatile_behaviors_frlg.h` (respetando que `vars.h:4` incluye `vars_frlg.h` *antes* de las vars de Emerald).
+
