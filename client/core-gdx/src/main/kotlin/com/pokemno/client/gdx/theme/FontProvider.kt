@@ -76,7 +76,11 @@ class FontProvider : Disposable {
                             spaceX = 1
                         }
                     }
-                    fonts[role] = generator.generateFont(params)
+                    val generated = generator.generateFont(params)
+                    if (role == FontRole.CHAT) {
+                        generated.data.markupEnabled = true
+                    }
+                    fonts[role] = generated
                 }
             } finally {
                 generator.dispose()

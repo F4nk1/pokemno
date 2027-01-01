@@ -328,7 +328,7 @@ class ThemeEngine : Disposable {
         windowSubPanelPatch = bakeFlatBox(16, rSlot, t, c.windowSubPanelBg, c.windowInnerBorder)
         labelCellPatch = bakeFlatBox(16, rCtrl, t, c.labelCellBg, c.labelCellBorder)
 
-        hudRestPatch = bakeFlatBox(16, rCtrl, t, c.hudRestBg, c.popupBorder)
+        hudRestPatch = bakeFlatBox(16, rCtrl, t, c.hudRestBg, c.hudRestBorder)
         hudActivePatch = bakeFlatBox(16, rCtrl, t, c.hudActiveBg, c.popupBorder)
         popupPanelPatch = bakeFlatBox(16, rWin, t, c.popupBg, c.popupBorder)
         dockBarPatch = bakeFlatBox(16, rWin, t, c.dockBg, c.dockBorder)
@@ -395,12 +395,13 @@ class ThemeEngine : Disposable {
             UiControlState.SELECTED to bakeTopTab(16, c.tabActiveBg, c.windowBorder, openBottom = true),
             UiControlState.DISABLED to bakeTopTab(16, c.tabDisabledBg, c.controlDisabledBorder, openBottom = false),
         )
+        // Chat tabs (8594: inactive tabs have NO box; ONLY active tab has subtle slate pill)
         chatTabPatches = mapOf(
-            UiControlState.NORMAL to bakeFlatBox(12, 0, t, c.chatTabInactiveBg, c.chatBorder),
-            UiControlState.HOVER to bakeFlatBox(12, 0, t, c.chatTabHoverBg, c.chatBorder),
-            UiControlState.PRESSED to bakeFlatBox(12, 0, t, c.chatInputBg, c.chatBorder),
-            UiControlState.SELECTED to bakeFlatBox(12, 0, t, c.chatTabActiveBg, c.chatBorder),
-            UiControlState.DISABLED to bakeFlatBox(12, 0, t, c.chatTabInactiveBg, c.controlDisabledBorder),
+            UiControlState.NORMAL to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+            UiControlState.HOVER to bakeFlatBox(12, rCtrl, 0, c.chatTabHoverBg, c.chatTabHoverBg),
+            UiControlState.PRESSED to bakeFlatBox(12, rCtrl, 0, c.chatInputBg, c.chatInputBg),
+            UiControlState.SELECTED to bakeFlatBox(12, rCtrl, 0, c.chatTabActiveBg, c.chatTabActiveBg),
+            UiControlState.DISABLED to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
         )
         sidebarTabPatches = mapOf(
             UiControlState.NORMAL to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
@@ -451,20 +452,21 @@ class ThemeEngine : Disposable {
         tooltipLightUpPointer = bakeUpPointer(c.tooltipLightBg, c.tooltipLightBorder)
         tooltipDarkUpPointer = bakeUpPointer(c.tooltipDarkBg, c.tooltipDarkBorder)
 
-        hotbarEmptyPatch = bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.popupDivider)
+        // Hotbar & Party slots (8560 / 8941: soft borderless resting slots, crisp highlight on hover/select)
+        hotbarEmptyPatch = bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.hotbarSlotEmptyBorder)
         hotbarSlotPatches = mapOf(
-            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.hotbarSlotBg, c.popupDivider),
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, 0, c.hotbarSlotBg, c.hotbarSlotBg),
             UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.hotbarSlotHoverBg, c.hotbarSlotActiveBorder),
             UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.chatInputBg, c.controlSelectedBorder),
             UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotHoverBg, c.controlSelectedBorder),
-            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.controlDisabledBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, 0, c.hotbarSlotEmptyBg, c.hotbarSlotEmptyBg),
         )
         partySlotPatches = mapOf(
-            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.partySlotBg, c.popupBorder),
-            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.partySlotHoverBg, c.hotbarSlotActiveBorder),
-            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.chatInputBg, c.controlSelectedBorder),
-            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.partySlotHoverBg, c.controlSelectedBorder),
-            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.controlDisabledBorder),
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, 0, c.partySlotBg, c.partySlotBg),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, 0, c.partySlotHoverBg, c.partySlotHoverBg),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, 0, c.chatInputBg, c.chatInputBg),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.partySlotHoverBg, c.hotbarSlotActiveBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, 0, c.partySlotBg, c.partySlotBg),
         )
         nameplatePatch = bakeFlatBox(14, rCtrl, t, c.nameplateBg, c.popupBorder)
 

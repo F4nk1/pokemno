@@ -306,19 +306,34 @@ class ChatPanel(
         }
 
         for (msg in filtered) {
-            val lineColor = channelColor(msg.channel)
-            val prefix = if (msg.sender.isNotEmpty()) "${msg.channel.tag} ${msg.sender}: " else "${msg.channel.tag} "
-            val fullText = if (msg.highlightedLink != null) "$prefix${msg.body} ${msg.highlightedLink}" else "$prefix${msg.body}"
-            val lbl = Label(fullText, theme.labelStyle(FontRole.CHAT, lineColor)).apply {
+            val prefixHex = toHexRgb(c.chatPrefixText)
+            val bodyHex = toHexRgb(channelColor(msg.channel))
+            val linkHex = toHexRgb(c.chatLinkText)
+            val prefixRaw = if (msg.sender.isNotEmpty()) "${msg.channel.tag} ${msg.sender}: " else "${msg.channel.tag} "
+            val markupLine = buildString {
+                append("[#").append(prefixHex).append(']').append(escapeMarkup(prefixRaw))
+                append("[#").append(bodyHex).append(']').append(escapeMarkup(msg.body))
+                if (msg.highlightedLink != null) {
+                    append(' ').append("[#").append(linkHex).append(']').append(escapeMarkup(msg.highlightedLink))
+                }
+                append("[]")
+            }
+            val lbl = Label(markupLine, theme.labelStyle(FontRole.CHAT, c.chatPrefixText)).apply {
                 wrap = true
                 setAlignment(Align.left)
-            }
-            if (msg.highlightedLink != null) {
-                lbl.color = c.chatLinkText
             }
             logTable.add(lbl).growX().minWidth(0f).left().padBottom(sp.xxs).row()
         }
         logTable.invalidateHierarchy()
+    }
+
+    private fun escapeMarkup(raw: String): String = raw.replace("[", "[[")
+
+    private fun toHexRgb(color: Color): String {
+        val r = (color.r * 255f).toInt().coerceIn(0, 255)
+        val g = (color.g * 255f).toInt().coerceIn(0, 255)
+        val b = (color.b * 255f).toInt().coerceIn(0, 255)
+        return "%02X%02X%02X".format(r, g, b)
     }
 
     private fun channelColor(channel: ChatChannel): Color {
@@ -420,7 +435,7 @@ class ChatPanel(
         private var editing = false
         private var hovered = false
         private var enabled = true
-        private val label = Label(placeholder, theme.labelStyle(FontRole.CHAT, theme.tokens.colors.textMuted)).apply {
+        private val label = Label(placeholder, theme.labelStyle(FontRole.CAPTION, theme.tokens.colors.textMuted)).apply {
             setAlignment(Align.left)
             setEllipsis(true)
         }
@@ -536,7 +551,7 @@ class ChatPanel(
                 buffer.isEmpty() && !editing -> c.textMuted
                 else -> c.textPrimary
             }
-            label.style = theme.labelStyle(FontRole.CHAT, color)
+            label.style = theme.labelStyle(FontRole.CAPTION, color)
             label.setText(display)
         }
     }

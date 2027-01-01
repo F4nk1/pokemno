@@ -135,7 +135,7 @@ class OverworldHudScreen(
         HudPartyMember("ralts", "Ralts", 20, 12, 54, hasHeldItem = true),
         HudPartyMember("torchic", "Torchic", 28, 74, 74, hasHeldItem = false),
     )
-    private var selectedPartyIndex: Int = 0
+    private var selectedPartyIndex: Int = -1
 
     // HUD widgets
     private val topLeftInfo = Table()
@@ -915,6 +915,7 @@ class OverworldHudScreen(
         dockPopupPanel.isVisible = true
         positionDockPopup(anchorKey)
         dockPopupPanel.toFront()
+        layoutHud()
 
         val scope = FocusScope(
             scopeId = "hud-dock-popup",
@@ -948,6 +949,7 @@ class OverworldHudScreen(
         dockPopupPanel.isVisible = false
         dockButtons.values.forEach { it.setSelectedState(false) }
         applyRestingOpacityStyles()
+        layoutHud()
     }
 
     private fun positionDockPopup(anchorKey: String) {
@@ -1048,11 +1050,18 @@ class OverworldHudScreen(
             h - padT - hotbarContainer.height,
         )
 
-        // 3. Right-Edge Party Strip (positioned cleanly above dock + popup clearance)
+        // 3. Right-Edge Party Strip (anchored cleanly in upper-right so MENÚ popup below NEVER touches it)
         partyContainer.pack()
-        val desiredPartyY = (h * 0.62f - partyContainer.height * 0.5f)
-        val partyY = desiredPartyY
-            .coerceAtLeast(padB + dockContainer.height + sp.lg)
+        val topClearance = padT + hotbarContainer.height + sp.lg
+        val popupClearance = if (dockPopupPanel.isVisible) {
+            dockPopupPanel.y + dockPopupPanel.height + sp.md
+        } else {
+            padB + dockContainer.height + sp.lg
+        }
+        val preferredPartyY = (h - topClearance - partyContainer.height)
+            .coerceAtMost(h * 0.72f - partyContainer.height * 0.5f)
+        val partyY = preferredPartyY
+            .coerceAtLeast(popupClearance)
             .coerceAtMost(h - padT - partyContainer.height)
         partyContainer.setPosition(w - padR - partyContainer.width, partyY)
 
