@@ -226,6 +226,9 @@ class PokemnoGame(
                         "settings-controls" -> h.openSettingsForQa(SettingCategory.CONTROLS_AND_INPUT, focusRowIndex = 0)
                         "settings-compact-largo" -> h.openSettingsForQa(SettingCategory.DISPLAY_AND_PERFORMANCE, focusRowIndex = 0, longLabel = true)
                         "settings-fhd" -> h.openSettingsForQa(SettingCategory.GAMEPLAY_AND_BATTLE, focusRowIndex = 0)
+                        "dialogue-pc" -> h.openDialogueForQa("pc")
+                        "dialogue-npc" -> h.openDialogueForQa("npc")
+                        "dialogue-compact-largo" -> h.openDialogueForQa("compact-largo")
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

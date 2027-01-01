@@ -93,6 +93,10 @@ class ThemeEngine : Disposable {
     private lateinit var partyHintPillPatch: Drawable
     private lateinit var dockBarPatch: Drawable
     private lateinit var dialoguePatch: Drawable
+    private lateinit var dialogueBubblePatch: Drawable
+    private lateinit var dialogueTailDrawable: Drawable
+    private lateinit var dialogueChoicePanelPatch: Drawable
+    private lateinit var dialogueChoiceRowPatches: Map<UiControlState, Drawable>
 
     private lateinit var standardBtnPatches: Map<UiControlState, Drawable>
     private lateinit var dangerBtnPatches: Map<UiControlState, Drawable>
@@ -240,6 +244,10 @@ class ThemeEngine : Disposable {
     fun partySpriteBoxDrawable(): Drawable = partySpriteBoxPatch
     fun partyHintPillDrawable(): Drawable = partyHintPillPatch
     fun dockBarDrawable(): Drawable = dockBarPatch
+    fun dialogueBubbleDrawable(): Drawable = dialogueBubblePatch
+    fun dialogueTailDrawable(): Drawable = dialogueTailDrawable
+    fun dialogueChoicePanelDrawable(): Drawable = dialogueChoicePanelPatch
+    fun dialogueChoiceRowDrawable(state: UiControlState): Drawable = dialogueChoiceRowPatches.getValue(state)
 
     // Component drawables by 5 explicit states
     fun buttonStateDrawable(variant: UiButtonVariant, state: UiControlState): Drawable = when (variant) {
@@ -384,6 +392,20 @@ class ThemeEngine : Disposable {
 
         val frameBorder = ThemePalette.dialogueFrameAccent(dialogueFrameType, c.windowBorder)
         dialoguePatch = bakeFlatBox(16, rWin, t, c.hudActiveBg, frameBorder)
+        dialogueBubblePatch = bakeSpeechBubble(
+            radius = tokens.sizes.dialogueBubbleCornerRadius,
+            bgColor = c.dialogueBubbleBg,
+            borderColor = c.dialogueBubbleBorder,
+        )
+        dialogueTailDrawable = bakeSpeechTail(c.dialogueBubbleBg, c.dialogueBubbleBorder)
+        dialogueChoicePanelPatch = bakeFlatBox(16, rWin, t, c.dialogueChoicePanelBg, c.dialogueChoicePanelBorder)
+        dialogueChoiceRowPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rCtrl, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+            UiControlState.HOVER to bakeFlatBox(14, rCtrl, t, c.dialogueChoiceSelectedBg, c.dialogueChoiceSelectedBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.controlPressedBg, c.dialogueChoiceSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.dialogueChoiceSelectedBg, c.dialogueChoiceSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rCtrl, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+        )
 
         // 1. Standard button (5 states)
         standardBtnPatches = mapOf(
@@ -880,6 +902,79 @@ class ThemeEngine : Disposable {
         drawOvalPlatform(cx = 224, cy = 84, rx = 60, ry = 14)
         drawOvalPlatform(cx = 112, cy = 152, rx = 98, ry = 28)
 
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    /**
+     * Crisp white rounded speech bubble matching dialogue references 9124, 9164-9187.
+     */
+    private fun bakeSpeechBubble(radius: Int, bgColor: Color, borderColor: Color): NinePatchDrawable {
+        val r = radius.coerceIn(8, 28)
+        val size = r * 2 + 8
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+
+        val rf = r.toFloat()
+        val innerR = (r - 1).toFloat()
+        for (y in 0 until size) {
+            for (x in 0 until size) {
+                val cx = when {
+                    x < r -> r.toFloat()
+                    x >= size - r -> (size - 1 - r).toFloat()
+                    else -> x.toFloat()
+                }
+                val cy = when {
+                    y < r -> r.toFloat()
+                    y >= size - r -> (size - 1 - r).toFloat()
+                    else -> y.toFloat()
+                }
+                val dx = x - cx
+                val dy = y - cy
+                val distSq = dx * dx + dy * dy
+                if (distSq <= rf * rf) {
+                    val isEdge = distSq > innerR * innerR || x == 0 || x == size - 1 || y == 0 || y == size - 1
+                    pm.setColor(if (isEdge) borderColor else bgColor)
+                    pm.drawPixel(x, y)
+                }
+            }
+        }
+        val tex = toNearestTexture(pm)
+        val split = r + 1
+        return NinePatchDrawable(NinePatch(tex, split, split, split, split))
+    }
+
+    /**
+     * Sharp diagonal white speech-bubble tail pointing down-left toward the speaker (9124, 9164-9187).
+     */
+    private fun bakeSpeechTail(fill: Color, border: Color): TextureRegionDrawable {
+        val w = 72
+        val h = 86
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+
+        // Triangle vertices: top-left (w-28, 0), top-right (w-2, 0), bottom-tip (2, h-2)
+        val topLeftX = w - 28f
+        val topRightX = w - 2f
+        val tipX = 2f
+        val maxY = (h - 2).toFloat()
+
+        for (y in 0 until h) {
+            val t = (y.toFloat() / maxY).coerceIn(0f, 1f)
+            val leftX = (topLeftX + (tipX - topLeftX) * t).toInt()
+            val rightX = (topRightX + (tipX - topRightX) * t).toInt()
+            if (leftX > rightX) continue
+            for (x in leftX..rightX) {
+                if (x !in 0 until w) continue
+                val isEdge = y > 1 && (x == leftX || x == rightX)
+                pm.setColor(if (isEdge) border else fill)
+                pm.drawPixel(x, y)
+            }
+        }
         val tex = toNearestTexture(pm)
         return TextureRegionDrawable(TextureRegion(tex))
     }

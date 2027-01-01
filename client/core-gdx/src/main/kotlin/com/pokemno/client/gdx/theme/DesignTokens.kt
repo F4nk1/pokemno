@@ -238,6 +238,15 @@ data class DesignTokens(
             tooltipDarkKeyBg = hex("394457"),
             tooltipDarkKeyText = hex("EDF1F7"),
 
+            // Dialogue speech bubble & floating choice popup (9124, 9164-9187)
+            dialogueBubbleBg = hex("FAFAFB"),
+            dialogueBubbleBorder = hex("C2CBD4"),
+            dialogueBubbleText = hex("1B1F24"),
+            dialogueChoicePanelBg = hex("363B40", 0.96f),
+            dialogueChoicePanelBorder = hex("1B1F24"),
+            dialogueChoiceSelectedBg = hex("565E66"),
+            dialogueChoiceSelectedBorder = hex("8B959E"),
+
             // Chat panel (8594: white prefix + cream/sky-blue body + sky-blue links)
             chatBg = hex("1B1F2A", 0.92f),
             chatBorder = hex("3B4352"),
@@ -544,6 +553,14 @@ data class UiColors(
     val tooltipDarkKeyBg: Color,
     val tooltipDarkKeyText: Color,
 
+    val dialogueBubbleBg: Color,
+    val dialogueBubbleBorder: Color,
+    val dialogueBubbleText: Color,
+    val dialogueChoicePanelBg: Color,
+    val dialogueChoicePanelBorder: Color,
+    val dialogueChoiceSelectedBg: Color,
+    val dialogueChoiceSelectedBorder: Color,
+
     val chatBg: Color,
     val chatBorder: Color,
     val chatInputBg: Color,
@@ -723,6 +740,13 @@ data class UiSizes(
     val settingsSidebarWidth: Float = 124f,
     val settingsRowHeight: Float = 28f,
     val settingsStepperBtnWidth: Float = 28f,
+    val dialogueBubbleWidth: Float = 668f,
+    val dialogueBubbleMinHeight: Float = 94f,
+    val dialogueBubbleCornerRadius: Int = 22,
+    val dialogueTailWidth: Float = 72f,
+    val dialogueTailHeight: Float = 86f,
+    val dialogueChoiceWidth: Float = 212f,
+    val dialogueChoiceRowHeight: Float = 32f,
     val mobileDpadSize: Float = 144f,
     val mobileActionBtnSize: Float = 54f,
     val mobileMenuBtnWidth: Float = 116f,

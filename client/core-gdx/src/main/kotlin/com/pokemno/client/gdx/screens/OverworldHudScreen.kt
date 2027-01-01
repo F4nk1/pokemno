@@ -271,6 +271,7 @@ class OverworldHudScreen(
     private lateinit var escMenuOverlay: EscMenuOverlay
     private lateinit var bagWindow: BagWindow
     private lateinit var battleUiOverlay: BattleUiOverlay
+    private lateinit var dialogueOverlay: DialogueOverlay
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -296,6 +297,7 @@ class OverworldHudScreen(
         buildEscMenuOverlay()
         buildBagWindow()
         buildBattleUiOverlay()
+        buildDialogueOverlay()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -411,6 +413,95 @@ class OverworldHudScreen(
             dockTooltip.positionAbove(anchor.x, anchor.y, uiStage.width, uiStage.height)
             dockTooltip.toFront()
         }
+    }
+
+    fun openDialogueForQa(kind: String) {
+        when (kind) {
+            "pc" -> openPcTerminalDialogue(instantReveal = true)
+            "npc" -> {
+                openNpcTutorDialogue(instantReveal = true)
+                dialogueOverlay.jumpToPageForQa(1)
+            }
+            "compact-largo" -> {
+                val longScript = DialogueScript(
+                    pages = listOf(
+                        DialoguePage(
+                            textEs = "¡Bienvenido al Centro Pokémon de Ciudad Petalia! Si quieres curar a tu equipo, consultar el sistema de almacenamiento PC o revisar los movimientos disponibles, elige una opción abajo.",
+                            choices = listOf(
+                                DialogueChoice("pc", "Sistema de almacenamiento PC de Hoenn (opción larga)") {
+                                    toast.show("Caja PC — se implementará en Pantalla 8")
+                                },
+                                DialogueChoice("bag", "Abrir Mochila directamente") { openBag() },
+                                DialogueChoice("cancel", "Cancelar") {},
+                            ),
+                        ),
+                    ),
+                    tailXFraction = 0.62f,
+                )
+                openDialogue(longScript, instantReveal = true)
+            }
+        }
+    }
+
+    fun openNpcTutorDialogue(instantReveal: Boolean = false) {
+        val script = DialogueScript(
+            pages = listOf(
+                DialoguePage("¡Soy el Tutor de Movimientos de Hoenn!"),
+                DialoguePage("¡Mis hermanos y yo hemos recorrido toda la región para dominar cada técnica!"),
+                DialoguePage("Aunque todavía no pareces tener suficiente experiencia."),
+                DialoguePage("¡Vuelve más adelante y enseñaré nuevos movimientos a tus Pokémon!"),
+            ),
+            tailXFraction = 0.66f,
+        )
+        openDialogue(script, instantReveal = instantReveal)
+    }
+
+    fun openPcTerminalDialogue(instantReveal: Boolean = false) {
+        val script = DialogueScript(
+            pages = listOf(
+                DialoguePage(
+                    textEs = "¿A qué función deseas acceder?",
+                    choices = listOf(
+                        DialogueChoice("pc", "PC de Entrenador") {
+                            toast.show("Caja PC — Pantalla 8")
+                        },
+                        DialogueChoice("gtl", "Mercado Global") {
+                            toast.show("Mercado Global — ventana social pospuesta")
+                        },
+                        DialogueChoice("mail", "Correo") {
+                            toast.show("Correo — ventana social pospuesta")
+                        },
+                        DialogueChoice("cancel", "Cancelar") {
+                            toast.show("Terminal PC cerrado")
+                        },
+                    ),
+                ),
+            ),
+            tailXFraction = 0.66f,
+        )
+        openDialogue(script, instantReveal = instantReveal)
+    }
+
+    private fun openDialogue(script: DialogueScript, instantReveal: Boolean = false) {
+        closeDockPopup()
+        closePartyActionMenu()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (dialogueOverlay.stage == null) {
+            uiStage.addActor(dialogueOverlay)
+        }
+        val topClear = (uiStage.height - hotbarContainer.y + theme.tokens.spacing.sm).coerceAtLeast(56f)
+        dialogueOverlay.open(script, topClearance = topClear, instantReveal = instantReveal)
+    }
+
+    private fun buildDialogueOverlay() {
+        dialogueOverlay = DialogueOverlay(
+            settingsStore = settingsStore,
+            theme = theme,
+            router = router,
+            isMobile = isMobile,
+        )
     }
 
     fun openBattleForQa(
@@ -870,6 +961,7 @@ class OverworldHudScreen(
 
         toast.tick(deltaSeconds)
         settingsOverlay.updatePendingBanner()
+        dialogueOverlay.tick(deltaSeconds)
 
         if (uiStage.width != lastStageW || uiStage.height != lastStageH) {
             layoutHud()
@@ -1484,6 +1576,8 @@ class OverworldHudScreen(
                 addMenuRow("esc-menu", "Menú principal", UiIcon.MENU_HAMBURGER, "Esc") { openEscMenu() }
                 addMenuRow("party", "Equipo", UiIcon.LIST) { openPartyInspectFromMenu() }
                 addMenuRow("battle-ui", "Combate (vista UI)", UiIcon.PVP) { openBattleUi() }
+                addMenuRow("dialogue-npc", "Diálogo NPC", UiIcon.CHAT) { openNpcTutorDialogue() }
+                addMenuRow("dialogue-pc", "Terminal PC (opciones)", UiIcon.INFO) { openPcTerminalDialogue() }
                 addMenuRow("settings", "Ajustes", UiIcon.GEAR, "M") { openSettings() }
                 addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [Esc] Menú, [1-4] Barra, [M] Ajustes") }
                 addMenuRow("customize", "Personalización", UiIcon.CUSTOMIZE) { toast.show("Personalización de entrenador") }
@@ -1563,6 +1657,13 @@ class OverworldHudScreen(
             .size(sz.iconXs, sz.iconXs).padRight(sp.xs)
         peerNameplate.add(ThemedLabel("[ARPT] Jorgitxxd", FontRole.CAPTION, theme) { it.textPrimary })
         peerNameplate.pack()
+        peerNameplate.clearListeners()
+        peerNameplate.addListener(object : InputListener() {
+            override fun touchDown(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int): Boolean {
+                openNpcTutorDialogue()
+                return true
+            }
+        })
     }
 
     private fun updatePeerNameplatePosition() {
@@ -1685,6 +1786,10 @@ class OverworldHudScreen(
         if (settingsOverlay.isVisible) {
             settingsOverlay.updateResponsiveSize(centerOnStage = false)
         }
+        if (dialogueOverlay.isVisible) {
+            val topClear = (h - hotbarContainer.y + sp.sm).coerceAtLeast(56f)
+            dialogueOverlay.layoutOverlay(topClearance = topClear)
+        }
 
         // Toast centered near top below hotbar
         toast.setPosition(
@@ -1721,6 +1826,7 @@ class OverworldHudScreen(
         escMenuOverlay.applyTheme(theme)
         bagWindow.applyTheme(theme)
         battleUiOverlay.applyTheme(theme)
+        dialogueOverlay.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
