@@ -146,6 +146,8 @@ class ThemeEngine : Disposable {
     private lateinit var chatCollapsedPatches: Map<UiControlState, Drawable>
 
     private lateinit var focusRingPatch: Drawable
+    private lateinit var settingControlPatches: Map<UiControlState, Drawable>
+    private lateinit var settingCheckOffPatches: Map<UiControlState, Drawable>
     private lateinit var toggleTrackOnPatch: Drawable
     private lateinit var toggleTrackOffPatch: Drawable
     private lateinit var sliderTrackPatch: Drawable
@@ -227,6 +229,8 @@ class ThemeEngine : Disposable {
     fun windowHeaderDrawable(): Drawable = windowHeaderPatch
     fun windowSubPanelDrawable(): Drawable = windowSubPanelPatch
     fun labelCellDrawable(): Drawable = labelCellPatch
+    fun settingControlDrawable(state: UiControlState, offState: Boolean = false): Drawable =
+        if (offState) settingCheckOffPatches.getValue(state) else settingControlPatches.getValue(state)
     fun hudRestDrawable(): Drawable = hudRestPatch
     fun hudActiveDrawable(): Drawable = hudActivePatch
     fun popupPanelDrawable(): Drawable = popupPanelPatch
@@ -575,6 +579,20 @@ class ThemeEngine : Disposable {
         )
 
         focusRingPatch = bakeHollowBox(16, t, c.controlSelectedBorder)
+        settingControlPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rCtrl, t, c.settingControlBg, c.controlBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rCtrl, t, c.controlHoverBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.controlPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.controlSelectedBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+        settingCheckOffPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rCtrl, t, c.settingControlOffBg, c.controlBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rCtrl, t, c.settingControlBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.controlPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.controlSelectedBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
         toggleTrackOnPatch = bakeFlatBox(14, rCtrl, t, c.controlBg, c.controlBorder)
         toggleTrackOffPatch = bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlBorder)
         sliderTrackPatch = bakeFlatBox(12, rSlot, t, c.windowSubPanelBg, c.controlBorder)

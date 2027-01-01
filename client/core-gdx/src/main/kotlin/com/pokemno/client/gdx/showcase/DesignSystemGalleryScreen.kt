@@ -21,7 +21,7 @@ import com.pokemno.client.gdx.uikit.ExpBar
 import com.pokemno.client.gdx.uikit.HpBar
 import com.pokemno.client.gdx.uikit.ItemSlot
 import com.pokemno.client.gdx.uikit.ItemSlotData
-import com.pokemno.client.gdx.uikit.ModalWindow
+import com.pokemno.client.gdx.uikit.ThemePropagation
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.ToastBanner
 import com.pokemno.client.gdx.uikit.UiButton
@@ -202,7 +202,7 @@ class DesignSystemGalleryScreen(
 
     fun onThemeReloaded() {
         topBar.background = theme.hudActiveDrawable()
-        ModalWindow.propagateTheme(uiStage.root, theme)
+        ThemePropagation.propagate(uiStage.root, theme)
         settingsOverlay.applyTheme(theme)
         theme.disposeRetiredAssets()
     }

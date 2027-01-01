@@ -136,8 +136,8 @@ class VirtualActionButtons(
         btnA.background = theme.buttonDrawable(isPrimary = true, isDanger = false, isSuccess = false, focused = false, enabled = true)
         btnB.background = theme.buttonDrawable(isPrimary = false, isDanger = true, isSuccess = false, focused = false, enabled = true)
         btnMenu.background = theme.buttonDrawable(isPrimary = false, isDanger = false, isSuccess = false, focused = false, enabled = true)
-        com.pokemno.client.gdx.uikit.ModalWindow.propagateTheme(btnA, theme)
-        com.pokemno.client.gdx.uikit.ModalWindow.propagateTheme(btnB, theme)
-        com.pokemno.client.gdx.uikit.ModalWindow.propagateTheme(btnMenu, theme)
+        com.pokemno.client.gdx.uikit.ThemePropagation.propagate(btnA, theme)
+        com.pokemno.client.gdx.uikit.ThemePropagation.propagate(btnB, theme)
+        com.pokemno.client.gdx.uikit.ThemePropagation.propagate(btnMenu, theme)
     }
 }

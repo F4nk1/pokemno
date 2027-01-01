@@ -22,8 +22,8 @@ import com.pokemno.client.gdx.theme.UiIcon
 import com.pokemno.client.gdx.uikit.ExpBar
 import com.pokemno.client.gdx.uikit.FocusBoundsHelper
 import com.pokemno.client.gdx.uikit.HpBar
-import com.pokemno.client.gdx.uikit.ModalWindow
 import com.pokemno.client.gdx.uikit.ThemeAware
+import com.pokemno.client.gdx.uikit.ThemePropagation
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.UiButton
 import com.pokemno.client.gdx.uikit.UiControlState
@@ -1160,7 +1160,7 @@ class BattleUiOverlay(
         arenaFrame.background = theme.solidDrawable(theme.tokens.colors.windowBorder)
         buildShell()
         rebuildAll()
-        ModalWindow.propagateTheme(arenaFrame, theme)
+        ThemePropagation.propagate(arenaFrame, theme)
         invalidateHierarchy()
     }
 

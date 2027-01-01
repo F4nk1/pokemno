@@ -12,8 +12,8 @@ import com.pokemno.client.gdx.theme.FontRole
 import com.pokemno.client.gdx.theme.ThemeEngine
 import com.pokemno.client.gdx.theme.UiButtonVariant
 import com.pokemno.client.gdx.theme.UiIcon
-import com.pokemno.client.gdx.uikit.ModalWindow
 import com.pokemno.client.gdx.uikit.ThemeAware
+import com.pokemno.client.gdx.uikit.ThemePropagation
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.UiButton
 import com.pokemno.client.input.InputAction
@@ -382,7 +382,7 @@ class EscMenuOverlay(
     override fun applyTheme(theme: ThemeEngine) {
         background = theme.solidDrawable(theme.tokens.colors.modalScrim)
         cardPanel.background = theme.escMenuPanelDrawable()
-        ModalWindow.propagateTheme(cardPanel, theme)
+        ThemePropagation.propagate(cardPanel, theme)
         invalidateHierarchy()
     }
 }

@@ -21,8 +21,8 @@ import com.pokemno.client.gdx.theme.UiTabStyle
 import com.pokemno.client.gdx.uikit.DraggableWindow
 import com.pokemno.client.gdx.uikit.ItemSlot
 import com.pokemno.client.gdx.uikit.ItemSlotData
-import com.pokemno.client.gdx.uikit.ModalWindow
 import com.pokemno.client.gdx.uikit.ProvisionalConfirmDialog
+import com.pokemno.client.gdx.uikit.ThemePropagation
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.UiButton
 import com.pokemno.client.gdx.uikit.UiControlState
@@ -752,7 +752,7 @@ class BagWindow(
         inspectionTooltip.applyTheme(theme)
         if (itemContextMenu.isVisible) {
             itemContextMenu.background = theme.popupPanelDrawable()
-            ModalWindow.propagateTheme(itemContextMenu, theme)
+            ThemePropagation.propagate(itemContextMenu, theme)
         }
         activeSlots.forEach { it.applyTheme(theme) }
         activeTmLists.forEach { it.applyTheme(theme) }

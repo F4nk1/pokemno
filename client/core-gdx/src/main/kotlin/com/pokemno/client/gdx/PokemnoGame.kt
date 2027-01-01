@@ -21,6 +21,7 @@ import com.pokemno.client.overlay.UiFeedbackEvent
 import com.pokemno.client.platform.HapticKind
 import com.pokemno.client.platform.PlatformBridge
 import com.pokemno.client.settings.FileSettingsStorage
+import com.pokemno.client.settings.SettingCategory
 import com.pokemno.client.settings.SettingsStore
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -220,6 +221,11 @@ class PokemnoGame(
                         "battle-pokemon" -> h.openBattleForQa(BattleMenuMode.POKEMON)
                         "battle-compact-largo" -> h.openBattleForQa(BattleMenuMode.FIGHT, longMoveAndStatus = true)
                         "battle-fhd-msg" -> h.openBattleForQa(BattleMenuMode.MESSAGE, messageOverride = "¡Entrenador saca a Blastoise!")
+                        "settings-interface" -> h.openSettingsForQa(SettingCategory.INTERFACE_AND_TYPOGRAPHY, focusRowIndex = 0)
+                        "settings-audio" -> h.openSettingsForQa(SettingCategory.AUDIO, focusRowIndex = 1)
+                        "settings-controls" -> h.openSettingsForQa(SettingCategory.CONTROLS_AND_INPUT, focusRowIndex = 0)
+                        "settings-compact-largo" -> h.openSettingsForQa(SettingCategory.DISPLAY_AND_PERFORMANCE, focusRowIndex = 0, longLabel = true)
+                        "settings-fhd" -> h.openSettingsForQa(SettingCategory.GAMEPLAY_AND_BATTLE, focusRowIndex = 0)
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

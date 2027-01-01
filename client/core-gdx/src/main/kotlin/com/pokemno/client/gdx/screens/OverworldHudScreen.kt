@@ -26,9 +26,9 @@ import com.pokemno.client.gdx.theme.UiIcon
 import com.pokemno.client.gdx.uikit.ChatMessage
 import com.pokemno.client.gdx.uikit.ChatPanel
 import com.pokemno.client.gdx.uikit.HpBar
-import com.pokemno.client.gdx.uikit.ModalWindow
 import com.pokemno.client.gdx.uikit.ProvisionalConfirmDialog
 import com.pokemno.client.gdx.uikit.ThemeAware
+import com.pokemno.client.gdx.uikit.ThemePropagation
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.ToastBanner
 import com.pokemno.client.gdx.uikit.UiButton
@@ -833,8 +833,18 @@ class OverworldHudScreen(
         uiStage.addActor(dlg)
         dlg.open()
     }
+    fun openSettingsForQa(
+        category: com.pokemno.client.settings.SettingCategory,
+        focusRowIndex: Int = 0,
+        longLabel: Boolean = false,
+    ) {
+        openSettings()
+        settingsOverlay.selectCategoryForQa(category, focusRowIndex, longLabel)
+    }
+
     fun openSettings() {
         closeDockPopup()
+        closePartyActionMenu()
         if (!router.overlayStack.contains(settingsOverlay.modalId)) {
             uiStage.addActor(settingsOverlay)
             settingsOverlay.open()
@@ -883,7 +893,7 @@ class OverworldHudScreen(
 
     fun onThemeReloaded() {
         applyTheme(theme)
-        ModalWindow.propagateTheme(uiStage.root, theme)
+        ThemePropagation.propagate(uiStage.root, theme)
         settingsOverlay.applyTheme(theme)
         theme.disposeRetiredAssets()
     }
@@ -1671,6 +1681,9 @@ class OverworldHudScreen(
         }
         if (battleUiOverlay.isVisible) {
             battleUiOverlay.updateResponsiveLayout()
+        }
+        if (settingsOverlay.isVisible) {
+            settingsOverlay.updateResponsiveSize(centerOnStage = false)
         }
 
         // Toast centered near top below hotbar

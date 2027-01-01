@@ -184,11 +184,11 @@ open class DraggableWindow(
     override fun applyTheme(theme: ThemeEngine) {
         applyWindowBaseTheme(theme)
         if (hasTopTabStrip) {
-            ModalWindow.propagateTheme(topTabStripSlot, theme)
+            ThemePropagation.propagate(topTabStripSlot, theme)
         }
-        ModalWindow.propagateTheme(headerAccessorySlot, theme)
-        ModalWindow.propagateTheme(bodyContainer, theme)
-        ModalWindow.propagateTheme(footerContainer, theme)
+        ThemePropagation.propagate(headerAccessorySlot, theme)
+        ThemePropagation.propagate(bodyContainer, theme)
+        ThemePropagation.propagate(footerContainer, theme)
         invalidateHierarchy()
     }
 }
