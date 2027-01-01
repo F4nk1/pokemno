@@ -197,6 +197,13 @@ class PokemnoGame(
                             h.openEscMenuForQa()
                             h.openProvisionalExitConfirmForQa()
                         }
+                        "party-hover" -> h.showPartyPopoverForQa(0, withActions = false)
+                        "party-nature" -> h.showPartyPopoverForQa(1, withActions = false)
+                        "party-status-largo" -> {
+                            h.setPartyLongMoveAndStatusForQa()
+                            h.showPartyPopoverForQa(2, withActions = false)
+                        }
+                        "party-actions" -> h.showPartyPopoverForQa(0, withActions = true)
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

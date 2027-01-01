@@ -87,6 +87,9 @@ class ThemeEngine : Disposable {
     private lateinit var popupPanelPatch: Drawable
     private lateinit var escMenuPanelPatch: Drawable
     private lateinit var escMenuBadgePatch: Drawable
+    private lateinit var partyPopoverPatch: Drawable
+    private lateinit var partySpriteBoxPatch: Drawable
+    private lateinit var partyHintPillPatch: Drawable
     private lateinit var dockBarPatch: Drawable
     private lateinit var dialoguePatch: Drawable
 
@@ -220,6 +223,9 @@ class ThemeEngine : Disposable {
     fun popupPanelDrawable(): Drawable = popupPanelPatch
     fun escMenuPanelDrawable(): Drawable = escMenuPanelPatch
     fun escMenuBadgeDrawable(): Drawable = escMenuBadgePatch
+    fun partyPopoverDrawable(): Drawable = partyPopoverPatch
+    fun partySpriteBoxDrawable(): Drawable = partySpriteBoxPatch
+    fun partyHintPillDrawable(): Drawable = partyHintPillPatch
     fun dockBarDrawable(): Drawable = dockBarPatch
 
     // Component drawables by 5 explicit states
@@ -349,6 +355,9 @@ class ThemeEngine : Disposable {
         popupPanelPatch = bakeFlatBox(16, rWin, t, c.popupBg, c.popupBorder)
         escMenuPanelPatch = bakeFlatBox(16, rWin, t, c.escMenuBg, c.escMenuBorder)
         escMenuBadgePatch = bakeFlatBox(12, rSlot, 0, c.escMenuBadgeBg, c.escMenuBadgeBg)
+        partyPopoverPatch = bakeFlatBox(16, rWin, t, c.partyPopoverBg, c.partyPopoverBorder)
+        partySpriteBoxPatch = bakeFlatBox(16, rCtrl, 0, c.partySpriteBoxBg, c.partySpriteBoxBg)
+        partyHintPillPatch = bakeFlatBox(12, rCtrl, t, c.partyPopoverBg, c.partyHintPillBorder)
         dockBarPatch = bakeFlatBox(16, rWin, t, c.dockBg, c.dockBorder)
 
         val frameBorder = ThemePalette.dialogueFrameAccent(dialogueFrameType, c.windowBorder)

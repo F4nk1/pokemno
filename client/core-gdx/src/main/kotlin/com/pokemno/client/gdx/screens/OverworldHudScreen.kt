@@ -50,16 +50,6 @@ data class HudHotbarItem(
     val fallbackIcon: UiIcon,
 )
 
-data class HudPartyMember(
-    val speciesKey: String,
-    val name: String,
-    val level: Int,
-    val currentHp: Int,
-    val maxHp: Int,
-    val hasHeldItem: Boolean,
-    val isFollower: Boolean = false,
-)
-
 enum class DockPopupKind {
     NONE,
     COMMUNITY,
@@ -127,16 +117,125 @@ class OverworldHudScreen(
         ),
     )
 
-    // Party sidebar data (0..6 members)
-    private val partyMembers: MutableList<HudPartyMember> = mutableListOf(
-        HudPartyMember("blastoise", "Blastoise", 50, 129, 154, hasHeldItem = true, isFollower = true),
-        HudPartyMember("grovyle", "Grovyle", 36, 98, 110, hasHeldItem = true),
-        HudPartyMember("swellow", "Swellow", 32, 42, 92, hasHeldItem = true),
-        HudPartyMember("mudkip", "Mudkip", 24, 66, 66, hasHeldItem = false),
-        HudPartyMember("ralts", "Ralts", 20, 12, 54, hasHeldItem = true),
-        HudPartyMember("torchic", "Torchic", 28, 74, 74, hasHeldItem = false),
+    // Party sidebar data (0..6 members with real Spanish moves, natures, held items & PBH status badges)
+    private val partyMembers: MutableList<PartyMemberView> = mutableListOf(
+        PartyMemberView(
+            speciesKey = "blastoise",
+            name = "Blastoise",
+            level = 50,
+            currentHp = 129,
+            maxHp = 154,
+            expFraction = 1.0f,
+            statusKey = null,
+            moves = listOf(
+                PartyMoveView("dark", "Mordisco", 25, 25),
+                PartyMoveView("water", "Hidrobomba", 4, 5),
+                PartyMoveView("water", "Danza Lluvia", 5, 5),
+                PartyMoveView("steel", "Foco Respl.", 7, 10),
+            ),
+            natureEs = "Seria",
+            heldItemKey = "mystic_water",
+            heldItemNameEs = "Agua Mística",
+            isFollower = true,
+        ),
+        PartyMemberView(
+            speciesKey = "grovyle",
+            name = "Grovyle",
+            level = 36,
+            currentHp = 98,
+            maxHp = 110,
+            expFraction = 0.35f,
+            statusKey = null,
+            moves = listOf(
+                PartyMoveView("grass", "Hoja Aguda", 15, 15),
+                PartyMoveView("normal", "Ataque Rápido", 30, 30),
+                PartyMoveView("dark", "Persecución", 20, 20),
+                PartyMoveView("grass", "Gigadrenado", 10, 10),
+            ),
+            natureEs = "Plácida",
+            naturePlusStat = "+Def",
+            natureMinusStat = "-Vel",
+            heldItemKey = "hard_stone",
+            heldItemNameEs = "Piedra Dura",
+        ),
+        PartyMemberView(
+            speciesKey = "swellow",
+            name = "Swellow",
+            level = 32,
+            currentHp = 42,
+            maxHp = 92,
+            expFraction = 0.62f,
+            statusKey = "par",
+            moves = listOf(
+                PartyMoveView("flying", "Golpe Aéreo", 20, 20),
+                PartyMoveView("normal", "Imagen", 20, 20),
+                PartyMoveView("flying", "Ataque Ala", 35, 35),
+                PartyMoveView("normal", "Esfuerzo", 5, 5),
+            ),
+            natureEs = "Alegre",
+            naturePlusStat = "+Vel",
+            natureMinusStat = "-At.Esp",
+            heldItemKey = "silk_scarf",
+            heldItemNameEs = "Pañuelo Seda",
+        ),
+        PartyMemberView(
+            speciesKey = "mudkip",
+            name = "Mudkip",
+            level = 24,
+            currentHp = 66,
+            maxHp = 66,
+            expFraction = 0.48f,
+            moves = listOf(
+                PartyMoveView("water", "Pistola Agua", 25, 25),
+                PartyMoveView("ground", "Bofetón Lodo", 10, 10),
+                PartyMoveView("normal", "Derribo", 20, 20),
+            ),
+            natureEs = "Firme",
+            naturePlusStat = "+Atq",
+            natureMinusStat = "-At.Esp",
+        ),
+        PartyMemberView(
+            speciesKey = "ralts",
+            name = "Ralts",
+            level = 20,
+            currentHp = 12,
+            maxHp = 54,
+            expFraction = 0.80f,
+            statusKey = "env",
+            moves = listOf(
+                PartyMoveView("psychic", "Confusión", 25, 25),
+                PartyMoveView("psychic", "Paz Mental", 20, 20),
+                PartyMoveView("normal", "Doble Equipo", 15, 15),
+                PartyMoveView("psychic", "Teletransporte", 20, 20),
+            ),
+            natureEs = "Modesta",
+            naturePlusStat = "+At.Esp",
+            natureMinusStat = "-Atq",
+            heldItemKey = "leftovers",
+            heldItemNameEs = "Restos",
+        ),
+        PartyMemberView(
+            speciesKey = "torchic",
+            name = "Torchic",
+            level = 28,
+            currentHp = 0,
+            maxHp = 74,
+            expFraction = 0.15f,
+            statusKey = "deb",
+            moves = listOf(
+                PartyMoveView("fire", "Ascuas", 25, 25),
+                PartyMoveView("fight", "Doble Patada", 30, 30),
+                PartyMoveView("flying", "Picotazo", 35, 35),
+            ),
+            natureEs = "Activa",
+            naturePlusStat = "+Vel",
+            natureMinusStat = "-Def",
+        ),
     )
     private var selectedPartyIndex: Int = -1
+    private val partyHoverPopover = PartyHoverPopover(theme)
+    private val partyActionMenu = Table().apply { isVisible = false }
+    private val partySlotCells = mutableListOf<PartySlotCell>()
 
     // HUD widgets
     private val topLeftInfo = Table()
@@ -200,6 +299,8 @@ class OverworldHudScreen(
         uiStage.addActor(chatPanel)
         uiStage.addActor(dockContainer)
         uiStage.addActor(dockPopupPanel)
+        uiStage.addActor(partyHoverPopover)
+        uiStage.addActor(partyActionMenu)
         uiStage.addActor(dockTooltip)
         uiStage.addActor(hotbarTooltip)
         uiStage.addActor(toast)
@@ -247,6 +348,40 @@ class OverworldHudScreen(
 
     fun openProvisionalExitConfirmForQa() {
         openExitConfirmation()
+    }
+
+    fun showPartyPopoverForQa(slotIndex: Int, withActions: Boolean = false) {
+        layoutHud()
+        if (partyMembers.isEmpty()) return
+        val idx = slotIndex.coerceIn(0, partyMembers.lastIndex)
+        partyHovered = true
+        selectedPartyIndex = idx
+        applyRestingOpacityStyles()
+        rebuildPartySlots()
+        layoutHud()
+        val cell = partySlotCells.getOrNull(idx) ?: return
+        val anchor = cell.localToStageCoordinates(Vector2(0f, cell.height * 0.5f))
+        val maxTop = hotbarContainer.y - theme.tokens.spacing.sm
+        partyHoverPopover.showFor(partyMembers[idx], partyContainer.x, anchor.y, uiStage.width, uiStage.height, maxTop)
+        if (withActions) {
+            openProvisionalPartyActionMenu(idx)
+        }
+    }
+
+    fun setPartyLongMoveAndStatusForQa() {
+        if (partyMembers.size >= 3) {
+            partyMembers[2] = partyMembers[2].copy(
+                name = "Swellow de Hoenn (Nombre muy largo)",
+                moves = listOf(
+                    PartyMoveView("flying", "Golpe Aéreo Supersónico de Alto Impacto (Prueba de recorte)", 20, 20),
+                    PartyMoveView("normal", "Imagen", 20, 20),
+                    PartyMoveView("flying", "Ataque Ala", 35, 35),
+                    PartyMoveView("normal", "Esfuerzo", 5, 5),
+                ),
+                heldItemNameEs = "Pañuelo Seda de Calidad Superior",
+            )
+            rebuildPartySlots()
+        }
     }
 
     fun showSampleTooltipsForQa(target: String) {
@@ -299,7 +434,7 @@ class OverworldHudScreen(
             router = router,
             isMobile = isMobile,
             actions = object : EscMenuActions {
-                override fun onOpenParty() = toast.show("Equipo — siguiente pantalla (Pantalla 3)")
+                override fun onOpenParty() = openPartyInspectFromMenu()
                 override fun onOpenBag() = toast.show("Mochila [B] — Pantalla 4")
                 override fun onOpenTrainer() = toast.show("Ficha de Entrenador [C] — Pantalla 10")
                 override fun onOpenPokedex() = toast.show("Pokédex [N] — Pantalla 9")
@@ -339,6 +474,135 @@ class OverworldHudScreen(
                 override fun onRequestExit() = openExitConfirmation()
             },
         )
+    }
+
+    private fun openPartyInspectFromMenu() {
+        if (partyMembers.isEmpty()) {
+            toast.show("No tienes Pokémon en el equipo (0/6)")
+            return
+        }
+        partyHovered = true
+        selectedPartyIndex = 0
+        applyRestingOpacityStyles()
+        rebuildPartySlots()
+        layoutHud()
+        val cell = partySlotCells.firstOrNull() ?: return
+        val anchor = cell.localToStageCoordinates(Vector2(0f, cell.height * 0.5f))
+        val maxTop = hotbarContainer.y - theme.tokens.spacing.sm
+        partyHoverPopover.showFor(partyMembers[0], partyContainer.x, anchor.y, uiStage.width, uiStage.height, maxTop)
+        openProvisionalPartyActionMenu(0)
+    }
+
+    private fun openProvisionalPartyActionMenu(index: Int) {
+        val mon = partyMembers.getOrNull(index) ?: return
+        val sp = theme.tokens.spacing
+        val sz = theme.tokens.sizes
+        val c = theme.tokens.colors
+
+        closeDockPopup()
+        partyActionMenu.clearChildren()
+        partyActionMenu.background = theme.popupPanelDrawable()
+        partyActionMenu.pad(sp.sm)
+
+        partyActionMenu.add(ThemedLabel("${mon.name} • ACCIONES (PROVISIONAL)", FontRole.CAPTION, theme) { it.textMuted })
+            .left().padLeft(sp.xs).padBottom(sp.xs).row()
+
+        val focusRows = mutableListOf<UiButton>()
+        fun addRow(id: String, label: String, icon: UiIcon, enabled: Boolean = true, onClick: () -> Unit) {
+            val btn = UiButton(
+                focusId = "party-act:$id",
+                text = label,
+                leadingIcon = icon,
+                theme = theme,
+                router = router,
+                variant = UiButtonVariant.MENU_ROW,
+                fontRole = FontRole.UI_BODY,
+                isMobile = isMobile,
+            ) {
+                closePartyActionMenu()
+                onClick()
+            }
+            btn.setEnabledState(enabled)
+            focusRows += btn
+            partyActionMenu.add(btn).width(sz.dockPopupWidth).padBottom(sp.xxs).row()
+        }
+
+        addRow("lead", "Poner de líder", UiIcon.CARET_UP, enabled = index > 0) {
+            val picked = partyMembers.removeAt(index)
+            partyMembers.add(0, picked)
+            selectedPartyIndex = 0
+            rebuildPartySlots()
+            toast.show("${picked.name} ahora es el líder del equipo")
+        }
+        addRow("follower", "Elegir como seguidor", UiIcon.PAW, enabled = !mon.isFollower) {
+            for (i in partyMembers.indices) {
+                partyMembers[i] = partyMembers[i].copy(isFollower = i == index)
+            }
+            rebuildPartySlots()
+            toast.show("${mon.name} ahora te sigue en el mapa")
+        }
+        addRow("take-item", "Quitar objeto equipado", UiIcon.BAG, enabled = mon.hasHeldItem) {
+            val itemName = mon.heldItemNameEs ?: "objeto"
+            partyMembers[index] = mon.copy(heldItemKey = null, heldItemNameEs = null)
+            rebuildPartySlots()
+            toast.show("Guardado $itemName en la Mochila")
+        }
+        addRow("heal-sample", "Curar PS y estado", UiIcon.MEDICINE, enabled = mon.currentHp < mon.maxHp || mon.statusKey != null) {
+            partyMembers[index] = mon.copy(currentHp = mon.maxHp, statusKey = null)
+            rebuildPartySlots()
+            toast.show("${mon.name} recuperó todos sus PS y estado")
+        }
+        partyActionMenu.add(Image(theme.solidDrawable(c.popupDivider)))
+            .growX().height(theme.tokens.borders.thinPx.toFloat()).padTop(sp.xs).padBottom(sp.xs).row()
+        addRow("summary", "Resumen (pospuesto)", UiIcon.INFO, enabled = false) {}
+
+        partyActionMenu.pack()
+        partyActionMenu.isVisible = true
+
+        val cell = partySlotCells.getOrNull(index)
+        val anchorY = cell?.localToStageCoordinates(Vector2(0f, cell.height * 0.5f))?.y ?: (uiStage.height * 0.5f)
+        val maxTop = hotbarContainer.y - sp.sm
+        partyHoverPopover.showFor(mon, partyContainer.x, anchorY, uiStage.width, uiStage.height, maxTop)
+
+        // Position provisional action menu cleanly beside the popover without overlapping it or screen edges
+        val menuX = (partyHoverPopover.x - partyActionMenu.width - sp.sm)
+            .coerceIn(sp.md, (uiStage.width - partyActionMenu.width - sp.md).coerceAtLeast(sp.md))
+        val menuY = (partyHoverPopover.y + partyHoverPopover.height - partyActionMenu.height)
+            .coerceIn(sp.md, (uiStage.height - partyActionMenu.height - sp.md).coerceAtLeast(sp.md))
+        partyActionMenu.setPosition(menuX, menuY)
+        partyActionMenu.toFront()
+
+        val scope = FocusScope(
+            scopeId = "party-action-menu",
+            policy = FocusPolicy.LinearVertical(wrap = true),
+            items = focusRows,
+            defaultFocusId = focusRows.firstOrNull { it.isFocusableEnabled }?.focusId,
+        )
+        router.overlayStack.replaceTopInLayer(
+            OverlayNode(
+                id = "party-action-menu",
+                layer = OverlayLayer.MODAL,
+                focusScope = scope,
+                capturesInput = true,
+                closeOnCancel = true,
+                onClosed = {
+                    partyActionMenu.isVisible = false
+                    partyHoverPopover.hidePopover()
+                    selectedPartyIndex = -1
+                    partyHovered = false
+                    applyRestingOpacityStyles()
+                    rebuildPartySlots()
+                },
+            ),
+        )
+    }
+
+    private fun closePartyActionMenu() {
+        if (router.overlayStack.contains("party-action-menu")) {
+            router.overlayStack.pop("party-action-menu")
+        }
+        partyActionMenu.isVisible = false
+        partyHoverPopover.hidePopover()
     }
 
     private fun openLogoutConfirmation() {
@@ -773,6 +1037,7 @@ class OverworldHudScreen(
         val sp = theme.tokens.spacing
         val sz = theme.tokens.sizes
         partyListTable.clearChildren()
+        partySlotCells.clear()
 
         if (partyMembers.isEmpty()) {
             val emptyLbl = ThemedLabel("0/6", FontRole.CAPTION, theme) { it.textMuted }.apply {
@@ -785,6 +1050,7 @@ class OverworldHudScreen(
 
         partyMembers.forEachIndexed { idx, mon ->
             val cell = PartySlotCell(idx, mon)
+            partySlotCells += cell
             partyListTable.add(cell)
                 .width(sz.partyBarWidth - sp.sm)
                 .height(sz.partySlotHeight)
@@ -1014,7 +1280,7 @@ class OverworldHudScreen(
             }
             DockPopupKind.MENU -> {
                 addMenuRow("esc-menu", "Menú principal", UiIcon.MENU_HAMBURGER, "Esc") { openEscMenu() }
-                addMenuRow("party", "Equipo", UiIcon.LIST) { toast.show("Equipo — siguiente pantalla (Pantalla 3)") }
+                addMenuRow("party", "Equipo", UiIcon.LIST) { openPartyInspectFromMenu() }
                 addMenuRow("settings", "Ajustes", UiIcon.GEAR, "M") { openSettings() }
                 addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [Esc] Menú, [1-4] Barra, [M] Ajustes") }
                 addMenuRow("customize", "Personalización", UiIcon.CUSTOMIZE) { toast.show("Personalización de entrenador") }
@@ -1241,6 +1507,7 @@ class OverworldHudScreen(
         hotbarTooltip.applyTheme(theme)
         toast.applyTheme(theme)
         escMenuOverlay.applyTheme(theme)
+        partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
     }
@@ -1354,7 +1621,7 @@ class OverworldHudScreen(
 
     private inner class PartySlotCell(
         private val index: Int,
-        private val member: HudPartyMember,
+        private val member: PartyMemberView,
     ) : Table() {
 
         private var hovered = false
@@ -1403,19 +1670,33 @@ class OverworldHudScreen(
                 }
             }
 
+            val statusOverlay = member.statusKey?.let { theme.icons.statusDrawable(it) }?.let { statusDr ->
+                Table().apply {
+                    top().right()
+                    add(Image(statusDr).apply { setScaling(Scaling.none) })
+                        .size(sz.statusBadgeWidth, sz.statusBadgeHeight).top().right()
+                }
+            }
+
             val spriteHolder = Table().apply {
                 center()
                 add(spriteImg).size(sz.partySpriteSize, sz.partySpriteSize)
             }
 
-            add(Stack(spriteHolder, badgesLayer)).size(sz.partyBarWidth - sp.md, sz.partySpriteSize + sp.xs).row()
+            val slotVisualStack = Stack(spriteHolder, badgesLayer).apply {
+                if (statusOverlay != null) add(statusOverlay)
+            }
+            add(slotVisualStack).size(sz.partyBarWidth - sp.md, sz.partySpriteSize + sp.xs).row()
             add(hpBar).center().padTop(sp.xxs)
 
             addListener(object : InputListener() {
                 override fun enter(event: InputEvent, x: Float, y: Float, pointer: Int, fromActor: Actor?) {
-                    if (pointer == -1) {
+                    if (pointer == -1 && !partyActionMenu.isVisible) {
                         hovered = true
                         applyVisuals(theme)
+                        val anchor = localToStageCoordinates(Vector2(0f, height * 0.5f))
+                        val maxTop = hotbarContainer.y - theme.tokens.spacing.sm
+                        partyHoverPopover.showFor(member, partyContainer.x, anchor.y, uiStage.width, uiStage.height, maxTop)
                     }
                 }
 
@@ -1424,6 +1705,9 @@ class OverworldHudScreen(
                         hovered = false
                         pressed = false
                         applyVisuals(theme)
+                        if (!partyActionMenu.isVisible) {
+                            partyHoverPopover.hidePopover()
+                        }
                     }
                 }
 
@@ -1439,8 +1723,7 @@ class OverworldHudScreen(
                     applyVisuals(theme)
                     if (wasPressed && x in 0f..width && y in 0f..height) {
                         selectedPartyIndex = index
-                        rebuildPartySlots()
-                        toast.show("${member.name} Nv.${member.level} — ${member.currentHp}/${member.maxHp} PS")
+                        openProvisionalPartyActionMenu(index)
                     }
                 }
             })

@@ -149,6 +149,8 @@ class ExpBar(
     fraction: Float,
     private val includeNameSpacer: Boolean = false,
     private val showLabel: Boolean = true,
+    private val barWidth: Float = theme.tokens.sizes.hpBarWidth,
+    private val barHeight: Float = theme.tokens.sizes.expBarHeight,
 ) : Table(), ThemeAware {
 
     private var currentFraction: Float = fraction.coerceIn(0f, 1f)
@@ -170,7 +172,7 @@ class ExpBar(
         if (showLabel) {
             add(prefixLabel).width(sz.hpPrefixWidth).left().padRight(sp.xs)
         }
-        add(canvas).width(sz.hpBarWidth).height(sz.expBarHeight).left()
+        add(canvas).width(barWidth).height(barHeight).left()
         if (showLabel) {
             add(pctLabel).width(sz.hpReadoutWidth).padLeft(sp.sm).right()
         }

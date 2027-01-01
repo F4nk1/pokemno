@@ -54,6 +54,7 @@ enum class UiIcon {
     POWER,
     HELP,
     CUSTOMIZE,
+    LEAF,
 }
 
 /**
@@ -67,6 +68,10 @@ class IconAtlas : Disposable {
     private val itemLoadFailed = mutableSetOf<String>()
     private val pokemonTextures = mutableMapOf<String, Texture>()
     private val pokemonLoadFailed = mutableSetOf<String>()
+    private val typeTextures = mutableMapOf<String, Texture>()
+    private val typeLoadFailed = mutableSetOf<String>()
+    private val statusTextures = mutableMapOf<String, Texture>()
+    private val statusLoadFailed = mutableSetOf<String>()
 
     init {
         for (icon in UiIcon.entries) {
@@ -87,6 +92,38 @@ class IconAtlas : Disposable {
         val tex = pokemonTextures[speciesKey] ?: loadPokemonTexture(speciesKey) ?: return null
         val base = TextureRegionDrawable(TextureRegion(tex))
         return if (tint == Color.WHITE) base else base.tint(tint)
+    }
+
+    fun typeDrawable(typeKey: String): Drawable? {
+        val key = typeKey.lowercase()
+        val tex = typeTextures[key] ?: loadCachedNearest("icons/types/$key.png", key, typeTextures, typeLoadFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun statusDrawable(statusKey: String): Drawable? {
+        val key = statusKey.lowercase()
+        val tex = statusTextures[key] ?: loadCachedNearest("icons/status/$key.png", key, statusTextures, statusLoadFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun loadCachedNearest(
+        path: String,
+        key: String,
+        cache: MutableMap<String, Texture>,
+        failed: MutableSet<String>,
+    ): Texture? {
+        if (key in failed) return null
+        val handle = Gdx.files.internal(path).takeIf { it.exists() }
+            ?: Gdx.files.classpath(path).takeIf { it.exists() }
+        if (handle == null) {
+            failed += key
+            return null
+        }
+        val tex = Texture(handle).apply {
+            setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+        }
+        cache[key] = tex
+        return tex
     }
 
     private fun loadPokemonTexture(speciesKey: String): Texture? {
@@ -128,6 +165,10 @@ class IconAtlas : Disposable {
         itemTextures.clear()
         pokemonTextures.values.forEach { it.dispose() }
         pokemonTextures.clear()
+        typeTextures.values.forEach { it.dispose() }
+        typeTextures.clear()
+        statusTextures.values.forEach { it.dispose() }
+        statusTextures.clear()
     }
 
     companion object {
@@ -746,6 +787,20 @@ class IconAtlas : Disposable {
                     "..########..",
                     "..########..",
                     "............",
+                    "............",
+                    "............",
+                )
+                UiIcon.LEAF -> listOf(
+                    "............",
+                    ".......####.",
+                    ".....######.",
+                    "....#######.",
+                    "...####.###.",
+                    "..####..##..",
+                    "..###.##....",
+                    ".######.....",
+                    "..####......",
+                    ".##.........",
                     "............",
                     "............",
                 )
