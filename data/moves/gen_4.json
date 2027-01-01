@@ -1,0 +1,2211 @@
+{
+  "355": {
+    "name": "Respiro",
+    "description": "Recupera hasta la mitad de\nlos PS del usuario.",
+    "effect": 184,
+    "type": 3,
+    "category": 2,
+    "target": 7,
+    "pp": 5,
+    "z_move": {
+      "effect": 1
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "healing_move": true,
+    "mirror_move_banned": true,
+    "contest_category": 3,
+    "contest_combo_moves": [
+      70
+    ],
+    "battle_anim_script": "gBattleAnimMove_Roost"
+  },
+  "356": {
+    "name": "Gravedad",
+    "description": "Intensifica la gravedad,\nnegando vuelo y levitación.",
+    "effect": 185,
+    "type": 15,
+    "category": 2,
+    "target": 12,
+    "pp": 5,
+    "z_move": {
+      "effect": 11
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 26,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_Gravity"
+  },
+  "357": {
+    "name": "Gran ojo",
+    "description": "Anula evasión e inmunidad\nde Siniestros.",
+    "effect": 186,
+    "type": 15,
+    "category": 2,
+    "target": 1,
+    "pp": 40,
+    "z_move": {
+      "effect": 11
+    },
+    "magic_coat_affected": true,
+    "ignores_substitute": true,
+    "contest_effect": 29,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_MiracleEye"
+  },
+  "358": {
+    "name": "Espabila",
+    "description": "Poderoso contra dormidos,\npero también los despierta.",
+    "effect": 130,
+    "type": 2,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "argument": {
+      "status": 7
+    },
+    "additional_effects": [
+      {
+        "move_effect": 35
+      }
+    ],
+    "contest_effect": 32,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      94,
+      95,
+      102,
+      103,
+      10,
+      59,
+      22,
+      106,
+      107,
+      108
+    ],
+    "battle_anim_script": "gBattleAnimMove_WakeUpSlap"
+  },
+  "359": {
+    "name": "Machada",
+    "description": "Un gran puñetazo que baja\nla velocidad del usuario.",
+    "effect": 1,
+    "type": 2,
+    "category": 0,
+    "power": 100,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "punching_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 23,
+        "self": true
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_HammerArm"
+  },
+  "360": {
+    "name": "Giro bola",
+    "description": "Un giro rápido que hace más\ndaño a rivales más rápidos.",
+    "effect": 176,
+    "type": 9,
+    "category": 0,
+    "power": 1,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "ballistic_move": true,
+    "contest_effect": 33,
+    "battle_anim_script": "gBattleAnimMove_GyroBall"
+  },
+  "361": {
+    "name": "Deseo cura",
+    "description": "El usuario se debilita y\nsana al siguiente que sale.",
+    "effect": 84,
+    "type": 15,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "healing_move": true,
+    "mirror_move_banned": true,
+    "contest_effect": 2,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_HealingWish"
+  },
+  "362": {
+    "name": "Salmuera",
+    "description": "Hace doble de daño al que\ntiene mitad de PS o menos.",
+    "effect": 180,
+    "type": 12,
+    "category": 1,
+    "power": 65,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "contest_effect": 32,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      51
+    ],
+    "battle_anim_script": "gBattleAnimMove_Brine"
+  },
+  "363": {
+    "name": "Don natural",
+    "description": "Su poder varía en función\nde la baya equipada.",
+    "effect": 167,
+    "type": 1,
+    "category": 0,
+    "power": 1,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "contest_effect": 46,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_NaturalGift"
+  },
+  "364": {
+    "name": "Amago",
+    "description": "Golpea a usuarios de\nmovimientos protectores.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 30,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "priority": 2,
+    "ignores_protect": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 56
+      }
+    ],
+    "contest_effect": 40,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_Feint"
+  },
+  "365": {
+    "name": "Picoteo",
+    "description": "Se come la baya del rival,\nadquiriendo sus efectos.",
+    "effect": 1,
+    "type": 3,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 62
+      }
+    ],
+    "contest_effect": 27,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_Pluck"
+  },
+  "366": {
+    "name": "Viento afín",
+    "description": "Sopla un viento que dobla\nvelocidad de equipo por 4 turnos.",
+    "effect": 187,
+    "type": 3,
+    "category": 2,
+    "target": 7,
+    "pp": 15,
+    "z_move": {
+      "effect": 3
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "wind_move": true,
+    "mirror_move_banned": true,
+    "contest_effect": 40,
+    "battle_anim_script": "gBattleAnimMove_Tailwind"
+  },
+  "367": {
+    "name": "Acupresión",
+    "description": "Sube mucho una de las\nestadísticas al azar.",
+    "effect": 251,
+    "type": 1,
+    "category": 2,
+    "target": 10,
+    "pp": 30,
+    "z_move": {
+      "effect": 3
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "contest_effect": 34,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_Acupressure"
+  },
+  "368": {
+    "name": "Represión metal",
+    "description": "Reprime cualquier golpe\ncon un gran poder.",
+    "effect": 66,
+    "type": 9,
+    "category": 0,
+    "power": 1,
+    "accuracy": 100,
+    "target": 3,
+    "pp": 10,
+    "me_first_banned": true,
+    "argument": {
+      "reflect_damage": {
+        "damage_percent": 150,
+        "damage_categories": 3
+      }
+    },
+    "contest_effect": 30,
+    "contest_combo_moves": [
+      62,
+      105,
+      57,
+      119
+    ],
+    "battle_anim_script": "gBattleAnimMove_MetalBurst"
+  },
+  "369": {
+    "name": "Ida y vuelta",
+    "description": "Hace daño y luego se cambia\ncon otro Pokémon.",
+    "effect": 155,
+    "type": 7,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "contest_effect": 5,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_UTurn"
+  },
+  "370": {
+    "name": "A bocajarro",
+    "description": "Un fuerte ataque que\nbaja las defensas.",
+    "effect": 1,
+    "type": 2,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 53,
+        "self": true
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      27,
+      35
+    ],
+    "battle_anim_script": "gBattleAnimMove_CloseCombat"
+  },
+  "371": {
+    "name": "Vendetta",
+    "description": "Gana potencia si el usuario\nataca el último este turno.",
+    "effect": 178,
+    "type": 18,
+    "category": 0,
+    "power": 50,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "contest_effect": 30,
+    "contest_category": 4,
+    "contest_combo_starter_id": 66,
+    "contest_combo_moves": [
+      58
+    ],
+    "battle_anim_script": "gBattleAnimMove_Payback"
+  },
+  "372": {
+    "name": "Buena baza",
+    "description": "Gana potencia si el enemigo\nha sido herido este turno.",
+    "effect": 169,
+    "type": 18,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "contest_effect": 41,
+    "contest_category": 3,
+    "contest_combo_moves": [
+      66,
+      58
+    ],
+    "battle_anim_script": "gBattleAnimMove_Assurance"
+  },
+  "373": {
+    "name": "Embargo",
+    "description": "Impide que el enemigo use\nobjetos.",
+    "effect": 188,
+    "type": 18,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "z_move": {
+      "effect": 11
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 27,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_Embargo"
+  },
+  "374": {
+    "name": "Lanzamiento",
+    "description": "Su poder varía en función\ndel objeto equipado.",
+    "effect": 166,
+    "type": 18,
+    "category": 0,
+    "power": 1,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "parental_bond_banned": true,
+    "contest_effect": 27,
+    "contest_category": 2,
+    "contest_combo_moves": [
+      96,
+      97,
+      98,
+      99
+    ],
+    "battle_anim_script": "gBattleAnimMove_Fling"
+  },
+  "375": {
+    "name": "Psicocambio",
+    "description": "Transfiere el estado\nalterado al enemigo.",
+    "effect": 241,
+    "type": 15,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 18
+    },
+    "contest_effect": 30,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_PsychoShift"
+  },
+  "376": {
+    "name": "As oculto",
+    "description": "Cuantos menos PP tenga, más\ndaño hace.",
+    "effect": 170,
+    "type": 1,
+    "category": 1,
+    "power": 1,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "contest_effect": 33,
+    "battle_anim_script": "gBattleAnimMove_TrumpCard"
+  },
+  "377": {
+    "name": "Anticura",
+    "description": "Impide que el enemigo\nrecupere PS por 5 turnos.",
+    "effect": 33,
+    "type": 15,
+    "category": 2,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 15,
+    "z_move": {
+      "effect": 18
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 47,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_HealBlock"
+  },
+  "378": {
+    "name": "Estrujón",
+    "description": "Hace más daño a más altos\nsean los PS del enemigo.",
+    "effect": 168,
+    "type": 1,
+    "category": 1,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "contest_effect": 17,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_WringOut"
+  },
+  "379": {
+    "name": "Truco fuerza",
+    "description": "Intercambia el ataque y la\ndefensa del usuario.",
+    "effect": 242,
+    "type": 15,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 8
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 35,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_PowerTrick"
+  },
+  "380": {
+    "name": "Bilis",
+    "description": "Anula la habilidad del\nenemigo con jugo gástrico.",
+    "effect": 195,
+    "type": 4,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 10
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 27,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_GastroAcid"
+  },
+  "381": {
+    "name": "Conjuro",
+    "description": "Impide recibir golpes\ncríticos por 5 turnos.",
+    "effect": 204,
+    "type": 1,
+    "category": 2,
+    "target": 7,
+    "pp": 30,
+    "z_move": {
+      "effect": 14
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 38,
+    "contest_category": 2,
+    "contest_combo_starter_id": 67,
+    "contest_combo_moves": [
+      48
+    ],
+    "battle_anim_script": "gBattleAnimMove_LuckyChant"
+  },
+  "382": {
+    "name": "Yo primero",
+    "description": "Ejecuta el movimiento del\nenemigo con más poder.",
+    "effect": 219,
+    "type": 1,
+    "category": 2,
+    "target": 4,
+    "pp": 20,
+    "z_move": {
+      "effect": 17
+    },
+    "ignores_substitute": true,
+    "mirror_move_banned": true,
+    "me_first_banned": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "encore_banned": true,
+    "contest_effect": 40,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_MeFirst"
+  },
+  "383": {
+    "name": "Copión",
+    "description": "Copia el último movimiento\nusado por el enemigo.",
+    "effect": 237,
+    "type": 1,
+    "category": 2,
+    "target": 3,
+    "pp": 20,
+    "z_move": {
+      "effect": 13
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "encore_banned": true,
+    "contest_effect": 32,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_Copycat"
+  },
+  "384": {
+    "name": "Cambiafuerza",
+    "description": "Modifica cambios de ataque\ny ataque especial con rival.",
+    "effect": 198,
+    "type": 15,
+    "category": 2,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 10
+    },
+    "ignores_substitute": true,
+    "contest_effect": 31,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_PowerSwap"
+  },
+  "385": {
+    "name": "Cambiadefensa",
+    "description": "Modifica cambios de defensa y\ny defensa especial con rival.",
+    "effect": 199,
+    "type": 15,
+    "category": 2,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 10
+    },
+    "ignores_substitute": true,
+    "contest_effect": 31,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_GuardSwap"
+  },
+  "386": {
+    "name": "Castigo",
+    "description": "Se potencia con los cambios\npositivos del rival.",
+    "effect": 173,
+    "type": 18,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "contest_effect": 17,
+    "battle_anim_script": "gBattleAnimMove_Punishment"
+  },
+  "387": {
+    "name": "Última baza",
+    "description": "Solo puede usarse si se ha\nusado los demás movimientos.",
+    "effect": 226,
+    "type": 1,
+    "category": 0,
+    "power": 140,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "contest_effect": 39,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_LastResort"
+  },
+  "388": {
+    "name": "Abatidoras",
+    "description": "Cambia la habilidad del\nobjetivo a Insomnio.",
+    "effect": 124,
+    "type": 13,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 10
+    },
+    "magic_coat_affected": true,
+    "argument": {
+      "overwrite_ability": 15
+    },
+    "contest_effect": 26,
+    "contest_category": 3,
+    "contest_combo_starter_id": 68,
+    "contest_combo_moves": [
+      13,
+      118
+    ],
+    "battle_anim_script": "gBattleAnimMove_WorrySeed"
+  },
+  "389": {
+    "name": "Golpe bajo",
+    "description": "Golpea primero si el\nenemigo prepara un ataque.",
+    "effect": 205,
+    "type": 18,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "priority": 1,
+    "makes_contact": true,
+    "contest_effect": 29,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_SuckerPunch"
+  },
+  "390": {
+    "name": "Púas tóxicas",
+    "description": "Esparce púas que envenenan\na los Pokémon que entran.",
+    "effect": 194,
+    "type": 4,
+    "category": 2,
+    "target": 13,
+    "pp": 20,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "magic_coat_affected": true,
+    "force_pressure": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 26,
+    "contest_category": 3,
+    "contest_combo_starter_id": 115,
+    "battle_anim_script": "gBattleAnimMove_ToxicSpikes"
+  },
+  "391": {
+    "name": "Cambia almas",
+    "description": "Intercambia los cambios de\nestadísticas con el enemigo.",
+    "effect": 200,
+    "type": 15,
+    "category": 2,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 3
+    },
+    "ignores_substitute": true,
+    "contest_effect": 31,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_HeartSwap"
+  },
+  "392": {
+    "name": "Acua aro",
+    "description": "Creo un velo acuoso que\nrestaura PS.",
+    "effect": 189,
+    "type": 12,
+    "category": 2,
+    "target": 7,
+    "pp": 20,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 38,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_AquaRing"
+  },
+  "393": {
+    "name": "Levitón",
+    "description": "El usuario levita gracias\nal electromagnetismo.",
+    "effect": 193,
+    "type": 14,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 14
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "gravity_banned": true,
+    "mirror_move_banned": true,
+    "contest_effect": 26,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_MagnetRise"
+  },
+  "394": {
+    "name": "Envite ígneo",
+    "description": "Embestida que puede quemar\nal enemigo. Tamabién hiere.",
+    "effect": 324,
+    "type": 11,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "thaws_user": true,
+    "argument": {
+      "recoil_percentage": 33
+    },
+    "additional_effects": [
+      {
+        "move_effect": 3,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 1,
+    "contest_combo_moves": [
+      52
+    ],
+    "battle_anim_script": "gBattleAnimMove_FlareBlitz"
+  },
+  "395": {
+    "name": "Palmeo",
+    "description": "Palmada rápida que puede\nparalizar al enemigo.",
+    "effect": 1,
+    "type": 2,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 5,
+        "chance": 30
+      }
+    ],
+    "contest_combo_starter_id": 88,
+    "battle_anim_script": "gBattleAnimMove_ForcePalm"
+  },
+  "396": {
+    "name": "Esfera aural",
+    "description": "Esfera imbuida en aura\ntotalmente ineludible.",
+    "effect": 1,
+    "type": 2,
+    "category": 1,
+    "power": 80,
+    "target": 1,
+    "pp": 20,
+    "pulse_move": true,
+    "ballistic_move": true,
+    "contest_effect": 29,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_AuraSphere"
+  },
+  "397": {
+    "name": "Pulimento",
+    "description": "Pule el cuerpo para subir\nmucho la velocidad.",
+    "effect": 40,
+    "type": 6,
+    "category": 2,
+    "target": 7,
+    "pp": 20,
+    "z_move": {
+      "effect": 1
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 40,
+    "contest_category": 4,
+    "contest_combo_starter_id": 117,
+    "battle_anim_script": "gBattleAnimMove_RockPolish"
+  },
+  "398": {
+    "name": "Puya nociva",
+    "description": "Ataque punzante que puede\nenvenenar al enemigo.",
+    "effect": 1,
+    "type": 4,
+    "category": 0,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 2,
+        "chance": 30
+      }
+    ],
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_PoisonJab"
+  },
+  "399": {
+    "name": "Pulso umbrío",
+    "description": "Ataca con un aura oscura.\nPuede causar retroceso.",
+    "effect": 1,
+    "type": 18,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "pulse_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 9,
+        "chance": 20
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_DarkPulse"
+  },
+  "400": {
+    "name": "Tajo umbrío",
+    "description": "Tiene alta propabilidad\nde golpe crítico.",
+    "effect": 1,
+    "type": 18,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "critical_hit_stage": 1,
+    "makes_contact": true,
+    "slicing_move": true,
+    "contest_effect": 37,
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_NightSlash"
+  },
+  "401": {
+    "name": "Acua cola",
+    "description": "Balancea la cola como una\nola para atacar.",
+    "effect": 1,
+    "type": 12,
+    "category": 0,
+    "power": 90,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "contest_category": 1,
+    "contest_combo_moves": [
+      51
+    ],
+    "battle_anim_script": "gBattleAnimMove_AquaTail"
+  },
+  "402": {
+    "name": "Bomba germen",
+    "description": "Bombardea al enemigo\ncon una gran semilla.",
+    "effect": 1,
+    "type": 13,
+    "category": 0,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "ballistic_move": true,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      118
+    ],
+    "battle_anim_script": "gBattleAnimMove_SeedBomb"
+  },
+  "403": {
+    "name": "Tajo aéreo",
+    "description": "Ataca con un hoja voladora.\nPuede hacer retroceder.",
+    "effect": 1,
+    "type": 3,
+    "category": 1,
+    "power": 75,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 15,
+    "slicing_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 9,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 12,
+    "battle_anim_script": "gBattleAnimMove_AirSlash"
+  },
+  "404": {
+    "name": "Tijera X",
+    "description": "Corta al enemigo con\ncuchillas, guadañas, etc.",
+    "effect": 1,
+    "type": 7,
+    "category": 0,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "slicing_move": true,
+    "contest_effect": 19,
+    "contest_combo_moves": [
+      6
+    ],
+    "battle_anim_script": "gBattleAnimMove_XScissor"
+  },
+  "405": {
+    "name": "Zumbido",
+    "description": "Una gran onda sonora que\npuede bajar defensa especial.",
+    "effect": 1,
+    "type": 7,
+    "category": 1,
+    "power": 90,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "additional_effects": [
+      {
+        "move_effect": 25,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 12,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_BugBuzz"
+  },
+  "406": {
+    "name": "Pulso dragón",
+    "description": "Genera una onda de choque\npara dañar al enemigo.",
+    "effect": 1,
+    "type": 17,
+    "category": 1,
+    "power": 85,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "pulse_move": true,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_DragonPulse"
+  },
+  "407": {
+    "name": "Carga dragón",
+    "description": "Una gran carga violenta.\nPuede hacer retroceder.",
+    "effect": 1,
+    "type": 17,
+    "category": 0,
+    "power": 100,
+    "accuracy": 75,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "minimize_double_damage": true,
+    "additional_effects": [
+      {
+        "move_effect": 9,
+        "chance": 20
+      }
+    ],
+    "contest_effect": 37,
+    "contest_category": 4,
+    "contest_combo_starter_id": 69,
+    "contest_combo_moves": [
+      49,
+      65,
+      16,
+      78
+    ],
+    "battle_anim_script": "gBattleAnimMove_DragonRush"
+  },
+  "408": {
+    "name": "Joya de luz",
+    "description": "Ataca con rayos de luz que\nbrillan como diamantes.",
+    "effect": 1,
+    "type": 6,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_PowerGem"
+  },
+  "409": {
+    "name": "Puño drenaje",
+    "description": "Absorbe la mitad del daño\nproducido.",
+    "effect": 3,
+    "type": 2,
+    "category": 0,
+    "power": 75,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "punching_move": true,
+    "healing_move": true,
+    "argument": {
+      "absorb_percentage": 50
+    },
+    "contest_effect": 32,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_DrainPunch"
+  },
+  "410": {
+    "name": "Onda vacío",
+    "description": "Gira sus puños para lanzar\nondas que golpean primero.",
+    "effect": 1,
+    "type": 2,
+    "category": 1,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "priority": 1,
+    "contest_effect": 40,
+    "battle_anim_script": "gBattleAnimMove_VacuumWave"
+  },
+  "411": {
+    "name": "Onda certera",
+    "description": "Ataque a plena potencia.\nPuede bajar defensa especial.",
+    "effect": 1,
+    "type": 2,
+    "category": 1,
+    "power": 120,
+    "accuracy": 70,
+    "target": 1,
+    "pp": 5,
+    "ballistic_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 25,
+        "chance": 10
+      }
+    ],
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_FocusBlast"
+  },
+  "412": {
+    "name": "Energibola",
+    "description": "Usa la naturaleza y puede\nbajar la defensa especial.",
+    "effect": 1,
+    "type": 13,
+    "category": 1,
+    "power": 90,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "ballistic_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 25,
+        "chance": 10
+      }
+    ],
+    "contest_category": 1,
+    "contest_combo_moves": [
+      14
+    ],
+    "battle_anim_script": "gBattleAnimMove_EnergyBall"
+  },
+  "413": {
+    "name": "Pájaro osado",
+    "description": "Carga de baja altitud que\nhiere también al usuario.",
+    "effect": 324,
+    "type": 3,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "argument": {
+      "recoil_percentage": 33
+    },
+    "contest_effect": 1,
+    "contest_combo_starter_id": 70,
+    "battle_anim_script": "gBattleAnimMove_BraveBird"
+  },
+  "414": {
+    "name": "Tierra viva",
+    "description": "Gran erupción que puede\nbajar defensa especial.",
+    "effect": 1,
+    "type": 5,
+    "category": 1,
+    "power": 90,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "sky_battle_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 25,
+        "chance": 10
+      }
+    ],
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_EarthPower"
+  },
+  "415": {
+    "name": "Trapicheo",
+    "description": "Intercambia objetos con\nel enemigo rápidamente.",
+    "effect": 136,
+    "type": 18,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "effect": 17
+    },
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "contest_effect": 19,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_Switcheroo"
+  },
+  "416": {
+    "name": "Gigaimpacto",
+    "description": "Es eficaz, pero deja inmóvil\nal atacante 1 turno.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 150,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 29,
+        "self": true
+      }
+    ],
+    "contest_effect": 18,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_GigaImpact"
+  },
+  "417": {
+    "name": "Maquinación",
+    "description": "Piensa cosas maléficas y\nsube mucho ataque especial.",
+    "effect": 41,
+    "type": 18,
+    "category": 2,
+    "target": 7,
+    "pp": 20,
+    "z_move": {
+      "effect": 1
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 38,
+    "contest_category": 3,
+    "contest_combo_starter_id": 111,
+    "battle_anim_script": "gBattleAnimMove_NastyPlot"
+  },
+  "418": {
+    "name": "Puño bala",
+    "description": "Golpea con un puño muy\nveloz. Siempre va primero.",
+    "effect": 1,
+    "type": 9,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "priority": 1,
+    "makes_contact": true,
+    "punching_move": true,
+    "contest_effect": 40,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_BulletPunch"
+  },
+  "419": {
+    "name": "Alud",
+    "description": "Ataque que gana fuerza\nsi el enemigo te hiere.",
+    "effect": 143,
+    "type": 16,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "priority": -4,
+    "makes_contact": true,
+    "contest_effect": 37,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_Avalanche"
+  },
+  "420": {
+    "name": "Canto helado",
+    "description": "Lanza un trozo de hielo\nque siempre va primero.",
+    "effect": 1,
+    "type": 16,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "priority": 1,
+    "contest_effect": 40,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_IceShard"
+  },
+  "421": {
+    "name": "Garra umbría",
+    "description": "Golpea con una garra umbría.\nProbabilidad de crítico.",
+    "effect": 1,
+    "type": 8,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "critical_hit_stage": 1,
+    "makes_contact": true,
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_ShadowClaw"
+  },
+  "422": {
+    "name": "Colmillo rayo",
+    "description": "Puede hacer retroceder o\nparalizar al enemigo.",
+    "effect": 1,
+    "type": 14,
+    "category": 0,
+    "power": 65,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "biting_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 5,
+        "chance": 10
+      },
+      {
+        "move_effect": 9,
+        "chance": 10
+      }
+    ],
+    "contest_combo_starter_id": 71,
+    "contest_combo_moves": [
+      56,
+      73,
+      72
+    ],
+    "battle_anim_script": "gBattleAnimMove_ThunderFang"
+  },
+  "423": {
+    "name": "Colmillo hielo",
+    "description": "Puede hacer retroceder o\ncongelar al enemigo.",
+    "effect": 1,
+    "type": 16,
+    "category": 0,
+    "power": 65,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "biting_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 4,
+        "chance": 10
+      },
+      {
+        "move_effect": 9,
+        "chance": 10
+      }
+    ],
+    "contest_combo_starter_id": 72,
+    "contest_combo_moves": [
+      73,
+      71
+    ],
+    "battle_anim_script": "gBattleAnimMove_IceFang"
+  },
+  "424": {
+    "name": "Colmillo ígneo",
+    "description": "Puede hacer retroceder o\nquemar al enemigo.",
+    "effect": 1,
+    "type": 11,
+    "category": 0,
+    "power": 65,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "biting_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 3,
+        "chance": 10
+      },
+      {
+        "move_effect": 9,
+        "chance": 10
+      }
+    ],
+    "contest_combo_starter_id": 73,
+    "contest_combo_moves": [
+      72,
+      71
+    ],
+    "battle_anim_script": "gBattleAnimMove_FireFang"
+  },
+  "425": {
+    "name": "Sombra vil",
+    "description": "Golpea primero usando la\nsombra del usuario.",
+    "effect": 1,
+    "type": 8,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "priority": 1,
+    "makes_contact": true,
+    "contest_effect": 40,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_ShadowSneak"
+  },
+  "426": {
+    "name": "Bomba fango",
+    "description": "Lanza un trozo de barro\nque baja la precisión.",
+    "effect": 1,
+    "type": 5,
+    "category": 1,
+    "power": 65,
+    "accuracy": 85,
+    "target": 1,
+    "pp": 10,
+    "ballistic_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 26,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 10,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_MudBomb"
+  },
+  "427": {
+    "name": "Psicocorte",
+    "description": "Usa cuchillas psíquicas.\nProbabilidad de crítico.",
+    "effect": 1,
+    "type": 15,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "critical_hit_stage": 1,
+    "slicing_move": true,
+    "battle_anim_script": "gBattleAnimMove_PsychoCut"
+  },
+  "428": {
+    "name": "Cabezazo zen",
+    "description": "Gran cabezazo que puede\nhacer retroceder.",
+    "effect": 1,
+    "type": 15,
+    "category": 0,
+    "power": 80,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 9,
+        "chance": 20
+      }
+    ],
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_ZenHeadbutt"
+  },
+  "429": {
+    "name": "Disparo espejo",
+    "description": "Emite una luz cegadora que\nbaja la precisión.",
+    "effect": 1,
+    "type": 9,
+    "category": 1,
+    "power": 65,
+    "accuracy": 85,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 26,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 10,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_MirrorShot"
+  },
+  "430": {
+    "name": "Foco resplandor",
+    "description": "Golpe luminoso que puede\nbajar defensa especial.",
+    "effect": 1,
+    "type": 9,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 25,
+        "chance": 10
+      }
+    ],
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_FlashCannon"
+  },
+  "431": {
+    "name": "Treparrocas",
+    "description": "Carga contra el enemigo y\npuede llegar a confundirlo.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 90,
+    "accuracy": 85,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 8,
+        "chance": 20
+      }
+    ],
+    "contest_effect": 16,
+    "battle_anim_script": "gBattleAnimMove_RockClimb"
+  },
+  "432": {
+    "name": "Despejar",
+    "description": "Elimina obstáculos y baja\nla evasión del enemigo.",
+    "effect": 238,
+    "type": 3,
+    "category": 2,
+    "target": 1,
+    "pp": 15,
+    "z_move": {
+      "effect": 13
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 29,
+    "battle_anim_script": "gBattleAnimMove_Defog"
+  },
+  "433": {
+    "name": "Espacio raro",
+    "description": "Los Pokémon lentos se\nmueven primero 5 turnos.",
+    "effect": 190,
+    "type": 15,
+    "category": 2,
+    "target": 12,
+    "pp": 5,
+    "z_move": {
+      "effect": 13
+    },
+    "priority": -7,
+    "ignores_protect": true,
+    "contest_effect": 43,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_TrickRoom"
+  },
+  "434": {
+    "name": "Cometa draco",
+    "description": "Lanza meteoritos al enemigo.\nBaja mucho ataque especial.",
+    "effect": 1,
+    "type": 17,
+    "category": 1,
+    "power": 130,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 47,
+        "self": true
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_DracoMeteor"
+  },
+  "435": {
+    "name": "Chispazo",
+    "description": "Electrifica a todos.\nPuede paralizarlos.",
+    "effect": 1,
+    "type": 14,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 11,
+    "pp": 15,
+    "additional_effects": [
+      {
+        "move_effect": 5,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 11,
+    "contest_category": 1,
+    "contest_combo_moves": [
+      56
+    ],
+    "battle_anim_script": "gBattleAnimMove_Discharge"
+  },
+  "436": {
+    "name": "Humareda",
+    "description": "Llamas ardientes que abrasan\ntodo alrededor del usuario.",
+    "effect": 1,
+    "type": 11,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 11,
+    "pp": 15,
+    "additional_effects": [
+      {
+        "move_effect": 3,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 11,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      52
+    ],
+    "battle_anim_script": "gBattleAnimMove_LavaPlume"
+  },
+  "437": {
+    "name": "Lluevehojas",
+    "description": "Tormenta de hojas. Baja\nmucho el ataque especial.",
+    "effect": 1,
+    "type": 13,
+    "category": 1,
+    "power": 130,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 47,
+        "self": true
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_LeafStorm"
+  },
+  "438": {
+    "name": "Latigazo",
+    "description": "Azota al enemigo con\nlianas o tentáculos.",
+    "effect": 1,
+    "type": 13,
+    "category": 0,
+    "power": 120,
+    "accuracy": 85,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "contest_effect": 46,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      14
+    ],
+    "battle_anim_script": "gBattleAnimMove_PowerWhip"
+  },
+  "439": {
+    "name": "Romperrocas",
+    "description": "Es eficaz, pero deja inmóvil\nal atacante 1 turno.",
+    "effect": 1,
+    "type": 6,
+    "category": 0,
+    "power": 150,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "ballistic_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 29,
+        "self": true
+      }
+    ],
+    "contest_effect": 18,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_RockWrecker"
+  },
+  "440": {
+    "name": "Veneno X",
+    "description": "Corte que puede envenenar\ny hacer un golpe crítico.",
+    "effect": 1,
+    "type": 4,
+    "category": 0,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "critical_hit_stage": 1,
+    "makes_contact": true,
+    "slicing_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 2,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 19,
+    "battle_anim_script": "gBattleAnimMove_CrossPoison"
+  },
+  "441": {
+    "name": "Lanzamugre",
+    "description": "Lanza basura al enemigo.\nTambién puede envenenar.",
+    "effect": 1,
+    "type": 4,
+    "category": 0,
+    "power": 120,
+    "accuracy": 80,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 2,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 45,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_GunkShot"
+  },
+  "442": {
+    "name": "Cabezahierro",
+    "description": "Gran cabezazo al enemigo.\nPuede hacer retroceder.",
+    "effect": 1,
+    "type": 9,
+    "category": 0,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 9,
+        "chance": 30
+      }
+    ],
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_IronHead"
+  },
+  "443": {
+    "name": "Bomba imán",
+    "description": "Lanza un imán que golpea\nal enemigo sin fallar.",
+    "effect": 1,
+    "type": 9,
+    "category": 0,
+    "power": 60,
+    "target": 1,
+    "pp": 20,
+    "ballistic_move": true,
+    "contest_effect": 29,
+    "battle_anim_script": "gBattleAnimMove_MagnetBomb"
+  },
+  "444": {
+    "name": "Roca afilada",
+    "description": "Apuñala con muchas piedras.\nProbabilidad de crítico.",
+    "effect": 1,
+    "type": 6,
+    "category": 0,
+    "power": 100,
+    "accuracy": 80,
+    "target": 1,
+    "pp": 5,
+    "critical_hit_stage": 1,
+    "contest_effect": 37,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      27
+    ],
+    "battle_anim_script": "gBattleAnimMove_StoneEdge"
+  },
+  "445": {
+    "name": "Seducción",
+    "description": "Baja mucho ataque especial\ndel género opuesto.",
+    "effect": 102,
+    "type": 1,
+    "category": 2,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 20,
+    "z_move": {
+      "effect": 19
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 47,
+    "contest_category": 2,
+    "contest_combo_moves": [
+      46
+    ],
+    "battle_anim_script": "gBattleAnimMove_Captivate"
+  },
+  "446": {
+    "name": "Trampa rocas",
+    "description": "Esparce rocas que hieren\ncuando el enemigo cambia.",
+    "effect": 196,
+    "type": 6,
+    "category": 2,
+    "target": 13,
+    "pp": 20,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "magic_coat_affected": true,
+    "force_pressure": true,
+    "mirror_move_banned": true,
+    "contest_effect": 26,
+    "contest_combo_moves": [
+      91
+    ],
+    "battle_anim_script": "gBattleAnimMove_StealthRock"
+  },
+  "447": {
+    "name": "Hierba lazo",
+    "description": "Un lazo que hace más daño\na enemigos más pesados.",
+    "effect": 154,
+    "type": 13,
+    "category": 1,
+    "power": 1,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "sky_battle_banned": true,
+    "contest_effect": 33,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_GrassKnot"
+  },
+  "448": {
+    "name": "Cháchara",
+    "description": "Ataca con una onda sonora\nque puede causar confusión.",
+    "effect": 1,
+    "type": 3,
+    "category": 1,
+    "power": 65,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "sketch_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 8,
+        "chance": 100
+      }
+    ],
+    "contest_effect": 27,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_Chatter"
+  },
+  "449": {
+    "name": "Sentencia",
+    "description": "Su tipo varía en función de\nla Tabla equipada.",
+    "effect": 235,
+    "type": 1,
+    "category": 1,
+    "power": 100,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "argument": {
+      "hold_effect": 89
+    },
+    "contest_effect": 3,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_Judgment"
+  },
+  "450": {
+    "name": "Picadura",
+    "description": "Se come la baya del rival,\nadquiriendo sus efectos.",
+    "effect": 1,
+    "type": 7,
+    "category": 0,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 62
+      }
+    ],
+    "contest_effect": 27,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_BugBite"
+  },
+  "451": {
+    "name": "Rayo carga",
+    "description": "Un rayo eléctrico que puede\nsubir el ataque especial.",
+    "effect": 1,
+    "type": 14,
+    "category": 1,
+    "power": 50,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 17,
+        "self": true,
+        "chance": 70
+      }
+    ],
+    "contest_effect": 39,
+    "contest_category": 1,
+    "contest_combo_moves": [
+      56
+    ],
+    "battle_anim_script": "gBattleAnimMove_ChargeBeam"
+  },
+  "452": {
+    "name": "Mazazo",
+    "description": "Gran impacto con el cuerpo\nque hiere al usuario.",
+    "effect": 324,
+    "type": 13,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "makes_contact": true,
+    "argument": {
+      "recoil_percentage": 33
+    },
+    "contest_effect": 1,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_WoodHammer"
+  },
+  "453": {
+    "name": "Acua jet",
+    "description": "Golpea primero lanzándose\ncontra el enemigo.",
+    "effect": 1,
+    "type": 12,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "priority": 1,
+    "makes_contact": true,
+    "contest_effect": 40,
+    "contest_combo_moves": [
+      51
+    ],
+    "battle_anim_script": "gBattleAnimMove_AquaJet"
+  },
+  "454": {
+    "name": "Al ataque",
+    "description": "Los subordinados atacan.\nProbabilidad de crítico.",
+    "effect": 1,
+    "type": 7,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "critical_hit_stage": 1,
+    "contest_effect": 3,
+    "contest_category": 3,
+    "contest_combo_starter_id": 74,
+    "contest_combo_moves": [
+      75,
+      76
+    ],
+    "battle_anim_script": "gBattleAnimMove_AttackOrder"
+  },
+  "455": {
+    "name": "A defender",
+    "description": "Sube defensa y defensa especial\ncon un escudo viviente.",
+    "effect": 159,
+    "type": 7,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "contest_effect": 4,
+    "contest_category": 3,
+    "contest_combo_starter_id": 75,
+    "contest_combo_moves": [
+      74,
+      76
+    ],
+    "battle_anim_script": "gBattleAnimMove_DefendOrder"
+  },
+  "456": {
+    "name": "Auxilio",
+    "description": "Los subordinados aparecen\ncuran la mitad de los PS.",
+    "effect": 26,
+    "type": 7,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 1
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "healing_move": true,
+    "mirror_move_banned": true,
+    "contest_effect": 19,
+    "contest_category": 3,
+    "contest_combo_starter_id": 76,
+    "contest_combo_moves": [
+      74,
+      75
+    ],
+    "battle_anim_script": "gBattleAnimMove_HealOrder"
+  },
+  "457": {
+    "name": "Testarazo",
+    "description": "Cabezazo arriesgado que\nhiere seriamente al usuario.",
+    "effect": 324,
+    "type": 6,
+    "category": 0,
+    "power": 150,
+    "accuracy": 80,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "argument": {
+      "recoil_percentage": 50
+    },
+    "contest_effect": 1,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_HeadSmash"
+  },
+  "458": {
+    "name": "Doble golpe",
+    "description": "Golpea al enemigo con la\ncola dos veces.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 35,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "strike_count": 2,
+    "makes_contact": true,
+    "contest_effect": 19,
+    "battle_anim_script": "gBattleAnimMove_DoubleHit"
+  },
+  "459": {
+    "name": "Distorsión",
+    "description": "Poderoso, pero deja inmóvil\nal atacante 1 turno.",
+    "effect": 1,
+    "type": 17,
+    "category": 1,
+    "power": 150,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 29,
+        "self": true
+      }
+    ],
+    "contest_effect": 18,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_RoarOfTime"
+  },
+  "460": {
+    "name": "Corte vacío",
+    "description": "Distorsiona el espacio.\nProbabilidad de crítico.",
+    "effect": 1,
+    "type": 17,
+    "category": 1,
+    "power": 100,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 5,
+    "critical_hit_stage": 1,
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_SpacialRend"
+  },
+  "461": {
+    "name": "Danza lunar",
+    "description": "El usuario se debilita y\nsana al siguiente que sale.",
+    "effect": 85,
+    "type": 15,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "dance_move": true,
+    "healing_move": true,
+    "mirror_move_banned": true,
+    "contest_effect": 2,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_LunarDance"
+  },
+  "462": {
+    "name": "Agarrón",
+    "description": "Hace más daño a más altos\nsean los PS del enemigo.",
+    "effect": 168,
+    "type": 1,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "contest_effect": 3,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_CrushGrip"
+  },
+  "463": {
+    "name": "Lluvia ígnea",
+    "description": "Atrapa en un vórtice de\nllamas por 4 o 5 turnos.",
+    "effect": 1,
+    "type": 11,
+    "category": 1,
+    "power": 100,
+    "accuracy": 75,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 13,
+        "wrapped_string": 6
+      }
+    ],
+    "contest_effect": 47,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      52
+    ],
+    "battle_anim_script": "gBattleAnimMove_MagmaStorm"
+  },
+  "464": {
+    "name": "Brecha negra",
+    "description": "Sume al enemigo en un sueño\ntotalmente oscuro.",
+    "effect": 296,
+    "type": 18,
+    "category": 2,
+    "accuracy": 50,
+    "target": 6,
+    "pp": 10,
+    "z_move": {
+      "effect": 1
+    },
+    "magic_coat_affected": true,
+    "sketch_banned": true,
+    "argument": {
+      "non_volatile_status": 1
+    },
+    "contest_effect": 26,
+    "contest_category": 3,
+    "contest_combo_starter_id": 106,
+    "battle_anim_script": "gBattleAnimMove_DarkVoid"
+  },
+  "465": {
+    "name": "Fogonazo",
+    "description": "Genera una onda de choque que\nbaja mucho defensa especial.",
+    "effect": 1,
+    "type": 13,
+    "category": 1,
+    "power": 120,
+    "accuracy": 85,
+    "target": 1,
+    "pp": 5,
+    "additional_effects": [
+      {
+        "move_effect": 48,
+        "chance": 40
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_SeedFlare"
+  },
+  "466": {
+    "name": "Viento aciago",
+    "description": "Ataque repulsivo que puede\nsubir las estadísticas.",
+    "effect": 1,
+    "type": 8,
+    "category": 1,
+    "power": 60,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "wind_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 34,
+        "self": true,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 38,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_OminousWind"
+  },
+  "467": {
+    "name": "Golpe umbrío",
+    "description": "Desaparece en el primer\nturno y golpea al siguiente.",
+    "effect": 116,
+    "type": 8,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "ignores_protect": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "argument": {
+      "two_turn_attack": {
+        "string_id": 372,
+        "status": 4
+      }
+    },
+    "additional_effects": [
+      {
+        "move_effect": 56
+      }
+    ],
+    "contest_effect": 5,
+    "battle_anim_script": "gBattleAnimMove_ShadowForce"
+  }
+}

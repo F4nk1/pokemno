@@ -1,0 +1,212 @@
+{
+  "0": {
+    "name": "Grass",
+    "nature_power": 412,
+    "secret_power_effect": 1,
+    "camouflage_type": 13
+  },
+  "1": {
+    "name": "Long Grass",
+    "nature_power": 412,
+    "secret_power_effect": 1,
+    "camouflage_type": 13
+  },
+  "10": {
+    "name": "Frontier",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "11": {
+    "name": "Gym",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "12": {
+    "name": "Leader",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "13": {
+    "name": "Magma",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "14": {
+    "name": "Aqua",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "15": {
+    "name": "Sidney",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "16": {
+    "name": "Phoebe",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "17": {
+    "name": "Glacia",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "18": {
+    "name": "Drake",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "19": {
+    "name": "Champion",
+    "nature_power": 0,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "2": {
+    "name": "Sand",
+    "nature_power": 414,
+    "secret_power_effect": 26,
+    "camouflage_type": 5
+  },
+  "20": {
+    "name": "Groudon",
+    "nature_power": 408,
+    "secret_power_effect": 9,
+    "camouflage_type": 6
+  },
+  "21": {
+    "name": "Kyogre",
+    "nature_power": 408,
+    "secret_power_effect": 9,
+    "camouflage_type": 6
+  },
+  "22": {
+    "name": "Rayquaza",
+    "nature_power": 161,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "23": {
+    "name": "Soaring",
+    "nature_power": 403,
+    "secret_power_effect": 23,
+    "camouflage_type": 3
+  },
+  "24": {
+    "name": "Sky Pillar",
+    "nature_power": 403,
+    "secret_power_effect": 23,
+    "camouflage_type": 3
+  },
+  "25": {
+    "name": "Burial Ground",
+    "nature_power": 247,
+    "secret_power_effect": 9,
+    "camouflage_type": 8
+  },
+  "26": {
+    "name": "Puddle",
+    "nature_power": 426,
+    "secret_power_effect": 23,
+    "camouflage_type": 5
+  },
+  "27": {
+    "name": "Marsh",
+    "nature_power": 426,
+    "secret_power_effect": 23,
+    "camouflage_type": 5
+  },
+  "28": {
+    "name": "Swamp",
+    "nature_power": 426,
+    "secret_power_effect": 23,
+    "camouflage_type": 5
+  },
+  "29": {
+    "name": "Snow",
+    "nature_power": 58,
+    "secret_power_effect": 4,
+    "camouflage_type": 16
+  },
+  "3": {
+    "name": "Underwater",
+    "nature_power": 56,
+    "secret_power_effect": 21,
+    "camouflage_type": 12
+  },
+  "30": {
+    "name": "Ice",
+    "nature_power": 58,
+    "secret_power_effect": 4,
+    "camouflage_type": 16
+  },
+  "31": {
+    "name": "Volcano",
+    "nature_power": 436,
+    "secret_power_effect": 3,
+    "camouflage_type": 11
+  },
+  "32": {
+    "name": "Distortion World",
+    "nature_power": 161,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "33": {
+    "name": "Space",
+    "nature_power": 434,
+    "secret_power_effect": 9,
+    "camouflage_type": 17
+  },
+  "34": {
+    "name": "Ultra Space",
+    "nature_power": 473,
+    "secret_power_effect": 22,
+    "camouflage_type": 15
+  },
+  "4": {
+    "name": "Water",
+    "nature_power": 56,
+    "secret_power_effect": 21,
+    "camouflage_type": 12
+  },
+  "5": {
+    "name": "Pond",
+    "nature_power": 56,
+    "secret_power_effect": 21,
+    "camouflage_type": 12
+  },
+  "6": {
+    "name": "Mountain",
+    "nature_power": 414,
+    "secret_power_effect": 26,
+    "camouflage_type": 5
+  },
+  "7": {
+    "name": "Cave",
+    "nature_power": 408,
+    "secret_power_effect": 9,
+    "camouflage_type": 6
+  },
+  "8": {
+    "name": "Building",
+    "nature_power": 161,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  },
+  "9": {
+    "name": "Plain",
+    "nature_power": 161,
+    "secret_power_effect": 5,
+    "camouflage_type": 1
+  }
+}

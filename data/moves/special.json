@@ -1,0 +1,1255 @@
+{
+  "0": {
+    "name": "-",
+    "description": ".",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "target": 1,
+    "mirror_move_banned": true,
+    "metronome_banned": true,
+    "assist_banned": true,
+    "sketch_banned": true,
+    "battle_anim_script": "gBattleAnimMove_None"
+  },
+  "848": {
+    "name": "Car. Arrollante",
+    "description": "Gana impulso y se estrella contra el\nenemigo. El poder varía.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_BreakneckBlitz"
+  },
+  "849": {
+    "name": "Ráfaga Demo",
+    "description": "Empuja una esfera de energía contra\nel objetivo. El poder varía.",
+    "effect": 1,
+    "type": 2,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_AllOutPummeling"
+  },
+  "850": {
+    "name": "Picado Sónico",
+    "description": "Asciende a gran altura y se lanza sobre\nel objetivo. El poder varía.",
+    "effect": 1,
+    "type": 3,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SupersonicSkystrike"
+  },
+  "851": {
+    "name": "Dil. Corrosivo",
+    "description": "Sumerge al objetivo en un pantano\nvenenoso. El poder varía.",
+    "effect": 1,
+    "type": 4,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_AcidDownpour"
+  },
+  "852": {
+    "name": "Bar. Telúrica",
+    "description": "Se entierra profundamente y embiste\nal objetivo. El poder varía.",
+    "effect": 1,
+    "type": 5,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "sky_battle_banned": true,
+    "battle_anim_script": "gBattleAnimMove_TectonicRage"
+  },
+  "853": {
+    "name": "Ap. Gigalítico",
+    "description": "Derrumba una montaña de roca enorme\nsobre el enemigo. El poder varía.",
+    "effect": 1,
+    "type": 6,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_ContinentalCrush"
+  },
+  "854": {
+    "name": "Guadaña Sedosa",
+    "description": "Escupe hilos de seda para atrapar\nal enemigo. El poder varía.",
+    "effect": 1,
+    "type": 7,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SavageSpinOut"
+  },
+  "855": {
+    "name": "Presa Espectro",
+    "description": "Sus rencores más profundos atrapan\nal objetivo. El poder varía.",
+    "effect": 1,
+    "type": 8,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_NeverEndingNightmare"
+  },
+  "856": {
+    "name": "Hélice Trep",
+    "description": "Gira a gran velocidad y embiste al\nobjetivo. El poder varía.",
+    "effect": 1,
+    "type": 9,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_CorkscrewCrash"
+  },
+  "857": {
+    "name": "Hecat. Pírica",
+    "description": "Exhala fuego intenso hacia el\nobjetivo. El poder varía.",
+    "effect": 1,
+    "type": 11,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_InfernoOverdrive"
+  },
+  "858": {
+    "name": "Hidrov. Abisal",
+    "description": "Un enorme torbellino traga al\nobjetivo. El poder varía.",
+    "effect": 1,
+    "type": 12,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_HydroVortex"
+  },
+  "859": {
+    "name": "Megatón Floral",
+    "description": "Libera energía floral para\natacar. El poder varía.",
+    "effect": 1,
+    "type": 13,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_BloomDoom"
+  },
+  "860": {
+    "name": "G. Destructor",
+    "description": "Ataca con una potente descarga\neléctrica. El poder varía.",
+    "effect": 1,
+    "type": 14,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_GigavoltHavoc"
+  },
+  "861": {
+    "name": "Disruptor Psí",
+    "description": "Controla al objetivo para\ndañarlo. El poder varía.",
+    "effect": 1,
+    "type": 15,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_ShatteredPsyche"
+  },
+  "862": {
+    "name": "C. Despiadado",
+    "description": "Baja la temperatura y congela al\nobjetivo. El poder varía.",
+    "effect": 1,
+    "type": 16,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SubzeroSlammer"
+  },
+  "863": {
+    "name": "D. Devastador",
+    "description": "Genera un aura y ataca al\nobjetivo. El poder varía.",
+    "effect": 1,
+    "type": 17,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_DevastatingDrake"
+  },
+  "864": {
+    "name": "AgujeroNegro A",
+    "description": "Absorbe al objetivo con energía\noscura. El poder varía.",
+    "effect": 1,
+    "type": 18,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_BlackHoleEclipse"
+  },
+  "865": {
+    "name": "Arrumaco Sid",
+    "description": "Juega con el objetivo en un espacio\nencantador. El poder varía.",
+    "effect": 1,
+    "type": 19,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_TwinkleTackle"
+  },
+  "866": {
+    "name": "PikavoltioLetal",
+    "description": "Pikachu usa toda su electricidad\ny salta sobre el enemigo.",
+    "effect": 1,
+    "type": 14,
+    "category": 0,
+    "power": 210,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_Catastropika"
+  },
+  "867": {
+    "name": "Gigarrayo Fulminante",
+    "description": "Pikachu con gorra lanza una descarga.\nAlta prob. de crítico.",
+    "effect": 1,
+    "type": 14,
+    "category": 1,
+    "power": 195,
+    "target": 1,
+    "pp": 1,
+    "critical_hit_stage": 2,
+    "battle_anim_script": "gBattleAnimMove_10000000VoltThunderbolt"
+  },
+  "868": {
+    "name": "Surfeo Galvánico",
+    "description": "Raichu de Alola ataca con\ntodo. Provoca parálisis.",
+    "effect": 1,
+    "type": 14,
+    "category": 1,
+    "power": 175,
+    "target": 1,
+    "pp": 1,
+    "additional_effects": [
+      {
+        "move_effect": 5,
+        "chance": 100
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_StokedSparksurfer"
+  },
+  "869": {
+    "name": "Novena Potencia",
+    "description": "Eevee recibe energía de sus amigos.\nSube todas sus estadísticas.",
+    "effect": 295,
+    "type": 1,
+    "category": 2,
+    "target": 7,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_ExtremeEvoboost"
+  },
+  "870": {
+    "name": "Arrojo Intempestivo",
+    "description": "Snorlax se mueve con energía\ny ataca con toda su fuerza.",
+    "effect": 1,
+    "type": 1,
+    "category": 0,
+    "power": 210,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_PulverizingPancake"
+  },
+  "871": {
+    "name": "Supernova Original",
+    "description": "Mew ataca con fuerza total\ny activa campo psíquico.",
+    "effect": 1,
+    "type": 15,
+    "category": 1,
+    "power": 185,
+    "target": 1,
+    "pp": 1,
+    "additional_effects": [
+      {
+        "move_effect": 97,
+        "chance": 100
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GenesisSupernova"
+  },
+  "872": {
+    "name": "Aluvión Flechas Sombrías",
+    "description": "Decidueye lanza flechas con\ntoda su fuerza.",
+    "effect": 1,
+    "type": 8,
+    "category": 0,
+    "power": 180,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SinisterArrowRaid"
+  },
+  "873": {
+    "name": "Hiperplancha Oscura",
+    "description": "Incineroar se lanza contra\nel rival con toda su fuerza.",
+    "effect": 1,
+    "type": 18,
+    "category": 0,
+    "power": 180,
+    "target": 1,
+    "pp": 1,
+    "minimize_double_damage": true,
+    "battle_anim_script": "gBattleAnimMove_MaliciousMoonsault"
+  },
+  "874": {
+    "name": "Sinfonía Diva Marina",
+    "description": "Primarina invoca una gran\nmasa de agua al enemigo.",
+    "effect": 1,
+    "type": 12,
+    "category": 1,
+    "power": 195,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_OceanicOperetta"
+  },
+  "875": {
+    "name": "Tempestad Rocosa",
+    "description": "Lycanroc ataca con fuerza y\nelimina el campo activo.",
+    "effect": 327,
+    "type": 6,
+    "category": 0,
+    "power": 190,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SplinteredStormshards"
+  },
+  "876": {
+    "name": "Somanta Amistosa",
+    "description": "Mimikyu golpea al enemigo\ncon todo su cariño brutal.",
+    "effect": 1,
+    "type": 19,
+    "category": 0,
+    "power": 190,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_LetsSnuggleForever"
+  },
+  "877": {
+    "name": "Estruendo Implacable",
+    "description": "Kommo-o ataca con fuerza y\nsube todas sus estadísticas.",
+    "effect": 1,
+    "type": 17,
+    "category": 1,
+    "power": 185,
+    "target": 6,
+    "pp": 1,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "additional_effects": [
+      {
+        "move_effect": 34,
+        "self": true,
+        "chance": 100
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_ClangorousSoulblaze"
+  },
+  "878": {
+    "name": "Cólera del Guardián",
+    "description": "Los Guardianes reducen gran\nparte de los PS del enemigo.",
+    "effect": 31,
+    "type": 19,
+    "category": 1,
+    "power": 1,
+    "target": 1,
+    "pp": 1,
+    "argument": {
+      "damage_percentage": 75
+    },
+    "battle_anim_script": "gBattleAnimMove_GuardianOfAlola"
+  },
+  "879": {
+    "name": "Embestida Solar",
+    "description": "Solgaleo embiste con fuerza,\nignorando habilidades.",
+    "effect": 1,
+    "type": 9,
+    "category": 0,
+    "power": 200,
+    "target": 1,
+    "pp": 1,
+    "ignores_target_ability": true,
+    "battle_anim_script": "gBattleAnimMove_SearingSunrazeSmash"
+  },
+  "880": {
+    "name": "Deflagración Lunar",
+    "description": "Lunala lanza un ataque total\nque ignora habilidades.",
+    "effect": 1,
+    "type": 8,
+    "category": 1,
+    "power": 200,
+    "target": 1,
+    "pp": 1,
+    "ignores_target_ability": true,
+    "battle_anim_script": "gBattleAnimMove_MenacingMoonrazeMaelstrom"
+  },
+  "881": {
+    "name": "Fotodestrucción Apocalíptica",
+    "description": "Necrozma usa su mayor estad. de\nataque. Ignora habilidades.",
+    "effect": 282,
+    "type": 15,
+    "category": 1,
+    "power": 200,
+    "target": 1,
+    "pp": 1,
+    "ignores_target_ability": true,
+    "battle_anim_script": "gBattleAnimMove_LightThatBurnsTheSky"
+  },
+  "882": {
+    "name": "Constelación Robaalmas",
+    "description": "Marshadow golpea con puños y\npatadas a máxima potencia.",
+    "effect": 1,
+    "type": 8,
+    "category": 0,
+    "power": 195,
+    "target": 1,
+    "pp": 1,
+    "battle_anim_script": "gBattleAnimMove_SoulStealing7StarStrike"
+  },
+  "883": {
+    "name": "Maxibarrera",
+    "description": "Frena ataques, pero puede\nfallar si se usa sin parar.",
+    "effect": 86,
+    "type": 1,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "priority": 4,
+    "argument": {
+      "protect_method": 8
+    },
+    "battle_anim_script": "gBattleAnimMove_MaxGuard"
+  },
+  "884": {
+    "name": "Maxiataque",
+    "description": "Ataque Dinamax Normal.\nBaja la Velocidad del rival.",
+    "effect": 307,
+    "type": 1,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 87
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxStrike"
+  },
+  "885": {
+    "name": "Maxipuño",
+    "description": "Ataque Dinamax Lucha.\nSube el Ataque de aliados.",
+    "effect": 307,
+    "type": 2,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 80
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxKnuckle"
+  },
+  "886": {
+    "name": "Maxiciclón",
+    "description": "Ataque Dinamax Volador.\nSube la Velocidad de aliados.",
+    "effect": 307,
+    "type": 3,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 82
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxAirstream"
+  },
+  "887": {
+    "name": "Maxiácido",
+    "description": "Ataque Dinamax Veneno.\nSube el At. Esp. de aliados.",
+    "effect": 307,
+    "type": 4,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 83
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxOoze"
+  },
+  "888": {
+    "name": "Maxitemblor",
+    "description": "Ataque Dinamax Roca.\nDesata una tormenta de arena.",
+    "effect": 307,
+    "type": 5,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "sky_battle_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 84
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxQuake"
+  },
+  "889": {
+    "name": "Maxilito",
+    "description": "Ataque Dinamax de tipo Roca.\nDesata una tormenta de arena.",
+    "effect": 307,
+    "type": 6,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 92
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxRockfall"
+  },
+  "890": {
+    "name": "Maxinsecto",
+    "description": "Ataque Dinamax de tipo Bicho.\nBaja el At. Esp. del rival.",
+    "effect": 307,
+    "type": 7,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 88
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxFlutterby"
+  },
+  "891": {
+    "name": "Maxiespectro",
+    "description": "Ataque Dinamax Fantasma.\nBaja la Defensa del rival.",
+    "effect": 307,
+    "type": 8,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 86
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxPhantasm"
+  },
+  "892": {
+    "name": "Maximetal",
+    "description": "Ataque Dinamax Acero.\nSube la Defensa de aliados.",
+    "effect": 307,
+    "type": 9,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 81
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxSteelspike"
+  },
+  "893": {
+    "name": "Maxignición",
+    "description": "Ataque Dinamax de Fuego. Intensifica\nel sol durante 5 turnos.",
+    "effect": 307,
+    "type": 11,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 90
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxFlare"
+  },
+  "894": {
+    "name": "Maxichorro",
+    "description": "Ataque Dinamax Agua. Provoca\nlluvia durante 5 turnos.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 91
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxGeyser"
+  },
+  "895": {
+    "name": "Maxiflora",
+    "description": "Ataque Dinamax Planta.\nActiva el campo de hierba.",
+    "effect": 307,
+    "type": 13,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 95
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxOvergrowth"
+  },
+  "896": {
+    "name": "Maxitormenta",
+    "description": "Ataque Dinamax  Eléctrico.\nActiva el campo eléctrico.",
+    "effect": 307,
+    "type": 14,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 96
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxLightning"
+  },
+  "897": {
+    "name": "Maxionda",
+    "description": "Ataque Dinamax Psíquico.\nActiva el campo psíquico.",
+    "effect": 307,
+    "type": 15,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 97
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxMindstorm"
+  },
+  "898": {
+    "name": "Maxihelada",
+    "description": "Ataque Dinamax Hielo. Desata\ngranizo durante 5 turnos.",
+    "effect": 307,
+    "type": 16,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 93
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxHailstorm"
+  },
+  "899": {
+    "name": "Maxidraco",
+    "description": "Ataque Dinamax Dragón.\nBaja el Ataque del rival.",
+    "effect": 307,
+    "type": 17,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 85
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxWyrmwind"
+  },
+  "900": {
+    "name": "Maxisombra",
+    "description": "Ataque Dinamax Siniestro.\nBaja la Def. Esp. del rival.",
+    "effect": 307,
+    "type": 18,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 89
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxDarkness"
+  },
+  "901": {
+    "name": "Maxiestela",
+    "description": "Ataque Dinamax Hada.\nActiva el campo nebuloso.",
+    "effect": 307,
+    "type": 19,
+    "category": 0,
+    "power": 1,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 94
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_MaxStarfall"
+  },
+  "902": {
+    "name": "Gigalianas",
+    "description": "Ataque Gigamax de Venusaur.\nHiere durante 4 turnos.",
+    "effect": 307,
+    "type": 13,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 98
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxVineLash"
+  },
+  "903": {
+    "name": "Gigallamarada",
+    "description": "Ataque Gigamax de Charizard.\nHiere durante 4 turnos.",
+    "effect": 307,
+    "type": 11,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 99
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxWildfire"
+  },
+  "904": {
+    "name": "Gigacañonazo",
+    "description": "Ataque Gigamax de Blastoise.\nHiere durante 4 turnos.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 100
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxCannonade"
+  },
+  "905": {
+    "name": "Gigaestupor",
+    "description": "Ataque Gigamax de Butterfree.\nEnvenena, paraliza o duerme.",
+    "effect": 307,
+    "type": 7,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 101
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxBefuddle"
+  },
+  "906": {
+    "name": "Gigatronada",
+    "description": "Ataque Gigamax de Pikachu.\nParaliza a los oponentes.",
+    "effect": 307,
+    "type": 14,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 102
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxVoltCrash"
+  },
+  "907": {
+    "name": "Gigamonedas",
+    "description": "Ataque Gigamax de Meowth.\nConfunde y da dinero.",
+    "effect": 307,
+    "type": 1,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 103
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxGoldRush"
+  },
+  "908": {
+    "name": "Gigapuñición",
+    "description": "Ataque Gigamax de Machamp.\nSube la prob. de crítico.",
+    "effect": 307,
+    "type": 2,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 104
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxChiStrike"
+  },
+  "909": {
+    "name": "Gigaaparición",
+    "description": "Ataque Gigamax de Gengar.\nImpide huir al enemigo.",
+    "effect": 307,
+    "type": 8,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 105
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxTerror"
+  },
+  "910": {
+    "name": "Gigaespuma",
+    "description": "Ataque Gigamax de Kingler.\nBaja mucho la Veloc. rival.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 124
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxFoamBurst"
+  },
+  "911": {
+    "name": "Gigamelodía",
+    "description": "Ataque Gigamax de Lapras. Baja\nel daño durante 5 turnos.",
+    "effect": 307,
+    "type": 16,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 106
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxResonance"
+  },
+  "912": {
+    "name": "Gigaternura",
+    "description": "Ataque Gigamax de Eevee.\nEnamora a los oponentes.",
+    "effect": 307,
+    "type": 1,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 107
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxCuddle"
+  },
+  "913": {
+    "name": "Gigarreciclaje",
+    "description": "Ataque G-max de Snorlax.\nRecupera Bayas consumidas.",
+    "effect": 307,
+    "type": 1,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 108
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxReplenish"
+  },
+  "914": {
+    "name": "Gigapestilencia",
+    "description": "Ataque G-max de Garbodor.\nEnvenena a los oponentes.",
+    "effect": 307,
+    "type": 4,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 109
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxMalodor"
+  },
+  "915": {
+    "name": "Gigafundido",
+    "description": "Ataque Gigamax de Melmetal.\nImpide repetir el último ataque.",
+    "effect": 307,
+    "type": 9,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 123
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxMeltdown"
+  },
+  "916": {
+    "name": "Gigarredoble",
+    "description": "Ataque Gigamax de Rillaboom.\nIgnora la habilidad rival.",
+    "effect": 307,
+    "type": 13,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "ignores_target_ability": true,
+    "additional_effects": [
+      {
+        "move_effect": 126
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxDrumSolo"
+  },
+  "917": {
+    "name": "Gigaesfera ígnea",
+    "description": "Ataque Gigamax de Cinderace.\nIgnora la habilidad rival.",
+    "effect": 307,
+    "type": 11,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "ignores_target_ability": true,
+    "additional_effects": [
+      {
+        "move_effect": 126
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxFireball"
+  },
+  "918": {
+    "name": "Gigadisparo",
+    "description": "Ataque Gigamax de Inteleon.\nIgnora la habilidad rival.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "ignores_target_ability": true,
+    "additional_effects": [
+      {
+        "move_effect": 126
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxHydrosnipe"
+  },
+  "919": {
+    "name": "Gigahuracán",
+    "description": "Ataque Gigamax de Corviknight.\nElimina pantallas del rival.",
+    "effect": 307,
+    "type": 3,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 110
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxWindRage"
+  },
+  "920": {
+    "name": "Gigabóveda",
+    "description": "Ataque Gigamax de Orbeetle.\nActiva gravedad 5 turnos.",
+    "effect": 307,
+    "type": 15,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 114
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxGravitas"
+  },
+  "921": {
+    "name": "Gigatrampa rocas",
+    "description": "Ataque Gigamax de Drednaw.\nColoca rocas afiladas.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 122
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxStonesurge"
+  },
+  "922": {
+    "name": "Gigarroca ígnea",
+    "description": "Ataque Gigamax de Coalossal.\nDaña durante 4 turnos.",
+    "effect": 307,
+    "type": 6,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 115
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxVolcalith"
+  },
+  "923": {
+    "name": "Gigacorrosión",
+    "description": "Ataque Gigamax de Flapple.\nBaja la evasión del rival.",
+    "effect": 307,
+    "type": 13,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 118
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxTartness"
+  },
+  "924": {
+    "name": "Giganéctar",
+    "description": "Ataque Gigamax de Appletun.\nCura los estados del aliado.",
+    "effect": 307,
+    "type": 13,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 119
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxSweetness"
+  },
+  "925": {
+    "name": "Gigapolvareda",
+    "description": "Ataque Gigamax de Sandaconda.\nAtrapa en tormenta de arena.",
+    "effect": 307,
+    "type": 5,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 116
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxSandblast"
+  },
+  "926": {
+    "name": "Gigadescarga",
+    "description": "Ataque Gigamax de Toxtricity.\nEnvenena o paraliza al rival.",
+    "effect": 307,
+    "type": 14,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 111
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxStunShock"
+  },
+  "927": {
+    "name": "Gigacienfuegos",
+    "description": "G-max Centiskorch attack.\nAtrapa al rival en llamas.",
+    "effect": 307,
+    "type": 11,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 125
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxCentiferno"
+  },
+  "928": {
+    "name": "Gigacastigo",
+    "description": "Ataque Gigamax de Hatterene.\nConfunde al oponente.",
+    "effect": 307,
+    "type": 19,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 120
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxSmite"
+  },
+  "929": {
+    "name": "Gigasopor",
+    "description": "Ataque Gigamax Grimmsnarl.\nAdormece al enemigo.",
+    "effect": 307,
+    "type": 18,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 117
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxSnooze"
+  },
+  "930": {
+    "name": "Gigacolofón",
+    "description": "Ataque Gigamax de Alcremie.\nCura los PS del aliado.",
+    "effect": 307,
+    "type": 19,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 112
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxFinale"
+  },
+  "931": {
+    "name": "Gigatrampa acero",
+    "description": "Ataque Gigamax Copperajah.\nColoca púas de acero.",
+    "effect": 307,
+    "type": 9,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 121
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxSteelsurge"
+  },
+  "932": {
+    "name": "Gigadesgaste",
+    "description": "Ataque Gigamax Duraludon.\nReduce los PP del objetivo.",
+    "effect": 307,
+    "type": 17,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 113
+      }
+    ],
+    "battle_anim_script": "gBattleAnimMove_GMaxDepletion"
+  },
+  "933": {
+    "name": "Gigagolpe brusco",
+    "description": "Ataque Gigamax de Urshifu.\nIgnora Maxibarrera.",
+    "effect": 307,
+    "type": 18,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "ignores_protect": true,
+    "battle_anim_script": "gBattleAnimMove_GMaxOneBlow"
+  },
+  "934": {
+    "name": "Gigagolpe fluido",
+    "description": "Ataque Gigamax de Urshifu.\nIgnora Maxibarrera.",
+    "effect": 307,
+    "type": 12,
+    "category": 0,
+    "power": 10,
+    "target": 1,
+    "pp": 10,
+    "ignores_protect": true,
+    "battle_anim_script": "gBattleAnimMove_GMaxRapidFlow"
+  }
+}

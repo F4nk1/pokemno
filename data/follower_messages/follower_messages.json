@@ -1,0 +1,505 @@
+{
+  "angry": {
+    "messages": [
+      {
+        "text": "¡{STR_VAR_1} está rugiendo!"
+      },
+      {
+        "text": "¡{STR_VAR_1} está poniendo\ncara de enfado!"
+      },
+      {
+        "text": "A {STR_VAR_1} parece que\nalgo le enfada."
+      },
+      {
+        "text": "{STR_VAR_1} te aparta la cara,\ndesafiante.",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "{STR_VAR_1} está lloriqueando"
+      }
+    ]
+  },
+  "curious": {
+    "messages": [
+      {
+        "text": "¡Parece que {STR_VAR_1}\nbusca algo desesperadamente!",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡Tu POKéMON no miraba por\ndónde iba y chocó contigo!",
+        "script": "EventScript_FollowerPokingPlayer"
+      },
+      {
+        "text": "{STR_VAR_1} no deja de olisquear\n¿Es que hay algo cerca?"
+      },
+      {
+        "text": "{STR_VAR_1} está rodando una piedrita\nde manera juguetona."
+      },
+      {
+        "text": "{STR_VAR_1} mira alrededor\nbuscando algo…",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "{STR_VAR_1} te está olfateando."
+      },
+      {
+        "text": "{STR_VAR_1} parece estar un poco\nindeciso…"
+      }
+    ]
+  },
+  "happy": {
+    "messages": [
+      {
+        "text": "¡{STR_VAR_1} te hace cosquillas\nen la tripa!",
+        "script": "EventScript_FollowerPokingPlayer"
+      },
+      {
+        "text": "{STR_VAR_1} está feliz, pero se esconde."
+      },
+      {
+        "text": "{STR_VAR_1} va genial."
+      },
+      {
+        "text": "{STR_VAR_1} va tan serenamente."
+      },
+      {
+        "text": "¡Se nota que a {STR_VAR_1} le\nencanta pasear contigo!"
+      },
+      {
+        "text": "{STR_VAR_1} está radiante."
+      },
+      {
+        "text": "{STR_VAR_1} parece muy feliz."
+      },
+      {
+        "text": "{STR_VAR_1} se está esforzando."
+      },
+      {
+        "text": "{STR_VAR_1} está olisqueando\nlos alrededores.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡{STR_VAR_1} da saltos de alegría!",
+        "script": "EventScript_FollowerHopping"
+      },
+      {
+        "text": "¡{STR_VAR_1} sigue muy alegre!"
+      },
+      {
+        "text": "{STR_VAR_1} ha captado un\nolor especial."
+      },
+      {
+        "text": "{STR_VAR_1} te hurga por \nla camiseta.",
+        "script": "EventScript_FollowerPokingPlayer"
+      },
+      {
+        "text": "Tu {STR_VAR_1} se está\nestirando y relajándose.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡A {STR_VAR_1} le gusta liderar!"
+      },
+      {
+        "text": "{STR_VAR_1} lo está dando\ntodo para seguir contigo."
+      },
+      {
+        "text": "¡{STR_VAR_1} está felizmente\nabrazándose contigo!",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "¡{STR_VAR_1} es todo energía!"
+      },
+      {
+        "text": "¡{STR_VAR_1} está muy feliz!"
+      },
+      {
+        "text": "¡{STR_VAR_1} está tan feliz\nque brincotea!",
+        "script": "EventScript_FollowerFastHopping"
+      },
+      {
+        "text": "{STR_VAR_1} asintió lentamente."
+      },
+      {
+        "text": "{STR_VAR_1} está muy ansioso!"
+      },
+      {
+        "text": "{STR_VAR_1} está deambulando y\nescuchando los sonidos."
+      },
+      {
+        "text": "{STR_VAR_1} parece con interés\npor algo."
+      },
+      {
+        "text": "{STR_VAR_1} se está esforzando\nen seguir adelante."
+      },
+      {
+        "text": "¡{STR_VAR_1} te mira radiante!"
+      },
+      {
+        "text": "{STR_VAR_1} te mira feliz\ny parece sonreír."
+      },
+      {
+        "text": "{STR_VAR_1} disfruta del olor\nde las flores."
+      },
+      {
+        "text": "¡A {STR_VAR_1} le encanta\nverte a su lado!"
+      },
+      {
+        "text": "{STR_VAR_1} te miró y\nsonrió."
+      },
+      {
+        "text": "{STR_VAR_1} se acurruca contigo…",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "Tu {STR_VAR_1} parece disfrutar\ndel buen tiempo."
+      },
+      {
+        "text": "¡{STR_VAR_1} confía en ti!"
+      }
+    ]
+  },
+  "love": {
+    "messages": [
+      {
+        "text": "¡{STR_VAR_1} comenzó a acercarse!",
+        "script": "EventScript_FollowerGetCloser"
+      },
+      {
+        "text": "¡{STR_VAR_1} tiene las mejillas\nrosadas!"
+      },
+      {
+        "text": "¡Guau! {STR_VAR_1} te abrazó!",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "¡Guau! {STR_VAR_1} está juguetón!"
+      },
+      {
+        "text": "¡{STR_VAR_1} está frotándose contra\ntus piernas!",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "{STR_VAR_1} se sonroja."
+      },
+      {
+        "text": "¡Ah! {STR_VAR_1} te abraza!",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "{STR_VAR_1} te mira con\nadoración!"
+      },
+      {
+        "text": "{STR_VAR_1} se acercó más a ti.",
+        "script": "EventScript_FollowerGetCloser"
+      },
+      {
+        "text": "{STR_VAR_1} está cerca de\ntus pies."
+      }
+    ]
+  },
+  "music": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} está mostrando su\nagilidad!",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "{STR_VAR_1} se está moviendo\nalegremente!"
+      },
+      {
+        "text": "¡Guau! {STR_VAR_1} de repente comenzó\na bailar de alegría!",
+        "script": "EventScript_FollowerDance"
+      },
+      {
+        "text": "{STR_VAR_1} está manteniendo el paso!"
+      },
+      {
+        "text": "{STR_VAR_1} parece querer jugar\ncontigo.",
+        "script": "EventScript_FollowerHopping"
+      },
+      {
+        "text": "{STR_VAR_1} está saltando de alegría.",
+        "script": "EventScript_FollowerHopping"
+      },
+      {
+        "text": "{STR_VAR_1} está cantando y tarareando."
+      },
+      {
+        "text": "{STR_VAR_1} está mordisqueándote\nlos pies!"
+      },
+      {
+        "text": "{STR_VAR_1} se da la vuelta\ny te mira."
+      },
+      {
+        "text": "{STR_VAR_1} está esforzándose por mostrar\nsu gran poder!"
+      },
+      {
+        "text": "¡Guau! {STR_VAR_1} de repente bailó de\nalegría!",
+        "script": "EventScript_FollowerDance"
+      },
+      {
+        "text": "{STR_VAR_1} está alegre!"
+      },
+      {
+        "text": "{STR_VAR_1} está saltando de una\nmanera despreocupada!",
+        "script": "EventScript_FollowerHopping"
+      },
+      {
+        "text": "Parece que a {STR_VAR_1} le\nha venido un olor familiar…",
+        "script": "EventScript_FollowerNostalgia"
+      },
+      {
+        "text": "{STR_VAR_1} ama la lluvia."
+      }
+    ]
+  },
+  "neutral": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} está picoteando el\nsuelo constantemente.",
+        "script": "EventScript_FollowerPokeGround"
+      },
+      {
+        "text": "{STR_VAR_1} está de guardia."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando a la\nnada.",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "{STR_VAR_1} está deambulando.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡{STR_VAR_1} bosteza haciendo\nmucho ruido!"
+      },
+      {
+        "text": "{STR_VAR_1} mira a todos\nlados sin descanso.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "{STR_VAR_1} te está mirando\nsonriente."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando alrededor\ninquieto."
+      },
+      {
+        "text": "{STR_VAR_1} soltó un grito de batalla."
+      },
+      {
+        "text": "{STR_VAR_1} bailó una danza\nmaravillosa!",
+        "script": "EventScript_FollowerDance"
+      },
+      {
+        "text": "{STR_VAR_1} tiene mucha ansia."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando fijamente\na la distancia.",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "{STR_VAR_1} está alerta!"
+      },
+      {
+        "text": "{STR_VAR_1} miró a lo lejos y ¡ladró!",
+        "script": "EventScript_FollowerLookAwayBark"
+      }
+    ]
+  },
+  "pensive": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} está observando el suelo\ncon intensidad."
+      },
+      {
+        "text": "{STR_VAR_1} está observando el área.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "{STR_VAR_1} está mirando hacia abajo."
+      },
+      {
+        "text": "{STR_VAR_1} de alguna manera está\nluchando contra el sueño…"
+      },
+      {
+        "text": "{STR_VAR_1} parece estar deambulando."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando alrededor\nsin hacer caso.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡{STR_VAR_1} bostezó muy fuerte!"
+      },
+      {
+        "text": "{STR_VAR_1} está relajado."
+      },
+      {
+        "text": "{STR_VAR_1} te mira fijamente\na la cara."
+      },
+      {
+        "text": "{STR_VAR_1} te mira intensamente\na la cara."
+      },
+      {
+        "text": "{STR_VAR_1} está enfocando su\natención en ti."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando al\nvacío.",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "{STR_VAR_1} está olfateando el\nsuelo.",
+        "script": "EventScript_FollowerPokeGround"
+      },
+      {
+        "text": "Tu POKéMON está mirando con\nnla vista perdida.",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "{STR_VAR_1} tiene una mirada\npenetrante!"
+      },
+      {
+        "text": "{STR_VAR_1} está concentrado."
+      },
+      {
+        "text": "{STR_VAR_1} miró hacia aquí y\nasintió."
+      },
+      {
+        "text": "{STR_VAR_1} parece nervioso…"
+      },
+      {
+        "text": "{STR_VAR_1} está mirando tus pisadas."
+      },
+      {
+        "text": "{STR_VAR_1} te mira fijamente."
+      }
+    ]
+  },
+  "poisoned": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} está temblando por los\nefectos del veneno.",
+        "script": "EventScript_FollowerIsShivering"
+      }
+    ]
+  },
+  "sad": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} se ha mareado.",
+        "script": "EventScript_FollowerDizzy"
+      },
+      {
+        "text": "{STR_VAR_1} te está pisando\nlos pies!"
+      },
+      {
+        "text": "{STR_VAR_1} parece que se cansa."
+      },
+      {
+        "text": "{STR_VAR_1} no está feliz."
+      },
+      {
+        "text": "¡{STR_VAR_1} está dando tumbos!\n"
+      },
+      {
+        "text": "¡Parece que {STR_VAR_1}\nestá a punto de caerse!"
+      },
+      {
+        "text": "{STR_VAR_1} hace un gran esfuerzo\n para seguirte el ritmo…"
+      },
+      {
+        "text": "{STR_VAR_1} parece un manojo\nde nervios."
+      }
+    ]
+  },
+  "surprise": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} está en peligro de\ncaerse!"
+      },
+      {
+        "text": "{STR_VAR_1} chocó contigo!",
+        "script": "EventScript_FollowerPokingPlayer"
+      },
+      {
+        "text": "{STR_VAR_1} no se acostumbra\na su nombre."
+      },
+      {
+        "text": "{STR_VAR_1} está mirando hacia abajo."
+      },
+      {
+        "text": "¡Tu POKéMON tropezó y casi\nse cae!"
+      },
+      {
+        "text": "¡{STR_VAR_1} ha percibido algo\ny aúlla!"
+      },
+      {
+        "text": "¡{STR_VAR_1} parece revitalizado!"
+      },
+      {
+        "text": "{STR_VAR_1} de repente se dio la vuelta\ny empezó a ladrar!",
+        "script": "EventScript_FollowerLookAwayBark"
+      },
+      {
+        "text": "{STR_VAR_1} de repente se dio la vuelta!",
+        "script": "EventScript_FollowerLookAway"
+      },
+      {
+        "text": "¡Tu POKéMON se sorprendió de que le\nhablaras de repente!"
+      },
+      {
+        "text": "Sniff sniff, ¡algo huele\nrealmente bien!",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡{STR_VAR_1} tiene energías\nrenovadas!"
+      },
+      {
+        "text": "{STR_VAR_1} está tambaleándose y\nparece a punto de caerse."
+      },
+      {
+        "text": "{STR_VAR_1} está en peligro de\ncaerse."
+      },
+      {
+        "text": "{STR_VAR_1} está caminando con\ncautela."
+      },
+      {
+        "text": "{STR_VAR_1} se está poniendo tenso\npor la energía nerviosa."
+      },
+      {
+        "text": "{STR_VAR_1} sintió algo extraño\ny se sorprendió!"
+      },
+      {
+        "text": "{STR_VAR_1} está asustado y se\nacurrucó contigo!",
+        "script": "EventScript_FollowerCuddling"
+      },
+      {
+        "text": "{STR_VAR_1} está sintiendo una\npresencia inusual…"
+      },
+      {
+        "text": "{STR_VAR_1} se está poniendo tenso\npor la energía nerviosa.",
+        "script": "EventScript_FollowerLookAround"
+      },
+      {
+        "text": "¡{STR_VAR_1} parece sorprenderse\npor la lluvia!"
+      }
+    ]
+  },
+  "upset": {
+    "messages": [
+      {
+        "text": "{STR_VAR_1} parece triste…"
+      },
+      {
+        "text": "{STR_VAR_1} está haciendo pucheros…"
+      },
+      {
+        "text": "{STR_VAR_1} está helándose…",
+        "script": "EventScript_FollowerIsShivering"
+      },
+      {
+        "text": "{STR_VAR_1} se está cubriendo de la lluvia\ncon la hierba."
+      }
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "1": {
+    "price": 200,
+    "secondary_id": 1,
+    "description": "Herramienta para\ncapturar Pokémon\nsalvajes.",
+    "name": "Poké Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "10": {
+    "price": 1000,
+    "secondary_id": 10,
+    "description": "Funciona bien en\nlugares oscuros.",
+    "name": "Ocaso Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "11": {
+    "price": 1000,
+    "secondary_id": 11,
+    "description": "Aumenta efectividad\ncon el paso de los\nturnos.",
+    "name": "Turno Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "12": {
+    "price": 1000,
+    "secondary_id": 12,
+    "description": "Funciona genial si\nes el primer turno.",
+    "name": "Veloz Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "13": {
+    "price": 1000,
+    "secondary_id": 13,
+    "description": "Funciona mejor si\nya habías capturado\na ese Pokémon.",
+    "name": "Acopio Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "14": {
+    "price": 3000,
+    "secondary_id": 14,
+    "description": "Es acogedora, y hace\na los Pokémon más\namigables.",
+    "name": "Lujo Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "15": {
+    "secondary_id": 15,
+    "description": "Funciona mejor con\nPokémon de nivel\nbajo.",
+    "name": "Nivel Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "16": {
+    "secondary_id": 16,
+    "description": "Está diseñada\nespecialmente para\npescar.",
+    "name": "Cebo Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "17": {
+    "secondary_id": 17,
+    "description": "Diseñada para\nPokémon que aman\nla Piedra Lunar.",
+    "name": "Luna Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "18": {
+    "secondary_id": 18,
+    "description": "Hace a los Pokémon\nmás amigables al\ncapturarlos.",
+    "name": "Amigo Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "19": {
+    "secondary_id": 19,
+    "description": "Funciona mejor si el\nPokémon es de género\nopuesto.",
+    "name": "Amor Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "2": {
+    "price": 600,
+    "secondary_id": 2,
+    "description": "Buena para atrapar\nPokémon con mayor\níndice de captura.",
+    "name": "Super Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "20": {
+    "secondary_id": 20,
+    "description": "Funciona mejor en\nPokémon que sean\nveloces.",
+    "name": "Rapid Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "21": {
+    "secondary_id": 21,
+    "description": "Diseñada para\ncapturar Pokémon\nmuy pesados.",
+    "name": "Peso Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "22": {
+    "secondary_id": 22,
+    "description": "Funciona mejor si el\nPokémon duerme.",
+    "name": "Ensueño Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "23": {
+    "secondary_id": 23,
+    "description": "Poké Ball especial\nde la Zona Safari.\nNo se usa fuera.",
+    "name": "Safari Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "24": {
+    "secondary_id": 24,
+    "description": "Se usa solo en el\nConcurso Cazabichos.",
+    "name": "Competi Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "25": {
+    "secondary_id": 25,
+    "description": "Poké Ball especial\ndel Parque Compi.",
+    "name": "Parque Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "26": {
+    "secondary_id": 26,
+    "description": "Diseñada para\ncazar Ultra Entes.",
+    "name": "Ente Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "27": {
+    "secondary_id": 27,
+    "description": "Poké Ball rara que\nse creó para\nconmemorar algo.",
+    "name": "Gloria Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "3": {
+    "price": 800,
+    "secondary_id": 3,
+    "description": "Mejor para atrapar\nPokémon con mayor\níndice de captura.",
+    "name": "Ultra Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "4": {
+    "secondary_id": 4,
+    "description": "La mejor para\natrapar Pokémon\nsin fallar.",
+    "name": "Master Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "5": {
+    "price": 20,
+    "secondary_id": 5,
+    "description": "Rara, creada en\nconmemoración de\nalgún evento.",
+    "name": "Honor Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "6": {
+    "price": 300,
+    "secondary_id": 6,
+    "description": "Una Poké Ball que\ncura al Pokémon\natrapado.",
+    "name": "Sana Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "7": {
+    "price": 1000,
+    "secondary_id": 7,
+    "description": "Funciona bien\ncon Pokémon de\ntipo Agua y Bicho.",
+    "name": "Malla Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "8": {
+    "price": 1000,
+    "secondary_id": 8,
+    "description": "Una Poké Ball que\nfunciona mejor con\nPokémon más débiles.",
+    "name": "Nido Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "828": {
+    "description": "Poké Ball inusual\nque viajó a través\ndel espacio-tiempo.",
+    "name": "Extraña Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  },
+  "9": {
+    "price": 1000,
+    "secondary_id": 9,
+    "description": "Funciona mejor\ncon Pokémon del\nfondo del mar.",
+    "name": "Buceo Ball",
+    "pocket": 1,
+    "type": 4,
+    "battle_usage": 8
+  }
+}

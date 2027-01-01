@@ -1,0 +1,6621 @@
+{
+  "1024": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1025": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1026": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1027": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1028": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1029": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1030": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1031": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1032": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1033": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1034": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1035": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1036": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1037": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1038": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1039": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1040": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1041": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1042": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1043": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1044": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1045": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1046": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1047": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1048": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1049": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1050": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "1371": {
+    "base_hp": 130,
+    "base_attack": 75,
+    "base_defense": 60,
+    "base_speed": 20,
+    "base_sp_attack": 45,
+    "base_sp_defense": 100,
+    "types": [
+      4,
+      5
+    ],
+    "catch_rate": 90,
+    "exp_yield": 151,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      38,
+      11,
+      109
+    ],
+    "category_name": "Pez Púas",
+    "species_name": "Clodsire",
+    "nat_dex_num": 980,
+    "height": 18,
+    "weight": 2230,
+    "body_color": 5
+  },
+  "1372": {
+    "base_hp": 120,
+    "base_attack": 90,
+    "base_defense": 70,
+    "base_speed": 60,
+    "base_sp_attack": 110,
+    "base_sp_defense": 70,
+    "types": [
+      1,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 260,
+    "ev_yield_hp": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      291,
+      296,
+      157
+    ],
+    "category_name": "Grancuello",
+    "species_name": "Farigiraf",
+    "nat_dex_num": 981,
+    "height": 32,
+    "weight": 1600,
+    "body_color": 5
+  },
+  "1373": {
+    "base_hp": 125,
+    "base_attack": 100,
+    "base_defense": 80,
+    "base_speed": 55,
+    "base_sp_attack": 85,
+    "base_sp_defense": 75,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 182,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      32,
+      50,
+      155
+    ],
+    "category_name": "Serptierra",
+    "species_name": "Dudunsparce",
+    "nat_dex_num": 982,
+    "height": 36,
+    "weight": 392,
+    "description": "Para expulsar a los intrusos de su\nmadriguera, infla sus largos y finos\npulmones y luego libera el aire de\ngolpe en una intensa y explosiva ráfaga.",
+    "body_color": 2,
+    "form_species_ids": [
+      1373,
+      1374
+    ]
+  },
+  "1374": {
+    "base_hp": 125,
+    "base_attack": 100,
+    "base_defense": 80,
+    "base_speed": 55,
+    "base_sp_attack": 85,
+    "base_sp_defense": 75,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 182,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      32,
+      50,
+      155
+    ],
+    "category_name": "Serptierra",
+    "species_name": "Dudunsparce",
+    "nat_dex_num": 982,
+    "height": 45,
+    "weight": 474,
+    "description": "En un estudio reciente se descubrió\nque el número de segmentos de su\ncuerpo está determinado por su\ngenética.",
+    "body_color": 2,
+    "form_species_ids": [
+      1373,
+      1374
+    ]
+  },
+  "1405": {
+    "base_hp": 55,
+    "base_attack": 45,
+    "base_defense": 45,
+    "base_speed": 15,
+    "base_sp_attack": 25,
+    "base_sp_defense": 25,
+    "types": [
+      4,
+      5
+    ],
+    "catch_rate": 255,
+    "exp_yield": 42,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      38,
+      11,
+      109
+    ],
+    "category_name": "Pez Veneno",
+    "species_name": "Wooper",
+    "nat_dex_num": 194,
+    "height": 4,
+    "weight": 110,
+    "description": "After losing a territorial struggle,\nWooper began living on land.\nThe Pokémon changed over time, developing\na poisonous film to protect its body.",
+    "body_color": 5,
+    "pokemon_jump_type": 3,
+    "is_paldean_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 1371
+      }
+    ],
+    "form_species_ids": [
+      194,
+      1405
+    ]
+  },
+  "1424": {
+    "base_hp": 113,
+    "base_attack": 70,
+    "base_defense": 120,
+    "base_speed": 52,
+    "base_sp_attack": 135,
+    "base_sp_defense": 65,
+    "types": [
+      5,
+      1
+    ],
+    "catch_rate": 5,
+    "exp_yield": 278,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 0,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      300,
+      0,
+      0
+    ],
+    "category_name": "Turba",
+    "species_name": "Ursaluna",
+    "nat_dex_num": 901,
+    "height": 27,
+    "weight": 3330,
+    "description": "Se protege el cuerpo con una\ncapa de barro tan dura como el\nhierro. Su ojo izquierdo le\npermite ver en la oscuridad.",
+    "body_color": 5,
+    "form_species_ids": [
+      901,
+      1424
+    ]
+  },
+  "152": {
+    "base_hp": 45,
+    "base_attack": 49,
+    "base_defense": 65,
+    "base_speed": 45,
+    "base_sp_attack": 49,
+    "base_sp_defense": 65,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 64,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      7
+    ],
+    "abilities": [
+      65,
+      0,
+      102
+    ],
+    "category_name": "Hoja",
+    "species_name": "Chikorita",
+    "nat_dex_num": 152,
+    "height": 9,
+    "weight": 64,
+    "description": "Al luchar, agita la hoja de la cabeza para\nimpresionar al rival, pero también libera\nuna suave fragancia que apacigua los\nánimos y crea un ambiente amistoso.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 16,
+        "target_species": 153
+      }
+    ]
+  },
+  "1528": {
+    "base_hp": 80,
+    "base_attack": 92,
+    "base_defense": 115,
+    "base_speed": 80,
+    "base_sp_attack": 143,
+    "base_sp_defense": 115,
+    "types": [
+      13,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 263,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      7
+    ],
+    "abilities": [
+      65,
+      0,
+      102
+    ],
+    "category_name": "Herb",
+    "species_name": "Meganium",
+    "nat_dex_num": 154,
+    "height": 24,
+    "weight": 2010,
+    "description": "This Pokémon can fire a tremendously\npowerful Solar Beam from its four\nflowers. Another name for this is\nMega Sol Cannon.",
+    "body_color": 3,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      154,
+      1528
+    ]
+  },
+  "1529": {
+    "base_hp": 85,
+    "base_attack": 160,
+    "base_defense": 125,
+    "base_speed": 78,
+    "base_sp_attack": 89,
+    "base_sp_defense": 93,
+    "types": [
+      12,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_attack": 2,
+    "ev_yield_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      125
+    ],
+    "category_name": "Double Jaw",
+    "species_name": "Feraligatr",
+    "nat_dex_num": 160,
+    "height": 23,
+    "weight": 1088,
+    "description": "With its arms and hoodlike fin, this\nPokémon forms a gigantic set of jaws\nwith a bite 10 times as powerful\nas Mega Feraligatr's actual jaws.",
+    "body_color": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      160,
+      1529
+    ]
+  },
+  "153": {
+    "base_hp": 60,
+    "base_attack": 62,
+    "base_defense": 80,
+    "base_speed": 60,
+    "base_sp_attack": 63,
+    "base_sp_defense": 80,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      7
+    ],
+    "abilities": [
+      65,
+      0,
+      102
+    ],
+    "category_name": "Hoja",
+    "species_name": "Bayleef",
+    "nat_dex_num": 153,
+    "height": 12,
+    "weight": 158,
+    "description": "Tiene un collar de hojas alrededor del\ncuello y un brote de un árbol en cada\nuna de ellas. La fragancia que desprenden\nestos brotes anima a la gente.",
+    "body_color": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 32,
+        "target_species": 154
+      }
+    ]
+  },
+  "1530": {
+    "base_hp": 65,
+    "base_attack": 140,
+    "base_defense": 110,
+    "base_speed": 110,
+    "base_sp_attack": 40,
+    "base_sp_defense": 100,
+    "types": [
+      9,
+      3
+    ],
+    "catch_rate": 25,
+    "exp_yield": 163,
+    "ev_yield_defense": 2,
+    "item_rare": 441,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      51,
+      5,
+      133
+    ],
+    "category_name": "Armor Bird",
+    "species_name": "Skarmory",
+    "nat_dex_num": 227,
+    "height": 17,
+    "weight": 404,
+    "description": "Due to the effects of Mega Evolution,\nits pincers have taken a more\ndiabolical form, ripping anything\nthey pierce to shreds.",
+    "body_color": 7,
+    "enemy_mon_elevation": 6,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      227,
+      1530
+    ]
+  },
+  "154": {
+    "base_hp": 80,
+    "base_attack": 82,
+    "base_defense": 100,
+    "base_speed": 80,
+    "base_sp_attack": 83,
+    "base_sp_defense": 100,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 263,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      7
+    ],
+    "abilities": [
+      65,
+      0,
+      102
+    ],
+    "category_name": "Hierba",
+    "species_name": "Meganium",
+    "nat_dex_num": 154,
+    "height": 18,
+    "weight": 1005,
+    "description": "La fragancia de su flor aplaca y suaviza\nlos ánimos. Al luchar, libera más cantidad\nde esencia calmante para anular el\nespíritu de combate de su oponente.",
+    "body_color": 3,
+    "form_species_ids": [
+      154,
+      1528
+    ]
+  },
+  "155": {
+    "base_hp": 39,
+    "base_attack": 52,
+    "base_defense": 43,
+    "base_speed": 65,
+    "base_sp_attack": 60,
+    "base_sp_defense": 50,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "ev_yield_speed": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      18
+    ],
+    "category_name": "Ratónfuego",
+    "species_name": "Cyndaquil",
+    "nat_dex_num": 155,
+    "height": 5,
+    "weight": 79,
+    "description": "Se protege con el fuego que le arde en\nel lomo. Si está enfadado, las llamas son\nfieras, pero, si está cansado, solo suelta\nchispas que no llegan a inflamarse.",
+    "body_color": 2,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 14,
+        "target_species": 156
+      }
+    ]
+  },
+  "156": {
+    "base_hp": 58,
+    "base_attack": 64,
+    "base_defense": 58,
+    "base_speed": 80,
+    "base_sp_attack": 80,
+    "base_sp_defense": 65,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_speed": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      18
+    ],
+    "category_name": "Volcán",
+    "species_name": "Quilava",
+    "nat_dex_num": 156,
+    "height": 9,
+    "weight": 190,
+    "description": "Intimida a sus rivales con la intensidad\nde sus llamas y sus ráfagas de aire ígneo.\nEs capaz de esquivar ataques con gran\nagilidad al tiempo que abrasa al rival.",
+    "body_color": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 157,
+        "params": [
+          {
+            "condition": 38,
+            "arg1": 9
+          }
+        ]
+      },
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 997,
+        "params": [
+          {
+            "condition": 37,
+            "arg1": 9
+          }
+        ]
+      }
+    ]
+  },
+  "157": {
+    "base_hp": 78,
+    "base_attack": 84,
+    "base_defense": 78,
+    "base_speed": 100,
+    "base_sp_attack": 109,
+    "base_sp_defense": 85,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 267,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      18
+    ],
+    "category_name": "Volcán",
+    "species_name": "Typhlosion",
+    "nat_dex_num": 157,
+    "height": 17,
+    "weight": 795,
+    "description": "Se oculta tras un trémulo haz de calor que\ncrea mediante intensas y sofocantes\nllamaradas. Provoca explosiones\nabrasadoras que reducen todo a cenizas.",
+    "body_color": 2,
+    "form_species_ids": [
+      157,
+      997
+    ]
+  },
+  "158": {
+    "base_hp": 50,
+    "base_attack": 65,
+    "base_defense": 64,
+    "base_speed": 43,
+    "base_sp_attack": 44,
+    "base_sp_defense": 48,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 63,
+    "ev_yield_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      125
+    ],
+    "category_name": "Fauces",
+    "species_name": "Totodile",
+    "nat_dex_num": 158,
+    "height": 6,
+    "weight": 95,
+    "description": "Tiene un cuerpo pequeño, pero fuertes\nmandíbulas. A veces, piensa que solo está\ndando un mordisquito de nada y hace\nunas heridas bastante considerables.",
+    "body_color": 1,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 159
+      }
+    ]
+  },
+  "159": {
+    "base_hp": 65,
+    "base_attack": 80,
+    "base_defense": 80,
+    "base_speed": 58,
+    "base_sp_attack": 59,
+    "base_sp_defense": 63,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      125
+    ],
+    "category_name": "Fauces",
+    "species_name": "Croconaw",
+    "nat_dex_num": 159,
+    "height": 11,
+    "weight": 250,
+    "description": "Si le clava los colmillos a su presa,\nes imposible que huya, porque crecen\nhacia adentro con forma de anzuelo:\nuna vez hincados no hay escapatoria.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 160
+      }
+    ]
+  },
+  "160": {
+    "base_hp": 85,
+    "base_attack": 105,
+    "base_defense": 100,
+    "base_speed": 78,
+    "base_sp_attack": 79,
+    "base_sp_defense": 83,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_attack": 2,
+    "ev_yield_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      125
+    ],
+    "category_name": "Fauces",
+    "species_name": "Feraligatr",
+    "nat_dex_num": 160,
+    "height": 23,
+    "weight": 888,
+    "description": "Intimida a su rival abriendo sus grandes\nfauces. Al luchar, golpea el suelo con\nsus gruesas y fuertes patas traseras, y\ncarga rápidamente contra el enemigo.",
+    "body_color": 1,
+    "form_species_ids": [
+      160,
+      1529
+    ]
+  },
+  "161": {
+    "base_hp": 35,
+    "base_attack": 46,
+    "base_defense": 34,
+    "base_speed": 20,
+    "base_sp_attack": 35,
+    "base_sp_defense": 45,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 43,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      50,
+      51,
+      119
+    ],
+    "category_name": "Explorador",
+    "species_name": "Sentret",
+    "nat_dex_num": 161,
+    "height": 8,
+    "weight": 60,
+    "description": "No duerme a menos que otro haga guardia.\nEl que hace de centinela lo despertará\nsi hay peligro. Si se separa de su manada,\nes incapaz de dormir, presa del miedo.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 15,
+        "target_species": 162
+      }
+    ]
+  },
+  "162": {
+    "base_hp": 85,
+    "base_attack": 76,
+    "base_defense": 64,
+    "base_speed": 90,
+    "base_sp_attack": 45,
+    "base_sp_defense": 55,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 90,
+    "exp_yield": 145,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      50,
+      51,
+      119
+    ],
+    "category_name": "Alargado",
+    "species_name": "Furret",
+    "nat_dex_num": 162,
+    "height": 18,
+    "weight": 325,
+    "description": "Es de constitución delgada, lo que le sirve\nen combate para escabullirse con gran\nhabilidad por cualquier hueco y escapar.\nAunque tiene patas cortas, es ágil y veloz.",
+    "body_color": 5
+  },
+  "163": {
+    "base_hp": 60,
+    "base_attack": 30,
+    "base_defense": 30,
+    "base_speed": 50,
+    "base_sp_attack": 36,
+    "base_sp_defense": 56,
+    "types": [
+      1,
+      3
+    ],
+    "catch_rate": 255,
+    "exp_yield": 52,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      15,
+      51,
+      110
+    ],
+    "category_name": "Búho",
+    "species_name": "Hoothoot",
+    "nat_dex_num": 163,
+    "height": 7,
+    "weight": 212,
+    "description": "Tiene un órgano interno que percibe\nla rotación de la tierra. Por esta\nrazón, Hoothoot es capaz de ulular\ntodos los días a la misma hora.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 164
+      }
+    ]
+  },
+  "164": {
+    "base_hp": 100,
+    "base_attack": 50,
+    "base_defense": 50,
+    "base_speed": 70,
+    "base_sp_attack": 86,
+    "base_sp_defense": 96,
+    "types": [
+      1,
+      3
+    ],
+    "catch_rate": 90,
+    "exp_yield": 158,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      15,
+      51,
+      110
+    ],
+    "category_name": "Búho",
+    "species_name": "Noctowl",
+    "nat_dex_num": 164,
+    "height": 16,
+    "weight": 408,
+    "description": "Puede cazar en la oscuridad y es que tiene\nuna vista privilegiada que le permite ver\nsin apenas luz. Posee unas alas ligeras y\nflexibles que casi no hacen ruido al volar.",
+    "body_color": 5
+  },
+  "165": {
+    "base_hp": 40,
+    "base_attack": 20,
+    "base_defense": 30,
+    "base_speed": 55,
+    "base_sp_attack": 40,
+    "base_sp_defense": 80,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 255,
+    "exp_yield": 53,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      48,
+      155
+    ],
+    "category_name": "5estrellas",
+    "species_name": "Ledyba",
+    "nat_dex_num": 165,
+    "height": 10,
+    "weight": 108,
+    "description": "Segrega un fluido por los seis puntos de\nunión que tiene entre patas y cuerpo.\nAl variar la esencia de este, consigue\nexpresar abiertamente su estado de ánimo.",
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 166
+      }
+    ]
+  },
+  "166": {
+    "base_hp": 55,
+    "base_attack": 35,
+    "base_defense": 50,
+    "base_speed": 85,
+    "base_sp_attack": 55,
+    "base_sp_defense": 110,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 90,
+    "exp_yield": 137,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      48,
+      89
+    ],
+    "category_name": "5estrellas",
+    "species_name": "Ledian",
+    "nat_dex_num": 166,
+    "height": 14,
+    "weight": 356,
+    "description": "Dicen que, en zonas de aire puro donde se\nven las estrellas, hay grandes grupos de\nLedian. Y es que estos Pokémon usan la luz\nde las estrellas como fuente de energía.",
+    "enemy_mon_elevation": 10
+  },
+  "167": {
+    "base_hp": 40,
+    "base_attack": 60,
+    "base_defense": 40,
+    "base_speed": 30,
+    "base_sp_attack": 40,
+    "base_sp_defense": 40,
+    "types": [
+      7,
+      4
+    ],
+    "catch_rate": 255,
+    "exp_yield": 50,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      15,
+      97
+    ],
+    "category_name": "escupehilo",
+    "species_name": "Spinarak",
+    "nat_dex_num": 167,
+    "height": 5,
+    "weight": 85,
+    "description": "La tela que teje puede considerarse como\nsu segundo sistema nervioso. Dicen que\nadivina qué presa ha caído en su red por\nlas vibraciones de los hilos de la tela.",
+    "body_color": 3,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 22,
+        "target_species": 168
+      }
+    ]
+  },
+  "168": {
+    "base_hp": 70,
+    "base_attack": 90,
+    "base_defense": 70,
+    "base_speed": 40,
+    "base_sp_attack": 60,
+    "base_sp_defense": 70,
+    "types": [
+      7,
+      4
+    ],
+    "catch_rate": 90,
+    "exp_yield": 140,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      15,
+      97
+    ],
+    "category_name": "Pata larga",
+    "species_name": "Ariados",
+    "nat_dex_num": 168,
+    "height": 11,
+    "weight": 335,
+    "description": "Ariados tiene unas patas con forma de\ngarfio que le permiten correr por techos\ny superficies verticales. Oprime al rival\ncon una tela de araña fina y resistente."
+  },
+  "170": {
+    "base_hp": 75,
+    "base_attack": 38,
+    "base_defense": 38,
+    "base_speed": 67,
+    "base_sp_attack": 56,
+    "base_sp_defense": 56,
+    "types": [
+      12,
+      14
+    ],
+    "catch_rate": 190,
+    "exp_yield": 66,
+    "ev_yield_hp": 1,
+    "item_rare": 398,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      10,
+      35,
+      11
+    ],
+    "category_name": "Rape",
+    "species_name": "Chinchou",
+    "nat_dex_num": 170,
+    "height": 5,
+    "weight": 120,
+    "description": "Cuando detecta peligro, descarga\nelectricidad positiva y negativa por sus\ndos antenas. Vive en zonas profundas\na las que no llega la luz del sol.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 27,
+        "target_species": 171
+      }
+    ]
+  },
+  "171": {
+    "base_hp": 125,
+    "base_attack": 58,
+    "base_defense": 58,
+    "base_speed": 67,
+    "base_sp_attack": 76,
+    "base_sp_defense": 76,
+    "types": [
+      12,
+      14
+    ],
+    "catch_rate": 75,
+    "exp_yield": 161,
+    "ev_yield_hp": 2,
+    "item_rare": 398,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      10,
+      35,
+      11
+    ],
+    "category_name": "Luz",
+    "species_name": "Lanturn",
+    "nat_dex_num": 171,
+    "height": 12,
+    "weight": 225,
+    "description": "Las esferas brillantes que tiene en la\ncabeza emiten luz y se forman a partir de\nsu aleta dorsal. Este Pokémon logra\niluminar las profundidades abisales.",
+    "body_color": 1
+  },
+  "175": {
+    "base_hp": 35,
+    "base_attack": 20,
+    "base_defense": 65,
+    "base_speed": 20,
+    "base_sp_attack": 40,
+    "base_sp_defense": 65,
+    "types": [
+      19,
+      19
+    ],
+    "catch_rate": 190,
+    "exp_yield": 49,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      55,
+      32,
+      105
+    ],
+    "category_name": "Bolapicuda",
+    "species_name": "Togepi",
+    "nat_dex_num": 175,
+    "height": 3,
+    "weight": 15,
+    "description": "Usa la compasión y la alegría que emanan\nde la gente y de los Pokémon como energía.\nAlmacena sentimientos positivos en su\ninterior y después los comparte con otros.",
+    "body_color": 8,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 176,
+        "params": [
+          {
+            "condition": 3,
+            "arg1": 160
+          }
+        ]
+      }
+    ]
+  },
+  "176": {
+    "base_hp": 55,
+    "base_attack": 40,
+    "base_defense": 85,
+    "base_speed": 40,
+    "base_sp_attack": 80,
+    "base_sp_defense": 105,
+    "types": [
+      19,
+      3
+    ],
+    "catch_rate": 75,
+    "exp_yield": 142,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      4,
+      6
+    ],
+    "abilities": [
+      55,
+      32,
+      105
+    ],
+    "category_name": "Felicidad",
+    "species_name": "Togetic",
+    "nat_dex_num": 176,
+    "height": 6,
+    "weight": 32,
+    "description": "Dicen que Togetic es un Pokémon\nque trae buena suerte y que, si detecta\na alguien que tenga un corazón puro,\nviene para compartir su alegría con él.",
+    "body_color": 8,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 218,
+        "target_species": 468
+      }
+    ]
+  },
+  "177": {
+    "base_hp": 40,
+    "base_attack": 50,
+    "base_defense": 45,
+    "base_speed": 70,
+    "base_sp_attack": 70,
+    "base_sp_defense": 45,
+    "types": [
+      15,
+      3
+    ],
+    "catch_rate": 190,
+    "exp_yield": 64,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      28,
+      48,
+      156
+    ],
+    "category_name": "Pajarito",
+    "species_name": "Natu",
+    "nat_dex_num": 177,
+    "height": 2,
+    "weight": 20,
+    "description": "Da saltitos por los árboles bajos de la\nsabana para picotear los brotes nuevos.\nLos ojos de un Natu dan la sensación\nde estar siempre observando algo.",
+    "body_color": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 25,
+        "target_species": 178
+      }
+    ]
+  },
+  "178": {
+    "base_hp": 65,
+    "base_attack": 75,
+    "base_defense": 70,
+    "base_speed": 95,
+    "base_sp_attack": 95,
+    "base_sp_defense": 70,
+    "types": [
+      15,
+      3
+    ],
+    "catch_rate": 75,
+    "exp_yield": 165,
+    "ev_yield_speed": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      28,
+      48,
+      156
+    ],
+    "category_name": "Místico",
+    "species_name": "Xatu",
+    "nat_dex_num": 178,
+    "height": 15,
+    "weight": 150,
+    "description": "Tiene el enigmático poder de prever\nel futuro. Gente de distintos sitios ha\ncreído durante mucho tiempo que los \nXatu eran mensajeros de otro mundo.",
+    "body_color": 3
+  },
+  "179": {
+    "base_hp": 55,
+    "base_attack": 40,
+    "base_defense": 40,
+    "base_speed": 35,
+    "base_sp_attack": 65,
+    "base_sp_defense": 45,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 235,
+    "exp_yield": 56,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      9,
+      0,
+      57
+    ],
+    "category_name": "Lana",
+    "species_name": "Mareep",
+    "nat_dex_num": 179,
+    "height": 6,
+    "weight": 78,
+    "description": "Tiene un pelaje lanudo y suave que\nproduce carga estática por el roce. Cuanto\nmás se carga de electricidad estática,\nmás brilla la bombilla que lleva en la cola.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 15,
+        "target_species": 180
+      }
+    ]
+  },
+  "180": {
+    "base_hp": 70,
+    "base_attack": 55,
+    "base_defense": 55,
+    "base_speed": 45,
+    "base_sp_attack": 80,
+    "base_sp_defense": 60,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 120,
+    "exp_yield": 128,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      9,
+      0,
+      57
+    ],
+    "category_name": "Lana",
+    "species_name": "Flaaffy",
+    "nat_dex_num": 180,
+    "height": 8,
+    "weight": 133,
+    "description": "La calidad de su lana varía para generar\nelectricidad estática con poca cantidad\nde lana. Las zonas donde no hay pelaje\nestán protegidas contra la electricidad.",
+    "body_color": 9,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 181
+      }
+    ]
+  },
+  "181": {
+    "base_hp": 90,
+    "base_attack": 75,
+    "base_defense": 85,
+    "base_speed": 55,
+    "base_sp_attack": 115,
+    "base_sp_defense": 90,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 45,
+    "exp_yield": 255,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      9,
+      0,
+      57
+    ],
+    "category_name": "Luz",
+    "species_name": "Ampharos",
+    "nat_dex_num": 181,
+    "height": 14,
+    "weight": 615,
+    "description": "Desprende tanta luz que es posible verlo\ndesde el espacio. Antes, la gente usaba\nsu luz como sistema de comunicación con\nel que enviaba señales a gran distancia.",
+    "body_color": 2,
+    "form_species_ids": [
+      181,
+      921
+    ]
+  },
+  "183": {
+    "base_hp": 70,
+    "base_attack": 20,
+    "base_defense": 50,
+    "base_speed": 40,
+    "base_sp_attack": 20,
+    "base_sp_defense": 50,
+    "types": [
+      12,
+      19
+    ],
+    "catch_rate": 190,
+    "exp_yield": 88,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      6
+    ],
+    "abilities": [
+      47,
+      37,
+      157
+    ],
+    "category_name": "Ratón-Agua",
+    "species_name": "Marill",
+    "nat_dex_num": 183,
+    "height": 4,
+    "weight": 85,
+    "description": "Está cubierto de una piel impermeable.\nGracias a ella, puede nadar a gran\nvelocidad sin que le afecte la resistencia\nque pueda ofrecer el agua.",
+    "body_color": 1,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 184
+      }
+    ]
+  },
+  "184": {
+    "base_hp": 100,
+    "base_attack": 50,
+    "base_defense": 80,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 80,
+    "types": [
+      12,
+      19
+    ],
+    "catch_rate": 75,
+    "exp_yield": 210,
+    "ev_yield_hp": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      6
+    ],
+    "abilities": [
+      47,
+      37,
+      157
+    ],
+    "category_name": "Conejoagua",
+    "species_name": "Azumarill",
+    "nat_dex_num": 184,
+    "height": 8,
+    "weight": 285,
+    "description": "Está casi todo el día en el agua.\nEl dibujo y el color que tiene le sirven\nde camuflaje, por lo que resulta difícil\nque algún rival lo encuentre en el agua.",
+    "body_color": 1
+  },
+  "185": {
+    "base_hp": 70,
+    "base_attack": 100,
+    "base_defense": 115,
+    "base_speed": 30,
+    "base_sp_attack": 30,
+    "base_sp_defense": 65,
+    "types": [
+      6,
+      6
+    ],
+    "catch_rate": 65,
+    "exp_yield": 144,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      5,
+      69,
+      155
+    ],
+    "category_name": "Imitación",
+    "species_name": "Sudowoodo",
+    "nat_dex_num": 185,
+    "height": 12,
+    "weight": 380,
+    "description": "Se camufla adoptando la imagen de un árbol\npara que no le ataque ningún enemigo.\nEl problema viene en invierno: las patas se\nle ven verdes y es fácil identificarle.",
+    "body_color": 5
+  },
+  "187": {
+    "base_hp": 35,
+    "base_attack": 35,
+    "base_defense": 40,
+    "base_speed": 50,
+    "base_sp_attack": 35,
+    "base_sp_defense": 55,
+    "types": [
+      13,
+      3
+    ],
+    "catch_rate": 255,
+    "exp_yield": 50,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      34,
+      102,
+      151
+    ],
+    "category_name": "Algadón",
+    "species_name": "Hoppip",
+    "nat_dex_num": 187,
+    "height": 4,
+    "weight": 5,
+    "description": "Flota en el aire y se deja llevar. Si percibe\nque el viento va a soplar con fuerza,\nentrelaza sus hojas con otros para hacer\nresistencia y evitar salir volando.",
+    "body_color": 9,
+    "enemy_mon_elevation": 15,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 188
+      }
+    ]
+  },
+  "188": {
+    "base_hp": 55,
+    "base_attack": 45,
+    "base_defense": 50,
+    "base_speed": 80,
+    "base_sp_attack": 45,
+    "base_sp_defense": 65,
+    "types": [
+      13,
+      3
+    ],
+    "catch_rate": 120,
+    "exp_yield": 119,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      34,
+      102,
+      151
+    ],
+    "category_name": "Algadón",
+    "species_name": "Skiploom",
+    "nat_dex_num": 188,
+    "height": 6,
+    "weight": 10,
+    "description": "Florece si la temperatura llega a 18 grados\ncentígrados. La apertura de los pétalos\nvaría según la temperatura que haga, por\nlo que la gente lo usa como termómetro.",
+    "body_color": 3,
+    "enemy_mon_elevation": 15,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 27,
+        "target_species": 189
+      }
+    ]
+  },
+  "189": {
+    "base_hp": 75,
+    "base_attack": 55,
+    "base_defense": 70,
+    "base_speed": 110,
+    "base_sp_attack": 55,
+    "base_sp_defense": 95,
+    "types": [
+      13,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 230,
+    "ev_yield_speed": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      34,
+      102,
+      151
+    ],
+    "category_name": "Algadón",
+    "species_name": "Jumpluff",
+    "nat_dex_num": 189,
+    "height": 8,
+    "weight": 30,
+    "description": "Jumpluff se vale de los cálidos vientos\ndel sur para volar a tierras lejanas.\nSi llega a zonas de aire frío en pleno\nvuelo, descenderá y tomará tierra.",
+    "body_color": 1,
+    "enemy_mon_elevation": 9
+  },
+  "190": {
+    "base_hp": 55,
+    "base_attack": 70,
+    "base_defense": 55,
+    "base_speed": 85,
+    "base_sp_attack": 40,
+    "base_sp_defense": 55,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 72,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      50,
+      53,
+      92
+    ],
+    "category_name": "Cola larga",
+    "species_name": "Aipom",
+    "nat_dex_num": 190,
+    "height": 8,
+    "weight": 115,
+    "description": "Su cola termina en una especie de mano\na la que puede dar muy buen uso. Pero,\ncomo se ha acostumbrado a usarla mucho,\nlas de verdad se le han vuelto algo torpes.",
+    "body_color": 6,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 424,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 458
+          }
+        ]
+      }
+    ]
+  },
+  "191": {
+    "base_hp": 30,
+    "base_attack": 30,
+    "base_defense": 30,
+    "base_speed": 30,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 235,
+    "exp_yield": 36,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      7,
+      7
+    ],
+    "abilities": [
+      34,
+      94,
+      48
+    ],
+    "category_name": "Semilla",
+    "species_name": "Sunkern",
+    "nat_dex_num": 191,
+    "height": 3,
+    "weight": 18,
+    "description": "Intenta moverse poco para conservar los\nnutrientes que ha guardado en su interior\ny poder evolucionar. Ni siquiera come:\nsolo se alimenta del rocío de la mañana.",
+    "body_color": 2,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 216,
+        "target_species": 192
+      }
+    ]
+  },
+  "192": {
+    "base_hp": 75,
+    "base_attack": 75,
+    "base_defense": 55,
+    "base_speed": 30,
+    "base_sp_attack": 105,
+    "base_sp_defense": 85,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 120,
+    "exp_yield": 149,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      7,
+      7
+    ],
+    "abilities": [
+      34,
+      94,
+      48
+    ],
+    "category_name": "Sol",
+    "species_name": "Sunflora",
+    "nat_dex_num": 192,
+    "height": 8,
+    "weight": 85,
+    "description": "Transforma la energía solar en nutrientes.\nDe día, cuando hace calor, está en\ncontinuo movimiento. Solo se detiene\ncuando comienza a anochecer.",
+    "body_color": 2
+  },
+  "193": {
+    "base_hp": 65,
+    "base_attack": 65,
+    "base_defense": 45,
+    "base_speed": 95,
+    "base_sp_attack": 75,
+    "base_sp_defense": 45,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 75,
+    "exp_yield": 78,
+    "ev_yield_speed": 1,
+    "item_rare": 474,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      3,
+      14,
+      119
+    ],
+    "category_name": "Ala clara",
+    "species_name": "Yanma",
+    "nat_dex_num": 193,
+    "height": 12,
+    "weight": 380,
+    "description": "Tiene un ángulo de visión de 360 grados.\nEs capaz de pararse de repente y cambiar\nde dirección mientras vuela, lo que le\nresulta útil para dar caza a sus presas.",
+    "enemy_mon_elevation": 13,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 469,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 246
+          }
+        ]
+      }
+    ]
+  },
+  "194": {
+    "base_hp": 55,
+    "base_attack": 45,
+    "base_defense": 45,
+    "base_speed": 15,
+    "base_sp_attack": 25,
+    "base_sp_defense": 25,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 255,
+    "exp_yield": 42,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      6,
+      11,
+      109
+    ],
+    "category_name": "Pez agua",
+    "species_name": "Wooper",
+    "nat_dex_num": 194,
+    "height": 4,
+    "weight": 85,
+    "description": "Suele vivir en el agua, pero también es\nposible verle en tierra en busca de comida.\nCuando está en terreno firme, se cubre\ncon una película viscosa y tóxica.",
+    "body_color": 1,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 195
+      }
+    ],
+    "form_species_ids": [
+      194,
+      1405
+    ]
+  },
+  "195": {
+    "base_hp": 95,
+    "base_attack": 85,
+    "base_defense": 85,
+    "base_speed": 35,
+    "base_sp_attack": 65,
+    "base_sp_defense": 65,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 90,
+    "exp_yield": 151,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      6,
+      11,
+      109
+    ],
+    "category_name": "Pez agua",
+    "species_name": "Quagsire",
+    "nat_dex_num": 195,
+    "height": 14,
+    "weight": 750,
+    "description": "Quagsire caza dejando las fauces\nabiertas en el agua y esperando a que su\npresa entre sin darse cuenta. Como se\nqueda quieto, no pasa mucha hambre.",
+    "body_color": 1
+  },
+  "198": {
+    "base_hp": 60,
+    "base_attack": 85,
+    "base_defense": 42,
+    "base_speed": 91,
+    "base_sp_attack": 85,
+    "base_sp_defense": 42,
+    "types": [
+      18,
+      3
+    ],
+    "catch_rate": 30,
+    "exp_yield": 81,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      15,
+      105,
+      158
+    ],
+    "category_name": "Oscuridad",
+    "species_name": "Murkrow",
+    "nat_dex_num": 198,
+    "height": 5,
+    "weight": 21,
+    "description": "Murkrow ha sido temido y repudiado por\ntodos porque se cree que da mala suerte.\nLe encanta todo lo que resplandece. \nA las mujeres les roba los anillos.",
+    "body_color": 4,
+    "enemy_mon_elevation": 12,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 219,
+        "target_species": 430
+      }
+    ]
+  },
+  "200": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 60,
+    "base_speed": 85,
+    "base_sp_attack": 85,
+    "base_sp_defense": 85,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 87,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Chirrido",
+    "species_name": "Misdreavus",
+    "nat_dex_num": 200,
+    "height": 7,
+    "weight": 10,
+    "description": "Asusta a la gente gritando y sollozando.\nDicen que usa las esferas rojas para\nabsorber los sentimientos de temor de\nsus enemigos y alimentarse con ellos.",
+    "body_color": 7,
+    "enemy_mon_elevation": 12,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 219,
+        "target_species": 429
+      }
+    ]
+  },
+  "201": {
+    "base_hp": 48,
+    "base_attack": 72,
+    "base_defense": 48,
+    "base_speed": 48,
+    "base_sp_attack": 72,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 225,
+    "exp_yield": 118,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Símbolo",
+    "species_name": "Unown",
+    "nat_dex_num": 201,
+    "height": 5,
+    "weight": 50,
+    "description": "Este Pokémon tiene forma de caracteres\nde textos antiguos. Aunque sigue la\ninvestigación, es un misterio cuál surgió\nprimero: los escritos o los Unown.",
+    "body_color": 4,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "form_species_ids": [
+      201,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050
+    ]
+  },
+  "202": {
+    "base_hp": 190,
+    "base_attack": 33,
+    "base_defense": 58,
+    "base_speed": 33,
+    "base_sp_attack": 33,
+    "base_sp_defense": 58,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      23,
+      0,
+      140
+    ],
+    "category_name": "Paciente",
+    "species_name": "Wobbuffet",
+    "nat_dex_num": 202,
+    "height": 13,
+    "weight": 285,
+    "description": "Generalmente es dócil, pero si recibe un\nataque en su cola negra, Wobbuffet se\ndefenderá con ferocidad. Se guarece\nen cuevas hasta que anochece.",
+    "body_color": 1,
+    "teaching_type": 1
+  },
+  "203": {
+    "base_hp": 70,
+    "base_attack": 80,
+    "base_defense": 65,
+    "base_speed": 85,
+    "base_sp_attack": 90,
+    "base_sp_defense": 65,
+    "types": [
+      1,
+      15
+    ],
+    "catch_rate": 60,
+    "exp_yield": 159,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      39,
+      48,
+      157
+    ],
+    "category_name": "Grancuello",
+    "species_name": "Girafarig",
+    "nat_dex_num": 203,
+    "height": 15,
+    "weight": 415,
+    "description": "Girafarig es herbívoro: come hierba\ny brotes de los árboles. Mientras se\nalimenta, mueve la cola como si también\nmasticara y tragara con ella.",
+    "body_color": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 1372,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 814
+          }
+        ]
+      }
+    ]
+  },
+  "204": {
+    "base_hp": 50,
+    "base_attack": 65,
+    "base_defense": 90,
+    "base_speed": 15,
+    "base_sp_attack": 35,
+    "base_sp_defense": 35,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 190,
+    "exp_yield": 58,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      5,
+      0,
+      142
+    ],
+    "category_name": "Larva",
+    "species_name": "Pineco",
+    "nat_dex_num": 204,
+    "height": 6,
+    "weight": 72,
+    "description": "Permanece colgado de la rama de un árbol\nesperando a su presa. Si alguien sacude el\nárbol en el que está comiendo y le molesta,\nse tira al suelo y explota sin más.",
+    "body_color": 7,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 31,
+        "target_species": 205
+      }
+    ]
+  },
+  "205": {
+    "base_hp": 75,
+    "base_attack": 90,
+    "base_defense": 140,
+    "base_speed": 40,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      7,
+      9
+    ],
+    "catch_rate": 75,
+    "exp_yield": 163,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      5,
+      0,
+      142
+    ],
+    "category_name": "Larva",
+    "species_name": "Forretress",
+    "nat_dex_num": 205,
+    "height": 12,
+    "weight": 1258,
+    "description": "Se esconde dentro de su concha de acero\nreforzado. Solo la abre para atrapar a su\npresa, pero ocurre tan rápido que no da\ntiempo a ver su interior.",
+    "body_color": 6
+  },
+  "206": {
+    "base_hp": 100,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 45,
+    "base_sp_attack": 65,
+    "base_sp_defense": 65,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 190,
+    "exp_yield": 145,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      32,
+      50,
+      155
+    ],
+    "category_name": "Serptierra",
+    "species_name": "Dunsparce",
+    "nat_dex_num": 206,
+    "height": 15,
+    "weight": 140,
+    "description": "La cola es un taladro que usa para\nenterrarse de espaldas en el suelo.\nSe sabe que su nido tiene una forma muy\ncompleja y está a gran profundidad.",
+    "body_color": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 1373,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 813
+          },
+          {
+            "condition": 32
+          }
+        ]
+      },
+      {
+        "method": 1,
+        "target_species": 1374,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 813
+          },
+          {
+            "condition": 33
+          }
+        ]
+      }
+    ]
+  },
+  "207": {
+    "base_hp": 65,
+    "base_attack": 75,
+    "base_defense": 105,
+    "base_speed": 85,
+    "base_sp_attack": 35,
+    "base_sp_defense": 65,
+    "types": [
+      5,
+      3
+    ],
+    "catch_rate": 60,
+    "exp_yield": 86,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      52,
+      8,
+      17
+    ],
+    "category_name": "Escorpiala",
+    "species_name": "Gligar",
+    "nat_dex_num": 207,
+    "height": 11,
+    "weight": 648,
+    "description": "Planea por el aire sin hacer ruido.\nSe agarra a la cara del rival con las garras\ntraseras y las pinzas delanteras,\ninyectándole veneno por el aguijón.",
+    "body_color": 6,
+    "enemy_mon_elevation": 8,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 472,
+        "params": [
+          {
+            "condition": 1,
+            "arg1": 3
+          },
+          {
+            "condition": 7,
+            "arg1": 493
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 493,
+        "target_species": 472,
+        "params": [
+          {
+            "condition": 1,
+            "arg1": 3
+          }
+        ]
+      }
+    ]
+  },
+  "209": {
+    "base_hp": 60,
+    "base_attack": 80,
+    "base_defense": 50,
+    "base_speed": 30,
+    "base_sp_attack": 40,
+    "base_sp_defense": 40,
+    "types": [
+      19,
+      19
+    ],
+    "catch_rate": 190,
+    "exp_yield": 60,
+    "ev_yield_attack": 1,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      22,
+      50,
+      155
+    ],
+    "category_name": "Hada",
+    "species_name": "Snubbull",
+    "nat_dex_num": 209,
+    "height": 6,
+    "weight": 78,
+    "description": "Al tener los colmillos por fuera, Snubbull\nda miedo y espanta, aterrados, a los\nPokémon pequeños. Aunque a él parece que\nle da un poco de pena que salgan huyendo.",
+    "body_color": 9,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 23,
+        "target_species": 210
+      }
+    ]
+  },
+  "210": {
+    "base_hp": 90,
+    "base_attack": 120,
+    "base_defense": 75,
+    "base_speed": 45,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      19,
+      19
+    ],
+    "catch_rate": 75,
+    "exp_yield": 158,
+    "ev_yield_attack": 2,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      22,
+      95,
+      155
+    ],
+    "category_name": "Hada",
+    "species_name": "Granbull",
+    "nat_dex_num": 210,
+    "height": 14,
+    "weight": 487,
+    "description": "Tiene una mandíbula inferior enorme y\ncolmillos pesados que le hacen inclinar\nla cabeza hacia atrás para compensar\nel peso. Si no le asustan, no muerde.",
+    "body_color": 6
+  },
+  "211": {
+    "base_hp": 65,
+    "base_attack": 95,
+    "base_defense": 85,
+    "base_speed": 85,
+    "base_sp_attack": 55,
+    "base_sp_defense": 55,
+    "types": [
+      12,
+      4
+    ],
+    "catch_rate": 45,
+    "exp_yield": 88,
+    "ev_yield_attack": 1,
+    "item_rare": 432,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      38,
+      33,
+      22
+    ],
+    "category_name": "Globo",
+    "species_name": "Qwilfish",
+    "nat_dex_num": 211,
+    "height": 5,
+    "weight": 39,
+    "description": "Bebe agua, se hincha y usa la presión\ndel agua que ha tragado para lanzar\nplumas tóxicas a través de la piel.\nPara Qwilfish, nadar es todo un desafío.",
+    "body_color": 7,
+    "form_species_ids": [
+      211,
+      998
+    ]
+  },
+  "213": {
+    "base_hp": 20,
+    "base_attack": 10,
+    "base_defense": 230,
+    "base_speed": 5,
+    "base_sp_attack": 10,
+    "base_sp_defense": 230,
+    "types": [
+      7,
+      6
+    ],
+    "catch_rate": 190,
+    "exp_yield": 177,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 1,
+    "item_common": 53,
+    "item_rare": 53,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      5,
+      82,
+      126
+    ],
+    "category_name": "Moho",
+    "species_name": "Shuckle",
+    "nat_dex_num": 213,
+    "height": 6,
+    "weight": 205,
+    "description": "Se esconde bajo las rocas, oculto en su\ncaparazón, para comerse las bayas que ha\nrecolectado. Las Bayas se mezclan con\nsus fluidos corporales y originan zumo.",
+    "body_color": 2,
+    "pokemon_jump_type": 3
+  },
+  "214": {
+    "base_hp": 80,
+    "base_attack": 125,
+    "base_defense": 75,
+    "base_speed": 85,
+    "base_sp_attack": 40,
+    "base_sp_defense": 95,
+    "types": [
+      7,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 175,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      62,
+      153
+    ],
+    "category_name": "Cuerno",
+    "species_name": "Heracross",
+    "nat_dex_num": 214,
+    "height": 15,
+    "weight": 540,
+    "description": "Va en grupo al bosque en busca de la dulce\nsavia de los árboles. Cubierto con una\ncoraza dura como el acero, luce su cuerno\norgulloso y voltea con él a los rivales.",
+    "body_color": 1,
+    "form_species_ids": [
+      214,
+      924
+    ]
+  },
+  "215": {
+    "base_hp": 55,
+    "base_attack": 95,
+    "base_defense": 55,
+    "base_speed": 115,
+    "base_sp_attack": 35,
+    "base_sp_defense": 75,
+    "types": [
+      18,
+      16
+    ],
+    "catch_rate": 60,
+    "exp_yield": 86,
+    "ev_yield_speed": 1,
+    "item_rare": 462,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      39,
+      51,
+      124
+    ],
+    "category_name": "Garra-Filo",
+    "species_name": "Sneasel",
+    "nat_dex_num": 215,
+    "height": 9,
+    "weight": 280,
+    "description": "Trepa a los árboles clavando en la\ncorteza sus garras curvadas. Busca\nnidos desprovistos de vigilancia paterna\npara robar huevos y comérselos.",
+    "body_color": 4,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 461,
+        "params": [
+          {
+            "condition": 1,
+            "arg1": 3
+          },
+          {
+            "condition": 7,
+            "arg1": 492
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 492,
+        "target_species": 461,
+        "params": [
+          {
+            "condition": 1,
+            "arg1": 3
+          }
+        ]
+      }
+    ],
+    "form_species_ids": [
+      215,
+      999
+    ]
+  },
+  "216": {
+    "base_hp": 60,
+    "base_attack": 80,
+    "base_defense": 50,
+    "base_speed": 40,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 120,
+    "exp_yield": 66,
+    "ev_yield_attack": 1,
+    "item_rare": 153,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      95,
+      118
+    ],
+    "category_name": "Osito",
+    "species_name": "Teddiursa",
+    "nat_dex_num": 216,
+    "height": 6,
+    "weight": 88,
+    "description": "Le encanta chuparse las palmas, que tiene\nllenas de dulce miel. Teddiursa fabrica\nla suya propia mezclando frutos y el polen\nrecogido por Beedrill.",
+    "body_color": 5,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 217
+      }
+    ]
+  },
+  "217": {
+    "base_hp": 90,
+    "base_attack": 130,
+    "base_defense": 75,
+    "base_speed": 55,
+    "base_sp_attack": 75,
+    "base_sp_defense": 75,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 60,
+    "exp_yield": 175,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      62,
+      95,
+      127
+    ],
+    "category_name": "Hibernante",
+    "species_name": "Ursaring",
+    "nat_dex_num": 217,
+    "height": 18,
+    "weight": 1258,
+    "description": "En los bosques que habita, dicen que hay\narroyos y árboles gigantes donde guarda\nsu alimento. A diario, pasea por el bosque\npara recolectar comida.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 797,
+        "target_species": 901,
+        "params": [
+          {
+            "condition": 37,
+            "arg1": 9
+          },
+          {
+            "condition": 1,
+            "arg1": 3
+          }
+        ]
+      },
+      {
+        "method": 0,
+        "target_species": 1424
+      }
+    ]
+  },
+  "218": {
+    "base_hp": 40,
+    "base_attack": 40,
+    "base_defense": 40,
+    "base_speed": 20,
+    "base_sp_attack": 70,
+    "base_sp_defense": 40,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 190,
+    "exp_yield": 50,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      40,
+      49,
+      133
+    ],
+    "category_name": "Lava",
+    "species_name": "Slugma",
+    "nat_dex_num": 218,
+    "height": 7,
+    "weight": 350,
+    "description": "Es una especie de Pokémon que vive en\nzonas volcánicas. Si su cuerpo se enfría,\nla piel se le endurece y lo inmoviliza. Para\nevitarlo, duerme cerca de donde hay magma.",
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 38,
+        "target_species": 219
+      }
+    ]
+  },
+  "219": {
+    "base_hp": 60,
+    "base_attack": 50,
+    "base_defense": 120,
+    "base_speed": 30,
+    "base_sp_attack": 90,
+    "base_sp_defense": 80,
+    "types": [
+      11,
+      6
+    ],
+    "catch_rate": 75,
+    "exp_yield": 151,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      40,
+      49,
+      133
+    ],
+    "category_name": "Lava",
+    "species_name": "Magcargo",
+    "nat_dex_num": 219,
+    "height": 8,
+    "weight": 550,
+    "description": "El caparazón que lleva es magma\nsolidificado. Los miles de años que lleva\nviviendo en cráteres volcánicos han hecho\ndel cuerpo de Magcargo puro magma."
+  },
+  "220": {
+    "base_hp": 50,
+    "base_attack": 50,
+    "base_defense": 40,
+    "base_speed": 50,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      16,
+      5
+    ],
+    "catch_rate": 225,
+    "exp_yield": 50,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      12,
+      81,
+      47
+    ],
+    "category_name": "Cerdo",
+    "species_name": "Swinub",
+    "nat_dex_num": 220,
+    "height": 4,
+    "weight": 65,
+    "description": "Busca alimento frotando el hocico contra\nel suelo. Su comida preferida es una seta\nque crece bajo la hierba marchita. A veces,\nal frotar, descubre fuentes termales.",
+    "body_color": 5,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 33,
+        "target_species": 221
+      }
+    ]
+  },
+  "221": {
+    "base_hp": 100,
+    "base_attack": 100,
+    "base_defense": 80,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      16,
+      5
+    ],
+    "catch_rate": 75,
+    "exp_yield": 158,
+    "ev_yield_hp": 1,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      12,
+      81,
+      47
+    ],
+    "category_name": "Puerco",
+    "species_name": "Piloswine",
+    "nat_dex_num": 221,
+    "height": 11,
+    "weight": 558,
+    "description": "Está cubierto por un pelaje tupido y de\nlargas cerdas que le permite soportar el\nfrío. Usa los colmillos para desenterrar\nlos alimentos cubiertos por el hielo.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 473,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 246
+          }
+        ]
+      }
+    ]
+  },
+  "222": {
+    "base_hp": 65,
+    "base_attack": 55,
+    "base_defense": 95,
+    "base_speed": 35,
+    "base_sp_attack": 65,
+    "base_sp_defense": 95,
+    "types": [
+      12,
+      6
+    ],
+    "catch_rate": 60,
+    "exp_yield": 144,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 457,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      9
+    ],
+    "abilities": [
+      55,
+      30,
+      144
+    ],
+    "category_name": "Coral",
+    "species_name": "Corsola",
+    "nat_dex_num": 222,
+    "height": 6,
+    "weight": 50,
+    "description": "Corsola vive en las cálidas aguas de los\nmares del Sur. Cuando hay contaminación,\nlas bellas ramas coralinas que le cubren\nse decoloran y se caen a pedazos.",
+    "body_color": 9,
+    "form_species_ids": [
+      222,
+      986
+    ]
+  },
+  "223": {
+    "base_hp": 35,
+    "base_attack": 65,
+    "base_defense": 35,
+    "base_speed": 65,
+    "base_sp_attack": 65,
+    "base_sp_defense": 35,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 190,
+    "exp_yield": 60,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      12
+    ],
+    "abilities": [
+      55,
+      97,
+      141
+    ],
+    "category_name": "Reactor",
+    "species_name": "Remoraid",
+    "nat_dex_num": 223,
+    "height": 6,
+    "weight": 120,
+    "description": "Traga agua y usa los abdominales para\nlanzarla rápido contra una presa que esté\nen el aire. Cuando va a evolucionar, se deja\narrastrar por la corriente de los ríos.",
+    "body_color": 7,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 25,
+        "target_species": 224
+      }
+    ]
+  },
+  "224": {
+    "base_hp": 75,
+    "base_attack": 105,
+    "base_defense": 75,
+    "base_speed": 45,
+    "base_sp_attack": 105,
+    "base_sp_defense": 75,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 75,
+    "exp_yield": 168,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      12
+    ],
+    "abilities": [
+      21,
+      97,
+      141
+    ],
+    "category_name": "Reactor",
+    "species_name": "Octillery",
+    "nat_dex_num": 224,
+    "height": 9,
+    "weight": 285,
+    "description": "Se apodera de su enemigo con los\ntentáculos y lo deja inmovilizado antes de\npropinarle el golpe final. Si el rival es muy\nfuerte, le escupe tinta para escapar."
+  },
+  "225": {
+    "base_hp": 45,
+    "base_attack": 55,
+    "base_defense": 45,
+    "base_speed": 75,
+    "base_sp_attack": 65,
+    "base_sp_defense": 45,
+    "types": [
+      16,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 116,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      72,
+      55,
+      15
+    ],
+    "category_name": "Reparto",
+    "species_name": "Delibird",
+    "nat_dex_num": 225,
+    "height": 9,
+    "weight": 160,
+    "description": "Usa la cola a modo de saco para llevar su\nalimento. Una vez, un escalador consiguió\ncoronar el Everest porque uno de estos\nPokémon compartió sus alimentos con él."
+  },
+  "226": {
+    "base_hp": 85,
+    "base_attack": 40,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 80,
+    "base_sp_defense": 140,
+    "types": [
+      12,
+      3
+    ],
+    "catch_rate": 25,
+    "exp_yield": 170,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      2,
+      2
+    ],
+    "abilities": [
+      33,
+      11,
+      41
+    ],
+    "category_name": "Milano",
+    "species_name": "Mantine",
+    "nat_dex_num": 226,
+    "height": 21,
+    "weight": 2200,
+    "description": "En días soleados, es posible ver bancos de\nMantine saltando con elegancia sobre\nlas olas del mar. A este Pokémon no le\nmolesta que se le pegue un Remoraid.",
+    "body_color": 6,
+    "enemy_mon_elevation": 6
+  },
+  "227": {
+    "base_hp": 65,
+    "base_attack": 80,
+    "base_defense": 140,
+    "base_speed": 70,
+    "base_sp_attack": 40,
+    "base_sp_defense": 70,
+    "types": [
+      9,
+      3
+    ],
+    "catch_rate": 25,
+    "exp_yield": 163,
+    "ev_yield_defense": 2,
+    "item_rare": 441,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      51,
+      5,
+      133
+    ],
+    "category_name": "Coraza-Ave",
+    "species_name": "Skarmory",
+    "nat_dex_num": 227,
+    "height": 17,
+    "weight": 505,
+    "description": "Tiene el cuerpo y las alas de acero.\nHace mucho, la gente usaba las plumas\nque se le caían a Skarmory para\nforjar espadas y cuchillos.",
+    "body_color": 7,
+    "form_species_ids": [
+      227,
+      1530
+    ]
+  },
+  "228": {
+    "base_hp": 45,
+    "base_attack": 60,
+    "base_defense": 30,
+    "base_speed": 65,
+    "base_sp_attack": 80,
+    "base_sp_defense": 50,
+    "types": [
+      18,
+      11
+    ],
+    "catch_rate": 120,
+    "exp_yield": 66,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      48,
+      18,
+      127
+    ],
+    "category_name": "Siniestro",
+    "species_name": "Houndour",
+    "nat_dex_num": 228,
+    "height": 6,
+    "weight": 108,
+    "description": "Se comunica con sus compañeros de caza\nmediante aullidos para acorralar a las\npresas. Su capacidad de trabajo en equipo\nes sencillamente ejemplar.",
+    "body_color": 4,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 24,
+        "target_species": 229
+      }
+    ]
+  },
+  "229": {
+    "base_hp": 75,
+    "base_attack": 90,
+    "base_defense": 50,
+    "base_speed": 95,
+    "base_sp_attack": 110,
+    "base_sp_defense": 80,
+    "types": [
+      18,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 175,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      48,
+      18,
+      127
+    ],
+    "category_name": "Siniestro",
+    "species_name": "Houndoom",
+    "nat_dex_num": 229,
+    "height": 14,
+    "weight": 350,
+    "description": "En la manada de Houndoom, el que tiene\nlos cuernos especialmente orientados\nhacia atrás ejerce de líder. Para elegir al\njefe, estos Pokémon se baten entre sí.",
+    "body_color": 4,
+    "form_species_ids": [
+      229,
+      925
+    ]
+  },
+  "231": {
+    "base_hp": 90,
+    "base_attack": 60,
+    "base_defense": 60,
+    "base_speed": 40,
+    "base_sp_attack": 40,
+    "base_sp_defense": 40,
+    "types": [
+      5,
+      5
+    ],
+    "catch_rate": 120,
+    "exp_yield": 66,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      0,
+      8
+    ],
+    "category_name": "Narizotas",
+    "species_name": "Phanpy",
+    "nat_dex_num": 231,
+    "height": 5,
+    "weight": 335,
+    "description": "Las enormes orejas que tiene Phanpy\nle sirven para abanicarse. Cuando tiene\ncalor, las usa para refrescarse. Ya\ndesde pequeño tiene mucha fuerza.",
+    "body_color": 1,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 25,
+        "target_species": 232
+      }
+    ]
+  },
+  "232": {
+    "base_hp": 90,
+    "base_attack": 120,
+    "base_defense": 120,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      5,
+      5
+    ],
+    "catch_rate": 60,
+    "exp_yield": 175,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      5,
+      0,
+      8
+    ],
+    "category_name": "Coraza",
+    "species_name": "Donphan",
+    "nat_dex_num": 232,
+    "height": 11,
+    "weight": 1200,
+    "description": "Donphan es tan fuerte que puede arrastrar\nfácilmente un camión de descarga. Tiene\nla piel dura como una roca. Para hacerle\ndaño, no bastan los ataques comunes.",
+    "body_color": 7
+  },
+  "234": {
+    "base_hp": 73,
+    "base_attack": 95,
+    "base_defense": 62,
+    "base_speed": 85,
+    "base_sp_attack": 85,
+    "base_sp_defense": 65,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 163,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      22,
+      119,
+      157
+    ],
+    "category_name": "Grancuerno",
+    "species_name": "Stantler",
+    "nat_dex_num": 234,
+    "height": 14,
+    "weight": 712,
+    "description": "Antes se comerciaba con la cornamenta de\nStantler, considerada una obra de arte\nde gran valor. Esto provocó que muchos\nintentaran darle caza y casi se extingue.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 899,
+        "params": [
+          {
+            "condition": 30,
+            "arg1": 756,
+            "arg2": 20
+          }
+        ]
+      }
+    ]
+  },
+  "235": {
+    "base_hp": 55,
+    "base_attack": 20,
+    "base_defense": 35,
+    "base_speed": 75,
+    "base_sp_attack": 20,
+    "base_sp_defense": 45,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 88,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      20,
+      101,
+      141
+    ],
+    "category_name": "Pintor",
+    "species_name": "Smeargle",
+    "nat_dex_num": 235,
+    "height": 12,
+    "weight": 580,
+    "description": "Marca su territorio liberando un fluido\ncorporal por el extremo de la cola. Hasta\nla fecha, se conocen más de 5.000 tipos\nde marcas dejadas por este Pokémon.",
+    "body_color": 8,
+    "teaching_type": 1
+  },
+  "241": {
+    "base_hp": 95,
+    "base_attack": 80,
+    "base_defense": 105,
+    "base_speed": 100,
+    "base_sp_attack": 40,
+    "base_sp_defense": 70,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 172,
+    "ev_yield_defense": 2,
+    "item_common": 38,
+    "item_rare": 38,
+    "gender_ratio": 254,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      47,
+      113,
+      157
+    ],
+    "category_name": "Lechera",
+    "species_name": "Miltank",
+    "nat_dex_num": 241,
+    "height": 12,
+    "weight": 755,
+    "description": "Miltank da al día 20 litros de una dulce\nleche que gusta a grandes y pequeños.\nAquellos a los que no les agrada la leche,\nla toman en forma de yogur.",
+    "body_color": 9
+  },
+  "243": {
+    "base_hp": 90,
+    "base_attack": 85,
+    "base_defense": 75,
+    "base_speed": 115,
+    "base_sp_attack": 115,
+    "base_sp_defense": 100,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_speed": 2,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      39
+    ],
+    "category_name": "Trueno",
+    "species_name": "Raikou",
+    "nat_dex_num": 243,
+    "height": 19,
+    "weight": 1780,
+    "description": "Tiene la velocidad del rayo. Al rugir, emite\nondas de choque que se esparcen vibrando\npor el aire y sacuden el suelo como si\nfueran auténticas descargas de rayo.",
+    "body_color": 2,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "244": {
+    "base_hp": 115,
+    "base_attack": 115,
+    "base_defense": 85,
+    "base_speed": 100,
+    "base_sp_attack": 90,
+    "base_sp_defense": 75,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_hp": 1,
+    "ev_yield_attack": 2,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      39
+    ],
+    "category_name": "Volcán",
+    "species_name": "Entei",
+    "nat_dex_num": 244,
+    "height": 21,
+    "weight": 1980,
+    "description": "Contiene el furor del magma. Se cree que\nnació de la erupción de un volcán. Escupe\nráfagas de llamaradas que devoran todo\nlo que tocan, reduciéndolo a cenizas.",
+    "body_color": 5,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "245": {
+    "base_hp": 100,
+    "base_attack": 75,
+    "base_defense": 115,
+    "base_speed": 85,
+    "base_sp_attack": 90,
+    "base_sp_defense": 115,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      39
+    ],
+    "category_name": "Aurora",
+    "species_name": "Suicune",
+    "nat_dex_num": 245,
+    "height": 20,
+    "weight": 1870,
+    "description": "Emana la pureza de los manantiales.\nSuele ir corriendo por el campo con\ngran elegancia. Este Pokémon tiene el\npoder de purificar el agua contaminada.",
+    "body_color": 1,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "246": {
+    "base_hp": 50,
+    "base_attack": 64,
+    "base_defense": 50,
+    "base_speed": 41,
+    "base_sp_attack": 45,
+    "base_sp_defense": 50,
+    "types": [
+      6,
+      5
+    ],
+    "catch_rate": 45,
+    "exp_yield": 60,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      62,
+      0,
+      8
+    ],
+    "category_name": "Piel roca",
+    "species_name": "Larvitar",
+    "nat_dex_num": 246,
+    "height": 6,
+    "weight": 720,
+    "description": "Nace bajo tierra a gran profundidad y se\nabre paso hasta la superficie comiendo lo\nque encuentra en su camino. Hasta que\nno llega arriba, no conoce a sus padres.",
+    "body_color": 3,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 247
+      }
+    ]
+  },
+  "247": {
+    "base_hp": 70,
+    "base_attack": 84,
+    "base_defense": 70,
+    "base_speed": 51,
+    "base_sp_attack": 65,
+    "base_sp_defense": 70,
+    "types": [
+      6,
+      5
+    ],
+    "catch_rate": 45,
+    "exp_yield": 144,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      61,
+      0,
+      0
+    ],
+    "category_name": "Caparazón",
+    "species_name": "Pupitar",
+    "nat_dex_num": 247,
+    "height": 12,
+    "weight": 1520,
+    "description": "Crea un gas que comprime y expulsa\nviolentamente para autopropulsarse.\nSe mantiene inalterable incluso si\nse golpea contra el acero más duro.",
+    "body_color": 7,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 55,
+        "target_species": 248
+      }
+    ]
+  },
+  "248": {
+    "base_hp": 100,
+    "base_attack": 134,
+    "base_defense": 110,
+    "base_speed": 61,
+    "base_sp_attack": 95,
+    "base_sp_defense": 100,
+    "types": [
+      6,
+      18
+    ],
+    "catch_rate": 45,
+    "exp_yield": 300,
+    "ev_yield_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      45,
+      0,
+      127
+    ],
+    "category_name": "Coraza",
+    "species_name": "Tyranitar",
+    "nat_dex_num": 248,
+    "height": 20,
+    "weight": 2020,
+    "description": "Tiene una fuerza imponente: puede derribar\nuna montaña para hacer su nido. Suele\nmerodear por zonas montañosas en busca\nde nuevos rivales contra los que luchar.",
+    "body_color": 3,
+    "form_species_ids": [
+      248,
+      926
+    ]
+  },
+  "249": {
+    "base_hp": 106,
+    "base_attack": 90,
+    "base_defense": 130,
+    "base_speed": 110,
+    "base_sp_attack": 90,
+    "base_sp_defense": 154,
+    "types": [
+      15,
+      3
+    ],
+    "catch_rate": 3,
+    "exp_yield": 340,
+    "ev_yield_sp_defense": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      136
+    ],
+    "category_name": "Buceo",
+    "species_name": "Lugia",
+    "nat_dex_num": 249,
+    "height": 52,
+    "weight": 2160,
+    "description": "La fuerza que tiene en las alas es\ndevastadora. Al batirlas, puede derribar\nedificios enteros, por eso prefiere vivir\ndonde no hay nadie, en el fondo del mar.",
+    "body_color": 8,
+    "enemy_mon_elevation": 6,
+    "is_restricted_legendary": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true
+  },
+  "250": {
+    "base_hp": 106,
+    "base_attack": 130,
+    "base_defense": 90,
+    "base_speed": 90,
+    "base_sp_attack": 110,
+    "base_sp_defense": 154,
+    "types": [
+      11,
+      3
+    ],
+    "catch_rate": 3,
+    "exp_yield": 340,
+    "ev_yield_sp_defense": 3,
+    "item_common": 54,
+    "item_rare": 54,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      144
+    ],
+    "category_name": "Arcoíris",
+    "species_name": "Ho-Oh",
+    "nat_dex_num": 250,
+    "height": 38,
+    "weight": 1990,
+    "description": "Sus plumas -que brillan en siete colores\ndependiendo del ángulo en el que son\niluminadas- se cree que traen alegría.\nSe dice que vive al pie de un arcoíris.",
+    "enemy_mon_elevation": 6,
+    "is_restricted_legendary": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true
+  },
+  "251": {
+    "base_hp": 100,
+    "base_attack": 100,
+    "base_defense": 100,
+    "base_speed": 100,
+    "base_sp_attack": 100,
+    "base_sp_defense": 100,
+    "types": [
+      15,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 300,
+    "ev_yield_hp": 3,
+    "item_common": 522,
+    "item_rare": 522,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 100,
+    "growth_rate": 3,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      30,
+      0,
+      0
+    ],
+    "category_name": "Viajetiemp",
+    "species_name": "Celebi",
+    "nat_dex_num": 251,
+    "height": 6,
+    "weight": 50,
+    "description": "Vino del futuro haciendo un viaje en el\ntiempo. Hay quien piensa que, mientras\nCelebi siga apareciendo, el futuro\nserá brillante y esperanzador.",
+    "body_color": 3,
+    "enemy_mon_elevation": 15,
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true
+  },
+  "298": {
+    "base_hp": 50,
+    "base_attack": 20,
+    "base_defense": 40,
+    "base_speed": 20,
+    "base_sp_attack": 20,
+    "base_sp_defense": 40,
+    "types": [
+      1,
+      19
+    ],
+    "catch_rate": 150,
+    "exp_yield": 38,
+    "ev_yield_hp": 1,
+    "gender_ratio": 191,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      47,
+      37,
+      157
+    ],
+    "category_name": "A topos",
+    "species_name": "Azurill",
+    "nat_dex_num": 298,
+    "height": 2,
+    "weight": 20,
+    "description": "Su cola es una especie de pelota de goma\nque bota y contiene los nutrientes que\nnecesita. En días soleados, se reúne con\notros en la orilla para jugar chapoteando.",
+    "body_color": 1,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 183,
+        "params": [
+          {
+            "condition": 3,
+            "arg1": 160
+          }
+        ]
+      }
+    ]
+  },
+  "360": {
+    "base_hp": 95,
+    "base_attack": 23,
+    "base_defense": 48,
+    "base_speed": 23,
+    "base_sp_attack": 23,
+    "base_sp_defense": 48,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 125,
+    "exp_yield": 52,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      23,
+      0,
+      140
+    ],
+    "category_name": "Radiante",
+    "species_name": "Wynaut",
+    "nat_dex_num": 360,
+    "height": 6,
+    "weight": 140,
+    "description": "Wynaut disfruta comiendo fruta dulce. Es\nvivo al escogerla: usa los brazos con pinta\nde oreja que tiene. Se reúne con otros en\nhuertos frutales, atraído por el aroma.",
+    "body_color": 1,
+    "pokemon_jump_type": 1,
+    "teaching_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 15,
+        "target_species": 202
+      }
+    ]
+  },
+  "424": {
+    "base_hp": 75,
+    "base_attack": 100,
+    "base_defense": 66,
+    "base_speed": 115,
+    "base_sp_attack": 60,
+    "base_sp_defense": 66,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 169,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 100,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      101,
+      53,
+      92
+    ],
+    "category_name": "Cola larga",
+    "species_name": "Ambipom",
+    "nat_dex_num": 424,
+    "height": 12,
+    "weight": 203,
+    "description": "Trabajan en grandes colonias y forman\nanillos uniendo sus colas, aparentemente\nen signo de amistad.",
+    "body_color": 6
+  },
+  "429": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 60,
+    "base_speed": 105,
+    "base_sp_attack": 105,
+    "base_sp_defense": 105,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 173,
+    "ev_yield_sp_attack": 1,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Mágico",
+    "species_name": "Mismagius",
+    "nat_dex_num": 429,
+    "height": 9,
+    "weight": 44,
+    "description": "Atormenta a sus rivales con gritos que\nparecen conjuros. Aparece en ocasiones\ny lugares imprevistos.",
+    "body_color": 6,
+    "enemy_mon_elevation": 3
+  },
+  "430": {
+    "base_hp": 100,
+    "base_attack": 125,
+    "base_defense": 52,
+    "base_speed": 71,
+    "base_sp_attack": 105,
+    "base_sp_defense": 52,
+    "types": [
+      18,
+      3
+    ],
+    "catch_rate": 30,
+    "exp_yield": 177,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      15,
+      105,
+      153
+    ],
+    "category_name": "Gran jefe",
+    "species_name": "Honchkrow",
+    "nat_dex_num": 430,
+    "height": 9,
+    "weight": 273,
+    "description": "Si uno lanza un grito profundo, los\ndemás acuden. Por eso se le llama\ntambién Invocador de la noche.",
+    "body_color": 4
+  },
+  "438": {
+    "base_hp": 50,
+    "base_attack": 80,
+    "base_defense": 95,
+    "base_speed": 10,
+    "base_sp_attack": 10,
+    "base_sp_defense": 45,
+    "types": [
+      6,
+      6
+    ],
+    "catch_rate": 255,
+    "exp_yield": 58,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      5,
+      69,
+      155
+    ],
+    "category_name": "Bonsái",
+    "species_name": "Bonsly",
+    "nat_dex_num": 438,
+    "height": 5,
+    "weight": 150,
+    "description": "Aunque parece que llora, realmente lo\nque hace es expulsar el exceso de\nfluidos corporales por los ojos.",
+    "body_color": 5,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 185,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 102
+          }
+        ]
+      }
+    ]
+  },
+  "458": {
+    "base_hp": 45,
+    "base_attack": 20,
+    "base_defense": 50,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 120,
+    "types": [
+      12,
+      3
+    ],
+    "catch_rate": 25,
+    "exp_yield": 69,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      33,
+      11,
+      41
+    ],
+    "category_name": "Milano",
+    "species_name": "Mantyke",
+    "nat_dex_num": 458,
+    "height": 10,
+    "weight": 650,
+    "description": "Los científicos descubrieron que el\ncaracterístico diseño de su espalda\nvaría según la región.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 226,
+        "params": [
+          {
+            "condition": 16,
+            "arg1": 223
+          }
+        ]
+      }
+    ]
+  },
+  "461": {
+    "base_hp": 70,
+    "base_attack": 120,
+    "base_defense": 65,
+    "base_speed": 125,
+    "base_sp_attack": 45,
+    "base_sp_defense": 85,
+    "types": [
+      18,
+      16
+    ],
+    "catch_rate": 45,
+    "exp_yield": 179,
+    "ev_yield_attack": 1,
+    "ev_yield_speed": 1,
+    "item_rare": 462,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      46,
+      0,
+      124
+    ],
+    "category_name": "Garra-Filo",
+    "species_name": "Weavile",
+    "nat_dex_num": 461,
+    "height": 11,
+    "weight": 340,
+    "description": "Envía señales a otros esculpiendo dibujos\nextraños en la escarcha de los árboles\ny en el hielo.",
+    "body_color": 4
+  },
+  "468": {
+    "base_hp": 85,
+    "base_attack": 50,
+    "base_defense": 95,
+    "base_speed": 80,
+    "base_sp_attack": 120,
+    "base_sp_defense": 115,
+    "types": [
+      19,
+      3
+    ],
+    "catch_rate": 30,
+    "exp_yield": 273,
+    "ev_yield_sp_attack": 2,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 10,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      4,
+      6
+    ],
+    "abilities": [
+      55,
+      32,
+      105
+    ],
+    "category_name": "Festejo",
+    "species_name": "Togekiss",
+    "nat_dex_num": 468,
+    "height": 15,
+    "weight": 380,
+    "description": "Congenia muy bien con las personas que\nrespetan los derechos de los demás y\nevitan riñas innecesarias.",
+    "body_color": 8,
+    "enemy_mon_elevation": 14
+  },
+  "469": {
+    "base_hp": 86,
+    "base_attack": 76,
+    "base_defense": 86,
+    "base_speed": 95,
+    "base_sp_attack": 116,
+    "base_sp_defense": 56,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 30,
+    "exp_yield": 180,
+    "ev_yield_attack": 2,
+    "item_rare": 474,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      3,
+      110,
+      119
+    ],
+    "category_name": "Libélula",
+    "species_name": "Yanmega",
+    "nat_dex_num": 469,
+    "height": 19,
+    "weight": 515,
+    "description": "Pasa volando a gran velocidad al lado\nde sus enemigos y los destroza con\nsu potente mandíbula.",
+    "body_color": 3,
+    "enemy_mon_elevation": 6
+  },
+  "472": {
+    "base_hp": 75,
+    "base_attack": 95,
+    "base_defense": 125,
+    "base_speed": 95,
+    "base_sp_attack": 45,
+    "base_sp_defense": 75,
+    "types": [
+      5,
+      3
+    ],
+    "catch_rate": 30,
+    "exp_yield": 179,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      52,
+      8,
+      90
+    ],
+    "category_name": "Colmicorpio",
+    "species_name": "Gliscor",
+    "nat_dex_num": 472,
+    "height": 20,
+    "weight": 425,
+    "description": "Espera a sus presas colgado de una\nrama bocabajo. Cuando llega su\noportunidad, se lanza en picado.",
+    "body_color": 6,
+    "enemy_mon_elevation": 9
+  },
+  "473": {
+    "base_hp": 110,
+    "base_attack": 130,
+    "base_defense": 80,
+    "base_speed": 80,
+    "base_sp_attack": 70,
+    "base_sp_defense": 60,
+    "types": [
+      16,
+      5
+    ],
+    "catch_rate": 50,
+    "exp_yield": 265,
+    "ev_yield_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      12,
+      81,
+      47
+    ],
+    "category_name": "2colmillos",
+    "species_name": "Mamoswine",
+    "nat_dex_num": 473,
+    "height": 25,
+    "weight": 2910,
+    "description": "Sus impresionantes colmillos están hechos\nde hielo. Su población se redujo tras\nla glaciación.",
+    "body_color": 5
+  },
+  "864": {
+    "base_hp": 60,
+    "base_attack": 95,
+    "base_defense": 50,
+    "base_speed": 30,
+    "base_sp_attack": 145,
+    "base_sp_defense": 130,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 30,
+    "exp_yield": 179,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      9
+    ],
+    "abilities": [
+      133,
+      0,
+      253
+    ],
+    "category_name": "Coral",
+    "species_name": "Cursola",
+    "nat_dex_num": 864,
+    "height": 10,
+    "weight": 4,
+    "description": "Su energía espiritual ha aumentado\nhasta hacerlo desprenderse de su base\ncaliza. Protege el alma del núcleo con\nsu cuerpo espectral.",
+    "body_color": 8
+  },
+  "899": {
+    "base_hp": 103,
+    "base_attack": 105,
+    "base_defense": 72,
+    "base_speed": 65,
+    "base_sp_attack": 105,
+    "base_sp_defense": 75,
+    "types": [
+      1,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 263,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      22,
+      119,
+      157
+    ],
+    "category_name": "Gran cuerno",
+    "species_name": "Wyrdeer",
+    "nat_dex_num": 899,
+    "height": 18,
+    "weight": 951,
+    "description": "Sus orbes negro brillan con un\nfulgor misterioso cuando erige\nmuros invisibles. El pelaje de\nsus barbas es muy codiciado.",
+    "body_color": 7
+  },
+  "901": {
+    "base_hp": 130,
+    "base_attack": 140,
+    "base_defense": 105,
+    "base_speed": 50,
+    "base_sp_attack": 45,
+    "base_sp_defense": 80,
+    "types": [
+      5,
+      1
+    ],
+    "catch_rate": 20,
+    "exp_yield": 275,
+    "ev_yield_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      62,
+      171,
+      127
+    ],
+    "category_name": "Turba",
+    "species_name": "Ursaluna",
+    "nat_dex_num": 901,
+    "height": 24,
+    "weight": 2900,
+    "description": "El terreno pantanoso de Hisui\nfavoreció el desarrollo de su\nconstitución robusta, así como\nsu capacidad de manipular.",
+    "body_color": 5,
+    "form_species_ids": [
+      901,
+      1424
+    ]
+  },
+  "903": {
+    "base_hp": 80,
+    "base_attack": 130,
+    "base_defense": 60,
+    "base_speed": 120,
+    "base_sp_attack": 40,
+    "base_sp_defense": 80,
+    "types": [
+      2,
+      4
+    ],
+    "catch_rate": 20,
+    "exp_yield": 102,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      46,
+      84,
+      143
+    ],
+    "category_name": "Escalada",
+    "species_name": "Sneasler",
+    "nat_dex_num": 903,
+    "height": 13,
+    "weight": 430,
+    "description": "Debido a su veneno mortal y su gran\npoder físico, ninguna otra especie\npodría esperar vencerlo en su terreno.\nPrefiere la soledad y no forma manadas.",
+    "body_color": 1
+  },
+  "904": {
+    "base_hp": 85,
+    "base_attack": 115,
+    "base_defense": 95,
+    "base_speed": 85,
+    "base_sp_attack": 65,
+    "base_sp_defense": 65,
+    "types": [
+      18,
+      4
+    ],
+    "catch_rate": 45,
+    "exp_yield": 179,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      38,
+      33,
+      22
+    ],
+    "category_name": "Espinoso",
+    "species_name": "Overqwil",
+    "nat_dex_num": 904,
+    "height": 25,
+    "weight": 605,
+    "description": "Sus espinas en forma de lanza y su\ntemperamento sanguinario le han valido\nel apodo de “Demonio del Mar”.\nAbsorbe veneno para nutrirse.",
+    "body_color": 4
+  },
+  "921": {
+    "base_hp": 90,
+    "base_attack": 95,
+    "base_defense": 105,
+    "base_speed": 45,
+    "base_sp_attack": 165,
+    "base_sp_defense": 110,
+    "types": [
+      14,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 305,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      104,
+      104,
+      104
+    ],
+    "category_name": "Luz",
+    "species_name": "Ampharos",
+    "nat_dex_num": 181,
+    "height": 14,
+    "weight": 615,
+    "description": "Una enorme cantidad de energía estimuló\nlas células de Ampharos, despertando\nla sangre de dragón que llevaba\nlargo tiempo dormida.",
+    "body_color": 2,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      181,
+      921
+    ]
+  },
+  "924": {
+    "base_hp": 80,
+    "base_attack": 185,
+    "base_defense": 115,
+    "base_speed": 75,
+    "base_sp_attack": 40,
+    "base_sp_defense": 105,
+    "types": [
+      7,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 210,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      92,
+      92,
+      92
+    ],
+    "category_name": "Cuerno",
+    "species_name": "Heracross",
+    "nat_dex_num": 214,
+    "height": 17,
+    "weight": 625,
+    "description": "Un enorme flujo de energía lo fortalece,\npero cuando termina la Mega, Heracross\nsufre un dolor muscular terrible.",
+    "body_color": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      214,
+      924
+    ]
+  },
+  "925": {
+    "base_hp": 75,
+    "base_attack": 90,
+    "base_defense": 90,
+    "base_speed": 115,
+    "base_sp_attack": 140,
+    "base_sp_defense": 90,
+    "types": [
+      18,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 210,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      94,
+      94,
+      94
+    ],
+    "category_name": "Siniestro",
+    "species_name": "Houndoom",
+    "nat_dex_num": 229,
+    "height": 19,
+    "weight": 495,
+    "description": "Sus garras rojas y las puntas de su cola\nse están derritiendo debido a las altas\ntemperaturas internas, que son\ndañinas para el propio Houndoom.",
+    "body_color": 4,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      229,
+      925
+    ]
+  },
+  "926": {
+    "base_hp": 100,
+    "base_attack": 164,
+    "base_defense": 150,
+    "base_speed": 71,
+    "base_sp_attack": 95,
+    "base_sp_defense": 120,
+    "types": [
+      6,
+      18
+    ],
+    "catch_rate": 45,
+    "exp_yield": 350,
+    "ev_yield_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      45,
+      45,
+      45
+    ],
+    "category_name": "Coraza",
+    "species_name": "Tyranitar",
+    "nat_dex_num": 248,
+    "height": 25,
+    "weight": 2550,
+    "description": "Debido al colosal poder que se le ha\ninfluido, su espalda se ha\nabierto completamente. Sus instintos\ndestructivos son lo único que lo mueve.",
+    "body_color": 3,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      248,
+      926
+    ]
+  },
+  "986": {
+    "base_hp": 60,
+    "base_attack": 55,
+    "base_defense": 100,
+    "base_speed": 30,
+    "base_sp_attack": 65,
+    "base_sp_defense": 100,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 60,
+    "exp_yield": 144,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      2,
+      9
+    ],
+    "abilities": [
+      133,
+      0,
+      130
+    ],
+    "category_name": "Coral",
+    "species_name": "Corsola",
+    "nat_dex_num": 222,
+    "height": 6,
+    "weight": 5,
+    "description": "Un cambio climático acabó con esta\nantigua especie. Con sus ramas,\nabsorbe la fuerza vital de otros.\nMaldice a aquellos que la pisen.",
+    "body_color": 8,
+    "is_galarian_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 38,
+        "target_species": 864
+      }
+    ],
+    "form_species_ids": [
+      222,
+      986
+    ]
+  },
+  "997": {
+    "base_hp": 73,
+    "base_attack": 84,
+    "base_defense": 78,
+    "base_speed": 95,
+    "base_sp_attack": 119,
+    "base_sp_defense": 85,
+    "types": [
+      11,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 267,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      119
+    ],
+    "category_name": "Fuego fatuo",
+    "species_name": "Typhlosion",
+    "nat_dex_num": 157,
+    "height": 16,
+    "weight": 698,
+    "description": "Se dice que purifica almas perdidas con\nsus llamas y las guía hacia el más allá.\nSe cree que su forma fue influenciada\npor la energía del Monte Corona antaño.",
+    "body_color": 2,
+    "is_hisuian_form": true,
+    "form_species_ids": [
+      157,
+      997
+    ]
+  },
+  "998": {
+    "base_hp": 65,
+    "base_attack": 95,
+    "base_defense": 85,
+    "base_speed": 85,
+    "base_sp_attack": 55,
+    "base_sp_defense": 55,
+    "types": [
+      18,
+      4
+    ],
+    "catch_rate": 45,
+    "exp_yield": 88,
+    "ev_yield_attack": 1,
+    "item_rare": 432,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      38,
+      33,
+      22
+    ],
+    "category_name": "Globo",
+    "species_name": "Qwilfish",
+    "nat_dex_num": 211,
+    "height": 5,
+    "weight": 39,
+    "description": "Una forma de Qwilfish del pasado.\nLos pescadores lo detestan\nporque rocía veneno desde sus\nespinas, manchando todo de él.",
+    "body_color": 4,
+    "enemy_mon_elevation": 9,
+    "is_hisuian_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 904,
+        "params": [
+          {
+            "condition": 19,
+            "arg1": 767
+          }
+        ]
+      }
+    ],
+    "form_species_ids": [
+      211,
+      998
+    ]
+  },
+  "999": {
+    "base_hp": 55,
+    "base_attack": 95,
+    "base_defense": 55,
+    "base_speed": 115,
+    "base_sp_attack": 35,
+    "base_sp_defense": 75,
+    "types": [
+      2,
+      4
+    ],
+    "catch_rate": 60,
+    "exp_yield": 86,
+    "ev_yield_speed": 1,
+    "item_rare": 462,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      39,
+      51,
+      124
+    ],
+    "category_name": "Garra-Filo",
+    "species_name": "Sneasel",
+    "nat_dex_num": 215,
+    "height": 9,
+    "weight": 270,
+    "description": "Sus garras curvas y robustas son\nideales para recorrer acantilados. De\nsus puntas gotea un veneno que infiltra\nlos nervios de cualquier presa atrapada.",
+    "body_color": 7,
+    "is_hisuian_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 903,
+        "params": [
+          {
+            "condition": 2,
+            "arg1": 3
+          },
+          {
+            "condition": 7,
+            "arg1": 492
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 492,
+        "target_species": 903,
+        "params": [
+          {
+            "condition": 2,
+            "arg1": 3
+          }
+        ]
+      }
+    ],
+    "form_species_ids": [
+      215,
+      999
+    ]
+  }
+}

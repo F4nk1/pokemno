@@ -1,0 +1,66 @@
+[
+  {
+    "ot_id": 65535,
+    "species": 309,
+    "contest_category": 2,
+    "mon_name": "ELETRI",
+    "trainer_name": "ERORO",
+    "contest_rank": 0
+  },
+  {
+    "ot_id": 65535,
+    "species": 357,
+    "contest_category": 0,
+    "mon_name": "TROPILI",
+    "trainer_name": "ALAN",
+    "contest_rank": 2
+  },
+  {
+    "ot_id": 65535,
+    "species": 178,
+    "contest_category": 1,
+    "mon_name": "CHATU",
+    "trainer_name": "JULIA",
+    "contest_rank": 0
+  },
+  {
+    "ot_id": 65535,
+    "species": 311,
+    "contest_category": 4,
+    "mon_name": "PUSLITO",
+    "trainer_name": "LEIO",
+    "contest_rank": 3
+  },
+  {
+    "ot_id": 65535,
+    "species": 353,
+    "contest_category": 3,
+    "mon_name": "CHUPETE",
+    "trainer_name": "MELADIA",
+    "contest_rank": 1
+  },
+  {
+    "ot_id": 65535,
+    "species": 335,
+    "contest_category": 0,
+    "mon_name": "ZANGO",
+    "trainer_name": "JANA",
+    "contest_rank": 2
+  },
+  {
+    "ot_id": 65535,
+    "species": 294,
+    "contest_category": 1,
+    "mon_name": "LOUDED",
+    "trainer_name": "BASILIO",
+    "contest_rank": 2
+  },
+  {
+    "ot_id": 65535,
+    "species": 301,
+    "contest_category": 2,
+    "mon_name": "KITSY",
+    "trainer_name": "OTILIO",
+    "contest_rank": 3
+  }
+]

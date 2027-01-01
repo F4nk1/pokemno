@@ -1,0 +1,490 @@
+{
+  "0": {
+    "name": "ENTRENADOR",
+    "money": 0
+  },
+  "1": {
+    "name": "ENTRENADOR",
+    "money": 0
+  },
+  "10": {
+    "name": "POKéABU",
+    "money": 10
+  },
+  "100": {
+    "name": "CHANNELER",
+    "money": 8
+  },
+  "101": {
+    "name": "TWINS",
+    "money": 3
+  },
+  "102": {
+    "name": "COOL COUPLE",
+    "money": 6
+  },
+  "103": {
+    "name": "YOUNG COUPLE",
+    "money": 7
+  },
+  "104": {
+    "name": "CRUSH KIN",
+    "money": 6
+  },
+  "105": {
+    "name": "SIS AND BRO",
+    "money": 1
+  },
+  "106": {
+    "name": "{PKMN} PROF.",
+    "money": 25
+  },
+  "107": {
+    "name": "{PKMN} TRAINER",
+    "money": 1
+  },
+  "108": {
+    "name": "CRUSH GIRL",
+    "money": 6
+  },
+  "109": {
+    "name": "TUBER",
+    "money": 1
+  },
+  "11": {
+    "name": "ADMIN. AQUA",
+    "money": 10
+  },
+  "110": {
+    "name": "{PKMN} BREEDER",
+    "money": 7,
+    "ball": 6
+  },
+  "111": {
+    "name": "{PKMN} RANGER",
+    "money": 9
+  },
+  "112": {
+    "name": "AROMA LADY",
+    "money": 7
+  },
+  "113": {
+    "name": "RUIN MANIAC",
+    "money": 12
+  },
+  "114": {
+    "name": "LADY",
+    "money": 50
+  },
+  "115": {
+    "name": "PAINTER",
+    "money": 4
+  },
+  "12": {
+    "name": "KARATEKA",
+    "money": 8,
+    "ball": 3
+  },
+  "13": {
+    "name": "LÍDER AQUA",
+    "money": 20,
+    "ball": 4
+  },
+  "14": {
+    "name": "BRUJITA",
+    "money": 6
+  },
+  "15": {
+    "name": "SRTA. AROMA",
+    "money": 10
+  },
+  "16": {
+    "name": "RUINAMANÍACO",
+    "money": 15
+  },
+  "17": {
+    "name": "PERIODISTAS",
+    "money": 12
+  },
+  "18": {
+    "name": "PLAYERA",
+    "money": 1
+  },
+  "19": {
+    "name": "PLAYERO",
+    "money": 1
+  },
+  "2": {
+    "name": "MONTAÑERO",
+    "money": 10,
+    "ball": 3
+  },
+  "20": {
+    "name": "DAMISELA",
+    "money": 50
+  },
+  "21": {
+    "name": "BELLA",
+    "money": 20,
+    "ball": 2
+  },
+  "22": {
+    "name": "NIÑO BIEN",
+    "money": 50
+  },
+  "23": {
+    "name": "POKéMANÍACO",
+    "money": 15
+  },
+  "24": {
+    "name": "GUITARRISTA",
+    "money": 8
+  },
+  "25": {
+    "name": "FOGONERO",
+    "money": 8
+  },
+  "26": {
+    "name": "CAMPISTA",
+    "money": 4
+  },
+  "27": {
+    "name": "DOMINGUERA",
+    "money": 4
+  },
+  "28": {
+    "name": "BICHOMANÍACO",
+    "money": 15
+  },
+  "29": {
+    "name": "MÉDIUM",
+    "money": 6
+  },
+  "3": {
+    "name": "EQUIPO AQUA",
+    "money": 0
+  },
+  "30": {
+    "name": "CABALLERO",
+    "money": 20,
+    "ball": 14
+  },
+  "31": {
+    "name": "ALTO MANDO",
+    "money": 25,
+    "ball": 3
+  },
+  "32": {
+    "name": "LÍDER",
+    "money": 25,
+    "ball": 3
+  },
+  "33": {
+    "name": "ESCOLAR",
+    "money": 0
+  },
+  "34": {
+    "name": "ESTUDIANTES",
+    "money": 4
+  },
+  "35": {
+    "name": "ESTRATEGA",
+    "money": 10
+  },
+  "36": {
+    "name": "POKéFAN",
+    "money": 20
+  },
+  "37": {
+    "name": "JOVEN",
+    "money": 4
+  },
+  "38": {
+    "name": "CAMPEÓN",
+    "money": 50,
+    "ball": 3
+  },
+  "39": {
+    "name": "PESCADOR",
+    "money": 10,
+    "ball": 9
+  },
+  "4": {
+    "name": "CRIAPOKéMON",
+    "money": 10,
+    "ball": 6
+  },
+  "40": {
+    "name": "TRIATLETA",
+    "money": 10
+  },
+  "41": {
+    "name": "DOMADRAGÓN",
+    "money": 12
+  },
+  "42": {
+    "name": "CHICO NINJA",
+    "money": 3
+  },
+  "43": {
+    "name": "LUCHADORA",
+    "money": 6
+  },
+  "44": {
+    "name": "DAMA PARASOL",
+    "money": 10
+  },
+  "45": {
+    "name": "NADADORA",
+    "money": 2,
+    "ball": 9
+  },
+  "46": {
+    "name": "GEMELAS",
+    "money": 3
+  },
+  "47": {
+    "name": "MARINERO",
+    "money": 8
+  },
+  "48": {
+    "name": "ENTRE. GUAY",
+    "money": 5,
+    "ball": 3
+  },
+  "49": {
+    "name": "ADMIN. MAGMA",
+    "money": 10
+  },
+  "5": {
+    "name": "ENTRE. GUAY",
+    "money": 12,
+    "ball": 3
+  },
+  "50": {
+    "name": "ENTRENADOR",
+    "money": 15
+  },
+  "51": {
+    "name": "CAZABICHOS",
+    "money": 4
+  },
+  "52": {
+    "name": "POKéGUARDA",
+    "money": 12
+  },
+  "53": {
+    "name": "JEFE MAGMA",
+    "money": 20,
+    "ball": 4
+  },
+  "54": {
+    "name": "CHICA",
+    "money": 4
+  },
+  "55": {
+    "name": "PAREJA JOVEN",
+    "money": 8
+  },
+  "56": {
+    "name": "PAREJA MAYOR",
+    "money": 10
+  },
+  "57": {
+    "name": "HERMANOS",
+    "money": 3
+  },
+  "58": {
+    "name": "DAMA TORRE",
+    "money": 5,
+    "ball": 3
+  },
+  "59": {
+    "name": "ASTRO CÚPULA",
+    "money": 0
+  },
+  "6": {
+    "name": "ORNITÓLOGO",
+    "money": 8
+  },
+  "60": {
+    "name": "AMO PALACIO",
+    "money": 0
+  },
+  "61": {
+    "name": "MAESTRA DOJO",
+    "money": 0
+  },
+  "62": {
+    "name": "JEFE FÁBRICA",
+    "money": 0
+  },
+  "63": {
+    "name": "REINA SIERPE",
+    "money": 0
+  },
+  "64": {
+    "name": "REY PIRÁMIDE",
+    "money": 0
+  },
+  "65": {
+    "name": "ENTRENADOR",
+    "money": 0
+  },
+  "66": {
+    "name": "YOUNGSTER",
+    "money": 4
+  },
+  "67": {
+    "name": "BUG CATCHER",
+    "money": 3
+  },
+  "68": {
+    "name": "LASS",
+    "money": 4
+  },
+  "69": {
+    "name": "SAILOR",
+    "money": 8
+  },
+  "7": {
+    "name": "POKéCOLECTOR",
+    "money": 15,
+    "ball": 5
+  },
+  "70": {
+    "name": "CAMPER",
+    "money": 5
+  },
+  "71": {
+    "name": "PICNICKER",
+    "money": 5
+  },
+  "72": {
+    "name": "POKéMANIAC",
+    "money": 12
+  },
+  "73": {
+    "name": "SUPER NERD",
+    "money": 6
+  },
+  "74": {
+    "name": "HIKER",
+    "money": 9
+  },
+  "75": {
+    "name": "BIKER",
+    "money": 5
+  },
+  "76": {
+    "name": "BURGLAR",
+    "money": 22
+  },
+  "77": {
+    "name": "ENGINEER",
+    "money": 12
+  },
+  "78": {
+    "name": "FISHERMAN",
+    "money": 9,
+    "ball": 9
+  },
+  "79": {
+    "name": "SWIMMER♂",
+    "money": 1
+  },
+  "8": {
+    "name": "NADADOR",
+    "money": 2,
+    "ball": 9
+  },
+  "80": {
+    "name": "CUE BALL",
+    "money": 6
+  },
+  "81": {
+    "name": "GAMER",
+    "money": 18
+  },
+  "82": {
+    "name": "BEAUTY",
+    "money": 18
+  },
+  "83": {
+    "name": "SWIMMER♀",
+    "money": 1,
+    "ball": 9
+  },
+  "84": {
+    "name": "PSYCHIC",
+    "money": 5
+  },
+  "85": {
+    "name": "ROCKER",
+    "money": 6
+  },
+  "86": {
+    "name": "JUGGLER",
+    "money": 10
+  },
+  "87": {
+    "name": "TAMER",
+    "money": 10
+  },
+  "88": {
+    "name": "BIRD KEEPER",
+    "money": 6
+  },
+  "89": {
+    "name": "BLACK BELT",
+    "money": 6,
+    "ball": 3
+  },
+  "9": {
+    "name": "EQUIPO MAGMA",
+    "money": 0
+  },
+  "90": {
+    "name": "RIVAL",
+    "money": 4
+  },
+  "91": {
+    "name": "SCIENTIST",
+    "money": 12
+  },
+  "92": {
+    "name": "BOSS",
+    "money": 25
+  },
+  "93": {
+    "name": "LEADER",
+    "money": 25
+  },
+  "94": {
+    "name": "TEAM ROCKET",
+    "money": 8
+  },
+  "95": {
+    "name": "COOLTRAINER",
+    "money": 9,
+    "ball": 3
+  },
+  "96": {
+    "name": "ELITE FOUR",
+    "money": 25,
+    "ball": 3
+  },
+  "97": {
+    "name": "GENTLEMAN",
+    "money": 18,
+    "ball": 14
+  },
+  "98": {
+    "name": "RIVAL",
+    "money": 9
+  },
+  "99": {
+    "name": "CHAMPION",
+    "money": 25
+  }
+}

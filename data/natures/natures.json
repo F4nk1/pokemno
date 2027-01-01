@@ -1,0 +1,334 @@
+{
+  "0": {
+    "name": "Fuerte",
+    "stat_up": 1,
+    "stat_down": 1,
+    "battle_palace_percents": [
+      61,
+      7,
+      61,
+      7
+    ],
+    "battle_palace_flavor_text": 3,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "1": {
+    "name": "Huraña",
+    "stat_up": 1,
+    "stat_down": 2,
+    "battle_palace_percents": [
+      20,
+      25,
+      84,
+      8
+    ],
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow"
+  },
+  "10": {
+    "name": "Miedosa",
+    "stat_up": 3,
+    "stat_down": 1,
+    "battle_palace_percents": [
+      62,
+      10,
+      30,
+      20
+    ],
+    "battle_palace_flavor_text": 2,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow"
+  },
+  "11": {
+    "name": "Activa",
+    "stat_up": 3,
+    "stat_down": 2,
+    "battle_palace_percents": [
+      58,
+      37,
+      88,
+      6
+    ],
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "12": {
+    "name": "Seria",
+    "stat_up": 3,
+    "stat_down": 3,
+    "battle_palace_percents": [
+      34,
+      11,
+      29,
+      11
+    ],
+    "battle_palace_flavor_text": 3,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow"
+  },
+  "13": {
+    "name": "Alegre",
+    "stat_up": 3,
+    "stat_down": 4,
+    "battle_palace_percents": [
+      35,
+      5,
+      35,
+      60
+    ],
+    "battle_palace_flavor_text": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow"
+  },
+  "14": {
+    "name": "Ingenua",
+    "stat_up": 3,
+    "stat_down": 5,
+    "battle_palace_percents": [
+      56,
+      22,
+      56,
+      22
+    ],
+    "battle_palace_flavor_text": 3,
+    "battle_palace_smokescreen": 2,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "15": {
+    "name": "Modesta",
+    "stat_up": 4,
+    "stat_down": 1,
+    "battle_palace_percents": [
+      35,
+      45,
+      34,
+      60
+    ],
+    "battle_palace_flavor_text": 1,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow"
+  },
+  "16": {
+    "name": "Afable",
+    "stat_up": 4,
+    "stat_down": 2,
+    "battle_palace_percents": [
+      44,
+      50,
+      34,
+      6
+    ],
+    "battle_palace_flavor_text": 2,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow"
+  },
+  "17": {
+    "name": "Mansa",
+    "stat_up": 4,
+    "stat_down": 3,
+    "battle_palace_percents": [
+      56,
+      22,
+      56,
+      22
+    ],
+    "battle_palace_flavor_text": 3,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "18": {
+    "name": "Tímida",
+    "stat_up": 4,
+    "stat_down": 4,
+    "battle_palace_percents": [
+      30,
+      58,
+      30,
+      58
+    ],
+    "battle_palace_flavor_text": 3,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow"
+  },
+  "19": {
+    "name": "Alocada",
+    "stat_up": 4,
+    "stat_down": 5,
+    "battle_palace_percents": [
+      30,
+      13,
+      27,
+      6
+    ],
+    "battle_palace_flavor_text": 2,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow"
+  },
+  "2": {
+    "name": "Audaz",
+    "stat_up": 1,
+    "stat_down": 3,
+    "battle_palace_percents": [
+      70,
+      15,
+      32,
+      60
+    ],
+    "battle_palace_flavor_text": 1,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow"
+  },
+  "20": {
+    "name": "Serena",
+    "stat_up": 5,
+    "stat_down": 1,
+    "battle_palace_percents": [
+      40,
+      50,
+      25,
+      62
+    ],
+    "battle_palace_flavor_text": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow"
+  },
+  "21": {
+    "name": "Amable",
+    "stat_up": 5,
+    "stat_down": 2,
+    "battle_palace_percents": [
+      18,
+      70,
+      90,
+      5
+    ],
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow"
+  },
+  "22": {
+    "name": "Grosera",
+    "stat_up": 5,
+    "stat_down": 3,
+    "battle_palace_percents": [
+      88,
+      6,
+      22,
+      20
+    ],
+    "battle_palace_flavor_text": 2,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow"
+  },
+  "23": {
+    "name": "Cauta",
+    "stat_up": 5,
+    "stat_down": 4,
+    "battle_palace_percents": [
+      42,
+      50,
+      42,
+      5
+    ],
+    "battle_palace_flavor_text": 2,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow"
+  },
+  "24": {
+    "name": "Rara",
+    "stat_up": 5,
+    "stat_down": 5,
+    "battle_palace_percents": [
+      56,
+      22,
+      56,
+      22
+    ],
+    "battle_palace_flavor_text": 3,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "3": {
+    "name": "Firme",
+    "stat_up": 1,
+    "stat_down": 4,
+    "battle_palace_percents": [
+      38,
+      31,
+      70,
+      15
+    ],
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "4": {
+    "name": "Pícara",
+    "stat_up": 1,
+    "stat_down": 5,
+    "battle_palace_percents": [
+      20,
+      70,
+      70,
+      22
+    ],
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow"
+  },
+  "5": {
+    "name": "Osada",
+    "stat_up": 2,
+    "stat_down": 1,
+    "battle_palace_percents": [
+      30,
+      20,
+      32,
+      58
+    ],
+    "battle_palace_flavor_text": 1,
+    "battle_palace_smokescreen": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow"
+  },
+  "6": {
+    "name": "Dócil",
+    "stat_up": 2,
+    "stat_down": 2,
+    "battle_palace_percents": [
+      56,
+      22,
+      56,
+      22
+    ],
+    "battle_palace_flavor_text": 3,
+    "battle_palace_smokescreen": 2,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow"
+  },
+  "7": {
+    "name": "Plácida",
+    "stat_up": 2,
+    "stat_down": 3,
+    "battle_palace_percents": [
+      25,
+      15,
+      75,
+      15
+    ],
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow"
+  },
+  "8": {
+    "name": "Agitada",
+    "stat_up": 2,
+    "stat_down": 4,
+    "battle_palace_percents": [
+      69,
+      6,
+      28,
+      55
+    ],
+    "battle_palace_flavor_text": 1,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow"
+  },
+  "9": {
+    "name": "Floja",
+    "stat_up": 2,
+    "stat_down": 5,
+    "battle_palace_percents": [
+      35,
+      10,
+      29,
+      6
+    ],
+    "battle_palace_flavor_text": 2,
+    "nature_girl_message": "BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow"
+  }
+}

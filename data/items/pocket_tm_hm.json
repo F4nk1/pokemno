@@ -1,0 +1,982 @@
+{
+  "582": {
+    "price": 3000,
+    "secondary_id": 264,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Poderoso, pero hace que\nel usuario se estremezca si\nes golpeado por el oponente.",
+    "name": "MT01",
+    "plural_name": "MTs01",
+    "pocket": 2,
+    "type": 1
+  },
+  "583": {
+    "price": 3000,
+    "secondary_id": 337,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Atrapa y corta al oponente\ncon garras largas y afiladas.",
+    "name": "MT02",
+    "plural_name": "MTs02",
+    "pocket": 2,
+    "type": 1
+  },
+  "584": {
+    "price": 3000,
+    "secondary_id": 352,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Genera una ola ultrasónica\nque puede confundir.",
+    "name": "MT03",
+    "plural_name": "MTs03",
+    "pocket": 2,
+    "type": 1
+  },
+  "585": {
+    "price": 3000,
+    "secondary_id": 347,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Se concentra para subir\nataque y defensa especial.",
+    "name": "MT04",
+    "plural_name": "MTs04",
+    "pocket": 2,
+    "type": 1
+  },
+  "586": {
+    "price": 1000,
+    "secondary_id": 46,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un rugido salvaje que\nhace que el oponente huya\npara terminar la batalla.",
+    "name": "MT05",
+    "plural_name": "MTs05",
+    "pocket": 2,
+    "type": 1
+  },
+  "587": {
+    "price": 3000,
+    "secondary_id": 92,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Envenena al oponente\ncon una toxina que\nempeora gradualmente.",
+    "name": "MT06",
+    "plural_name": "MTs06",
+    "pocket": 2,
+    "type": 1
+  },
+  "588": {
+    "price": 3000,
+    "secondary_id": 258,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Crea tormenta de Granizo\nque golpea a todos cada\nturno, menos tipo Hielo.",
+    "name": "MT07",
+    "plural_name": "MTs07",
+    "pocket": 2,
+    "type": 1
+  },
+  "589": {
+    "price": 3000,
+    "secondary_id": 339,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Fortalece el cuerpo\npara aumentar tanto\nAtaque como Defensa.",
+    "name": "MT08",
+    "plural_name": "MTs08",
+    "pocket": 2,
+    "type": 1
+  },
+  "590": {
+    "price": 3000,
+    "secondary_id": 331,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Dispara de 2 a 5 semillas\nen fila para atacar\nal oponente.",
+    "name": "MT09",
+    "plural_name": "MTs09",
+    "pocket": 2,
+    "type": 1
+  },
+  "591": {
+    "price": 3000,
+    "secondary_id": 237,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "El poder de ataque\nvaría entre\ndiferentes Pokémon.",
+    "name": "MT10",
+    "plural_name": "MTs10",
+    "pocket": 2,
+    "type": 1
+  },
+  "592": {
+    "price": 2000,
+    "secondary_id": 241,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Aumenta el poder de\nlos movimientos de tipo\nFuego durante 5 turnos.",
+    "name": "MT11",
+    "plural_name": "MTs11",
+    "pocket": 2,
+    "type": 1
+  },
+  "593": {
+    "price": 3000,
+    "secondary_id": 269,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Enfurece al oponente para\nque solo pueda usar\nmovimientos de ataque.",
+    "name": "MT12",
+    "plural_name": "MTs12",
+    "pocket": 2,
+    "type": 1
+  },
+  "594": {
+    "price": 3000,
+    "secondary_id": 58,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Lanza un rayo helado que\npuede\ncongelar al oponente.",
+    "name": "MT13",
+    "plural_name": "MTs13",
+    "pocket": 2,
+    "type": 1
+  },
+  "595": {
+    "price": 5500,
+    "secondary_id": 59,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un ataque brutal de nieve y\nviento que puede\ncongelar al oponente.",
+    "name": "MT14",
+    "plural_name": "MTs14",
+    "pocket": 2,
+    "type": 1
+  },
+  "596": {
+    "price": 7500,
+    "secondary_id": 63,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Poderoso, pero necesita\nrecargar el siguiente\nturno.",
+    "name": "MT15",
+    "plural_name": "MTs15",
+    "pocket": 2,
+    "type": 1
+  },
+  "597": {
+    "price": 3000,
+    "secondary_id": 113,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Reduce el daño que causa\nataque especial del rival.",
+    "name": "MT16",
+    "plural_name": "MTs16",
+    "pocket": 2,
+    "type": 1
+  },
+  "598": {
+    "price": 3000,
+    "secondary_id": 182,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Anula todo daño,\npero puede fallar si se usa\nen sucesión.",
+    "name": "MT17",
+    "plural_name": "MTs17",
+    "pocket": 2,
+    "type": 1
+  },
+  "599": {
+    "price": 2000,
+    "secondary_id": 240,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Aumenta el poder de\nlos movimientos de tipo Agua\ndurante 5 turnos.",
+    "name": "MT18",
+    "plural_name": "MTs18",
+    "pocket": 2,
+    "type": 1
+  },
+  "600": {
+    "price": 3000,
+    "secondary_id": 202,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Recupera la mitad de\nPS del daño que\nesta técnica inflige.",
+    "name": "MT19",
+    "plural_name": "MTs19",
+    "pocket": 2,
+    "type": 1
+  },
+  "601": {
+    "price": 3000,
+    "secondary_id": 219,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Previene la anormalidad\nde estado con un poder\nmístico.",
+    "name": "MT20",
+    "plural_name": "MTs20",
+    "pocket": 2,
+    "type": 1
+  },
+  "602": {
+    "price": 1000,
+    "secondary_id": 218,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Cuanto menos amistad\ndel usuario, más\npoderoso es este movimiento.",
+    "name": "MT21",
+    "plural_name": "MTs21",
+    "pocket": 2,
+    "type": 1
+  },
+  "603": {
+    "price": 3000,
+    "secondary_id": 76,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Absorbe la luz solar en\nel primer turno, luego\nataca en el siguiente turno.",
+    "name": "MT22",
+    "plural_name": "MTs22",
+    "pocket": 2,
+    "type": 1
+  },
+  "604": {
+    "price": 3000,
+    "secondary_id": 231,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Golpea al oponente con\nuna cola dura. Puede\nreducir la Defensa.",
+    "name": "MT23",
+    "plural_name": "MTs23",
+    "pocket": 2,
+    "type": 1
+  },
+  "605": {
+    "price": 3000,
+    "secondary_id": 85,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un potente ataque eléctrico\nque puede causar\nparálisis.",
+    "name": "MT24",
+    "plural_name": "MTs24",
+    "pocket": 2,
+    "type": 1
+  },
+  "606": {
+    "price": 5500,
+    "secondary_id": 87,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Golpea al oponente\ncon un rayo. Puede\nparalizar.",
+    "name": "MT25",
+    "plural_name": "MTs25",
+    "pocket": 2,
+    "type": 1
+  },
+  "607": {
+    "price": 3000,
+    "secondary_id": 89,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Causa un terremoto\nque no afecta\na los Pokémon voladores.",
+    "name": "MT26",
+    "plural_name": "MTs26",
+    "pocket": 2,
+    "type": 1
+  },
+  "608": {
+    "price": 1000,
+    "secondary_id": 216,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Cuanto más amistad\ndel usuario, más\npoderoso es este movimiento.",
+    "name": "MT27",
+    "plural_name": "MTs27",
+    "pocket": 2,
+    "type": 1
+  },
+  "609": {
+    "price": 2000,
+    "secondary_id": 91,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Cava bajo tierra en\nel primer turno, luego\nataca en el siguiente turno.",
+    "name": "MT28",
+    "plural_name": "MTs28",
+    "pocket": 2,
+    "type": 1
+  },
+  "610": {
+    "price": 2000,
+    "secondary_id": 94,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un potente ataque psíquico\nque puede reducir\nla Defensa especial.",
+    "name": "MT29",
+    "plural_name": "MTs29",
+    "pocket": 2,
+    "type": 1
+  },
+  "611": {
+    "price": 3000,
+    "secondary_id": 247,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Lanza esfera oscura\nque puede reducir\nla Defensa especial.",
+    "name": "MT30",
+    "plural_name": "MTs30",
+    "pocket": 2,
+    "type": 1
+  },
+  "612": {
+    "price": 3000,
+    "secondary_id": 280,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Destruye barreras\ncomo Pantalla Luz\ny causa daño.",
+    "name": "MT31",
+    "plural_name": "MTs31",
+    "pocket": 2,
+    "type": 1
+  },
+  "613": {
+    "price": 2000,
+    "secondary_id": 104,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Crea copias ilusorias\npara mejorar\nla evasividad.",
+    "name": "MT32",
+    "plural_name": "MTs32",
+    "pocket": 2,
+    "type": 1
+  },
+  "614": {
+    "price": 3000,
+    "secondary_id": 115,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Crea una pared de\nluz que debilita\nlos ataques físicos.",
+    "name": "MT33",
+    "plural_name": "MTs33",
+    "pocket": 2,
+    "type": 1
+  },
+  "615": {
+    "price": 3000,
+    "secondary_id": 351,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Da un descarga eléctrica\nque nunca falla.",
+    "name": "MT34",
+    "plural_name": "MTs34",
+    "pocket": 2,
+    "type": 1
+  },
+  "616": {
+    "price": 3000,
+    "secondary_id": 53,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Lanza una ráfaga de\nfuego que puede quemar\nal oponente.",
+    "name": "MT35",
+    "plural_name": "MTs35",
+    "pocket": 2,
+    "type": 1
+  },
+  "617": {
+    "price": 1000,
+    "secondary_id": 188,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Lanza lodo al oponente.\nPuede envenenarlo.",
+    "name": "MT36",
+    "plural_name": "MTs36",
+    "pocket": 2,
+    "type": 1
+  },
+  "618": {
+    "price": 2000,
+    "secondary_id": 201,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Causa una tormenta de arena\nque daña al oponente\ndurante varios turnos.",
+    "name": "MT37",
+    "plural_name": "MTs37",
+    "pocket": 2,
+    "type": 1
+  },
+  "619": {
+    "price": 5500,
+    "secondary_id": 126,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un poderoso ataque de fuego\nque puede quemar\nal oponente.",
+    "name": "MT38",
+    "plural_name": "MTs38",
+    "pocket": 2,
+    "type": 1
+  },
+  "620": {
+    "price": 3000,
+    "secondary_id": 317,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Impide que el oponente\nse mueva con rocas.\nPuede reducir la Velocidad.",
+    "name": "MT39",
+    "plural_name": "MTs39",
+    "pocket": 2,
+    "type": 1
+  },
+  "621": {
+    "price": 3000,
+    "secondary_id": 332,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Extremadamente rápido,\ny no se puede evitar.",
+    "name": "MT40",
+    "plural_name": "MTs40",
+    "pocket": 2,
+    "type": 1
+  },
+  "622": {
+    "price": 3000,
+    "secondary_id": 259,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Impide que el oponente\nuse el mismo movimiento\nen una fila.",
+    "name": "MT41",
+    "plural_name": "MTs41",
+    "pocket": 2,
+    "type": 1
+  },
+  "623": {
+    "price": 3000,
+    "secondary_id": 263,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Aumenta el Ataque cuando\nestá envenenado, quemado,\no paralizado.",
+    "name": "MT42",
+    "plural_name": "MTs42",
+    "pocket": 2,
+    "type": 1
+  },
+  "624": {
+    "price": 3000,
+    "secondary_id": 290,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Añade un efecto al\nataque dependiendo\nde la ubicación.",
+    "name": "MT43",
+    "plural_name": "MTs43",
+    "pocket": 2,
+    "type": 1
+  },
+  "625": {
+    "price": 3000,
+    "secondary_id": 156,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "El usuario duerme\ndurante 2 turnos para\nrestaurar salud y estado.",
+    "name": "MT44",
+    "plural_name": "MTs44",
+    "pocket": 2,
+    "type": 1
+  },
+  "626": {
+    "price": 3000,
+    "secondary_id": 213,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Reduce la posibilidad\nde que el enemigo ataque.",
+    "name": "MT45",
+    "plural_name": "MTs45",
+    "pocket": 2,
+    "type": 1
+  },
+  "627": {
+    "price": 3000,
+    "secondary_id": 168,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Mientras ataca,\npuede robar el objeto\nsostenido por rival.",
+    "name": "MT46",
+    "plural_name": "MTs46",
+    "pocket": 2,
+    "type": 1
+  },
+  "628": {
+    "price": 3000,
+    "secondary_id": 211,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Extiende alas duras y\ngolpea al rival.",
+    "name": "MT47",
+    "plural_name": "MTs47",
+    "pocket": 2,
+    "type": 1
+  },
+  "629": {
+    "price": 3000,
+    "secondary_id": 285,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Intercambia habilidades\ncon el rival durante el\nturno en que se usa.",
+    "name": "MT48",
+    "plural_name": "MTs48",
+    "pocket": 2,
+    "type": 1
+  },
+  "630": {
+    "price": 3000,
+    "secondary_id": 289,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Roba los efectos del\nmovimiento que rival\nestá intentando usar.",
+    "name": "MT49",
+    "plural_name": "MTs49",
+    "pocket": 2,
+    "type": 1
+  },
+  "631": {
+    "price": 3000,
+    "secondary_id": 315,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Ataque a pleno poder\npero reduce drásticamente\nel Ataque especial.",
+    "name": "MT50",
+    "plural_name": "MTs50",
+    "pocket": 2,
+    "type": 1
+  },
+  "632": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT51",
+    "pocket": 2,
+    "type": 1
+  },
+  "633": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT52",
+    "pocket": 2,
+    "type": 1
+  },
+  "634": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT53",
+    "pocket": 2,
+    "type": 1
+  },
+  "635": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT54",
+    "pocket": 2,
+    "type": 1
+  },
+  "636": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT55",
+    "pocket": 2,
+    "type": 1
+  },
+  "637": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT56",
+    "pocket": 2,
+    "type": 1
+  },
+  "638": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT57",
+    "pocket": 2,
+    "type": 1
+  },
+  "639": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT58",
+    "pocket": 2,
+    "type": 1
+  },
+  "640": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT59",
+    "pocket": 2,
+    "type": 1
+  },
+  "641": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT60",
+    "pocket": 2,
+    "type": 1
+  },
+  "642": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT61",
+    "pocket": 2,
+    "type": 1
+  },
+  "643": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT62",
+    "pocket": 2,
+    "type": 1
+  },
+  "644": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT63",
+    "pocket": 2,
+    "type": 1
+  },
+  "645": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT64",
+    "pocket": 2,
+    "type": 1
+  },
+  "646": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT65",
+    "pocket": 2,
+    "type": 1
+  },
+  "647": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT66",
+    "pocket": 2,
+    "type": 1
+  },
+  "648": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT67",
+    "pocket": 2,
+    "type": 1
+  },
+  "649": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT68",
+    "pocket": 2,
+    "type": 1
+  },
+  "650": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT69",
+    "pocket": 2,
+    "type": 1
+  },
+  "651": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT70",
+    "pocket": 2,
+    "type": 1
+  },
+  "652": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT71",
+    "pocket": 2,
+    "type": 1
+  },
+  "653": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT72",
+    "pocket": 2,
+    "type": 1
+  },
+  "654": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT73",
+    "pocket": 2,
+    "type": 1
+  },
+  "655": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT74",
+    "pocket": 2,
+    "type": 1
+  },
+  "656": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT75",
+    "pocket": 2,
+    "type": 1
+  },
+  "657": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT76",
+    "pocket": 2,
+    "type": 1
+  },
+  "658": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT77",
+    "pocket": 2,
+    "type": 1
+  },
+  "659": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT78",
+    "pocket": 2,
+    "type": 1
+  },
+  "660": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT79",
+    "pocket": 2,
+    "type": 1
+  },
+  "661": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT80",
+    "pocket": 2,
+    "type": 1
+  },
+  "662": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT81",
+    "pocket": 2,
+    "type": 1
+  },
+  "663": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT82",
+    "pocket": 2,
+    "type": 1
+  },
+  "664": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT83",
+    "pocket": 2,
+    "type": 1
+  },
+  "665": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT84",
+    "pocket": 2,
+    "type": 1
+  },
+  "666": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT85",
+    "pocket": 2,
+    "type": 1
+  },
+  "667": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT86",
+    "pocket": 2,
+    "type": 1
+  },
+  "668": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT87",
+    "pocket": 2,
+    "type": 1
+  },
+  "669": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT88",
+    "pocket": 2,
+    "type": 1
+  },
+  "670": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT89",
+    "pocket": 2,
+    "type": 1
+  },
+  "671": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT90",
+    "pocket": 2,
+    "type": 1
+  },
+  "672": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT91",
+    "pocket": 2,
+    "type": 1
+  },
+  "673": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT92",
+    "pocket": 2,
+    "type": 1
+  },
+  "674": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT93",
+    "pocket": 2,
+    "type": 1
+  },
+  "675": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT94",
+    "pocket": 2,
+    "type": 1
+  },
+  "676": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT95",
+    "pocket": 2,
+    "type": 1
+  },
+  "677": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT96",
+    "pocket": 2,
+    "type": 1
+  },
+  "678": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT97",
+    "pocket": 2,
+    "type": 1
+  },
+  "679": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT98",
+    "pocket": 2,
+    "type": 1
+  },
+  "680": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT99",
+    "pocket": 2,
+    "type": 1
+  },
+  "681": {
+    "price": 3000,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "?????",
+    "name": "MT100",
+    "pocket": 2,
+    "type": 1
+  },
+  "682": {
+    "secondary_id": 15,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Ataca al rival con\ncuchillas o garras\nafiladas.",
+    "name": "MO01",
+    "plural_name": "M0s01",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "683": {
+    "secondary_id": 19,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Se eleva en el\nprimer turno y luego\nataca en el siguiente.",
+    "name": "MO02",
+    "plural_name": "M0s02",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "684": {
+    "secondary_id": 57,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Crea una enorme\nola y luego la lanza\ncontra el rival.",
+    "name": "MO03",
+    "plural_name": "M0s03",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "685": {
+    "secondary_id": 70,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Acumula un enorme\npoder y luego golpea\nal rival.",
+    "name": "MO04",
+    "plural_name": "M0s04",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "686": {
+    "secondary_id": 148,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Lanza un potente\ndestello de luz que\nreduce la precisión.",
+    "name": "MO05",
+    "plural_name": "M0s04",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "687": {
+    "secondary_id": 249,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Un ataque muy\nfuerte que puede\nreducir la Defensa.",
+    "name": "MO06",
+    "plural_name": "M0s06",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "688": {
+    "secondary_id": 127,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Ataca al rival con\nsuficiente poder para\nsubir cascadas.",
+    "name": "MO07",
+    "plural_name": "M0s07",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  },
+  "689": {
+    "secondary_id": 291,
+    "field_use_func": "ItemUseOutOfBattle_TMHM",
+    "description": "Se sumerge bajo el\nagua en el 1{SUPER_ER} turno y\nataca en el siguiente.",
+    "name": "MO08",
+    "plural_name": "M0s08",
+    "importance": 1,
+    "pocket": 2,
+    "type": 1
+  }
+}

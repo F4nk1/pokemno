@@ -44,3 +44,6 @@ local.properties
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Recursos originales de PBH (copia local sin convertir)
+assets_raw/

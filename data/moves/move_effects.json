@@ -1,0 +1,1397 @@
+{
+  "0": {
+    "battle_script": "BattleScript_EffectPlaceholder"
+  },
+  "1": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "10": {
+    "battle_script": "BattleScript_EffectSpecialAttackUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "100": {
+    "battle_script": "BattleScript_EffectBatonPass",
+    "battle_tv_score": 7,
+    "battle_factory_style": 3
+  },
+  "101": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2
+  },
+  "102": {
+    "battle_script": "BattleScript_EffectCaptivate"
+  },
+  "103": {
+    "battle_script": "BattleScript_EffectMorningSun",
+    "battle_tv_score": 4,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "104": {
+    "battle_script": "BattleScript_EffectSynthesis",
+    "battle_tv_score": 4,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "105": {
+    "battle_script": "BattleScript_EffectMoonlight",
+    "battle_tv_score": 4,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "106": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "107": {
+    "battle_script": "BattleScript_EffectWeather",
+    "battle_tv_score": 4,
+    "battle_factory_style": 7,
+    "encourage_encore": true
+  },
+  "108": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "109": {
+    "battle_script": "BattleScript_EffectBellyDrum",
+    "battle_tv_score": 7,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "11": {
+    "battle_script": "BattleScript_EffectSpecialDefenseUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "110": {
+    "battle_script": "BattleScript_EffectPsychUp",
+    "battle_tv_score": 7,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "111": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "112": {
+    "battle_script": "BattleScript_EffectFutureSight",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "113": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1,
+    "two_turn_effect": true
+  },
+  "114": {
+    "battle_script": "BattleScript_EffectTeleport",
+    "battle_tv_score": 1
+  },
+  "115": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2
+  },
+  "116": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3,
+    "two_turn_effect": true,
+    "semi_invulnerable_effect": true
+  },
+  "117": {
+    "battle_script": "BattleScript_EffectDefenseCurl",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "118": {
+    "battle_script": "BattleScript_EffectSoftboiled",
+    "battle_tv_score": 1,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "119": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 4,
+    "encourage_encore": true
+  },
+  "12": {
+    "battle_script": "BattleScript_EffectAccuracyUp",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "120": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 4
+  },
+  "121": {
+    "battle_script": "BattleScript_EffectStockpile",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "122": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "123": {
+    "battle_script": "BattleScript_EffectSwallow",
+    "battle_tv_score": 3,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "124": {
+    "battle_script": "BattleScript_EffectOverwriteAbility",
+    "encourage_encore": true
+  },
+  "125": {
+    "battle_script": "BattleScript_EffectTorment",
+    "battle_tv_score": 7,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "126": {
+    "battle_script": "BattleScript_EffectFlatter",
+    "battle_tv_score": 7,
+    "battle_factory_style": 2
+  },
+  "127": {
+    "battle_script": "BattleScript_EffectMemento",
+    "battle_tv_score": 7,
+    "battle_factory_style": 4
+  },
+  "128": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1,
+    "battle_factory_style": 4
+  },
+  "129": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 7,
+    "battle_factory_style": 4
+  },
+  "13": {
+    "battle_script": "BattleScript_EffectEvasionUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1
+  },
+  "130": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "131": {
+    "battle_script": "BattleScript_EffectFollowMe",
+    "battle_tv_score": 5,
+    "encourage_encore": true
+  },
+  "132": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "133": {
+    "battle_script": "BattleScript_EffectCharge",
+    "battle_tv_score": 4,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "134": {
+    "battle_script": "BattleScript_EffectTaunt",
+    "battle_tv_score": 4,
+    "battle_factory_style": 2
+  },
+  "135": {
+    "battle_script": "BattleScript_EffectHelpingHand",
+    "battle_tv_score": 4
+  },
+  "136": {
+    "battle_script": "BattleScript_EffectTrick",
+    "battle_tv_score": 4,
+    "battle_factory_style": 6,
+    "encourage_encore": true
+  },
+  "137": {
+    "battle_script": "BattleScript_EffectRolePlay",
+    "battle_tv_score": 4,
+    "battle_factory_style": 6,
+    "encourage_encore": true
+  },
+  "138": {
+    "battle_script": "BattleScript_EffectWish",
+    "battle_tv_score": 2,
+    "battle_factory_style": 3
+  },
+  "139": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2,
+    "battle_factory_style": 6
+  },
+  "14": {
+    "battle_script": "BattleScript_EffectSpecialAttackUp3",
+    "battle_factory_style": 1
+  },
+  "140": {
+    "battle_script": "BattleScript_EffectIngrain",
+    "battle_tv_score": 6,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "141": {
+    "battle_script": "BattleScript_EffectMagicCoat",
+    "battle_tv_score": 6,
+    "battle_factory_style": 3
+  },
+  "142": {
+    "battle_script": "BattleScript_EffectRecycle",
+    "battle_tv_score": 4,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "143": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 4
+  },
+  "144": {
+    "battle_script": "BattleScript_EffectYawn",
+    "battle_tv_score": 5
+  },
+  "145": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2,
+    "battle_factory_style": 5
+  },
+  "146": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3
+  },
+  "147": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "148": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "149": {
+    "battle_script": "BattleScript_EffectSkillSwap",
+    "battle_tv_score": 6,
+    "battle_factory_style": 6,
+    "encourage_encore": true
+  },
+  "15": {
+    "battle_script": "BattleScript_EffectAttackDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "150": {
+    "battle_script": "BattleScript_EffectImprison",
+    "battle_tv_score": 6,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "151": {
+    "battle_script": "BattleScript_EffectRefresh",
+    "battle_tv_score": 6,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "152": {
+    "battle_script": "BattleScript_EffectGrudge",
+    "battle_tv_score": 1,
+    "battle_factory_style": 4,
+    "encourage_encore": true
+  },
+  "153": {
+    "battle_script": "BattleScript_EffectSnatch",
+    "battle_tv_score": 1,
+    "battle_factory_style": 2
+  },
+  "154": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "155": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 4
+  },
+  "156": {
+    "battle_script": "BattleScript_EffectMudSport",
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "157": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1,
+    "battle_factory_style": 7
+  },
+  "158": {
+    "battle_script": "BattleScript_EffectTickle",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "159": {
+    "battle_script": "BattleScript_EffectCosmicPower",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "16": {
+    "battle_script": "BattleScript_EffectDefenseDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "160": {
+    "battle_script": "BattleScript_EffectBulkUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "161": {
+    "battle_script": "BattleScript_EffectWaterSport",
+    "battle_tv_score": 4,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "162": {
+    "battle_script": "BattleScript_EffectCalmMind",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "163": {
+    "battle_script": "BattleScript_EffectDragonDance",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "164": {
+    "battle_script": "BattleScript_EffectCamouflage",
+    "battle_tv_score": 3,
+    "battle_factory_style": 6,
+    "encourage_encore": true
+  },
+  "165": {
+    "battle_script": "BattleScript_EffectPledge"
+  },
+  "166": {
+    "battle_script": "BattleScript_EffectFling",
+    "encourage_encore": true
+  },
+  "167": {
+    "battle_script": "BattleScript_EffectHit",
+    "encourage_encore": true
+  },
+  "168": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "169": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "17": {
+    "battle_script": "BattleScript_EffectSpeedDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "170": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "171": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "172": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "173": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "174": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "175": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "176": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "177": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "178": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "179": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "18": {
+    "battle_script": "BattleScript_EffectSpecialAttackDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "180": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "181": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "182": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "183": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "184": {
+    "battle_script": "BattleScript_EffectRoost",
+    "encourage_encore": true
+  },
+  "185": {
+    "battle_script": "BattleScript_EffectGravity",
+    "encourage_encore": true
+  },
+  "186": {
+    "battle_script": "BattleScript_EffectMiracleEye",
+    "encourage_encore": true
+  },
+  "187": {
+    "battle_script": "BattleScript_EffectTailwind",
+    "encourage_encore": true
+  },
+  "188": {
+    "battle_script": "BattleScript_EffectEmbargo",
+    "encourage_encore": true
+  },
+  "189": {
+    "battle_script": "BattleScript_EffectAquaRing",
+    "encourage_encore": true
+  },
+  "19": {
+    "battle_script": "BattleScript_EffectSpecialDefenseDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "190": {
+    "battle_script": "BattleScript_EffectTrickRoom"
+  },
+  "191": {
+    "battle_script": "BattleScript_EffectWonderRoom"
+  },
+  "192": {
+    "battle_script": "BattleScript_EffectMagicRoom"
+  },
+  "193": {
+    "battle_script": "BattleScript_EffectMagnetRise",
+    "encourage_encore": true
+  },
+  "194": {
+    "battle_script": "BattleScript_EffectToxicSpikes"
+  },
+  "195": {
+    "battle_script": "BattleScript_EffectGastroAcid"
+  },
+  "196": {
+    "battle_script": "BattleScript_EffectStealthRock",
+    "encourage_encore": true
+  },
+  "197": {
+    "battle_script": "BattleScript_EffectTelekinesis",
+    "encourage_encore": true
+  },
+  "198": {
+    "battle_script": "BattleScript_EffectPowerSwap",
+    "encourage_encore": true
+  },
+  "199": {
+    "battle_script": "BattleScript_EffectGuardSwap",
+    "encourage_encore": true
+  },
+  "2": {
+    "battle_script": "BattleScript_EffectNonVolatileStatus",
+    "encourage_encore": true
+  },
+  "20": {
+    "battle_script": "BattleScript_EffectAccuracyDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "200": {
+    "battle_script": "BattleScript_EffectHeartSwap"
+  },
+  "201": {
+    "battle_script": "BattleScript_EffectPowerSplit"
+  },
+  "202": {
+    "battle_script": "BattleScript_EffectGuardSplit"
+  },
+  "203": {
+    "battle_script": "BattleScript_EffectStickyWeb",
+    "encourage_encore": true
+  },
+  "204": {
+    "battle_script": "BattleScript_EffectLuckyChant",
+    "encourage_encore": true
+  },
+  "205": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "206": {
+    "battle_script": "BattleScript_EffectEntrainment"
+  },
+  "207": {
+    "battle_script": "BattleScript_EffectHealPulse",
+    "encourage_encore": true
+  },
+  "208": {
+    "battle_script": "BattleScript_EffectQuash",
+    "encourage_encore": true
+  },
+  "209": {
+    "battle_script": "BattleScript_EffectIonDeluge"
+  },
+  "21": {
+    "battle_script": "BattleScript_EffectEvasionDown",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "210": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "211": {
+    "battle_script": "BattleScript_EffectTopsyTurvy"
+  },
+  "212": {
+    "battle_script": "BattleScript_EffectMistyTerrain"
+  },
+  "213": {
+    "battle_script": "BattleScript_EffectGrassyTerrain"
+  },
+  "214": {
+    "battle_script": "BattleScript_EffectElectricTerrain"
+  },
+  "215": {
+    "battle_script": "BattleScript_EffectPsychicTerrain"
+  },
+  "216": {
+    "battle_script": "BattleScript_EffectAttackAccUp",
+    "encourage_encore": true
+  },
+  "217": {
+    "battle_script": "BattleScript_EffectAttackSpAttackUp",
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "218": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "219": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "22": {
+    "battle_script": "BattleScript_EffectHaze",
+    "battle_tv_score": 5,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "220": {
+    "battle_script": "BattleScript_EffectQuiverDance"
+  },
+  "221": {
+    "battle_script": "BattleScript_EffectCoil",
+    "encourage_encore": true
+  },
+  "222": {
+    "battle_script": "BattleScript_EffectElectrify"
+  },
+  "223": {
+    "battle_script": "BattleScript_EffectReflectType",
+    "encourage_encore": true
+  },
+  "224": {
+    "battle_script": "BattleScript_EffectSoak"
+  },
+  "225": {
+    "battle_script": "BattleScript_EffectGrowth",
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "226": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "227": {
+    "battle_script": "BattleScript_EffectShellSmash",
+    "encourage_encore": true
+  },
+  "228": {
+    "battle_script": "BattleScript_EffectShiftGear",
+    "encourage_encore": true
+  },
+  "229": {
+    "battle_script": "BattleScript_EffectDefenseUp3",
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "23": {
+    "battle_script": "BattleScript_EffectBide",
+    "battle_tv_score": 5,
+    "battle_factory_style": 4
+  },
+  "230": {
+    "battle_script": "BattleScript_EffectNobleRoar"
+  },
+  "231": {
+    "battle_script": "BattleScript_EffectVenomDrench"
+  },
+  "232": {
+    "battle_script": "BattleScript_EffectToxicThread"
+  },
+  "233": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "234": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "235": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "236": {
+    "battle_script": "BattleScript_EffectAutotomize",
+    "encourage_encore": true
+  },
+  "237": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "238": {
+    "battle_script": "BattleScript_EffectDefog",
+    "encourage_encore": true
+  },
+  "239": {
+    "battle_script": "BattleScript_EffectHitEnemyHealAlly"
+  },
+  "24": {
+    "battle_script": "BattleScript_EffectRoar",
+    "battle_tv_score": 5,
+    "encourage_encore": true
+  },
+  "240": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "241": {
+    "battle_script": "BattleScript_EffectPsychoShift"
+  },
+  "242": {
+    "battle_script": "BattleScript_EffectPowerTrick",
+    "encourage_encore": true
+  },
+  "243": {
+    "battle_script": "BattleScript_EffectAfterYou",
+    "encourage_encore": true
+  },
+  "244": {
+    "battle_script": "BattleScript_EffectBestow",
+    "encourage_encore": true
+  },
+  "245": {
+    "battle_script": "BattleScript_EffectRototiller"
+  },
+  "246": {
+    "battle_script": "BattleScript_EffectFlowerShield"
+  },
+  "247": {
+    "battle_script": "BattleScript_EffectSpeedSwap"
+  },
+  "248": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "249": {
+    "battle_script": "BattleScript_EffectAuroraVeil",
+    "encourage_encore": true
+  },
+  "25": {
+    "battle_script": "BattleScript_EffectConversion",
+    "battle_tv_score": 3,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "250": {
+    "battle_script": "BattleScript_EffectThirdType"
+  },
+  "251": {
+    "battle_script": "BattleScript_EffectAcupressure"
+  },
+  "252": {
+    "battle_script": "BattleScript_EffectAromaticMist",
+    "encourage_encore": true
+  },
+  "253": {
+    "battle_script": "BattleScript_EffectPowder"
+  },
+  "254": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "255": {
+    "battle_script": "BattleScript_EffectPartingShot"
+  },
+  "256": {
+    "battle_script": "BattleScript_EffectProtect",
+    "encourage_encore": true
+  },
+  "257": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "258": {
+    "battle_script": "BattleScript_EffectInstruct"
+  },
+  "259": {
+    "battle_script": "BattleScript_EffectLaserFocus",
+    "encourage_encore": true
+  },
+  "26": {
+    "battle_script": "BattleScript_EffectRestoreHp",
+    "battle_tv_score": 3,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "260": {
+    "battle_script": "BattleScript_EffectMagneticFlux",
+    "encourage_encore": true
+  },
+  "261": {
+    "battle_script": "BattleScript_EffectGearUp",
+    "encourage_encore": true
+  },
+  "262": {
+    "battle_script": "BattleScript_EffectStrengthSap"
+  },
+  "263": {
+    "battle_script": "BattleScript_EffectPurify",
+    "encourage_encore": true
+  },
+  "264": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "265": {
+    "battle_script": "BattleScript_EffectShoreUp",
+    "encourage_encore": true
+  },
+  "266": {
+    "battle_script": "BattleScript_EffectGeomancy",
+    "two_turn_effect": true
+  },
+  "267": {
+    "battle_script": "BattleScript_EffectFairyLock"
+  },
+  "268": {
+    "battle_script": "BattleScript_EffectAllySwitch"
+  },
+  "269": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "27": {
+    "battle_script": "BattleScript_EffectLightScreen",
+    "battle_tv_score": 7,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "270": {
+    "battle_script": "BattleScript_EffectJungleHealing",
+    "encourage_encore": true
+  },
+  "271": {
+    "battle_script": "BattleScript_EffectCoaching"
+  },
+  "272": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "273": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "274": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "275": {
+    "battle_script": "BattleScript_EffectDecorate",
+    "encourage_encore": true
+  },
+  "276": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "277": {
+    "battle_script": "BattleScript_EffectStruggle"
+  },
+  "278": {
+    "battle_script": "BattleScript_EffectStuffCheeks",
+    "encourage_encore": true
+  },
+  "279": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "28": {
+    "battle_script": "BattleScript_EffectRest",
+    "battle_tv_score": 7,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "280": {
+    "battle_script": "BattleScript_EffectHyperspaceFury"
+  },
+  "281": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "282": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "283": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "284": {
+    "battle_script": "BattleScript_EffectNoRetreat",
+    "encourage_encore": true
+  },
+  "285": {
+    "battle_script": "BattleScript_EffectTarShot"
+  },
+  "286": {
+    "battle_script": "BattleScript_EffectPoltergeist"
+  },
+  "287": {
+    "battle_script": "BattleScript_EffectOctolock"
+  },
+  "288": {
+    "battle_script": "BattleScript_EffectClangorousSoul"
+  },
+  "289": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "29": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 7,
+    "battle_factory_style": 4
+  },
+  "290": {
+    "battle_script": "BattleScript_EffectHit",
+    "two_turn_effect": true,
+    "semi_invulnerable_effect": true
+  },
+  "291": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "292": {
+    "battle_script": "BattleScript_EffectCourtChange"
+  },
+  "293": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "294": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "295": {
+    "battle_script": "BattleScript_EffectExtremeEvoboost"
+  },
+  "296": {
+    "battle_script": "BattleScript_EffectDarkVoid"
+  },
+  "297": {
+    "battle_script": "BattleScript_EffectVictoryDance",
+    "encourage_encore": true
+  },
+  "298": {
+    "battle_script": "BattleScript_EffectTeatime",
+    "encourage_encore": true
+  },
+  "299": {
+    "battle_script": "BattleScript_EffectShellTrap"
+  },
+  "3": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 4
+  },
+  "30": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "300": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "301": {
+    "battle_script": "BattleScript_EffectRevivalBlessing"
+  },
+  "302": {
+    "battle_script": "BattleScript_EffectTakeHeart"
+  },
+  "303": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "304": {
+    "battle_script": "BattleScript_EffectCorrosiveGas",
+    "battle_factory_style": 5
+  },
+  "305": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "306": {
+    "battle_script": "BattleScript_EffectWeatherAndSwitch",
+    "battle_factory_style": 7
+  },
+  "307": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "308": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "309": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "31": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 5,
+    "encourage_encore": true
+  },
+  "310": {
+    "battle_script": "BattleScript_EffectDoodle"
+  },
+  "311": {
+    "battle_script": "BattleScript_EffectFilletAway"
+  },
+  "312": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "313": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "314": {
+    "battle_script": "BattleScript_EffectShedTail",
+    "encourage_encore": true
+  },
+  "315": {
+    "battle_script": "BattleScript_EffectHit",
+    "encourage_encore": true
+  },
+  "316": {
+    "battle_script": "BattleScript_EffectFocusEnergy",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "317": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "318": {
+    "battle_script": "BattleScript_EffectTidyUp",
+    "encourage_encore": true
+  },
+  "319": {
+    "battle_script": "BattleScript_EffectSpicyExtract",
+    "encourage_encore": true
+  },
+  "32": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "320": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "321": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "322": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "323": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2
+  },
+  "324": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "325": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "326": {
+    "battle_script": "BattleScript_EffectLifeDew"
+  },
+  "327": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "328": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "329": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "33": {
+    "battle_script": "BattleScript_EffectHealBlock",
+    "encourage_encore": true
+  },
+  "330": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "331": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "34": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "35": {
+    "battle_script": "BattleScript_EffectMist",
+    "battle_tv_score": 5,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "36": {
+    "battle_script": "BattleScript_EffectFocusEnergy",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "37": {
+    "battle_script": "BattleScript_EffectConfuse",
+    "battle_tv_score": 4,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "38": {
+    "battle_script": "BattleScript_EffectAttackUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "39": {
+    "battle_script": "BattleScript_EffectDefenseUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "4": {
+    "battle_script": "BattleScript_EffectHit"
+  },
+  "40": {
+    "battle_script": "BattleScript_EffectSpeedUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "41": {
+    "battle_script": "BattleScript_EffectSpecialAttackUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "42": {
+    "battle_script": "BattleScript_EffectSpecialDefenseUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "43": {
+    "battle_script": "BattleScript_EffectAccuracyUp2",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "44": {
+    "battle_script": "BattleScript_EffectEvasionUp2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1
+  },
+  "45": {
+    "battle_script": "BattleScript_EffectTransform",
+    "battle_factory_style": 6
+  },
+  "46": {
+    "battle_script": "BattleScript_EffectAttackDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "47": {
+    "battle_script": "BattleScript_EffectDefenseDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "48": {
+    "battle_script": "BattleScript_EffectSpeedDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "49": {
+    "battle_script": "BattleScript_EffectSpecialAttackDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "5": {
+    "battle_script": "BattleScript_EffectDreamEater",
+    "battle_tv_score": 5,
+    "encourage_encore": true
+  },
+  "50": {
+    "battle_script": "BattleScript_EffectSpecialDefenseDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "51": {
+    "battle_script": "BattleScript_EffectAccuracyDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "52": {
+    "battle_script": "BattleScript_EffectEvasionDown2",
+    "battle_tv_score": 1,
+    "battle_factory_style": 5
+  },
+  "53": {
+    "battle_script": "BattleScript_EffectReflect",
+    "battle_tv_score": 7,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "54": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3,
+    "two_turn_effect": true
+  },
+  "55": {
+    "battle_script": "BattleScript_EffectSubstitute",
+    "battle_tv_score": 4,
+    "battle_factory_style": 6
+  },
+  "56": {
+    "battle_script": "BattleScript_EffectMimic",
+    "battle_tv_score": 4,
+    "battle_factory_style": 6
+  },
+  "57": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1,
+    "battle_factory_style": 6
+  },
+  "58": {
+    "battle_script": "BattleScript_EffectLeechSeed",
+    "battle_tv_score": 4,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "59": {
+    "battle_script": "BattleScript_EffectDoNothing",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "6": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1,
+    "battle_factory_style": 6
+  },
+  "60": {
+    "battle_script": "BattleScript_EffectHoldHands",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "61": {
+    "battle_script": "BattleScript_EffectCelebrate",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "62": {
+    "battle_script": "BattleScript_EffectHappyHour",
+    "battle_tv_score": 1,
+    "encourage_encore": true
+  },
+  "63": {
+    "battle_script": "BattleScript_EffectDisable",
+    "battle_tv_score": 7,
+    "battle_factory_style": 2
+  },
+  "64": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2
+  },
+  "65": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "66": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 5,
+    "battle_factory_style": 4,
+    "encourage_encore": true
+  },
+  "67": {
+    "battle_script": "BattleScript_EffectEncore",
+    "battle_tv_score": 7,
+    "battle_factory_style": 2
+  },
+  "68": {
+    "battle_script": "BattleScript_EffectPainSplit",
+    "battle_tv_score": 3,
+    "battle_factory_style": 4
+  },
+  "69": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3
+  },
+  "7": {
+    "battle_script": "BattleScript_EffectAttackUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "70": {
+    "battle_script": "BattleScript_EffectConversion2",
+    "battle_tv_score": 4,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "71": {
+    "battle_script": "BattleScript_EffectLockOn",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "72": {
+    "battle_script": "BattleScript_EffectSketch",
+    "battle_tv_score": 3,
+    "battle_factory_style": 6
+  },
+  "73": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "74": {
+    "battle_script": "BattleScript_EffectDestinyBond",
+    "battle_tv_score": 3,
+    "battle_factory_style": 4
+  },
+  "75": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2,
+    "battle_factory_style": 4
+  },
+  "76": {
+    "battle_script": "BattleScript_EffectSpite",
+    "battle_tv_score": 4,
+    "battle_factory_style": 5
+  },
+  "77": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "78": {
+    "battle_script": "BattleScript_EffectHealBell",
+    "battle_tv_score": 5,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "79": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "8": {
+    "battle_script": "BattleScript_EffectDefenseUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "80": {
+    "battle_script": "BattleScript_EffectMeanLook",
+    "battle_tv_score": 5,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "81": {
+    "battle_script": "BattleScript_EffectNightmare",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "82": {
+    "battle_script": "BattleScript_EffectMinimize",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1
+  },
+  "83": {
+    "battle_script": "BattleScript_EffectCurse",
+    "battle_tv_score": 2,
+    "battle_factory_style": 6,
+    "encourage_encore": true
+  },
+  "84": {
+    "battle_script": "BattleScript_EffectHealingWish"
+  },
+  "85": {
+    "battle_script": "BattleScript_EffectHealingWish"
+  },
+  "86": {
+    "battle_script": "BattleScript_EffectProtect",
+    "battle_tv_score": 5,
+    "battle_factory_style": 3,
+    "encourage_encore": true,
+    "uses_protect_counter": true
+  },
+  "87": {
+    "battle_script": "BattleScript_EffectSpikes",
+    "battle_tv_score": 4,
+    "battle_factory_style": 2
+  },
+  "88": {
+    "battle_script": "BattleScript_EffectForesight",
+    "battle_tv_score": 3,
+    "encourage_encore": true
+  },
+  "89": {
+    "battle_script": "BattleScript_EffectPerishSong",
+    "battle_tv_score": 6,
+    "battle_factory_style": 4,
+    "encourage_encore": true
+  },
+  "9": {
+    "battle_script": "BattleScript_EffectSpeedUp",
+    "battle_tv_score": 1,
+    "battle_factory_style": 1,
+    "encourage_encore": true
+  },
+  "90": {
+    "battle_script": "BattleScript_EffectEndure",
+    "battle_tv_score": 3,
+    "battle_factory_style": 3,
+    "encourage_encore": true,
+    "uses_protect_counter": true
+  },
+  "91": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 3
+  },
+  "92": {
+    "battle_script": "BattleScript_EffectSwagger",
+    "battle_tv_score": 3,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "93": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 2
+  },
+  "94": {
+    "battle_script": "BattleScript_EffectAttract",
+    "battle_tv_score": 4,
+    "battle_factory_style": 2,
+    "encourage_encore": true
+  },
+  "95": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "96": {
+    "battle_script": "BattleScript_EffectPresent",
+    "battle_tv_score": 1,
+    "battle_factory_style": 6
+  },
+  "97": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  },
+  "98": {
+    "battle_script": "BattleScript_EffectSafeguard",
+    "battle_tv_score": 5,
+    "battle_factory_style": 3,
+    "encourage_encore": true
+  },
+  "99": {
+    "battle_script": "BattleScript_EffectHit",
+    "battle_tv_score": 1
+  }
+}

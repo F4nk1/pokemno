@@ -389,3 +389,28 @@ type MatchCallDirectoryEntry struct {
 	Name     string `json:"name,omitempty"`
 	Desc     string `json:"desc,omitempty"`
 }
+
+// InGameTrade define un intercambio con un NPC dentro del juego
+// (PBH: struct InGameTrade en src/trade.c y sIngameTrades en src/data/trade.h).
+type InGameTrade struct {
+	Nickname         string                                  `json:"nickname"`
+	Species          constants.SpeciesID                     `json:"species"`
+	IVs              [constants.NumStats]uint8               `json:"ivs"`
+	AbilityNum       uint8                                   `json:"ability_num,omitempty"`
+	OTID             uint32                                  `json:"ot_id"`
+	Conditions       [constants.ContestCategoriesCount]uint8 `json:"conditions,omitempty"`
+	Personality      uint32                                  `json:"personality,omitempty"`
+	HeldItem         constants.Item                          `json:"held_item,omitempty"`
+	MailNum          uint8                                   `json:"mail_num"`
+	OTName           string                                  `json:"ot_name"`
+	OTGender         constants.Gender                        `json:"ot_gender,omitempty"`
+	Sheen            uint8                                   `json:"sheen,omitempty"`
+	RequestedSpecies constants.SpeciesID                     `json:"requested_species"`
+}
+
+// InGameTradesCatalog agrupa los intercambios NPC y las plantillas de Carta adjuntas
+// (PBH: sIngameTrades y sIngameTradeMail en src/data/trade.h).
+type InGameTradesCatalog struct {
+	Trades []InGameTrade                             `json:"trades,omitempty"`
+	Mail   [][constants.MailWordsCount]constants.ECWord `json:"mail,omitempty"`
+}

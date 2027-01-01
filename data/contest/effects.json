@@ -1,0 +1,338 @@
+{
+  "0": {
+    "effect_type": 0,
+    "appeal": 40,
+    "jam": 0,
+    "description": "Un movimiento muy atractivo.",
+    "function": "ContestEffect_HighlyAppealing"
+  },
+  "1": {
+    "effect_type": 0,
+    "appeal": 60,
+    "jam": 0,
+    "description": "Tras este movimiento, el usuario\nse asusta con mayor facilidad.",
+    "function": "ContestEffect_UserMoreEasilyStartled"
+  },
+  "10": {
+    "effect_type": 2,
+    "appeal": 20,
+    "jam": 30,
+    "description": "Asusta al último Pokémon\nque actuó antes que el usuario.",
+    "function": "ContestEffect_StartleFrontMon"
+  },
+  "11": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 20,
+    "description": "Asusta a todos los Pokémon\nque actuaron antes que el usuario.",
+    "function": "ContestEffect_StartlePrevMons"
+  },
+  "12": {
+    "effect_type": 2,
+    "appeal": 10,
+    "jam": 40,
+    "description": "Asusta gravemente al\nPOKéMON que va delante.",
+    "function": "ContestEffect_StartleFrontMon"
+  },
+  "13": {
+    "effect_type": 3,
+    "appeal": 10,
+    "jam": 30,
+    "description": "Asusta gravemente a los que\nya han hecho su exhibición.",
+    "function": "ContestEffect_StartlePrevMons"
+  },
+  "14": {
+    "effect_type": 2,
+    "appeal": 30,
+    "jam": 20,
+    "description": "Asusta al POKéMON que\nexhibió antes que el usuario.",
+    "function": "ContestEffect_StartlePrevMon2"
+  },
+  "15": {
+    "effect_type": 3,
+    "appeal": 30,
+    "jam": 10,
+    "description": "Asusta a todos los POKéMON\nque ya hicieron su exhibición.",
+    "function": "ContestEffect_StartlePrevMons2"
+  },
+  "16": {
+    "effect_type": 4,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Hace que el público espere\npoco de los otros concursantes.",
+    "function": "ContestEffect_ShiftJudgeAttention"
+  },
+  "17": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta al POKéMON que tiene\nla atención del JUEZ.",
+    "function": "ContestEffect_StartleMonWithJudgesAttention"
+  },
+  "18": {
+    "effect_type": 3,
+    "appeal": 40,
+    "jam": 40,
+    "description": "Asusta a los demás y\npierde un turno de exhibición.",
+    "function": "ContestEffect_JamsOthersButMissOneTurn"
+  },
+  "19": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta a los POKéMON que\nhicieron una exhibición del mismo tipo.",
+    "function": "ContestEffect_StartleMonsSameTypeAppeal"
+  },
+  "2": {
+    "effect_type": 0,
+    "appeal": 80,
+    "jam": 0,
+    "description": "Hace una gran exhibición, pero\nno permite más hasta el final.",
+    "function": "ContestEffect_GreatAppealButNoMoreMoves"
+  },
+  "20": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron exhibiciones CARISMA.",
+    "function": "ContestEffect_StartleMonsCoolAppeal"
+  },
+  "21": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron exhibiciones BELLEZA.",
+    "function": "ContestEffect_StartleMonsBeautyAppeal"
+  },
+  "22": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron exhibiciones DULZURA.",
+    "function": "ContestEffect_StartleMonsCuteAppeal"
+  },
+  "23": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron exhibiciones INGENIO.",
+    "function": "ContestEffect_StartleMonsSmartAppeal"
+  },
+  "24": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron exhibiciones DUREZA.",
+    "function": "ContestEffect_StartleMonsToughAppeal"
+  },
+  "25": {
+    "effect_type": 4,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Pone nervioso a un POKéMON\ndespués del usuario.",
+    "function": "ContestEffect_MakeFollowingMonNervous"
+  },
+  "26": {
+    "effect_type": 4,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Pone nerviosos a los\nPokémon restantes.",
+    "function": "ContestEffect_MakeFollowingMonsNervous"
+  },
+  "27": {
+    "effect_type": 4,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Empeora la condición de los\nque ya hicieron su exhibición.",
+    "function": "ContestEffect_WorsenConditionOfPrevMons"
+  },
+  "28": {
+    "effect_type": 3,
+    "appeal": 30,
+    "jam": 10,
+    "description": "Asusta gravemente a los\nPOKéMON en buen estado.",
+    "function": "ContestEffect_BadlyStartlesMonsInGoodCondition"
+  },
+  "29": {
+    "effect_type": 5,
+    "appeal": 20,
+    "jam": 0,
+    "description": "La exhibición funciona muy\nbien si se hace primero.",
+    "function": "ContestEffect_BetterIfFirst"
+  },
+  "3": {
+    "effect_type": 0,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Puede usarse repetidamente\nsin aburrir al JUEZ.",
+    "function": "ContestEffect_RepetitionNotBoring"
+  },
+  "30": {
+    "effect_type": 5,
+    "appeal": 20,
+    "jam": 0,
+    "description": "La exhibición funciona muy\nbien si se hace al final.",
+    "function": "ContestEffect_BetterIfLast"
+  },
+  "31": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La exhibición es tan buena\ncomo las anteriores.",
+    "function": "ContestEffect_AppealAsGoodAsPrevOnes"
+  },
+  "32": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La exhibición es tan buena\ncomo la anterior.",
+    "function": "ContestEffect_AppealAsGoodAsPrevOne"
+  },
+  "33": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La exhibición funciona mejor\ncuanto más tarde se realice.",
+    "function": "ContestEffect_BetterWhenLater"
+  },
+  "34": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La eficacia varía según el\nmomento en que se use.",
+    "function": "ContestEffect_QualityDependsOnTiming"
+  },
+  "35": {
+    "effect_type": 5,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Funciona bien si es del mismo\ntipo que el anterior.",
+    "function": "ContestEffect_BetterIfSameType"
+  },
+  "36": {
+    "effect_type": 5,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Funciona bien si es de tipo\ndiferente al anterior.",
+    "function": "ContestEffect_BetterIfDiffType"
+  },
+  "37": {
+    "effect_type": 5,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Afectado por lo bien que fue\nel movimiento anterior.",
+    "function": "ContestEffect_AffectedByPrevAppeal"
+  },
+  "38": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "Mejora la condición del usuario\ny ayuda a evitar el nerviosismo.",
+    "function": "ContestEffect_ImproveConditionPreventNervousness"
+  },
+  "39": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La exhibición funciona bien\nsi la condición es buena.",
+    "function": "ContestEffect_BetterWithGoodCondition"
+  },
+  "4": {
+    "effect_type": 1,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Puede evitar asustarse por otros\nuna sola vez.",
+    "function": "ContestEffect_AvoidStartleOnce"
+  },
+  "40": {
+    "effect_type": 6,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Hace que el usuario actúe\nantes en el siguiente turno.",
+    "function": "ContestEffect_NextAppealEarlier"
+  },
+  "41": {
+    "effect_type": 6,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Hace que el usuario actúe\ndespués en el siguiente turno.",
+    "function": "ContestEffect_NextAppealLater"
+  },
+  "42": {
+    "effect_type": 6,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Hace que el orden del\nsiguiente turno sea más caótico.",
+    "function": "ContestEffect_MakeScramblingTurnOrderEasier"
+  },
+  "43": {
+    "effect_type": 6,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Desordena el orden de las\nexhibiciones del siguiente turno.",
+    "function": "ContestEffect_ScrambleNextTurnOrder"
+  },
+  "44": {
+    "effect_type": 5,
+    "appeal": 20,
+    "jam": 0,
+    "description": "Una exhibición que entusiasma\nal público en cualquier CONCURSO.",
+    "function": "ContestEffect_ExciteAudienceInAnyContest"
+  },
+  "45": {
+    "effect_type": 3,
+    "appeal": 20,
+    "jam": 10,
+    "description": "Asusta gravemente a los POKéMON\nque hicieron buenas exhibiciones.",
+    "function": "ContestEffect_BadlyStartleMonsWithGoodAppeals"
+  },
+  "46": {
+    "effect_type": 5,
+    "appeal": 10,
+    "jam": 0,
+    "description": "La exhibición funciona mejor\ncuanto más animado esté el público.",
+    "function": "ContestEffect_BetterWhenAudienceExcited"
+  },
+  "47": {
+    "effect_type": 4,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Detiene temporalmente el\nentusiasmo del público.",
+    "function": "ContestEffect_DontExciteAudience"
+  },
+  "5": {
+    "effect_type": 1,
+    "appeal": 10,
+    "jam": 0,
+    "description": "Puede evitar asustarse\npor otros.",
+    "function": "ContestEffect_AvoidStartle"
+  },
+  "6": {
+    "effect_type": 1,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Puede evitar asustarse\npor otros un poco.",
+    "function": "ContestEffect_AvoidStartleSlightly"
+  },
+  "7": {
+    "effect_type": 1,
+    "appeal": 30,
+    "jam": 0,
+    "description": "Tras este movimiento, el usuario\nes menos propenso a asustarse.",
+    "function": "ContestEffect_UserLessEasilyStartled"
+  },
+  "8": {
+    "effect_type": 2,
+    "appeal": 30,
+    "jam": 20,
+    "description": "Asusta ligeramente al\nPOKéMON que va delante.",
+    "function": "ContestEffect_StartleFrontMon"
+  },
+  "9": {
+    "effect_type": 3,
+    "appeal": 30,
+    "jam": 10,
+    "description": "Asusta ligeramente a los que\nya han hecho su exhibición.",
+    "function": "ContestEffect_StartlePrevMons"
+  }
+}

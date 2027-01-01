@@ -1,0 +1,1238 @@
+{
+  "560": {
+    "name": "Plancha voladora",
+    "description": "Ataque con daño de tipo\nLucha y tipo Volador.",
+    "effect": 218,
+    "type": 2,
+    "category": 0,
+    "power": 100,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 10,
+    "z_move": {
+      "power_override": 170
+    },
+    "makes_contact": true,
+    "minimize_double_damage": true,
+    "gravity_banned": true,
+    "sky_battle_banned": true,
+    "argument": {
+      "type": 3
+    },
+    "contest_effect": 44,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_FlyingPress"
+  },
+  "561": {
+    "name": "Escudo tatami",
+    "description": "Evita movimientos ofensivos\ndurante 1 turno.",
+    "effect": 256,
+    "type": 2,
+    "category": 2,
+    "target": 7,
+    "pp": 15,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "mirror_move_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sky_battle_banned": true,
+    "argument": {
+      "protect_method": 12
+    },
+    "contest_effect": 11,
+    "battle_anim_script": "gBattleAnimMove_MatBlock"
+  },
+  "562": {
+    "name": "Eructo",
+    "description": "Suelta un gran eructo.\nDebe comerse una baya.",
+    "effect": 254,
+    "type": 4,
+    "category": 1,
+    "power": 120,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "mirror_move_banned": true,
+    "me_first_banned": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "contest_effect": 39,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_Belch"
+  },
+  "563": {
+    "name": "Fertilizante",
+    "description": "Sube ataque y ataque especial\nde Pokémon de tipo Planta.",
+    "effect": 245,
+    "type": 5,
+    "category": 2,
+    "target": 14,
+    "pp": 10,
+    "z_move": {
+      "effect": 8
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 38,
+    "contest_category": 4,
+    "contest_combo_starter_id": 118,
+    "battle_anim_script": "gBattleAnimMove_Rototiller"
+  },
+  "564": {
+    "name": "Red viscosa",
+    "description": "Ondea una red que ralentiza\na los enemigos que entran.",
+    "effect": 203,
+    "type": 7,
+    "category": 2,
+    "target": 13,
+    "pp": 20,
+    "z_move": {
+      "effect": 10
+    },
+    "ignores_protect": true,
+    "magic_coat_affected": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 17,
+    "contest_category": 4,
+    "contest_combo_moves": [
+      15
+    ],
+    "battle_anim_script": "gBattleAnimMove_StickyWeb"
+  },
+  "565": {
+    "name": "Aguijón letal",
+    "description": "Si debilita al enemigo,\nel ataque sube.",
+    "effect": 108,
+    "type": 7,
+    "category": 0,
+    "power": 50,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 25,
+    "makes_contact": true,
+    "contest_effect": 46,
+    "battle_anim_script": "gBattleAnimMove_FellStinger"
+  },
+  "566": {
+    "name": "Golpe fantasma",
+    "description": "Desaparece en el primer\nturno y golpea al siguiente.",
+    "effect": 116,
+    "type": 8,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "ignores_protect": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "argument": {
+      "two_turn_attack": {
+        "string_id": 372,
+        "status": 4
+      }
+    },
+    "additional_effects": [
+      {
+        "move_effect": 56
+      }
+    ],
+    "contest_effect": 5,
+    "battle_anim_script": "gBattleAnimMove_PhantomForce"
+  },
+  "567": {
+    "name": "Halloween",
+    "description": "Chantajea al Pokémon y lo\nconvierte en tipo Fantasma.",
+    "effect": 250,
+    "type": 8,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 2
+    },
+    "magic_coat_affected": true,
+    "argument": {
+      "type": 8
+    },
+    "contest_effect": 19,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_TrickOrTreat"
+  },
+  "568": {
+    "name": "Rugido de guerra",
+    "description": "Intimida para bajar ataque\ny ataque especial.",
+    "effect": 230,
+    "type": 1,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "z_move": {
+      "effect": 9
+    },
+    "magic_coat_affected": true,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "contest_effect": 29,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_NobleRoar"
+  },
+  "569": {
+    "name": "Cortina plasma",
+    "description": "Electrifica los movimientos\nde tipo Normal con iones.",
+    "effect": 209,
+    "type": 14,
+    "category": 2,
+    "target": 12,
+    "pp": 25,
+    "z_move": {
+      "effect": 11
+    },
+    "priority": 1,
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "contest_effect": 47,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_IonDeluge"
+  },
+  "570": {
+    "name": "Carga parábola",
+    "description": "Daña a Pokémon adyacentes\ny cura la mitad de daño.",
+    "effect": 3,
+    "type": 14,
+    "category": 1,
+    "power": 65,
+    "accuracy": 100,
+    "target": 11,
+    "pp": 20,
+    "healing_move": true,
+    "argument": {
+      "absorb_percentage": 50
+    },
+    "contest_effect": 31,
+    "contest_category": 3,
+    "contest_combo_starter_id": 112,
+    "contest_combo_moves": [
+      56
+    ],
+    "battle_anim_script": "gBattleAnimMove_ParabolicCharge"
+  },
+  "571": {
+    "name": "Condena silvana",
+    "description": "Maldice al enemigo y lo\nconvierte en tipo Planta.",
+    "effect": 250,
+    "type": 13,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 2
+    },
+    "magic_coat_affected": true,
+    "argument": {
+      "type": 13
+    },
+    "contest_effect": 45,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_ForestsCurse"
+  },
+  "572": {
+    "name": "Tormenta floral",
+    "description": "Tormenta violenta de pétalos\nque ataca a todos.",
+    "effect": 1,
+    "type": 13,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 11,
+    "pp": 15,
+    "wind_move": true,
+    "contest_effect": 11,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_PetalBlizzard"
+  },
+  "573": {
+    "name": "Liofilización",
+    "description": "Super efectivo contra Agua.\nPuede congelar.",
+    "effect": 210,
+    "type": 16,
+    "category": 1,
+    "power": 70,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "argument": {
+      "type": 12
+    },
+    "additional_effects": [
+      {
+        "move_effect": 4,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 3,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_FreezeDry"
+  },
+  "574": {
+    "name": "Voz cautiva",
+    "description": "Llanto encantador que no\npuede ser evitado.",
+    "effect": 1,
+    "type": 19,
+    "category": 1,
+    "power": 40,
+    "target": 6,
+    "pp": 15,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "contest_effect": 29,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_DisarmingVoice"
+  },
+  "575": {
+    "name": "Última palabra",
+    "description": "Baja ataque y ataque especial\nrival y luego cambia.",
+    "effect": 255,
+    "type": 18,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 7
+    },
+    "magic_coat_affected": true,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "contest_effect": 5,
+    "battle_anim_script": "gBattleAnimMove_PartingShot"
+  },
+  "576": {
+    "name": "Reversión",
+    "description": "Intercambia los cambios de\nestadísticas del objetivo.",
+    "effect": 211,
+    "type": 18,
+    "category": 2,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 8
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 43,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_TopsyTurvy"
+  },
+  "577": {
+    "name": "Beso drenaje",
+    "description": "Ataque que absorbe la mitad\ndel daño que inflige.",
+    "effect": 3,
+    "type": 19,
+    "category": 1,
+    "power": 50,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "healing_move": true,
+    "argument": {
+      "absorb_percentage": 75
+    },
+    "contest_effect": 31,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_DrainingKiss"
+  },
+  "578": {
+    "name": "Truco defensa",
+    "description": "Evita movimientos de estado\ndurante 1 turno.",
+    "effect": 86,
+    "type": 19,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 12
+    },
+    "priority": 3,
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "metronome_banned": true,
+    "argument": {
+      "protect_method": 11
+    },
+    "contest_effect": 29,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_CraftyShield"
+  },
+  "579": {
+    "name": "Defensa floral",
+    "description": "Sube defensa de los\nPokémon de tipo Planta.",
+    "effect": 246,
+    "type": 19,
+    "category": 2,
+    "target": 14,
+    "pp": 10,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "contest_effect": 5,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_FlowerShield"
+  },
+  "580": {
+    "name": "Campo hierba",
+    "description": "Crea un campo de hierba por\n5 turnos. Restaura PS.",
+    "effect": 213,
+    "type": 13,
+    "category": 2,
+    "target": 12,
+    "pp": 10,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 46,
+    "contest_category": 1,
+    "contest_combo_starter_id": 86,
+    "battle_anim_script": "gBattleAnimMove_GrassyTerrain"
+  },
+  "581": {
+    "name": "Campo niebla",
+    "description": "Cubre campo con niebla por\n5 turnos. Evita estados.",
+    "effect": 212,
+    "type": 19,
+    "category": 2,
+    "target": 12,
+    "pp": 10,
+    "z_move": {
+      "effect": 12
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 46,
+    "contest_category": 1,
+    "contest_combo_starter_id": 85,
+    "battle_anim_script": "gBattleAnimMove_MistyTerrain"
+  },
+  "582": {
+    "name": "Electrificación",
+    "description": "Convierte próximo ataque\nrival en tipo Eléctrico.",
+    "effect": 222,
+    "type": 14,
+    "category": 2,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 11
+    },
+    "contest_effect": 19,
+    "contest_category": 3,
+    "contest_combo_moves": [
+      112
+    ],
+    "battle_anim_script": "gBattleAnimMove_Electrify"
+  },
+  "583": {
+    "name": "Carantoña",
+    "description": "Hace una jugarreta y puede\nbajar el ataque.",
+    "effect": 1,
+    "type": 19,
+    "category": 0,
+    "power": 90,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 10,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 21,
+        "chance": 10
+      }
+    ],
+    "contest_effect": 27,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_PlayRough"
+  },
+  "584": {
+    "name": "Viento feérico",
+    "description": "Levanta polvo de hadas y\ngolpea al enemigo.",
+    "effect": 1,
+    "type": 19,
+    "category": 1,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "wind_move": true,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_FairyWind"
+  },
+  "585": {
+    "name": "Fuerza lunar",
+    "description": "Ataca con poder lunar.\nPuede bajar ataque especial.",
+    "effect": 1,
+    "type": 19,
+    "category": 1,
+    "power": 95,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "additional_effects": [
+      {
+        "move_effect": 24,
+        "chance": 30
+      }
+    ],
+    "contest_effect": 12,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_Moonblast"
+  },
+  "586": {
+    "name": "Estruendo",
+    "description": "Ataca a todos con una\nonda sonora destructiva.",
+    "effect": 1,
+    "type": 1,
+    "category": 1,
+    "power": 140,
+    "accuracy": 100,
+    "target": 11,
+    "pp": 10,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "contest_effect": 18,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_Boomburst"
+  },
+  "587": {
+    "name": "Cerrojo feérico",
+    "description": "Encierra a todos en el campo\nhasta el próximo turno.",
+    "effect": 267,
+    "type": 19,
+    "category": 2,
+    "target": 12,
+    "pp": 10,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "ignores_substitute": true,
+    "contest_effect": 47,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_FairyLock"
+  },
+  "588": {
+    "name": "Escudo real",
+    "description": "Evita el daño y baja el\nataque del agresor.",
+    "effect": 86,
+    "type": 9,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 1
+    },
+    "priority": 4,
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "instruct_banned": true,
+    "argument": {
+      "protect_method": 3
+    },
+    "contest_effect": 5,
+    "battle_anim_script": "gBattleAnimMove_KingsShield"
+  },
+  "589": {
+    "name": "Camaradería",
+    "description": "Engaña al enemigo, bajando\nsu ataque sin fallar.",
+    "effect": 15,
+    "type": 1,
+    "category": 2,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 9
+    },
+    "ignores_protect": true,
+    "magic_coat_affected": true,
+    "ignores_substitute": true,
+    "contest_effect": 46,
+    "contest_category": 2,
+    "contest_combo_starter_id": 103,
+    "battle_anim_script": "gBattleAnimMove_PlayNice"
+  },
+  "590": {
+    "name": "Confidencia",
+    "description": "Comparte un secreto y baja\nataque especial rival.",
+    "effect": 18,
+    "type": 1,
+    "category": 2,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 12
+    },
+    "ignores_protect": true,
+    "magic_coat_affected": true,
+    "sound_move": true,
+    "ignores_substitute": true,
+    "contest_effect": 27,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_Confide"
+  },
+  "591": {
+    "name": "Lluevediamantes",
+    "description": "Desata tormenta de diamantes\nque puede subir defensa.",
+    "effect": 1,
+    "type": 6,
+    "category": 0,
+    "power": 100,
+    "accuracy": 95,
+    "target": 6,
+    "pp": 5,
+    "metronome_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 38,
+        "self": true,
+        "chance": 50
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_DiamondStorm"
+  },
+  "592": {
+    "name": "Chorro vapor",
+    "description": "Cubre al enemigo con vapor\nardiente que puede quemar.",
+    "effect": 1,
+    "type": 12,
+    "category": 1,
+    "power": 110,
+    "accuracy": 95,
+    "target": 1,
+    "pp": 5,
+    "thaws_user": true,
+    "metronome_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 3,
+        "chance": 30
+      }
+    ],
+    "contest_category": 1,
+    "contest_combo_moves": [
+      77
+    ],
+    "battle_anim_script": "gBattleAnimMove_SteamEruption"
+  },
+  "593": {
+    "name": "Paso dimensional",
+    "description": "Ataca con un agujero negro\nque es ineludible.",
+    "effect": 1,
+    "type": 15,
+    "category": 1,
+    "power": 80,
+    "target": 1,
+    "pp": 5,
+    "ignores_protect": true,
+    "ignores_substitute": true,
+    "metronome_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 56
+      }
+    ],
+    "contest_effect": 47,
+    "contest_category": 3,
+    "contest_combo_starter_id": 79,
+    "contest_combo_moves": [
+      82
+    ],
+    "battle_anim_script": "gBattleAnimMove_HyperspaceHole"
+  },
+  "594": {
+    "name": "Shuriken de agua",
+    "description": "Lanza de 2 a 5 estrellas que\nsiempre golpean primero.",
+    "effect": 331,
+    "type": 12,
+    "category": 1,
+    "power": 15,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "priority": 1,
+    "multi_hit": true,
+    "argument": {
+      "species_power_override": {
+        "species": 1113,
+        "power": 20,
+        "num_of_hits": 3
+      }
+    },
+    "contest_effect": 40,
+    "battle_anim_script": "gBattleAnimMove_WaterShuriken"
+  },
+  "595": {
+    "name": "Llama embrujada",
+    "description": "Aliento de fuego que puede\nbajar ataque especial.",
+    "effect": 1,
+    "type": 11,
+    "category": 1,
+    "power": 75,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "additional_effects": [
+      {
+        "move_effect": 24,
+        "chance": 100
+      }
+    ],
+    "contest_effect": 3,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_MysticalFire"
+  },
+  "596": {
+    "name": "Barrera espinosa",
+    "description": "Evita el ataque y hiere al\nagresor si es físico.",
+    "effect": 86,
+    "type": 13,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 9
+    },
+    "priority": 4,
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "argument": {
+      "protect_method": 2
+    },
+    "contest_effect": 5,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_SpikyShield"
+  },
+  "597": {
+    "name": "Niebla aroma",
+    "description": "Sube defensa especial del\nPokémon aliado.",
+    "effect": 252,
+    "type": 19,
+    "category": 2,
+    "target": 8,
+    "pp": 20,
+    "z_move": {
+      "effect": 19
+    },
+    "ignores_protect": true,
+    "ignores_substitute": true,
+    "mirror_move_banned": true,
+    "contest_effect": 38,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_AromaticMist"
+  },
+  "598": {
+    "name": "Onda anómala",
+    "description": "Expone al enemigo a ondas\ny baja mucho su ataque especial.",
+    "effect": 49,
+    "type": 14,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 15,
+    "z_move": {
+      "effect": 12
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 12,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_EerieImpulse"
+  },
+  "599": {
+    "name": "Trampa venenosa",
+    "description": "Baja ataque, ataque especial y\nvelocidad de envenenados.",
+    "effect": 231,
+    "type": 4,
+    "category": 2,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 20,
+    "z_move": {
+      "effect": 9
+    },
+    "magic_coat_affected": true,
+    "contest_effect": 27,
+    "contest_category": 3,
+    "contest_combo_moves": [
+      19,
+      109,
+      110,
+      115
+    ],
+    "battle_anim_script": "gBattleAnimMove_VenomDrench"
+  },
+  "600": {
+    "name": "Polvo explosivo",
+    "description": "Daña con prioridad si va\na usar un ataque de Fuego.",
+    "effect": 253,
+    "type": 7,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "z_move": {
+      "effect": 19
+    },
+    "priority": 1,
+    "magic_coat_affected": true,
+    "powder_move": true,
+    "contest_effect": 47,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_Powder"
+  },
+  "601": {
+    "name": "Geocontrol",
+    "description": "Sube ataque especial, defensa especial\ny velocidad en 2 turnos.",
+    "effect": 266,
+    "type": 19,
+    "category": 2,
+    "target": 7,
+    "pp": 10,
+    "z_move": {
+      "effect": 2
+    },
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "sky_battle_banned": true,
+    "argument": {
+      "two_turn_attack": {
+        "string_id": 494
+      }
+    },
+    "contest_effect": 38,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_Geomancy"
+  },
+  "602": {
+    "name": "Aura magnética",
+    "description": "Sube las defensas a los que\ntengan Más y Menos.",
+    "effect": 260,
+    "type": 14,
+    "category": 2,
+    "target": 7,
+    "pp": 20,
+    "z_move": {
+      "effect": 12
+    },
+    "ignores_protect": true,
+    "snatch_affected": true,
+    "ignores_substitute": true,
+    "mirror_move_banned": true,
+    "contest_effect": 38,
+    "contest_category": 3,
+    "battle_anim_script": "gBattleAnimMove_MagneticFlux"
+  },
+  "603": {
+    "name": "Paga extra",
+    "description": "Dobla la cantidad de\ndinero recibido.",
+    "effect": 62,
+    "type": 1,
+    "category": 2,
+    "target": 7,
+    "pp": 30,
+    "z_move": {
+      "effect": 2
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "contest_effect": 44,
+    "contest_category": 2,
+    "contest_combo_starter_id": 98,
+    "battle_anim_script": "gBattleAnimMove_HappyHour"
+  },
+  "604": {
+    "name": "Campo eléctrico",
+    "description": "Electrifica el campo por\n5 turnos. Evita dormirse.",
+    "effect": 214,
+    "type": 14,
+    "category": 2,
+    "target": 12,
+    "pp": 10,
+    "z_move": {
+      "effect": 10
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 46,
+    "contest_category": 3,
+    "contest_combo_starter_id": 84,
+    "battle_anim_script": "gBattleAnimMove_ElectricTerrain"
+  },
+  "605": {
+    "name": "Brillo mágico",
+    "description": "Daña a los enemigos con\nuna haz de luz brillante.",
+    "effect": 1,
+    "type": 19,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 10,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_DazzlingGleam"
+  },
+  "606": {
+    "name": "Celebración",
+    "description": "Te felicita en tu\ncumpleaños.",
+    "effect": 61,
+    "type": 1,
+    "category": 2,
+    "target": 7,
+    "pp": 40,
+    "z_move": {
+      "effect": 2
+    },
+    "ignores_protect": true,
+    "mirror_move_banned": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "contest_effect": 44,
+    "contest_category": 2,
+    "contest_combo_starter_id": 96,
+    "battle_anim_script": "gBattleAnimMove_Celebrate"
+  },
+  "607": {
+    "name": "Manos juntas",
+    "description": "Junta las manos con los\naliados felizmente.",
+    "effect": 60,
+    "type": 1,
+    "category": 2,
+    "target": 8,
+    "pp": 40,
+    "z_move": {
+      "effect": 2
+    },
+    "ignores_protect": true,
+    "ignores_substitute": true,
+    "mimic_banned": true,
+    "metronome_banned": true,
+    "copycat_banned": true,
+    "assist_banned": true,
+    "sleep_talk_banned": true,
+    "instruct_banned": true,
+    "contest_effect": 5,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_HoldHands"
+  },
+  "608": {
+    "name": "Ojitos tiernos",
+    "description": "Baja el ataque del enemigo\nantes de que se mueva.",
+    "effect": 15,
+    "type": 19,
+    "category": 2,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 30,
+    "z_move": {
+      "effect": 9
+    },
+    "priority": 1,
+    "magic_coat_affected": true,
+    "contest_effect": 40,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_BabyDollEyes"
+  },
+  "609": {
+    "name": "Moflete estático",
+    "description": "Frota las mejillas contra\nenemigo, paralizándolo.",
+    "effect": 1,
+    "type": 14,
+    "category": 0,
+    "power": 20,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 5,
+        "chance": 100
+      }
+    ],
+    "contest_effect": 19,
+    "contest_category": 2,
+    "contest_combo_moves": [
+      56
+    ],
+    "battle_anim_script": "gBattleAnimMove_Nuzzle"
+  },
+  "610": {
+    "name": "Clemencia",
+    "description": "Deja al enemigo\ncon al menos 1 PS.",
+    "effect": 77,
+    "type": 1,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 40,
+    "makes_contact": true,
+    "contest_effect": 13,
+    "battle_anim_script": "gBattleAnimMove_HoldBack"
+  },
+  "611": {
+    "name": "Acoso",
+    "description": "Acosa al enemigo y lo ataca\npor 4 o 5 turnos.",
+    "effect": 1,
+    "type": 7,
+    "category": 1,
+    "power": 20,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "additional_effects": [
+      {
+        "move_effect": 13,
+        "wrapped_string": 7
+      }
+    ],
+    "contest_effect": 47,
+    "contest_category": 2,
+    "battle_anim_script": "gBattleAnimMove_Infestation"
+  },
+  "612": {
+    "name": "Puño incremento",
+    "description": "Fuerte puñetazo que sube\nel ataque del usuario.",
+    "effect": 1,
+    "type": 2,
+    "category": 0,
+    "power": 40,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 20,
+    "makes_contact": true,
+    "punching_move": true,
+    "additional_effects": [
+      {
+        "move_effect": 14,
+        "self": true,
+        "chance": 100
+      }
+    ],
+    "contest_effect": 39,
+    "contest_category": 4,
+    "battle_anim_script": "gBattleAnimMove_PowerUpPunch"
+  },
+  "613": {
+    "name": "Ala mortífera",
+    "description": "Ataque que absorbe la mitad\ndel daño que inflige.",
+    "effect": 3,
+    "type": 3,
+    "category": 1,
+    "power": 80,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 10,
+    "healing_move": true,
+    "argument": {
+      "absorb_percentage": 75
+    },
+    "contest_effect": 31,
+    "battle_anim_script": "gBattleAnimMove_OblivionWing"
+  },
+  "614": {
+    "name": "Mil flechas",
+    "description": "Puede golpear en el aire\ny lanzar contra el suelo.",
+    "effect": 325,
+    "type": 5,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 10,
+    "damages_airborne": true,
+    "ignore_type_if_flying_and_ungrounded": true,
+    "metronome_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 19,
+    "contest_category": 1,
+    "contest_combo_starter_id": 80,
+    "contest_combo_moves": [
+      81
+    ],
+    "battle_anim_script": "gBattleAnimMove_ThousandArrows"
+  },
+  "615": {
+    "name": "Mil temblores",
+    "description": "No deja escapar a los que\nhan sido heridos.",
+    "effect": 1,
+    "type": 5,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 10,
+    "metronome_banned": true,
+    "sky_battle_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 31
+      }
+    ],
+    "contest_effect": 27,
+    "contest_category": 4,
+    "contest_combo_starter_id": 81,
+    "contest_combo_moves": [
+      80
+    ],
+    "battle_anim_script": "gBattleAnimMove_ThousandWaves"
+  },
+  "616": {
+    "name": "Fuerza telúrica",
+    "description": "Libera la energía terrestre\npara atacar a los enemigos.",
+    "effect": 1,
+    "type": 5,
+    "category": 0,
+    "power": 90,
+    "accuracy": 100,
+    "target": 6,
+    "pp": 10,
+    "sky_battle_banned": true,
+    "contest_effect": 11,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_LandsWrath"
+  },
+  "617": {
+    "name": "Luz aniquiladora",
+    "description": "Potente rayo de luz que\ntambién hiere al agresor.",
+    "effect": 324,
+    "type": 19,
+    "category": 1,
+    "power": 140,
+    "accuracy": 90,
+    "target": 1,
+    "pp": 5,
+    "metronome_banned": true,
+    "argument": {
+      "recoil_percentage": 50
+    },
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_LightOfRuin"
+  },
+  "618": {
+    "name": "Pulso primigenio",
+    "description": "Gran rayo de luz azul que\ngolpea a ambos enemigos.",
+    "effect": 1,
+    "type": 12,
+    "category": 1,
+    "power": 110,
+    "accuracy": 85,
+    "target": 6,
+    "pp": 10,
+    "pulse_move": true,
+    "metronome_banned": true,
+    "contest_effect": 29,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_OriginPulse"
+  },
+  "619": {
+    "name": "Filo del abismo",
+    "description": "Hojas de piedra que golpean\na ambos enemigos.",
+    "effect": 1,
+    "type": 5,
+    "category": 0,
+    "power": 120,
+    "accuracy": 85,
+    "target": 6,
+    "pp": 10,
+    "metronome_banned": true,
+    "sky_battle_banned": true,
+    "contest_effect": 30,
+    "battle_anim_script": "gBattleAnimMove_PrecipiceBlades"
+  },
+  "620": {
+    "name": "Ascenso draco",
+    "description": "Un fuerte ataque que\nbaja las defensas.",
+    "effect": 1,
+    "type": 3,
+    "category": 0,
+    "power": 120,
+    "accuracy": 100,
+    "target": 1,
+    "pp": 5,
+    "makes_contact": true,
+    "metronome_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 53,
+        "self": true
+      }
+    ],
+    "contest_effect": 1,
+    "contest_category": 1,
+    "battle_anim_script": "gBattleAnimMove_DragonAscent"
+  },
+  "621": {
+    "name": "Cerco dimensión",
+    "description": "Ataca con un agujero negro\nque es ineludible.",
+    "effect": 280,
+    "type": 18,
+    "category": 0,
+    "power": 100,
+    "target": 1,
+    "pp": 5,
+    "ignores_protect": true,
+    "ignores_substitute": true,
+    "metronome_banned": true,
+    "sketch_banned": true,
+    "additional_effects": [
+      {
+        "move_effect": 56
+      },
+      {
+        "move_effect": 22,
+        "self": true
+      }
+    ],
+    "contest_category": 4,
+    "contest_combo_starter_id": 82,
+    "contest_combo_moves": [
+      79
+    ],
+    "battle_anim_script": "gBattleAnimMove_HyperspaceFury"
+  }
+}

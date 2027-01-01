@@ -1,0 +1,7245 @@
+{
+  "1051": {
+    "base_hp": 70,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 70,
+    "base_sp_defense": 70,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 147,
+    "ev_yield_hp": 1,
+    "item_common": 427,
+    "item_rare": 427,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      11
+    ],
+    "abilities": [
+      59,
+      0,
+      0
+    ],
+    "category_name": "Clima",
+    "species_name": "Castform",
+    "nat_dex_num": 351,
+    "height": 3,
+    "weight": 8,
+    "description": "Castform toma esta forma en días soleados.\nEn un experimento donde se le colocó\nfrente a un calefactor, no cambió a esta\nforma. Su cuerpo está cálido y acogedor.",
+    "enemy_mon_elevation": 5,
+    "form_species_ids": [
+      351,
+      1051,
+      1052,
+      1053
+    ]
+  },
+  "1052": {
+    "base_hp": 70,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 70,
+    "base_sp_defense": 70,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 147,
+    "ev_yield_hp": 1,
+    "item_common": 427,
+    "item_rare": 427,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      11
+    ],
+    "abilities": [
+      59,
+      0,
+      0
+    ],
+    "category_name": "Clima",
+    "species_name": "Castform",
+    "nat_dex_num": 351,
+    "height": 3,
+    "weight": 8,
+    "description": "Esta es la forma de Castform mientras llueve.\nEn un experimento donde se le colocó en\nuna ducha, no cambió a esta forma. Su cuerpo\nes suave, ligeramente hinchado con agua.",
+    "body_color": 1,
+    "enemy_mon_elevation": 5,
+    "form_species_ids": [
+      351,
+      1051,
+      1052,
+      1053
+    ]
+  },
+  "1053": {
+    "base_hp": 70,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 70,
+    "base_sp_defense": 70,
+    "types": [
+      16,
+      16
+    ],
+    "catch_rate": 45,
+    "exp_yield": 147,
+    "ev_yield_hp": 1,
+    "item_common": 427,
+    "item_rare": 427,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      11
+    ],
+    "abilities": [
+      59,
+      0,
+      0
+    ],
+    "category_name": "Clima",
+    "species_name": "Castform",
+    "nat_dex_num": 351,
+    "height": 3,
+    "weight": 8,
+    "description": "Esta es la forma de una tormenta\nde granizo. En un experimento donde se le\ncolocó en un congelador, no cambió a esta\nforma. Su piel fría es tan lisa como el hielo.",
+    "body_color": 8,
+    "enemy_mon_elevation": 5,
+    "form_species_ids": [
+      351,
+      1051,
+      1052,
+      1053
+    ]
+  },
+  "1054": {
+    "base_hp": 50,
+    "base_attack": 180,
+    "base_defense": 20,
+    "base_speed": 150,
+    "base_sp_attack": 180,
+    "base_sp_defense": 20,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_attack": 2,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      0
+    ],
+    "category_name": "ADN",
+    "species_name": "Deoxys",
+    "nat_dex_num": 386,
+    "height": 17,
+    "weight": 608,
+    "description": "This Deoxys has transformed into its\naggressive guise. It can fool enemies\nby altering its appearance.",
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      386,
+      1054,
+      1055,
+      1056
+    ]
+  },
+  "1055": {
+    "base_hp": 50,
+    "base_attack": 70,
+    "base_defense": 160,
+    "base_speed": 90,
+    "base_sp_attack": 70,
+    "base_sp_defense": 160,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_defense": 2,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      0
+    ],
+    "category_name": "ADN",
+    "species_name": "Deoxys",
+    "nat_dex_num": 386,
+    "height": 17,
+    "weight": 608,
+    "description": "When it changes form, an aurora\nappears. It absorbs attacks by\naltering its cellular structure.",
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      386,
+      1054,
+      1055,
+      1056
+    ]
+  },
+  "1056": {
+    "base_hp": 50,
+    "base_attack": 95,
+    "base_defense": 90,
+    "base_speed": 180,
+    "base_sp_attack": 95,
+    "base_sp_defense": 90,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_speed": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      0
+    ],
+    "category_name": "ADN",
+    "species_name": "Deoxys",
+    "nat_dex_num": 386,
+    "height": 17,
+    "weight": 608,
+    "description": "A Pokémon that mutated from an\nextraterrestrial virus exposed to a laser\nbeam. Its body is configured for superior \nagility and speed.",
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      386,
+      1054,
+      1055,
+      1056
+    ]
+  },
+  "1531": {
+    "base_hp": 70,
+    "base_attack": 80,
+    "base_defense": 70,
+    "base_speed": 120,
+    "base_sp_attack": 140,
+    "base_sp_defense": 100,
+    "types": [
+      16,
+      8
+    ],
+    "catch_rate": 75,
+    "exp_yield": 168,
+    "ev_yield_speed": 2,
+    "gender_ratio": 254,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      10
+    ],
+    "abilities": [
+      81,
+      0,
+      130
+    ],
+    "category_name": "Snow Land",
+    "species_name": "Froslass",
+    "nat_dex_num": 478,
+    "height": 26,
+    "weight": 296,
+    "description": "This Pokémon can use eerie cold\nair imbued with ghost energy to\nfreeze even insubstantial things,\nsuch as flames or the wind.",
+    "body_color": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      478,
+      1531
+    ]
+  },
+  "1555": {
+    "base_hp": 75,
+    "base_attack": 50,
+    "base_defense": 110,
+    "base_speed": 65,
+    "base_sp_attack": 135,
+    "base_sp_defense": 120,
+    "types": [
+      15,
+      9
+    ],
+    "catch_rate": 45,
+    "exp_yield": 159,
+    "ev_yield_sp_attack": 1,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 467,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Wind Chime",
+    "species_name": "Chimecho",
+    "nat_dex_num": 358,
+    "height": 12,
+    "weight": 80,
+    "description": "It vibrates its entire body to attack in\nall directions using sound waves. Any who\nhear the vibrations get so confused, they\nforget who they are.",
+    "body_color": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      358,
+      1555
+    ]
+  },
+  "1556": {
+    "base_hp": 65,
+    "base_attack": 154,
+    "base_defense": 60,
+    "base_speed": 151,
+    "base_sp_attack": 75,
+    "base_sp_defense": 60,
+    "types": [
+      18,
+      8
+    ],
+    "catch_rate": 30,
+    "exp_yield": 198,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      156,
+      156,
+      156
+    ],
+    "category_name": "Disaster",
+    "species_name": "Absol",
+    "nat_dex_num": 359,
+    "height": 12,
+    "weight": 490,
+    "description": "Using fur that it has made into sharp,\nclawlike shapes, it cuts down foes with\na single blow. This is an act of kindness\nto keep them from suffering.",
+    "body_color": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      359,
+      940,
+      1556
+    ]
+  },
+  "252": {
+    "base_hp": 40,
+    "base_attack": 45,
+    "base_defense": 35,
+    "base_speed": 70,
+    "base_sp_attack": 65,
+    "base_sp_defense": 55,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "ev_yield_speed": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      14
+    ],
+    "abilities": [
+      65,
+      0,
+      84
+    ],
+    "category_name": "Geco Bosque",
+    "species_name": "Treecko",
+    "nat_dex_num": 252,
+    "height": 5,
+    "weight": 50,
+    "description": "Hace su nido en un árbol gigante y\ndefiende ferozmente su territorio\nde cualquier peligro. Dicen que es el\nprotector de los árboles del bosque.",
+    "body_color": 3,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 16,
+        "target_species": 253
+      }
+    ]
+  },
+  "253": {
+    "base_hp": 50,
+    "base_attack": 65,
+    "base_defense": 45,
+    "base_speed": 95,
+    "base_sp_attack": 85,
+    "base_sp_defense": 65,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_speed": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      14
+    ],
+    "abilities": [
+      65,
+      0,
+      84
+    ],
+    "category_name": "Geco Bosque",
+    "species_name": "Grovyle",
+    "nat_dex_num": 253,
+    "height": 9,
+    "weight": 216,
+    "description": "A Grovyle le crecen hojas que le sirven\nde camuflaje e impiden que los enemigos\nlo detecten cuando se encuentra en un\nbosque cuya vegetación es frondosa.",
+    "body_color": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 254
+      }
+    ]
+  },
+  "254": {
+    "base_hp": 70,
+    "base_attack": 85,
+    "base_defense": 65,
+    "base_speed": 120,
+    "base_sp_attack": 105,
+    "base_sp_defense": 85,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_speed": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      14
+    ],
+    "abilities": [
+      65,
+      0,
+      84
+    ],
+    "category_name": "Monte",
+    "species_name": "Sceptile",
+    "nat_dex_num": 254,
+    "height": 17,
+    "weight": 522,
+    "description": "Cuando está en la selva, posee una fuerza\nsin igual. Este Pokémon se ocupa de que los\nárboles y las plantas crezcan bien. Regula\nsu temperatura corporal con la luz del sol.",
+    "body_color": 3,
+    "form_species_ids": [
+      254,
+      927
+    ]
+  },
+  "255": {
+    "base_hp": 45,
+    "base_attack": 60,
+    "base_defense": 40,
+    "base_speed": 45,
+    "base_sp_attack": 70,
+    "base_sp_defense": 50,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      3
+    ],
+    "category_name": "Polluelo",
+    "species_name": "Torchic",
+    "nat_dex_num": 255,
+    "height": 4,
+    "weight": 25,
+    "description": "Si le atacan, se defiende escupiendo bolas\nde fuego que forma en el estómago. Los\nTorchic tienen aversión a la oscuridad\nporque les impide ver lo que les rodea.",
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 16,
+        "target_species": 256
+      }
+    ]
+  },
+  "256": {
+    "base_hp": 60,
+    "base_attack": 85,
+    "base_defense": 60,
+    "base_speed": 55,
+    "base_sp_attack": 85,
+    "base_sp_defense": 60,
+    "types": [
+      11,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      3
+    ],
+    "category_name": "Ave corral",
+    "species_name": "Combusken",
+    "nat_dex_num": 256,
+    "height": 9,
+    "weight": 195,
+    "description": "Propina hasta diez patadas por segundo.\nTiene un instinto de lucha tan fuerte\nque no deja de pelear hasta que el\nrival se rinde.",
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 257
+      }
+    ]
+  },
+  "257": {
+    "base_hp": 80,
+    "base_attack": 120,
+    "base_defense": 70,
+    "base_speed": 80,
+    "base_sp_attack": 110,
+    "base_sp_defense": 70,
+    "types": [
+      11,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      66,
+      0,
+      3
+    ],
+    "category_name": "Llameante",
+    "species_name": "Blaziken",
+    "nat_dex_num": 257,
+    "height": 19,
+    "weight": 520,
+    "description": "Aprende artes marciales en las que se dan\npuñetazos y patadas. Al cabo de varios\naños, se le queman las plumas y le crecen\notras nuevas, muy flexibles, en su lugar.",
+    "form_species_ids": [
+      257,
+      928
+    ]
+  },
+  "258": {
+    "base_hp": 50,
+    "base_attack": 70,
+    "base_defense": 50,
+    "base_speed": 40,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "ev_yield_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      6
+    ],
+    "category_name": "Pez lodo",
+    "species_name": "Mudkip",
+    "nat_dex_num": 258,
+    "height": 4,
+    "weight": 76,
+    "description": "En tierra firme puede levantar grandes\ncantos rodados haciendo palanca con\nsus cuatro patas. Duerme enterrado\nen el suelo, cerca del agua.",
+    "body_color": 1,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 16,
+        "target_species": 259
+      }
+    ]
+  },
+  "259": {
+    "base_hp": 70,
+    "base_attack": 85,
+    "base_defense": 70,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 70,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "ev_yield_attack": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      6
+    ],
+    "category_name": "Pez lodo",
+    "species_name": "Marshtomp",
+    "nat_dex_num": 259,
+    "height": 7,
+    "weight": 280,
+    "description": "Tiene unas patas traseras fortísimas\nque le permiten mantenerse erguido.\nComo se debilita si se le seca la piel, juega\nen el lodo para mantenerse hidratado.",
+    "body_color": 1,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 260
+      }
+    ]
+  },
+  "260": {
+    "base_hp": 100,
+    "base_attack": 110,
+    "base_defense": 90,
+    "base_speed": 60,
+    "base_sp_attack": 85,
+    "base_sp_defense": 90,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 45,
+    "exp_yield": 268,
+    "ev_yield_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      67,
+      0,
+      6
+    ],
+    "category_name": "Pez lodo",
+    "species_name": "Swampert",
+    "nat_dex_num": 260,
+    "height": 15,
+    "weight": 819,
+    "description": "Si detecta que se acerca una tormenta,\nprotege su nido apilando cantos rodados\npara protegerlo del fuerte oleaje.\nNada tan rápido como una moto acuática.",
+    "body_color": 1,
+    "form_species_ids": [
+      260,
+      929
+    ]
+  },
+  "261": {
+    "base_hp": 35,
+    "base_attack": 55,
+    "base_defense": 35,
+    "base_speed": 35,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      18,
+      18
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      50,
+      95,
+      155
+    ],
+    "category_name": "Mordisco",
+    "species_name": "Poochyena",
+    "nat_dex_num": 261,
+    "height": 5,
+    "weight": 136,
+    "description": "Amenaza al enemigo enseñándole con\nviolencia los colmillos. Persigue a su\npresa cuando huye, pero, si le atacan,\nsale huyendo a todo correr.",
+    "body_color": 7,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 262
+      }
+    ]
+  },
+  "262": {
+    "base_hp": 70,
+    "base_attack": 90,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      18,
+      18
+    ],
+    "catch_rate": 127,
+    "exp_yield": 147,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      22,
+      95,
+      153
+    ],
+    "category_name": "Mordisco",
+    "species_name": "Mightyena",
+    "nat_dex_num": 262,
+    "height": 10,
+    "weight": 370,
+    "description": "Mightyena vive con su jauría en estado\nsalvaje. Siempre obedece a su Entrenador.\nDerrota al enemigo gracias a un trabajo\nen equipo perfectamente coordinado.",
+    "body_color": 7
+  },
+  "263": {
+    "base_hp": 38,
+    "base_attack": 30,
+    "base_defense": 41,
+    "base_speed": 60,
+    "base_sp_attack": 30,
+    "base_sp_defense": 41,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_speed": 1,
+    "item_common": 28,
+    "item_rare": 33,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      82,
+      95
+    ],
+    "category_name": "Mapachito",
+    "species_name": "Zigzagoon",
+    "nat_dex_num": 263,
+    "height": 4,
+    "weight": 175,
+    "description": "Siempre se mueve hacia adelante y hacia\natrás frotando la nariz contra el suelo\nen busca de algo. Es fácil identificarlo\npor las huellas en zigzag que deja.",
+    "body_color": 5,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 264
+      }
+    ],
+    "form_species_ids": [
+      263,
+      987
+    ]
+  },
+  "264": {
+    "base_hp": 78,
+    "base_attack": 70,
+    "base_defense": 61,
+    "base_speed": 100,
+    "base_sp_attack": 50,
+    "base_sp_defense": 61,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 90,
+    "exp_yield": 147,
+    "ev_yield_speed": 2,
+    "item_common": 28,
+    "item_rare": 34,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      82,
+      95
+    ],
+    "category_name": "Lanzado",
+    "species_name": "Linoone",
+    "nat_dex_num": 264,
+    "height": 5,
+    "weight": 325,
+    "description": "Es tremendamente rápido si corre en línea\nrecta. Cuando detecta a su presa bajo\nel agua de una charca, da un veloz salto\ny la atrapa con sus afiladas garras.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "form_species_ids": [
+      264,
+      988
+    ]
+  },
+  "265": {
+    "base_hp": 45,
+    "base_attack": 45,
+    "base_defense": 35,
+    "base_speed": 20,
+    "base_sp_attack": 20,
+    "base_sp_defense": 30,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_hp": 1,
+    "item_common": 516,
+    "item_rare": 459,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      19,
+      0,
+      50
+    ],
+    "category_name": "Oruga",
+    "species_name": "Wurmple",
+    "nat_dex_num": 265,
+    "height": 3,
+    "weight": 36,
+    "description": "Se encarama a las ramas de los árboles\ny come hojas. El hilo que escupe por la\nboca se solidifica al contacto con el aire\ny ralentiza los movimientos del enemigo.",
+    "pokemon_jump_type": 2,
+    "teaching_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 7,
+        "target_species": 266,
+        "params": [
+          {
+            "condition": 8,
+            "arg1": 4
+          }
+        ]
+      },
+      {
+        "method": 1,
+        "param": 7,
+        "target_species": 268,
+        "params": [
+          {
+            "condition": 10,
+            "arg1": 5
+          }
+        ]
+      }
+    ]
+  },
+  "266": {
+    "base_hp": 50,
+    "base_attack": 35,
+    "base_defense": 55,
+    "base_speed": 15,
+    "base_sp_attack": 25,
+    "base_sp_defense": 25,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 120,
+    "exp_yield": 72,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      61,
+      0,
+      0
+    ],
+    "category_name": "Crisálida",
+    "species_name": "Silcoon",
+    "nat_dex_num": 266,
+    "height": 6,
+    "weight": 100,
+    "description": "Se prepara para la evolución usando la\nenergía que almacenó mientras era un\nWurmple. Los dos ojos que tiene le sirven\npara vigilar lo que ocurre en su territorio.",
+    "body_color": 8,
+    "pokemon_jump_type": 3,
+    "teaching_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 10,
+        "target_species": 267
+      }
+    ]
+  },
+  "267": {
+    "base_hp": 60,
+    "base_attack": 70,
+    "base_defense": 50,
+    "base_speed": 65,
+    "base_sp_attack": 100,
+    "base_sp_defense": 50,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 198,
+    "ev_yield_sp_attack": 3,
+    "item_rare": 490,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      68,
+      0,
+      79
+    ],
+    "category_name": "Mariposa",
+    "species_name": "Beautifly",
+    "nat_dex_num": 267,
+    "height": 10,
+    "weight": 284,
+    "description": "Su principal característica son los\ndibujos y colores de sus alas. Vuela por\ncampos cubiertos de flores para recoger\nel polen. Si le molestan, ataca sin dudar.",
+    "body_color": 2,
+    "enemy_mon_elevation": 10
+  },
+  "268": {
+    "base_hp": 50,
+    "base_attack": 35,
+    "base_defense": 55,
+    "base_speed": 15,
+    "base_sp_attack": 25,
+    "base_sp_defense": 25,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 120,
+    "exp_yield": 72,
+    "ev_yield_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      61,
+      0,
+      0
+    ],
+    "category_name": "Crisálida",
+    "species_name": "Cascoon",
+    "nat_dex_num": 268,
+    "height": 7,
+    "weight": 115,
+    "description": "Para evitar que el enemigo lo descubra,\nse oculta inmóvil debajo de hojas grandes\no entre ramas. También se recubre\nde hojas secas para camuflarse.",
+    "body_color": 6,
+    "pokemon_jump_type": 3,
+    "teaching_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 10,
+        "target_species": 269
+      }
+    ]
+  },
+  "269": {
+    "base_hp": 60,
+    "base_attack": 50,
+    "base_defense": 70,
+    "base_speed": 65,
+    "base_sp_attack": 50,
+    "base_sp_defense": 90,
+    "types": [
+      7,
+      4
+    ],
+    "catch_rate": 45,
+    "exp_yield": 193,
+    "ev_yield_sp_defense": 3,
+    "item_rare": 490,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      19,
+      0,
+      14
+    ],
+    "category_name": "polilla ven.",
+    "species_name": "Dustox",
+    "nat_dex_num": 269,
+    "height": 12,
+    "weight": 316,
+    "description": "Es un Pokémon nocturno que llega\nvolando a la ciudad desde campos y\nmontañas atraído por las luces. Al batir\nlas alas, libera un polvillo muy tóxico.",
+    "body_color": 3,
+    "enemy_mon_elevation": 12
+  },
+  "270": {
+    "base_hp": 40,
+    "base_attack": 30,
+    "base_defense": 30,
+    "base_speed": 30,
+    "base_sp_attack": 40,
+    "base_sp_defense": 50,
+    "types": [
+      12,
+      13
+    ],
+    "catch_rate": 255,
+    "exp_yield": 44,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 464,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      7
+    ],
+    "abilities": [
+      33,
+      44,
+      20
+    ],
+    "category_name": "Alga",
+    "species_name": "Lotad",
+    "nat_dex_num": 270,
+    "height": 5,
+    "weight": 26,
+    "description": "Vive en charcas de agua clara. Se le\nconoce por ayudar a Pokémon pequeños\na cruzar las charcas transportándolos\nsobre la hoja que tiene en la cabeza.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 14,
+        "target_species": 271
+      }
+    ]
+  },
+  "271": {
+    "base_hp": 60,
+    "base_attack": 50,
+    "base_defense": 50,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 70,
+    "types": [
+      12,
+      13
+    ],
+    "catch_rate": 120,
+    "exp_yield": 119,
+    "ev_yield_sp_defense": 2,
+    "item_rare": 464,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      7
+    ],
+    "abilities": [
+      33,
+      44,
+      20
+    ],
+    "category_name": "Alegre",
+    "species_name": "Lombre",
+    "nat_dex_num": 271,
+    "height": 12,
+    "weight": 325,
+    "description": "De noche, le encanta surgir de repente\ndel río para asustar a la gente.\nSe alimenta del musgo que crece en\nlas rocas de las cuencas de los ríos.",
+    "body_color": 3,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 212,
+        "target_species": 272
+      }
+    ]
+  },
+  "272": {
+    "base_hp": 80,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 90,
+    "base_sp_defense": 100,
+    "types": [
+      12,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "ev_yield_sp_defense": 3,
+    "item_rare": 464,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      7
+    ],
+    "abilities": [
+      33,
+      44,
+      20
+    ],
+    "category_name": "Optimista",
+    "species_name": "Ludicolo",
+    "nat_dex_num": 272,
+    "height": 15,
+    "weight": 550,
+    "description": "Cuando oye música festiva, las células\nse le revolucionan y comienza a bailar\ncon mucho ritmo. No se acobarda\nni delante del enemigo más fuerte.",
+    "body_color": 3
+  },
+  "273": {
+    "base_hp": 40,
+    "base_attack": 40,
+    "base_defense": 50,
+    "base_speed": 30,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 255,
+    "exp_yield": 44,
+    "ev_yield_defense": 1,
+    "item_rare": 480,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      7
+    ],
+    "abilities": [
+      34,
+      48,
+      124
+    ],
+    "category_name": "Bellota",
+    "species_name": "Seedot",
+    "nat_dex_num": 273,
+    "height": 5,
+    "weight": 40,
+    "description": "Se cuelga de las ramas y absorbe sus\nnutrientes. Cuando acaba de comer,\nse queda tan lleno que acaba cayéndose\nal suelo y dándose un tortazo.",
+    "body_color": 5,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 14,
+        "target_species": 274
+      }
+    ]
+  },
+  "274": {
+    "base_hp": 70,
+    "base_attack": 70,
+    "base_defense": 40,
+    "base_speed": 60,
+    "base_sp_attack": 60,
+    "base_sp_defense": 40,
+    "types": [
+      13,
+      18
+    ],
+    "catch_rate": 120,
+    "exp_yield": 119,
+    "ev_yield_attack": 2,
+    "item_rare": 480,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      7
+    ],
+    "abilities": [
+      34,
+      48,
+      124
+    ],
+    "category_name": "Astuto",
+    "species_name": "Nuzleaf",
+    "nat_dex_num": 274,
+    "height": 10,
+    "weight": 280,
+    "description": "Vive en los bosques y se le da muy bien\nsubirse a los árboles. La nariz que tiene,\ngrande y puntiaguda, es su punto débil.\nSi se la pellizcan, pierde fuerza.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 214,
+        "target_species": 275
+      }
+    ]
+  },
+  "275": {
+    "base_hp": 90,
+    "base_attack": 100,
+    "base_defense": 60,
+    "base_speed": 80,
+    "base_sp_attack": 90,
+    "base_sp_defense": 60,
+    "types": [
+      13,
+      18
+    ],
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "ev_yield_attack": 3,
+    "item_rare": 480,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      7
+    ],
+    "abilities": [
+      34,
+      274,
+      124
+    ],
+    "category_name": "Malvado",
+    "species_name": "Shiftry",
+    "nat_dex_num": 275,
+    "height": 13,
+    "weight": 596,
+    "description": "Dicen que llega con los fríos vientos de\ninvierno. Se le considera guardián de los\nbosques y se le teme; nadie se atreve a\nadentrarse en su morada.",
+    "body_color": 5
+  },
+  "276": {
+    "base_hp": 40,
+    "base_attack": 55,
+    "base_defense": 30,
+    "base_speed": 85,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      1,
+      3
+    ],
+    "catch_rate": 200,
+    "exp_yield": 54,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      62,
+      0,
+      113
+    ],
+    "category_name": "Pequebuche",
+    "species_name": "Taillow",
+    "nat_dex_num": 276,
+    "height": 3,
+    "weight": 23,
+    "description": "Es pequeño, pero muy valiente. No tiene\nproblema en enfrentarse a un Skarmory más\ngrande en igualdad de condiciones. Pero,\ncomo tenga hambre, pierde determinación.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 22,
+        "target_species": 277
+      }
+    ]
+  },
+  "277": {
+    "base_hp": 60,
+    "base_attack": 85,
+    "base_defense": 60,
+    "base_speed": 125,
+    "base_sp_attack": 75,
+    "base_sp_defense": 50,
+    "types": [
+      1,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 159,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      4,
+      4
+    ],
+    "abilities": [
+      62,
+      0,
+      113
+    ],
+    "category_name": "Buche",
+    "species_name": "Swellow",
+    "nat_dex_num": 277,
+    "height": 7,
+    "weight": 198,
+    "description": "Swellow se lanza al agua para atrapar\na su presa y no se le escapa ni una.\nSuele ir volando en busca de tierras\nde clima cálido.",
+    "body_color": 1
+  },
+  "278": {
+    "base_hp": 40,
+    "base_attack": 30,
+    "base_defense": 30,
+    "base_speed": 85,
+    "base_sp_attack": 55,
+    "base_sp_defense": 30,
+    "types": [
+      12,
+      3
+    ],
+    "catch_rate": 190,
+    "exp_yield": 54,
+    "ev_yield_speed": 1,
+    "item_common": 156,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      4
+    ],
+    "abilities": [
+      51,
+      93,
+      44
+    ],
+    "category_name": "Gaviota",
+    "species_name": "Wingull",
+    "nat_dex_num": 278,
+    "height": 6,
+    "weight": 95,
+    "description": "Hace su nido en acantilados escarpados, a\nla orilla del mar. Como le cuesta batir las\nalas durante mucho tiempo, se deja llevar\npor las corrientes de aire ascendentes.",
+    "body_color": 8,
+    "enemy_mon_elevation": 15,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 25,
+        "target_species": 279
+      }
+    ]
+  },
+  "279": {
+    "base_hp": 60,
+    "base_attack": 50,
+    "base_defense": 100,
+    "base_speed": 65,
+    "base_sp_attack": 95,
+    "base_sp_defense": 70,
+    "types": [
+      12,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 154,
+    "ev_yield_defense": 2,
+    "item_common": 156,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      4
+    ],
+    "abilities": [
+      51,
+      2,
+      44
+    ],
+    "category_name": "Ave agua",
+    "species_name": "Pelipper",
+    "nat_dex_num": 279,
+    "height": 12,
+    "weight": 280,
+    "description": "Va esquivando las crestas de las olas.\nCuando localiza a su presa, usa el enorme\npico que tiene para sacarla del agua.\nTambién protege sus huevos con él.",
+    "body_color": 2,
+    "enemy_mon_elevation": 8
+  },
+  "280": {
+    "base_hp": 28,
+    "base_attack": 25,
+    "base_defense": 25,
+    "base_speed": 40,
+    "base_sp_attack": 45,
+    "base_sp_defense": 35,
+    "types": [
+      15,
+      19
+    ],
+    "catch_rate": 235,
+    "exp_yield": 40,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      28,
+      36,
+      140
+    ],
+    "category_name": "Sensible",
+    "species_name": "Ralts",
+    "nat_dex_num": 280,
+    "height": 4,
+    "weight": 66,
+    "description": "Ralts tiene la capacidad de detectar las\nsensaciones de la gente y de los Pokémon\ngracias a los cuernos de la cabeza. Si\npercibe energía negativa, se protegerá.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 281
+      }
+    ]
+  },
+  "281": {
+    "base_hp": 38,
+    "base_attack": 35,
+    "base_defense": 35,
+    "base_speed": 50,
+    "base_sp_attack": 65,
+    "base_sp_defense": 55,
+    "types": [
+      15,
+      19
+    ],
+    "catch_rate": 120,
+    "exp_yield": 97,
+    "ev_yield_sp_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      28,
+      36,
+      140
+    ],
+    "category_name": "Sensorio",
+    "species_name": "Kirlia",
+    "nat_dex_num": 281,
+    "height": 8,
+    "weight": 202,
+    "description": "Kirlia tiene poderes psicoquinéticos con\nlos que crea un espacio dimensional para\nver el futuro. Dicen que baila con energía\nen las mañanas soleadas.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 282
+      },
+      {
+        "method": 3,
+        "param": 220,
+        "target_species": 475,
+        "params": [
+          {
+            "condition": 0
+          }
+        ]
+      }
+    ]
+  },
+  "282": {
+    "base_hp": 68,
+    "base_attack": 65,
+    "base_defense": 65,
+    "base_speed": 80,
+    "base_sp_attack": 125,
+    "base_sp_defense": 115,
+    "types": [
+      15,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 259,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      28,
+      36,
+      140
+    ],
+    "category_name": "Envolvente",
+    "species_name": "Gardevoir",
+    "nat_dex_num": 282,
+    "height": 16,
+    "weight": 484,
+    "description": "Al parecer, no siente la fuerza de la\ngravedad porque se sostiene gracias a\nla energía psicoquinética. Por proteger\na su Entrenador, sería capaz de todo.",
+    "body_color": 8,
+    "form_species_ids": [
+      282,
+      930
+    ]
+  },
+  "283": {
+    "base_hp": 40,
+    "base_attack": 30,
+    "base_defense": 32,
+    "base_speed": 65,
+    "base_sp_attack": 50,
+    "base_sp_defense": 52,
+    "types": [
+      7,
+      12
+    ],
+    "catch_rate": 200,
+    "exp_yield": 54,
+    "ev_yield_speed": 1,
+    "item_rare": 153,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      3
+    ],
+    "abilities": [
+      33,
+      0,
+      44
+    ],
+    "category_name": "Zapatero",
+    "species_name": "Surskit",
+    "nat_dex_num": 283,
+    "height": 5,
+    "weight": 17,
+    "description": "Se agrupan en charcos después de la lluvia\nde la tarde, moviéndose por la superficie\ndel agua como si se deslizaran. Segregan\nuna miel de dulce aroma por la cabeza.",
+    "body_color": 1,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 22,
+        "target_species": 284
+      }
+    ]
+  },
+  "284": {
+    "base_hp": 70,
+    "base_attack": 60,
+    "base_defense": 62,
+    "base_speed": 80,
+    "base_sp_attack": 100,
+    "base_sp_defense": 82,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 75,
+    "exp_yield": 159,
+    "ev_yield_sp_attack": 1,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 436,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      2,
+      3
+    ],
+    "abilities": [
+      22,
+      0,
+      127
+    ],
+    "category_name": "Globocular",
+    "species_name": "Masquerain",
+    "nat_dex_num": 284,
+    "height": 8,
+    "weight": 36,
+    "description": "Intimida al enemigo con los ojos que tiene\ndibujados en las antenas. Como no puede\nvolar si se le mojan las alas, se protege\nde la lluvia bajo aleros y grandes árboles.",
+    "body_color": 1,
+    "enemy_mon_elevation": 10
+  },
+  "285": {
+    "base_hp": 60,
+    "base_attack": 40,
+    "base_defense": 60,
+    "base_speed": 35,
+    "base_sp_attack": 40,
+    "base_sp_defense": 60,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 255,
+    "exp_yield": 59,
+    "ev_yield_hp": 1,
+    "item_common": 137,
+    "item_rare": 138,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      27,
+      90,
+      95
+    ],
+    "category_name": "Hongo",
+    "species_name": "Shroomish",
+    "nat_dex_num": 285,
+    "height": 4,
+    "weight": 45,
+    "description": "Le encanta alimentarse de la tierra\nabonada y húmeda de los bosques. Si vas a\nun bosque después de que haya llovido,\nverás a Shroomish engullendo tierra.",
+    "body_color": 5,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 23,
+        "target_species": 286
+      }
+    ]
+  },
+  "286": {
+    "base_hp": 60,
+    "base_attack": 130,
+    "base_defense": 80,
+    "base_speed": 70,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      13,
+      2
+    ],
+    "catch_rate": 90,
+    "exp_yield": 161,
+    "ev_yield_attack": 2,
+    "item_common": 137,
+    "item_rare": 138,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      27,
+      90,
+      101
+    ],
+    "category_name": "Hongo",
+    "species_name": "Breloom",
+    "nat_dex_num": 286,
+    "height": 12,
+    "weight": 392,
+    "description": "Libera esporas por los orificios de la\ncubierta de la cabeza. Le encanta el clima\ncálido y húmedo. Se nutre de árboles y\nplantas que hay en el campo y en el bosque.",
+    "body_color": 3
+  },
+  "287": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 60,
+    "base_speed": 30,
+    "base_sp_attack": 35,
+    "base_sp_defense": 35,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      54,
+      0,
+      0
+    ],
+    "category_name": "Gandul",
+    "species_name": "Slakoth",
+    "nat_dex_num": 287,
+    "height": 8,
+    "weight": 240,
+    "description": "Duerme prácticamente día y noche.\nNunca cambia de madriguera, aunque\na veces suele recorrer grandes distancias\nnadando en las aguas de los ríos.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 18,
+        "target_species": 288
+      }
+    ]
+  },
+  "288": {
+    "base_hp": 80,
+    "base_attack": 80,
+    "base_defense": 80,
+    "base_speed": 90,
+    "base_sp_attack": 55,
+    "base_sp_defense": 55,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 120,
+    "exp_yield": 154,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      72,
+      0,
+      0
+    ],
+    "category_name": "Mono feroz",
+    "species_name": "Vigoroth",
+    "nat_dex_num": 288,
+    "height": 14,
+    "weight": 465,
+    "description": "No puede estarse quieto porque tiene\nla sangre en continua ebullición. Se pasa\nel día corriendo por campos y montañas\npara calmarse y poder dormir por la noche.",
+    "body_color": 8,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 289
+      }
+    ]
+  },
+  "289": {
+    "base_hp": 150,
+    "base_attack": 160,
+    "base_defense": 100,
+    "base_speed": 100,
+    "base_sp_attack": 95,
+    "base_sp_defense": 65,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 285,
+    "ev_yield_hp": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      54,
+      0,
+      0
+    ],
+    "category_name": "Holgazán",
+    "species_name": "Slaking",
+    "nat_dex_num": 289,
+    "height": 20,
+    "weight": 1305,
+    "description": "Cuando es temporada, los Slaking\nse agrupan cerca de los árboles y esperan\ncon paciencia a que la fruta madura caiga.",
+    "body_color": 5
+  },
+  "290": {
+    "base_hp": 31,
+    "base_attack": 45,
+    "base_defense": 90,
+    "base_speed": 40,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      7,
+      5
+    ],
+    "catch_rate": 255,
+    "exp_yield": 53,
+    "ev_yield_defense": 1,
+    "item_rare": 433,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      14,
+      0,
+      50
+    ],
+    "category_name": "Aprendiz",
+    "species_name": "Nincada",
+    "nat_dex_num": 290,
+    "height": 5,
+    "weight": 55,
+    "description": "Hace su nido en las raíces de un árbol\nresistente. Tiene unas antenas con forma\nde bigotes que usa para examinar\nel oscuro terreno que le rodea.",
+    "body_color": 7,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 291
+      },
+      {
+        "method": 4,
+        "param": 291,
+        "target_species": 292,
+        "params": [
+          {
+            "condition": 36,
+            "arg1": 1,
+            "arg2": 1
+          }
+        ]
+      }
+    ]
+  },
+  "291": {
+    "base_hp": 61,
+    "base_attack": 90,
+    "base_defense": 45,
+    "base_speed": 160,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      7,
+      3
+    ],
+    "catch_rate": 120,
+    "exp_yield": 160,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      3,
+      3
+    ],
+    "abilities": [
+      3,
+      0,
+      151
+    ],
+    "category_name": "Ninja",
+    "species_name": "Ninjask",
+    "nat_dex_num": 291,
+    "height": 8,
+    "weight": 120,
+    "description": "Como se mueve de un lado a otro a una\nvelocidad de vértigo, es casi imposible\nverlo. Oír su zumbido durante mucho\ntiempo llega a dar dolor de cabeza.",
+    "body_color": 2,
+    "enemy_mon_elevation": 10
+  },
+  "292": {
+    "base_hp": 1,
+    "base_attack": 90,
+    "base_defense": 45,
+    "base_speed": 40,
+    "base_sp_attack": 30,
+    "base_sp_defense": 30,
+    "types": [
+      7,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 83,
+    "ev_yield_hp": 2,
+    "gender_ratio": 255,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      25,
+      0,
+      0
+    ],
+    "category_name": "Muda",
+    "species_name": "Shedinja",
+    "nat_dex_num": 292,
+    "height": 8,
+    "weight": 12,
+    "description": "Curioso Pokémon que permanece\nen suspensión sin mover las alas.\nSu interior está hueco y\ntotalmente oscuro.",
+    "body_color": 5,
+    "enemy_mon_elevation": 8
+  },
+  "293": {
+    "base_hp": 64,
+    "base_attack": 51,
+    "base_defense": 23,
+    "base_speed": 28,
+    "base_sp_attack": 51,
+    "base_sp_defense": 23,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 190,
+    "exp_yield": 48,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      43,
+      0,
+      155
+    ],
+    "category_name": "Susurro",
+    "species_name": "Whismur",
+    "nat_dex_num": 293,
+    "height": 6,
+    "weight": 163,
+    "description": "Suena con el mismo volumen que un reactor.\nAspira a través de sus canales auditivos,\npor eso puede gritar continuamente\nsin parar para recuperar el aliento.",
+    "body_color": 9,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 294
+      }
+    ]
+  },
+  "294": {
+    "base_hp": 84,
+    "base_attack": 71,
+    "base_defense": 43,
+    "base_speed": 48,
+    "base_sp_attack": 71,
+    "base_sp_defense": 43,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 120,
+    "exp_yield": 126,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      43,
+      0,
+      113
+    ],
+    "category_name": "Chillón",
+    "species_name": "Loudred",
+    "nat_dex_num": 294,
+    "height": 10,
+    "weight": 405,
+    "description": "Orienta los altavoces redondos que tiene\nen la cabeza para atacar a su rival con\nondas ultrasónicas a gran volumen. Genera\nenergía dando pisotones en el suelo.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 40,
+        "target_species": 295
+      }
+    ]
+  },
+  "295": {
+    "base_hp": 104,
+    "base_attack": 91,
+    "base_defense": 63,
+    "base_speed": 68,
+    "base_sp_attack": 91,
+    "base_sp_defense": 73,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 245,
+    "ev_yield_hp": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      5
+    ],
+    "abilities": [
+      43,
+      0,
+      113
+    ],
+    "category_name": "Escandaloso",
+    "species_name": "Exploud",
+    "nat_dex_num": 295,
+    "height": 15,
+    "weight": 840,
+    "description": "Tiene órganos que generan sonido por\ntodo el cuerpo. Se comunica con otros\najustando el tono y el volumen de los\ngritos que emite.",
+    "body_color": 1
+  },
+  "296": {
+    "base_hp": 72,
+    "base_attack": 60,
+    "base_defense": 30,
+    "base_speed": 25,
+    "base_sp_attack": 20,
+    "base_sp_defense": 30,
+    "types": [
+      2,
+      2
+    ],
+    "catch_rate": 180,
+    "exp_yield": 47,
+    "ev_yield_hp": 1,
+    "item_rare": 431,
+    "gender_ratio": 63,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      47,
+      62,
+      125
+    ],
+    "category_name": "Valiente",
+    "species_name": "Makuhita",
+    "nat_dex_num": 296,
+    "height": 10,
+    "weight": 864,
+    "description": "Lo que más le gusta es fortalecer su\ncuerpo. Si notas que el suelo de una\ncueva tiembla y el sonido retumba, es\nporque Makuhita está entrenándose.",
+    "body_color": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 24,
+        "target_species": 297
+      }
+    ]
+  },
+  "297": {
+    "base_hp": 144,
+    "base_attack": 120,
+    "base_defense": 60,
+    "base_speed": 50,
+    "base_sp_attack": 40,
+    "base_sp_defense": 60,
+    "types": [
+      2,
+      2
+    ],
+    "catch_rate": 200,
+    "exp_yield": 166,
+    "ev_yield_hp": 2,
+    "item_rare": 465,
+    "gender_ratio": 63,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      47,
+      62,
+      125
+    ],
+    "category_name": "Empuje",
+    "species_name": "Hariyama",
+    "nat_dex_num": 297,
+    "height": 23,
+    "weight": 2538,
+    "description": "Tiene la costumbre de desafiar a otros sin\nmedir la fuerza del adversario. Alguna vez\nse ha subido a las vías del tren\ny parado trenes a base de puñetazos.",
+    "body_color": 5
+  },
+  "299": {
+    "base_hp": 30,
+    "base_attack": 45,
+    "base_defense": 135,
+    "base_speed": 30,
+    "base_sp_attack": 45,
+    "base_sp_defense": 90,
+    "types": [
+      6,
+      6
+    ],
+    "catch_rate": 255,
+    "exp_yield": 75,
+    "ev_yield_defense": 1,
+    "item_rare": 428,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      5,
+      42,
+      159
+    ],
+    "category_name": "Brújula",
+    "species_name": "Nosepass",
+    "nat_dex_num": 299,
+    "height": 10,
+    "weight": 970,
+    "description": "Su cuerpo emite un magnetismo de gran\nalcance. Se alimenta de las presas que\natrae. La fuerza que ejerce se intensifica\nen las estaciones frías.",
+    "body_color": 7,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 476,
+        "params": [
+          {
+            "condition": 18,
+            "arg1": 62
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 213,
+        "target_species": 476
+      }
+    ]
+  },
+  "300": {
+    "base_hp": 50,
+    "base_attack": 45,
+    "base_defense": 45,
+    "base_speed": 50,
+    "base_sp_attack": 35,
+    "base_sp_defense": 35,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 52,
+    "ev_yield_speed": 1,
+    "gender_ratio": 191,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      56,
+      96,
+      147
+    ],
+    "category_name": "Gatito",
+    "species_name": "Skitty",
+    "nat_dex_num": 300,
+    "height": 6,
+    "weight": 110,
+    "description": "La forma de ser de Skitty, entrañable y\nadorable, lo hace tremendamente popular.\nEn combate, hincha la cola y amenaza\na su rival con un agudo gruñido.",
+    "body_color": 9,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 217,
+        "target_species": 301
+      }
+    ]
+  },
+  "301": {
+    "base_hp": 70,
+    "base_attack": 65,
+    "base_defense": 65,
+    "base_speed": 90,
+    "base_sp_attack": 55,
+    "base_sp_defense": 55,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 60,
+    "exp_yield": 140,
+    "ev_yield_hp": 1,
+    "ev_yield_speed": 1,
+    "gender_ratio": 191,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      56,
+      96,
+      147
+    ],
+    "category_name": "Cursi",
+    "species_name": "Delcatty",
+    "nat_dex_num": 301,
+    "height": 11,
+    "weight": 326,
+    "description": "Prefiere buscar cada vez sitios cómodos\npara dormir a tener una guarida\npermanente. Es nocturno y se vuelve\nactivo al anochecer.",
+    "body_color": 6
+  },
+  "302": {
+    "base_hp": 50,
+    "base_attack": 75,
+    "base_defense": 75,
+    "base_speed": 50,
+    "base_sp_attack": 65,
+    "base_sp_defense": 65,
+    "types": [
+      18,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 133,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "item_rare": 474,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      51,
+      100,
+      158
+    ],
+    "category_name": "Oscuridad",
+    "species_name": "Sableye",
+    "nat_dex_num": 302,
+    "height": 5,
+    "weight": 110,
+    "description": "Cava conductos en cuevas usando sus\nafiladas garras para buscar rocas con las\nque alimentarse. Sableye permanece al\nacecho en la oscuridad",
+    "body_color": 6,
+    "pokemon_jump_type": 1,
+    "form_species_ids": [
+      302,
+      931
+    ]
+  },
+  "303": {
+    "base_hp": 50,
+    "base_attack": 85,
+    "base_defense": 85,
+    "base_speed": 50,
+    "base_sp_attack": 55,
+    "base_sp_defense": 55,
+    "types": [
+      9,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 133,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "item_rare": 484,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      52,
+      22,
+      125
+    ],
+    "category_name": "Tramposo",
+    "species_name": "Mawile",
+    "nat_dex_num": 303,
+    "height": 6,
+    "weight": 115,
+    "description": "Las gigantescas fauces que tiene fueron\ncuernos de acero en su día. Engaña\nal enemigo con gestos dóciles y a\ncontinuación abre sus fauces.",
+    "body_color": 4,
+    "pokemon_jump_type": 1,
+    "form_species_ids": [
+      303,
+      932
+    ]
+  },
+  "304": {
+    "base_hp": 50,
+    "base_attack": 70,
+    "base_defense": 100,
+    "base_speed": 30,
+    "base_sp_attack": 40,
+    "base_sp_defense": 40,
+    "types": [
+      9,
+      6
+    ],
+    "catch_rate": 180,
+    "exp_yield": 66,
+    "ev_yield_defense": 1,
+    "item_rare": 437,
+    "gender_ratio": 127,
+    "egg_cycles": 35,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      5,
+      69,
+      134
+    ],
+    "category_name": "Cor. Férrea",
+    "species_name": "Aron",
+    "nat_dex_num": 304,
+    "height": 4,
+    "weight": 600,
+    "description": "Está cubierto por una coraza de acero\nque se regenera cuando evoluciona.\nLa coraza vieja, ya estropeada, se recicla\npara fabricar productos de hierro.",
+    "body_color": 7,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 32,
+        "target_species": 305
+      }
+    ]
+  },
+  "305": {
+    "base_hp": 60,
+    "base_attack": 90,
+    "base_defense": 140,
+    "base_speed": 40,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      9,
+      6
+    ],
+    "catch_rate": 90,
+    "exp_yield": 151,
+    "ev_yield_defense": 2,
+    "item_rare": 437,
+    "gender_ratio": 127,
+    "egg_cycles": 35,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      5,
+      69,
+      134
+    ],
+    "category_name": "Cor. Férrea",
+    "species_name": "Lairon",
+    "nat_dex_num": 305,
+    "height": 9,
+    "weight": 1200,
+    "description": "Si dos Lairon se encuentran en su\nhábitat natural, luchan por su territorio\ngolpeándose con sus cuerpos de acero. El\nestruendo que forman se oye a kilómetros.",
+    "body_color": 7,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 42,
+        "target_species": 306
+      }
+    ]
+  },
+  "306": {
+    "base_hp": 70,
+    "base_attack": 110,
+    "base_defense": 180,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      9,
+      6
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_defense": 3,
+    "item_rare": 437,
+    "gender_ratio": 127,
+    "egg_cycles": 35,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      5,
+      69,
+      134
+    ],
+    "category_name": "Cor. Férrea",
+    "species_name": "Aggron",
+    "nat_dex_num": 306,
+    "height": 21,
+    "weight": 3600,
+    "description": "Los cuernos de hierro que tiene le crecen\npoco a poco. Sirven para determinar la edad\nque tiene. Luce los desperfectos de su\ncoraza en recuerdo de sus combates.",
+    "body_color": 7,
+    "form_species_ids": [
+      306,
+      933
+    ]
+  },
+  "307": {
+    "base_hp": 30,
+    "base_attack": 40,
+    "base_defense": 55,
+    "base_speed": 60,
+    "base_sp_attack": 40,
+    "base_sp_defense": 55,
+    "types": [
+      2,
+      15
+    ],
+    "catch_rate": 180,
+    "exp_yield": 56,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      74,
+      0,
+      140
+    ],
+    "category_name": "Meditador",
+    "species_name": "Meditite",
+    "nat_dex_num": 307,
+    "height": 6,
+    "weight": 112,
+    "description": "Medita sin parar durante muchas horas\nal día. Su práctica del yoga es rigurosa;\ncomo resultado, logra canalizar su energía\nespiritual hasta llegar a volar.",
+    "body_color": 1,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 37,
+        "target_species": 308
+      }
+    ]
+  },
+  "308": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 75,
+    "base_speed": 80,
+    "base_sp_attack": 60,
+    "base_sp_defense": 75,
+    "types": [
+      2,
+      15
+    ],
+    "catch_rate": 90,
+    "exp_yield": 144,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      74,
+      0,
+      140
+    ],
+    "category_name": "Meditador",
+    "species_name": "Medicham",
+    "nat_dex_num": 308,
+    "height": 13,
+    "weight": 315,
+    "description": "Gracias a agotadoras sesiones de yoga,\nha adquirido la capacidad de prever las\nacciones del enemigo. Lucha realizando\nmovimientos elegantes y rítmicos.",
+    "form_species_ids": [
+      308,
+      934
+    ]
+  },
+  "309": {
+    "base_hp": 40,
+    "base_attack": 45,
+    "base_defense": 40,
+    "base_speed": 65,
+    "base_sp_attack": 65,
+    "base_sp_defense": 40,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 120,
+    "exp_yield": 59,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      9,
+      31,
+      58
+    ],
+    "category_name": "Rayo",
+    "species_name": "Electrike",
+    "nat_dex_num": 309,
+    "height": 6,
+    "weight": 152,
+    "description": "Genera electricidad usando la fricción\nde la atmósfera. En estaciones de vientos\náridos, su cuerpo se inflama y lanza\nchispas de forma violenta.",
+    "body_color": 3,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 26,
+        "target_species": 310
+      }
+    ]
+  },
+  "310": {
+    "base_hp": 70,
+    "base_attack": 75,
+    "base_defense": 60,
+    "base_speed": 105,
+    "base_sp_attack": 105,
+    "base_sp_defense": 60,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 45,
+    "exp_yield": 166,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      9,
+      31,
+      58
+    ],
+    "category_name": "Descarga",
+    "species_name": "Manectric",
+    "nat_dex_num": 310,
+    "height": 15,
+    "weight": 402,
+    "description": "Como los rayos caen cerca de donde está,\nse pensó que Manectric nacía de ellos.\nEn combate, crea nubes de tormenta.",
+    "body_color": 2,
+    "form_species_ids": [
+      310,
+      935
+    ]
+  },
+  "311": {
+    "base_hp": 60,
+    "base_attack": 50,
+    "base_defense": 40,
+    "base_speed": 95,
+    "base_sp_attack": 85,
+    "base_sp_defense": 75,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 200,
+    "exp_yield": 142,
+    "ev_yield_speed": 1,
+    "item_rare": 456,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      6
+    ],
+    "abilities": [
+      57,
+      0,
+      31
+    ],
+    "category_name": "Ánimo",
+    "species_name": "Plusle",
+    "nat_dex_num": 311,
+    "height": 4,
+    "weight": 42,
+    "description": "Siempre anima a sus compañeros Pokémon.\nCrea cortocircuitos con la electricidad\nque libera por las patas para hacer\npompones de chispas y animar al resto.",
+    "body_color": 2,
+    "pokemon_jump_type": 2
+  },
+  "312": {
+    "base_hp": 60,
+    "base_attack": 40,
+    "base_defense": 50,
+    "base_speed": 95,
+    "base_sp_attack": 75,
+    "base_sp_defense": 85,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 200,
+    "exp_yield": 142,
+    "ev_yield_speed": 1,
+    "item_rare": 456,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      6
+    ],
+    "abilities": [
+      58,
+      0,
+      10
+    ],
+    "category_name": "Ánimo",
+    "species_name": "Minun",
+    "nat_dex_num": 312,
+    "height": 4,
+    "weight": 42,
+    "description": "En una reunión de estudiosos de Pokémon,\nse anunció que la exposición simultánea a\nla electricidad de un Plusle y de un Minun\nmejora la circulación y da más vitalidad.",
+    "body_color": 2,
+    "pokemon_jump_type": 2
+  },
+  "313": {
+    "base_hp": 65,
+    "base_attack": 73,
+    "base_defense": 75,
+    "base_speed": 85,
+    "base_sp_attack": 47,
+    "base_sp_defense": 85,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 150,
+    "exp_yield": 151,
+    "ev_yield_speed": 1,
+    "item_rare": 459,
+    "gender_ratio": 0,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      3,
+      8
+    ],
+    "abilities": [
+      35,
+      68,
+      158
+    ],
+    "category_name": "Luciérnaga",
+    "species_name": "Volbeat",
+    "nat_dex_num": 313,
+    "height": 7,
+    "weight": 177,
+    "description": "Los Volbeat vuelan en enjambres dibujando\ncon la luz de la cola formas geométricas en\nel cielo nocturno. Si la charca en la que\nviven se ensucia, se mudan a otro sitio.",
+    "body_color": 7,
+    "pokemon_jump_type": 1
+  },
+  "314": {
+    "base_hp": 65,
+    "base_attack": 47,
+    "base_defense": 75,
+    "base_speed": 85,
+    "base_sp_attack": 73,
+    "base_sp_defense": 85,
+    "types": [
+      7,
+      7
+    ],
+    "catch_rate": 150,
+    "exp_yield": 151,
+    "ev_yield_speed": 1,
+    "item_rare": 459,
+    "gender_ratio": 254,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      3,
+      8
+    ],
+    "abilities": [
+      12,
+      110,
+      158
+    ],
+    "category_name": "Luciérnaga",
+    "species_name": "Illumise",
+    "nat_dex_num": 314,
+    "height": 6,
+    "weight": 177,
+    "description": "Este Pokémon nocturno solo está activo\nde noche. Guía a un enjambre de Volbeat\npara que hagan dibujos en el cielo de la\nnoche y saben hacer hasta 200 distintos.",
+    "body_color": 6,
+    "pokemon_jump_type": 1
+  },
+  "315": {
+    "base_hp": 50,
+    "base_attack": 60,
+    "base_defense": 45,
+    "base_speed": 65,
+    "base_sp_attack": 100,
+    "base_sp_defense": 80,
+    "types": [
+      13,
+      4
+    ],
+    "catch_rate": 150,
+    "exp_yield": 140,
+    "ev_yield_sp_attack": 2,
+    "item_rare": 432,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      30,
+      38,
+      102
+    ],
+    "category_name": "Espina",
+    "species_name": "Roselia",
+    "nat_dex_num": 315,
+    "height": 3,
+    "weight": 20,
+    "description": "Si Roselia absorbe sus nutrientes\nde las ricas lluvias primaverales, florece\ncon gran belleza. La fragancia de sus\nflores hace que sus enemigos se confíen.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 3,
+        "param": 218,
+        "target_species": 407
+      }
+    ]
+  },
+  "316": {
+    "base_hp": 70,
+    "base_attack": 43,
+    "base_defense": 53,
+    "base_speed": 40,
+    "base_sp_attack": 43,
+    "base_sp_defense": 53,
+    "types": [
+      4,
+      4
+    ],
+    "catch_rate": 225,
+    "exp_yield": 60,
+    "ev_yield_hp": 1,
+    "item_common": 520,
+    "item_rare": 523,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      64,
+      60,
+      82
+    ],
+    "category_name": "Estómago",
+    "species_name": "Gulpin",
+    "nat_dex_num": 316,
+    "height": 4,
+    "weight": 103,
+    "description": "Con el líquido que tiene en el estómago,\npuede digerir hasta hierro de desecho.\nEs capaz de tragarse de una sentada\ncualquier cosa que lo iguale en tamaño.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 26,
+        "target_species": 317
+      }
+    ]
+  },
+  "317": {
+    "base_hp": 100,
+    "base_attack": 73,
+    "base_defense": 83,
+    "base_speed": 55,
+    "base_sp_attack": 73,
+    "base_sp_defense": 83,
+    "types": [
+      4,
+      4
+    ],
+    "catch_rate": 75,
+    "exp_yield": 163,
+    "ev_yield_hp": 2,
+    "item_common": 520,
+    "item_rare": 523,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      64,
+      60,
+      82
+    ],
+    "category_name": "Bolsa ven.",
+    "species_name": "Swalot",
+    "nat_dex_num": 317,
+    "height": 17,
+    "weight": 800,
+    "description": "Tiene un ácido tan potente en el estómago\nque le permite digerir casi cualquier cosa.\nLo único que Swalot no puede digerir\nes su propio estómago.",
+    "body_color": 6
+  },
+  "318": {
+    "base_hp": 45,
+    "base_attack": 90,
+    "base_defense": 20,
+    "base_speed": 65,
+    "base_sp_attack": 65,
+    "base_sp_defense": 20,
+    "types": [
+      12,
+      18
+    ],
+    "catch_rate": 225,
+    "exp_yield": 61,
+    "ev_yield_attack": 1,
+    "item_rare": 399,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      24,
+      0,
+      3
+    ],
+    "category_name": "Feroz",
+    "species_name": "Carvanha",
+    "nat_dex_num": 318,
+    "height": 8,
+    "weight": 208,
+    "description": "Los Carvanha van en grupo atacando\nbarcos hasta que los hunden. Aunque dicen\nque es un Pokémon muy violento, huye presa\nde la timidez en cuanto se queda solo.",
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 319
+      }
+    ]
+  },
+  "319": {
+    "base_hp": 70,
+    "base_attack": 120,
+    "base_defense": 40,
+    "base_speed": 95,
+    "base_sp_attack": 95,
+    "base_sp_defense": 40,
+    "types": [
+      12,
+      18
+    ],
+    "catch_rate": 60,
+    "exp_yield": 161,
+    "ev_yield_attack": 2,
+    "item_rare": 399,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      24,
+      0,
+      3
+    ],
+    "category_name": "Brutal",
+    "species_name": "Sharpedo",
+    "nat_dex_num": 319,
+    "height": 18,
+    "weight": 888,
+    "description": "Este Pokémon, muy violento y astuto, es el\nterror de los mares. La textura de su piel\nreduce al mínimo la resistencia al agua.\nLlega a alcanzar los 120 km por hora.",
+    "body_color": 1,
+    "form_species_ids": [
+      319,
+      936
+    ]
+  },
+  "320": {
+    "base_hp": 130,
+    "base_attack": 70,
+    "base_defense": 35,
+    "base_speed": 60,
+    "base_sp_attack": 70,
+    "base_sp_defense": 35,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 125,
+    "exp_yield": 80,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      5,
+      12
+    ],
+    "abilities": [
+      41,
+      12,
+      46
+    ],
+    "category_name": "Ballena bola",
+    "species_name": "Wailmer",
+    "nat_dex_num": 320,
+    "height": 20,
+    "weight": 1300,
+    "description": "Aunque este Pokémon vive generalmente\nen el mar, puede sobrevivir en tierra,\npero durante poco tiempo.\nSi se le seca el cuerpo, pierde vitalidad.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 40,
+        "target_species": 321
+      }
+    ]
+  },
+  "321": {
+    "base_hp": 170,
+    "base_attack": 90,
+    "base_defense": 45,
+    "base_speed": 60,
+    "base_sp_attack": 90,
+    "base_sp_defense": 45,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 60,
+    "exp_yield": 175,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      5,
+      12
+    ],
+    "abilities": [
+      41,
+      12,
+      46
+    ],
+    "category_name": "Ballenaflot",
+    "species_name": "Wailord",
+    "nat_dex_num": 321,
+    "height": 145,
+    "weight": 3980,
+    "description": "Respira a través de los espiráculos que\nsaca a la superficie. Si toma aire hasta el\nmáximo de su capacidad, puede sumergirse\na una profundidad de hasta 3.000 m.",
+    "body_color": 1
+  },
+  "322": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 40,
+    "base_speed": 35,
+    "base_sp_attack": 65,
+    "base_sp_defense": 45,
+    "types": [
+      11,
+      5
+    ],
+    "catch_rate": 255,
+    "exp_yield": 61,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      12,
+      86,
+      20
+    ],
+    "category_name": "Torpe",
+    "species_name": "Numel",
+    "nat_dex_num": 322,
+    "height": 7,
+    "weight": 240,
+    "description": "Un Numel almacena magma en ebullición\ndentro de la joroba del lomo. Es robusto y\npuede cargar hasta con 100 kg. Ayuda a la\ngente en su trabajo desde hace mucho.",
+    "body_color": 2,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 33,
+        "target_species": 323
+      }
+    ]
+  },
+  "323": {
+    "base_hp": 70,
+    "base_attack": 100,
+    "base_defense": 70,
+    "base_speed": 40,
+    "base_sp_attack": 105,
+    "base_sp_defense": 75,
+    "types": [
+      11,
+      5
+    ],
+    "catch_rate": 150,
+    "exp_yield": 161,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      40,
+      116,
+      83
+    ],
+    "category_name": "Erupción",
+    "species_name": "Camerupt",
+    "nat_dex_num": 323,
+    "height": 19,
+    "weight": 2200,
+    "description": "Vive en el cráter de un volcán. Cada 10\naños, los volcanes que tiene en el lomo\nentran en erupción de forma violenta. Se\nestán investigando las posibles causas.",
+    "form_species_ids": [
+      323,
+      937
+    ]
+  },
+  "324": {
+    "base_hp": 70,
+    "base_attack": 85,
+    "base_defense": 140,
+    "base_speed": 20,
+    "base_sp_attack": 85,
+    "base_sp_defense": 70,
+    "types": [
+      11,
+      11
+    ],
+    "catch_rate": 90,
+    "exp_yield": 165,
+    "ev_yield_defense": 2,
+    "item_rare": 426,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      73,
+      70,
+      75
+    ],
+    "category_name": "Carbón",
+    "species_name": "Torkoal",
+    "nat_dex_num": 324,
+    "height": 5,
+    "weight": 804,
+    "description": "Lucha usando la energía que obtiene\nquemando carbón. Cuando suelta humo por\nlos orificios nasales, emite un sonido que\nrecuerda a la chimenea de una locomotora.",
+    "body_color": 5,
+    "pokemon_jump_type": 3
+  },
+  "325": {
+    "base_hp": 60,
+    "base_attack": 25,
+    "base_defense": 35,
+    "base_speed": 60,
+    "base_sp_attack": 70,
+    "base_sp_defense": 80,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 255,
+    "exp_yield": 66,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      47,
+      20,
+      82
+    ],
+    "category_name": "Saltarín",
+    "species_name": "Spoink",
+    "nat_dex_num": 325,
+    "height": 7,
+    "weight": 306,
+    "description": "Manipula energía psicoquinética a su\nantojo. No deja de botar ni cuando está\ndormido. Le encanta comer setas que\ncrecen bajo tierra.",
+    "body_color": 4,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 32,
+        "target_species": 326
+      }
+    ]
+  },
+  "326": {
+    "base_hp": 80,
+    "base_attack": 45,
+    "base_defense": 65,
+    "base_speed": 80,
+    "base_sp_attack": 90,
+    "base_sp_defense": 110,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 60,
+    "exp_yield": 165,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      47,
+      20,
+      82
+    ],
+    "category_name": "Manipulador",
+    "species_name": "Grumpig",
+    "nat_dex_num": 326,
+    "height": 9,
+    "weight": 715,
+    "description": "Almacena energía en las perlas negras de\nla frente. Al usar poderes psíquicos, hace\nun curioso paso de baile. Su manera de\nbailar se ha hecho de lo más popular.",
+    "body_color": 6
+  },
+  "327": {
+    "base_hp": 60,
+    "base_attack": 60,
+    "base_defense": 60,
+    "base_speed": 60,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 126,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      8
+    ],
+    "abilities": [
+      20,
+      77,
+      126
+    ],
+    "category_name": "Panda topos",
+    "species_name": "Spinda",
+    "nat_dex_num": 327,
+    "height": 11,
+    "weight": 50,
+    "description": "Se le diferencia por el dibujo del pelaje;\nno hay dos iguales. Su forma de andar\ninestable y torpe, logra confundir al\nenemigo y hacer que su puntería falle.",
+    "body_color": 5
+  },
+  "328": {
+    "base_hp": 45,
+    "base_attack": 100,
+    "base_defense": 45,
+    "base_speed": 10,
+    "base_sp_attack": 45,
+    "base_sp_defense": 45,
+    "types": [
+      5,
+      5
+    ],
+    "catch_rate": 255,
+    "exp_yield": 58,
+    "ev_yield_attack": 1,
+    "item_rare": 433,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      14
+    ],
+    "abilities": [
+      52,
+      71,
+      125
+    ],
+    "category_name": "Hormigaleón",
+    "species_name": "Trapinch",
+    "nat_dex_num": 328,
+    "height": 7,
+    "weight": 150,
+    "description": "Tiene unas enormes fauces con las que\ndestruye piedras. Como tiene una cabeza\nmuy grande, le cuesta conseguir ponerse\nde pie si se cae de espaldas.",
+    "body_color": 5,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 35,
+        "target_species": 329
+      }
+    ]
+  },
+  "329": {
+    "base_hp": 50,
+    "base_attack": 70,
+    "base_defense": 50,
+    "base_speed": 70,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      5,
+      17
+    ],
+    "catch_rate": 120,
+    "exp_yield": 119,
+    "ev_yield_attack": 1,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      14
+    ],
+    "abilities": [
+      26,
+      26,
+      26
+    ],
+    "category_name": "Vibrante",
+    "species_name": "Vibrava",
+    "nat_dex_num": 329,
+    "height": 11,
+    "weight": 153,
+    "description": "Cuando frota las alas, emite ondas\nultrasónicas, pero, como aún no están\ncompletamente desarrolladas, solo\npuede volar distancias cortas.",
+    "body_color": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 45,
+        "target_species": 330
+      }
+    ]
+  },
+  "330": {
+    "base_hp": 80,
+    "base_attack": 100,
+    "base_defense": 80,
+    "base_speed": 100,
+    "base_sp_attack": 80,
+    "base_sp_defense": 80,
+    "types": [
+      5,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 260,
+    "ev_yield_attack": 1,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      3,
+      14
+    ],
+    "abilities": [
+      26,
+      26,
+      26
+    ],
+    "category_name": "Místico",
+    "species_name": "Flygon",
+    "nat_dex_num": 330,
+    "height": 20,
+    "weight": 820,
+    "description": "El aleteo de sus alas es muy melódico.\nPara evitar que el enemigo lo descubra,\nlevanta con las alas una nube de arena\ndel desierto, tras la cual se oculta.",
+    "body_color": 3,
+    "enemy_mon_elevation": 7
+  },
+  "331": {
+    "base_hp": 50,
+    "base_attack": 85,
+    "base_defense": 40,
+    "base_speed": 35,
+    "base_sp_attack": 85,
+    "base_sp_defense": 40,
+    "types": [
+      13,
+      13
+    ],
+    "catch_rate": 190,
+    "exp_yield": 67,
+    "ev_yield_sp_attack": 1,
+    "item_rare": 489,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      7,
+      8
+    ],
+    "abilities": [
+      8,
+      0,
+      11
+    ],
+    "category_name": "Cactus",
+    "species_name": "Cacnea",
+    "nat_dex_num": 331,
+    "height": 4,
+    "weight": 513,
+    "description": "Cacnea vive en desiertos donde nunca\nllueve. Para luchar, balancea los brazos,\nmuy gruesos y cubiertos de pinchos.\nUna vez al año, le brota una flor amarilla.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 32,
+        "target_species": 332
+      }
+    ]
+  },
+  "332": {
+    "base_hp": 70,
+    "base_attack": 115,
+    "base_defense": 60,
+    "base_speed": 55,
+    "base_sp_attack": 115,
+    "base_sp_defense": 60,
+    "types": [
+      13,
+      18
+    ],
+    "catch_rate": 60,
+    "exp_yield": 166,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "item_rare": 489,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      7,
+      8
+    ],
+    "abilities": [
+      8,
+      0,
+      11
+    ],
+    "category_name": "Espantajo",
+    "species_name": "Cacturne",
+    "nat_dex_num": 332,
+    "height": 13,
+    "weight": 774,
+    "description": "Como ha pasado miles de años en\náridos desiertos, la sangre se le ha\ntransformado en una especie de arena.\nEs nocturno, así que caza de noche.",
+    "body_color": 3
+  },
+  "333": {
+    "base_hp": 45,
+    "base_attack": 40,
+    "base_defense": 60,
+    "base_speed": 50,
+    "base_sp_attack": 40,
+    "base_sp_defense": 75,
+    "types": [
+      1,
+      3
+    ],
+    "catch_rate": 255,
+    "exp_yield": 62,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      4,
+      14
+    ],
+    "abilities": [
+      30,
+      0,
+      13
+    ],
+    "category_name": "Ave algodón",
+    "species_name": "Swablu",
+    "nat_dex_num": 333,
+    "height": 4,
+    "weight": 12,
+    "description": "Tiene unas alas como nubes de algodón.\nTranscurrido el invierno, en el que la\ncomida escasea, bandadas de Swablu\nmigran a los pueblos en primavera.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 35,
+        "target_species": 334
+      }
+    ]
+  },
+  "334": {
+    "base_hp": 75,
+    "base_attack": 70,
+    "base_defense": 90,
+    "base_speed": 80,
+    "base_sp_attack": 70,
+    "base_sp_defense": 105,
+    "types": [
+      17,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 172,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      4,
+      14
+    ],
+    "abilities": [
+      30,
+      0,
+      13
+    ],
+    "category_name": "Cantor",
+    "species_name": "Altaria",
+    "nat_dex_num": 334,
+    "height": 11,
+    "weight": 206,
+    "description": "Canturrea con una bella voz de soprano.\nVuela entre las nubes blancas del cielo\nazul. Lanza ardientes bolas de fuego\npor el pico.",
+    "body_color": 1,
+    "form_species_ids": [
+      334,
+      938
+    ]
+  },
+  "335": {
+    "base_hp": 73,
+    "base_attack": 115,
+    "base_defense": 60,
+    "base_speed": 90,
+    "base_sp_attack": 60,
+    "base_sp_defense": 60,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 90,
+    "exp_yield": 160,
+    "ev_yield_attack": 2,
+    "item_rare": 462,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      17,
+      0,
+      137
+    ],
+    "category_name": "Gato hurón",
+    "species_name": "Zangoose",
+    "nat_dex_num": 335,
+    "height": 13,
+    "weight": 403,
+    "description": "Cuando lucha, se yergue sobre las patas\ntraseras y ataca con sus afiladas zarpas.\nEl pelaje se le eriza si se encuentra\ncon un Seviper.",
+    "body_color": 8
+  },
+  "336": {
+    "base_hp": 73,
+    "base_attack": 100,
+    "base_defense": 60,
+    "base_speed": 65,
+    "base_sp_attack": 100,
+    "base_sp_defense": 60,
+    "types": [
+      4,
+      4
+    ],
+    "catch_rate": 90,
+    "exp_yield": 160,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "item_rare": 490,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      5,
+      14
+    ],
+    "abilities": [
+      61,
+      0,
+      151
+    ],
+    "category_name": "Colmillos",
+    "species_name": "Seviper",
+    "nat_dex_num": 336,
+    "height": 27,
+    "weight": 525,
+    "description": "Seviper y Zangoose son rivales eternos.\nContrarresta la gran agilidad de Zangoose\ncon una cola en forma de espada que\nademás rezuma un veneno terrible.",
+    "body_color": 4
+  },
+  "337": {
+    "base_hp": 90,
+    "base_attack": 55,
+    "base_defense": 65,
+    "base_speed": 70,
+    "base_sp_attack": 95,
+    "base_sp_defense": 85,
+    "types": [
+      6,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 161,
+    "ev_yield_sp_attack": 2,
+    "item_common": 143,
+    "item_rare": 217,
+    "gender_ratio": 255,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Meteorito",
+    "species_name": "Lunatone",
+    "nat_dex_num": 337,
+    "height": 10,
+    "weight": 1680,
+    "description": "Llega a ser muy activo en las noches\nde luna llena. Este Pokémon fue\ndescubierto hace 40 años en el lugar\nen el que había caído un meteorito.",
+    "body_color": 2,
+    "enemy_mon_elevation": 13
+  },
+  "338": {
+    "base_hp": 90,
+    "base_attack": 95,
+    "base_defense": 85,
+    "base_speed": 70,
+    "base_sp_attack": 55,
+    "base_sp_defense": 65,
+    "types": [
+      6,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 161,
+    "ev_yield_attack": 2,
+    "item_common": 143,
+    "item_rare": 216,
+    "gender_ratio": 255,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Meteorito",
+    "species_name": "Solrock",
+    "nat_dex_num": 338,
+    "height": 12,
+    "weight": 1540,
+    "description": "El origen de la fuerza de este Pokémon\nestá en la energía solar. En días soleados,\ngrupos de Solrock se alinean de cara\nal sol para absorber su luz.",
+    "enemy_mon_elevation": 4
+  },
+  "339": {
+    "base_hp": 50,
+    "base_attack": 48,
+    "base_defense": 43,
+    "base_speed": 60,
+    "base_sp_attack": 46,
+    "base_sp_defense": 41,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 190,
+    "exp_yield": 58,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      12,
+      107,
+      93
+    ],
+    "category_name": "Bigotudo",
+    "species_name": "Barboach",
+    "nat_dex_num": 339,
+    "height": 4,
+    "weight": 19,
+    "description": "Tiene el cuerpo cubierto de una película\nviscosa. Esta capa actúa como barrera y\nevita que los gérmenes del agua fangosa\npenetren en el cuerpo de Barboach.",
+    "body_color": 7,
+    "enemy_mon_elevation": 7,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 340
+      }
+    ]
+  },
+  "340": {
+    "base_hp": 110,
+    "base_attack": 78,
+    "base_defense": 73,
+    "base_speed": 60,
+    "base_sp_attack": 76,
+    "base_sp_defense": 71,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 75,
+    "exp_yield": 164,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      12,
+      107,
+      93
+    ],
+    "category_name": "Bigotudo",
+    "species_name": "Whiscash",
+    "nat_dex_num": 340,
+    "height": 9,
+    "weight": 236,
+    "description": "Nadie sabe cómo, pero puede predecir\nterremotos. De día duerme en el fango del\nfondo de una charca. Ya despierto, se\npasa toda la noche alimentándose.",
+    "body_color": 1
+  },
+  "341": {
+    "base_hp": 43,
+    "base_attack": 80,
+    "base_defense": 65,
+    "base_speed": 35,
+    "base_sp_attack": 50,
+    "base_sp_defense": 35,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 205,
+    "exp_yield": 62,
+    "ev_yield_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      2,
+      9
+    ],
+    "abilities": [
+      52,
+      75,
+      91
+    ],
+    "category_name": "Rufián",
+    "species_name": "Corphish",
+    "nat_dex_num": 341,
+    "height": 6,
+    "weight": 115,
+    "description": "Una vez que agarra a su presa con sus\ngrandes pinzas, no la suelta pase lo que\npase. Es un Pokémon resistente que\npuede subsistir en cualquier medio.",
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 342
+      }
+    ]
+  },
+  "342": {
+    "base_hp": 63,
+    "base_attack": 120,
+    "base_defense": 85,
+    "base_speed": 55,
+    "base_sp_attack": 90,
+    "base_sp_defense": 55,
+    "types": [
+      12,
+      18
+    ],
+    "catch_rate": 155,
+    "exp_yield": 164,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 2,
+    "egg_groups": [
+      2,
+      9
+    ],
+    "abilities": [
+      52,
+      75,
+      91
+    ],
+    "category_name": "Granuja",
+    "species_name": "Crawdaunt",
+    "nat_dex_num": 342,
+    "height": 11,
+    "weight": 328,
+    "description": "Es un Pokémon brutal que disfruta\nluchando. Un Crawdaunt veterano que\nha salido airoso de miles de combates tiene\nenormes pinzas llenas de cicatrices."
+  },
+  "343": {
+    "base_hp": 40,
+    "base_attack": 40,
+    "base_defense": 55,
+    "base_speed": 55,
+    "base_sp_attack": 40,
+    "base_sp_defense": 70,
+    "types": [
+      5,
+      15
+    ],
+    "catch_rate": 255,
+    "exp_yield": 60,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 478,
+    "gender_ratio": 255,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Muñ. Barro",
+    "species_name": "Baltoy",
+    "nat_dex_num": 343,
+    "height": 5,
+    "weight": 215,
+    "description": "Los Baltoy se mueven haciendo girar\nsu única extremidad inferior. Aparecen\nrepresentados en las pinturas murales\nde las ruinas de una antigua ciudad.",
+    "body_color": 5,
+    "enemy_mon_elevation": 8,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 36,
+        "target_species": 344
+      }
+    ]
+  },
+  "344": {
+    "base_hp": 60,
+    "base_attack": 70,
+    "base_defense": 105,
+    "base_speed": 75,
+    "base_sp_attack": 70,
+    "base_sp_defense": 120,
+    "types": [
+      5,
+      15
+    ],
+    "catch_rate": 90,
+    "exp_yield": 175,
+    "ev_yield_sp_defense": 2,
+    "item_rare": 478,
+    "gender_ratio": 255,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Muñ. Barro",
+    "species_name": "Claydol",
+    "nat_dex_num": 344,
+    "height": 15,
+    "weight": 1080,
+    "description": "Claydol duerme mientras levita.\nTiene los brazos separados del cuerpo\ny los mantiene flotando gracias a\nsus poderes psicoquinéticos.",
+    "body_color": 4,
+    "enemy_mon_elevation": 10
+  },
+  "345": {
+    "base_hp": 66,
+    "base_attack": 41,
+    "base_defense": 77,
+    "base_speed": 23,
+    "base_sp_attack": 61,
+    "base_sp_defense": 87,
+    "types": [
+      6,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 71,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 491,
+    "gender_ratio": 31,
+    "egg_cycles": 30,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      9,
+      9
+    ],
+    "abilities": [
+      21,
+      0,
+      114
+    ],
+    "category_name": "Lila Mar",
+    "species_name": "Lileep",
+    "nat_dex_num": 345,
+    "height": 10,
+    "weight": 238,
+    "description": "Se disfraza de alga marina moviendo los\ntentáculos. Si una presa se le acerca\ndespistada, será engullida de golpe.\nSe extinguió hace 100 millones de años.",
+    "body_color": 6,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 40,
+        "target_species": 346
+      }
+    ]
+  },
+  "346": {
+    "base_hp": 86,
+    "base_attack": 81,
+    "base_defense": 97,
+    "base_speed": 43,
+    "base_sp_attack": 81,
+    "base_sp_defense": 107,
+    "types": [
+      6,
+      13
+    ],
+    "catch_rate": 45,
+    "exp_yield": 173,
+    "ev_yield_sp_defense": 2,
+    "item_rare": 491,
+    "gender_ratio": 31,
+    "egg_cycles": 30,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      9,
+      9
+    ],
+    "abilities": [
+      21,
+      0,
+      114
+    ],
+    "category_name": "Percebe",
+    "species_name": "Cradily",
+    "nat_dex_num": 346,
+    "height": 15,
+    "weight": 604,
+    "description": "Arrastra su pesado cuerpo por el fondo\nmarino. Anida cerca de la superficie, en\naguas templadas. Cuando hay marea baja,\nes posible ver a Cradily en la playa.",
+    "body_color": 3
+  },
+  "347": {
+    "base_hp": 45,
+    "base_attack": 95,
+    "base_defense": 50,
+    "base_speed": 75,
+    "base_sp_attack": 40,
+    "base_sp_defense": 50,
+    "types": [
+      6,
+      7
+    ],
+    "catch_rate": 45,
+    "exp_yield": 71,
+    "ev_yield_attack": 1,
+    "gender_ratio": 31,
+    "egg_cycles": 30,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      9,
+      9
+    ],
+    "abilities": [
+      4,
+      0,
+      33
+    ],
+    "category_name": "Camarón",
+    "species_name": "Anorith",
+    "nat_dex_num": 347,
+    "height": 7,
+    "weight": 125,
+    "description": "La ciencia logró regenerarlo a partir de\nun fósil. Nada batiendo las ocho alas\nque tiene a los lados y que fueron patas\nque se adaptaron a su nueva vida en el mar.",
+    "body_color": 7,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 40,
+        "target_species": 348
+      }
+    ]
+  },
+  "348": {
+    "base_hp": 75,
+    "base_attack": 125,
+    "base_defense": 100,
+    "base_speed": 45,
+    "base_sp_attack": 70,
+    "base_sp_defense": 80,
+    "types": [
+      6,
+      7
+    ],
+    "catch_rate": 45,
+    "exp_yield": 173,
+    "ev_yield_attack": 2,
+    "gender_ratio": 31,
+    "egg_cycles": 30,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      9,
+      9
+    ],
+    "abilities": [
+      4,
+      0,
+      33
+    ],
+    "category_name": "Armadura",
+    "species_name": "Armaldo",
+    "nat_dex_num": 348,
+    "height": 15,
+    "weight": 682,
+    "description": "Armaldo vive generalmente en tierra.\nSin embargo, cuando caza, se zambulle\nen el océano y se pone a nadar usando\nlas dos grandes alas que tiene.",
+    "body_color": 7
+  },
+  "349": {
+    "base_hp": 20,
+    "base_attack": 15,
+    "base_defense": 20,
+    "base_speed": 80,
+    "base_sp_attack": 10,
+    "base_sp_defense": 55,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 255,
+    "exp_yield": 40,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      2,
+      14
+    ],
+    "abilities": [
+      33,
+      12,
+      91
+    ],
+    "category_name": "Pez",
+    "species_name": "Feebas",
+    "nat_dex_num": 349,
+    "height": 6,
+    "weight": 74,
+    "description": "Feebas vive en charcas llenas de algas.\nParece que el aspecto terriblemente\ndescuidado que ofrece sea la causa de\nque pocos Entrenadores lo críen.",
+    "body_color": 5,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 350,
+        "params": [
+          {
+            "condition": 11,
+            "arg1": 170
+          }
+        ]
+      },
+      {
+        "method": 2,
+        "target_species": 350,
+        "params": [
+          {
+            "condition": 7,
+            "arg1": 234
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 234,
+        "target_species": 350
+      }
+    ]
+  },
+  "350": {
+    "base_hp": 95,
+    "base_attack": 60,
+    "base_defense": 79,
+    "base_speed": 81,
+    "base_sp_attack": 100,
+    "base_sp_defense": 125,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 60,
+    "exp_yield": 189,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      2,
+      14
+    ],
+    "abilities": [
+      63,
+      172,
+      56
+    ],
+    "category_name": "Tierno",
+    "species_name": "Milotic",
+    "nat_dex_num": 350,
+    "height": 62,
+    "weight": 1620,
+    "description": "Dicen que vive en el fondo de los grandes\nlagos. Se le considera el Pokémon más\nbello que existe y se le ha representado\nen multitud de pinturas y estatuas.",
+    "body_color": 9
+  },
+  "351": {
+    "base_hp": 70,
+    "base_attack": 70,
+    "base_defense": 70,
+    "base_speed": 70,
+    "base_sp_attack": 70,
+    "base_sp_defense": 70,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 147,
+    "ev_yield_hp": 1,
+    "item_common": 427,
+    "item_rare": 427,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      11
+    ],
+    "abilities": [
+      59,
+      0,
+      0
+    ],
+    "category_name": "Clima",
+    "species_name": "Castform",
+    "nat_dex_num": 351,
+    "height": 3,
+    "weight": 8,
+    "description": "Cambia su forma dependiendo del\nclima. Las variaciones en la temperatura\ny la humedad parecen afectar su\nestructura celular.",
+    "body_color": 7,
+    "enemy_mon_elevation": 16,
+    "form_species_ids": [
+      351,
+      1051,
+      1052,
+      1053
+    ]
+  },
+  "352": {
+    "base_hp": 60,
+    "base_attack": 90,
+    "base_defense": 70,
+    "base_speed": 40,
+    "base_sp_attack": 60,
+    "base_sp_defense": 120,
+    "types": [
+      1,
+      1
+    ],
+    "catch_rate": 200,
+    "exp_yield": 154,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      16,
+      0,
+      168
+    ],
+    "category_name": "Camaleónico",
+    "species_name": "Kecleon",
+    "nat_dex_num": 352,
+    "height": 10,
+    "weight": 220,
+    "description": "Este Pokémon tiene la capacidad de alterar\nla coloración de su cuerpo para camuflarse\nen el medio en el que esté. Si se asusta,\nKecleon recuperará sus colores originales.",
+    "body_color": 3
+  },
+  "353": {
+    "base_hp": 44,
+    "base_attack": 75,
+    "base_defense": 35,
+    "base_speed": 45,
+    "base_sp_attack": 63,
+    "base_sp_defense": 33,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 225,
+    "exp_yield": 59,
+    "ev_yield_attack": 1,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      15,
+      119,
+      130
+    ],
+    "category_name": "Títere",
+    "species_name": "Shuppet",
+    "nat_dex_num": 353,
+    "height": 6,
+    "weight": 23,
+    "description": "Este Pokémon deambula en la oscuridad\nde la noche en busca de sentimientos\nnegativos, como el rencor y la envidia.\nAntes del amanecer, se retira a su hogar.",
+    "body_color": 4,
+    "enemy_mon_elevation": 14,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 37,
+        "target_species": 354
+      }
+    ]
+  },
+  "354": {
+    "base_hp": 64,
+    "base_attack": 115,
+    "base_defense": 65,
+    "base_speed": 65,
+    "base_sp_attack": 83,
+    "base_sp_defense": 63,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 159,
+    "ev_yield_attack": 2,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      15,
+      119,
+      130
+    ],
+    "category_name": "Marioneta",
+    "species_name": "Banette",
+    "nat_dex_num": 354,
+    "height": 11,
+    "weight": 125,
+    "description": "Solía ser un muñeco de felpa al que\nabandonaron. Dicen que vive en vertederos\nde basura y que va buscando al niño\nque lo tiró en su día.",
+    "body_color": 4,
+    "form_species_ids": [
+      354,
+      939
+    ]
+  },
+  "355": {
+    "base_hp": 20,
+    "base_attack": 40,
+    "base_defense": 90,
+    "base_speed": 25,
+    "base_sp_attack": 30,
+    "base_sp_defense": 90,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 190,
+    "exp_yield": 59,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      26,
+      0,
+      119
+    ],
+    "category_name": "Réquiem",
+    "species_name": "Duskull",
+    "nat_dex_num": 355,
+    "height": 8,
+    "weight": 150,
+    "description": "Una única mirada lanzada por su ojo\nescarlata basta para dejar petrificado\nde miedo al rival más fuerte. Deambula\nsin rumbo al amparo de la noche.",
+    "body_color": 4,
+    "enemy_mon_elevation": 13,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 37,
+        "target_species": 356
+      }
+    ]
+  },
+  "356": {
+    "base_hp": 40,
+    "base_attack": 70,
+    "base_defense": 130,
+    "base_speed": 25,
+    "base_sp_attack": 60,
+    "base_sp_defense": 130,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 90,
+    "exp_yield": 159,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      46,
+      0,
+      119
+    ],
+    "category_name": "Atrayente",
+    "species_name": "Dusclops",
+    "nat_dex_num": 356,
+    "height": 16,
+    "weight": 306,
+    "description": "Se piensa que su cuerpo es hueco y\nque solo contiene una fantasmagórica\nbola de fuego. Con todo, nadie ha\npodido confirmar esta teoría.",
+    "body_color": 4,
+    "evolutions": [
+      {
+        "method": 2,
+        "target_species": 477,
+        "params": [
+          {
+            "condition": 7,
+            "arg1": 233
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 233,
+        "target_species": 477
+      }
+    ]
+  },
+  "357": {
+    "base_hp": 99,
+    "base_attack": 68,
+    "base_defense": 83,
+    "base_speed": 51,
+    "base_sp_attack": 72,
+    "base_sp_defense": 87,
+    "types": [
+      13,
+      3
+    ],
+    "catch_rate": 200,
+    "exp_yield": 161,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      7
+    ],
+    "abilities": [
+      34,
+      94,
+      139
+    ],
+    "category_name": "Fruto",
+    "species_name": "Tropius",
+    "nat_dex_num": 357,
+    "height": 20,
+    "weight": 1000,
+    "description": "Logra volar agitando sus amplias hojas.\nEl racimo de fruta que le crece alrededor\ndel cuello es de una dulzura exquisita.\nEn primavera, libera polen por el cuello.",
+    "body_color": 3
+  },
+  "358": {
+    "base_hp": 75,
+    "base_attack": 50,
+    "base_defense": 80,
+    "base_speed": 65,
+    "base_sp_attack": 95,
+    "base_sp_defense": 90,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 45,
+    "exp_yield": 159,
+    "ev_yield_sp_attack": 1,
+    "ev_yield_sp_defense": 1,
+    "item_rare": 467,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Campanilla",
+    "species_name": "Chimecho",
+    "nat_dex_num": 358,
+    "height": 6,
+    "weight": 10,
+    "description": "Se ponen a volar sin parar cuando llega\nla estación cálida. Se comunica con otros\na través de siete tipos de grito distintos\nmuy característicos.",
+    "body_color": 1,
+    "enemy_mon_elevation": 16,
+    "form_species_ids": [
+      358,
+      1555
+    ]
+  },
+  "359": {
+    "base_hp": 65,
+    "base_attack": 130,
+    "base_defense": 60,
+    "base_speed": 75,
+    "base_sp_attack": 75,
+    "base_sp_defense": 60,
+    "types": [
+      18,
+      18
+    ],
+    "catch_rate": 30,
+    "exp_yield": 163,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      46,
+      105,
+      154
+    ],
+    "category_name": "Catástrofe",
+    "species_name": "Absol",
+    "nat_dex_num": 359,
+    "height": 12,
+    "weight": 470,
+    "description": "Detecta con precisión cualquier cambio\nproducido en la atmósfera o la tierra y\npredice catástrofes naturales. Es un\nPokémon longevo que vive 100 años.",
+    "body_color": 8,
+    "form_species_ids": [
+      359,
+      940,
+      1556
+    ]
+  },
+  "361": {
+    "base_hp": 50,
+    "base_attack": 50,
+    "base_defense": 50,
+    "base_speed": 50,
+    "base_sp_attack": 50,
+    "base_sp_defense": 50,
+    "types": [
+      16,
+      16
+    ],
+    "catch_rate": 190,
+    "exp_yield": 60,
+    "ev_yield_hp": 1,
+    "item_rare": 458,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      10
+    ],
+    "abilities": [
+      39,
+      115,
+      141
+    ],
+    "category_name": "Gorro nieve",
+    "species_name": "Snorunt",
+    "nat_dex_num": 361,
+    "height": 7,
+    "weight": 168,
+    "description": "Tienden a desplazarse en grupos de cinco\nSnorunt. En las zonas de nieve se dice\nque, cuando se les ve entrada la noche, es\nporque va a nevar a la mañana siguiente.",
+    "body_color": 7,
+    "pokemon_jump_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 42,
+        "target_species": 362
+      },
+      {
+        "method": 3,
+        "param": 220,
+        "target_species": 478,
+        "params": [
+          {
+            "condition": 0,
+            "arg1": 254
+          }
+        ]
+      }
+    ]
+  },
+  "362": {
+    "base_hp": 80,
+    "base_attack": 80,
+    "base_defense": 80,
+    "base_speed": 80,
+    "base_sp_attack": 80,
+    "base_sp_defense": 80,
+    "types": [
+      16,
+      16
+    ],
+    "catch_rate": 75,
+    "exp_yield": 168,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      10
+    ],
+    "abilities": [
+      39,
+      115,
+      141
+    ],
+    "category_name": "Cara",
+    "species_name": "Glalie",
+    "nat_dex_num": 362,
+    "height": 15,
+    "weight": 2565,
+    "description": "Un Glalie tiene el poder de congelar\nal instante la humedad de la atmósfera:\nasí forma una nube de cristales de hielo\ncon forma de diamantes a su alrededor.",
+    "body_color": 7,
+    "enemy_mon_elevation": 12,
+    "form_species_ids": [
+      362,
+      941
+    ]
+  },
+  "363": {
+    "base_hp": 70,
+    "base_attack": 40,
+    "base_defense": 50,
+    "base_speed": 25,
+    "base_sp_attack": 55,
+    "base_sp_defense": 50,
+    "types": [
+      16,
+      12
+    ],
+    "catch_rate": 255,
+    "exp_yield": 58,
+    "ev_yield_hp": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      47,
+      115,
+      12
+    ],
+    "category_name": "Aplauso",
+    "species_name": "Spheal",
+    "nat_dex_num": 363,
+    "height": 8,
+    "weight": 395,
+    "description": "Está cubierto por completo con un grueso\npelaje. Gracias a él, nunca siente frío:\nni cuando rueda sobre placas de hielo\nni cuando bucea en el mar.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 32,
+        "target_species": 364
+      }
+    ]
+  },
+  "364": {
+    "base_hp": 90,
+    "base_attack": 60,
+    "base_defense": 70,
+    "base_speed": 45,
+    "base_sp_attack": 75,
+    "base_sp_defense": 70,
+    "types": [
+      16,
+      12
+    ],
+    "catch_rate": 120,
+    "exp_yield": 144,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      47,
+      115,
+      12
+    ],
+    "category_name": "Rodabola",
+    "species_name": "Sealeo",
+    "nat_dex_num": 364,
+    "height": 11,
+    "weight": 876,
+    "description": "Sealeo vive en manadas sobre placas\nde hielo. Puede romper el hielo usando\nsus potentes aletas y se zambulle en \nel mar cinco veces al día para pescar.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 44,
+        "target_species": 365
+      }
+    ]
+  },
+  "365": {
+    "base_hp": 110,
+    "base_attack": 80,
+    "base_defense": 90,
+    "base_speed": 65,
+    "base_sp_attack": 95,
+    "base_sp_defense": 90,
+    "types": [
+      16,
+      12
+    ],
+    "catch_rate": 45,
+    "exp_yield": 265,
+    "ev_yield_hp": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      2,
+      5
+    ],
+    "abilities": [
+      47,
+      115,
+      12
+    ],
+    "category_name": "Rompehielo",
+    "species_name": "Walrein",
+    "nat_dex_num": 365,
+    "height": 14,
+    "weight": 1506,
+    "description": "Para proteger a su manada, el líder luchará\nhasta el final contra todo lo que invada su\nterritorio. En el transcurso del combate,\nes posible que pierda los colmillos.",
+    "body_color": 1
+  },
+  "366": {
+    "base_hp": 35,
+    "base_attack": 64,
+    "base_defense": 85,
+    "base_speed": 32,
+    "base_sp_attack": 74,
+    "base_sp_defense": 55,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 255,
+    "exp_yield": 69,
+    "ev_yield_defense": 1,
+    "item_common": 140,
+    "item_rare": 141,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      2,
+      2
+    ],
+    "abilities": [
+      75,
+      0,
+      155
+    ],
+    "category_name": "Bivalvo",
+    "species_name": "Clamperl",
+    "nat_dex_num": 366,
+    "height": 4,
+    "weight": 525,
+    "description": "Un Clamperl cierra de golpe la concha\npara evitar que escape su presa.\nDicen que la perla que crea al evolucionar\nestá dotada de una misteriosa energía.",
+    "body_color": 1,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 2,
+        "target_species": 367,
+        "params": [
+          {
+            "condition": 7,
+            "arg1": 399
+          }
+        ]
+      },
+      {
+        "method": 2,
+        "target_species": 368,
+        "params": [
+          {
+            "condition": 7,
+            "arg1": 398
+          }
+        ]
+      },
+      {
+        "method": 3,
+        "param": 399,
+        "target_species": 367
+      },
+      {
+        "method": 3,
+        "param": 398,
+        "target_species": 368
+      }
+    ]
+  },
+  "367": {
+    "base_hp": 55,
+    "base_attack": 104,
+    "base_defense": 105,
+    "base_speed": 52,
+    "base_sp_attack": 94,
+    "base_sp_defense": 75,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 60,
+    "exp_yield": 170,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "item_rare": 399,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      2,
+      2
+    ],
+    "abilities": [
+      33,
+      0,
+      41
+    ],
+    "category_name": "Abisal",
+    "species_name": "Huntail",
+    "nat_dex_num": 367,
+    "height": 17,
+    "weight": 270,
+    "description": "Para soportar la machacante presión\ndel mar a gran profundidad, desarrolla una\nespina dorsal muy gruesa y fuerte. La cola,\ncon forma de pez, tiene ojos que brillan.",
+    "body_color": 1
+  },
+  "368": {
+    "base_hp": 55,
+    "base_attack": 84,
+    "base_defense": 105,
+    "base_speed": 52,
+    "base_sp_attack": 114,
+    "base_sp_defense": 75,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 60,
+    "exp_yield": 170,
+    "ev_yield_sp_attack": 2,
+    "item_rare": 398,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      2,
+      2
+    ],
+    "abilities": [
+      33,
+      0,
+      93
+    ],
+    "category_name": "Mar del sur",
+    "species_name": "Gorebyss",
+    "nat_dex_num": 368,
+    "height": 18,
+    "weight": 226,
+    "description": "Gorebyss absorbe los fluidos corporales\nde su presa a través de la boca, que es\nfina y tubular. Cuando acaba de comer,\nse le acentúa el tono rosado.",
+    "body_color": 9
+  },
+  "369": {
+    "base_hp": 100,
+    "base_attack": 90,
+    "base_defense": 130,
+    "base_speed": 55,
+    "base_sp_attack": 45,
+    "base_sp_defense": 65,
+    "types": [
+      12,
+      6
+    ],
+    "catch_rate": 25,
+    "exp_yield": 170,
+    "ev_yield_hp": 1,
+    "ev_yield_defense": 1,
+    "item_rare": 398,
+    "gender_ratio": 31,
+    "egg_cycles": 40,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      2,
+      12
+    ],
+    "abilities": [
+      33,
+      69,
+      5
+    ],
+    "category_name": "Longevo",
+    "species_name": "Relicanth",
+    "nat_dex_num": 369,
+    "height": 10,
+    "weight": 234,
+    "description": "Se llegó a creer que se había extinguido.\nLa especie no ha cambiado de forma desde\nhace 100 millones de años. Camina por el\nfondo marino usando las aletas frontales.",
+    "body_color": 7
+  },
+  "370": {
+    "base_hp": 43,
+    "base_attack": 30,
+    "base_defense": 55,
+    "base_speed": 97,
+    "base_sp_attack": 40,
+    "base_sp_defense": 65,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 225,
+    "exp_yield": 116,
+    "ev_yield_speed": 1,
+    "item_common": 152,
+    "gender_ratio": 191,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      33,
+      0,
+      93
+    ],
+    "category_name": "Cita",
+    "species_name": "Luvdisc",
+    "nat_dex_num": 370,
+    "height": 6,
+    "weight": 87,
+    "description": "Para Luvdisc, las ramas de Corsola\nson su nido. Existe una antigua costumbre\nque consiste en regalar un Luvdisc\npara expresar un sentimiento amoroso.",
+    "body_color": 9
+  },
+  "371": {
+    "base_hp": 45,
+    "base_attack": 75,
+    "base_defense": 60,
+    "base_speed": 50,
+    "base_sp_attack": 40,
+    "base_sp_defense": 30,
+    "types": [
+      17,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 60,
+    "ev_yield_attack": 1,
+    "item_rare": 439,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      14,
+      14
+    ],
+    "abilities": [
+      69,
+      0,
+      125
+    ],
+    "category_name": "Cabeza roca",
+    "species_name": "Bagon",
+    "nat_dex_num": 371,
+    "height": 6,
+    "weight": 421,
+    "description": "Aunque pequeño, este Pokémon es muy\nfuerte porque su cuerpo es puro músculo.\nPropina cabezazos con el cráneo, que\nes tan duro como el hierro.",
+    "body_color": 1,
+    "pokemon_jump_type": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 30,
+        "target_species": 372
+      }
+    ]
+  },
+  "372": {
+    "base_hp": 65,
+    "base_attack": 95,
+    "base_defense": 100,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 50,
+    "types": [
+      17,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 147,
+    "ev_yield_defense": 2,
+    "item_rare": 439,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      14,
+      14
+    ],
+    "abilities": [
+      69,
+      0,
+      142
+    ],
+    "category_name": "Resistencia",
+    "species_name": "Shelgon",
+    "nat_dex_num": 372,
+    "height": 11,
+    "weight": 1105,
+    "description": "Apenas come cuando va a evolucionar.\nSoportar el hambre lo vuelve resistente.\nCuando empieza a evolucionar, comienza\na perder su coraza.",
+    "body_color": 8,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 50,
+        "target_species": 373
+      }
+    ]
+  },
+  "373": {
+    "base_hp": 95,
+    "base_attack": 135,
+    "base_defense": 80,
+    "base_speed": 100,
+    "base_sp_attack": 110,
+    "base_sp_defense": 80,
+    "types": [
+      17,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 300,
+    "ev_yield_attack": 3,
+    "item_rare": 439,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      14,
+      14
+    ],
+    "abilities": [
+      22,
+      0,
+      153
+    ],
+    "category_name": "Dragón",
+    "species_name": "Salamence",
+    "nat_dex_num": 373,
+    "height": 15,
+    "weight": 1026,
+    "description": "Después de muchos años, su estructura\ncelular sufrió una mutación repentina y\nle crecieron alas. Cuando se enfada, no\nse atiene a razones y entra en cólera.",
+    "body_color": 1,
+    "form_species_ids": [
+      373,
+      942
+    ]
+  },
+  "374": {
+    "base_hp": 40,
+    "base_attack": 55,
+    "base_defense": 80,
+    "base_speed": 30,
+    "base_sp_attack": 35,
+    "base_sp_defense": 60,
+    "types": [
+      9,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 60,
+    "ev_yield_defense": 1,
+    "item_rare": 441,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      29,
+      0,
+      135
+    ],
+    "category_name": "Bola hierro",
+    "species_name": "Beldum",
+    "nat_dex_num": 374,
+    "height": 6,
+    "weight": 952,
+    "description": "Cuando los Beldum van en enjambre, se\nmueven al unísono en perfecta armonía,\ncomo si fueran un solo Pokémon.\nSe comunican por ondas cerebrales.",
+    "body_color": 1,
+    "enemy_mon_elevation": 8,
+    "teaching_type": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 375
+      }
+    ]
+  },
+  "375": {
+    "base_hp": 60,
+    "base_attack": 75,
+    "base_defense": 100,
+    "base_speed": 50,
+    "base_sp_attack": 55,
+    "base_sp_defense": 80,
+    "types": [
+      9,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 147,
+    "ev_yield_defense": 2,
+    "item_rare": 441,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      29,
+      0,
+      135
+    ],
+    "category_name": "Garrahierro",
+    "species_name": "Metang",
+    "nat_dex_num": 375,
+    "height": 12,
+    "weight": 2025,
+    "description": "Sus brazos acaban en unas garras que\nacumulan energía destructiva con la que\nrasga planchas de hierro como si fueran\nde papel. Vuela a más de 100 km por hora.",
+    "body_color": 1,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 45,
+        "target_species": 376
+      }
+    ]
+  },
+  "376": {
+    "base_hp": 80,
+    "base_attack": 135,
+    "base_defense": 130,
+    "base_speed": 70,
+    "base_sp_attack": 95,
+    "base_sp_defense": 90,
+    "types": [
+      9,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_defense": 3,
+    "item_rare": 441,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      29,
+      0,
+      135
+    ],
+    "category_name": "Pata hierro",
+    "species_name": "Metagross",
+    "nat_dex_num": 376,
+    "height": 16,
+    "weight": 5500,
+    "description": "Metagross tiene cuatro cerebros unidos\npor una compleja red neuronal. Esta\nintegración hace que sea más inteligente\nque un ordenador de última generación.",
+    "body_color": 1,
+    "form_species_ids": [
+      376,
+      943
+    ]
+  },
+  "377": {
+    "base_hp": 80,
+    "base_attack": 100,
+    "base_defense": 200,
+    "base_speed": 50,
+    "base_sp_attack": 50,
+    "base_sp_defense": 100,
+    "types": [
+      6,
+      6
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_defense": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      29,
+      0,
+      5
+    ],
+    "category_name": "Pico roca",
+    "species_name": "Regirock",
+    "nat_dex_num": 377,
+    "height": 17,
+    "weight": 2300,
+    "description": "Está enteramente formado por rocas\ny cantos rodados. Si se le desprendieran\npartes del cuerpo en combate, Regirock\nse repararía agregando rocas nuevas.",
+    "body_color": 5,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "378": {
+    "base_hp": 80,
+    "base_attack": 50,
+    "base_defense": 100,
+    "base_speed": 50,
+    "base_sp_attack": 100,
+    "base_sp_defense": 200,
+    "types": [
+      16,
+      16
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_sp_defense": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      29,
+      0,
+      115
+    ],
+    "category_name": "Iceberg",
+    "species_name": "Regice",
+    "nat_dex_num": 378,
+    "height": 18,
+    "weight": 1750,
+    "description": "Está formado en su totalidad por hielo\nde la Antártica. Todas las investigaciones\nparecen indicar que dicho hielo procede\nde alguna glaciación.",
+    "body_color": 1,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "379": {
+    "base_hp": 80,
+    "base_attack": 75,
+    "base_defense": 150,
+    "base_speed": 50,
+    "base_sp_attack": 75,
+    "base_sp_defense": 150,
+    "types": [
+      9,
+      9
+    ],
+    "catch_rate": 3,
+    "exp_yield": 290,
+    "ev_yield_defense": 2,
+    "ev_yield_sp_defense": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 80,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      29,
+      0,
+      135
+    ],
+    "category_name": "Hierro",
+    "species_name": "Registeel",
+    "nat_dex_num": 379,
+    "height": 19,
+    "weight": 2050,
+    "description": "Su cuerpo está compuesto del metal\nmás duro que hay; una misteriosa\nsustancia que, además de ser muy sólida,\nse contrae y dilata con facilidad.",
+    "body_color": 7,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3
+  },
+  "380": {
+    "base_hp": 80,
+    "base_attack": 80,
+    "base_defense": 90,
+    "base_speed": 110,
+    "base_sp_attack": 110,
+    "base_sp_defense": 130,
+    "types": [
+      17,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_sp_defense": 3,
+    "gender_ratio": 254,
+    "egg_cycles": 120,
+    "friendship": 90,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Eon",
+    "species_name": "Latias",
+    "nat_dex_num": 380,
+    "height": 14,
+    "weight": 400,
+    "description": "Es parte de una manada de pequeño\ntamaño. Rara vez entra en contacto con\nla gente o con otros Pokémon. Si siente\nla presencia del enemigo, desaparece.",
+    "enemy_mon_elevation": 12,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3,
+    "form_species_ids": [
+      380,
+      944
+    ]
+  },
+  "381": {
+    "base_hp": 80,
+    "base_attack": 90,
+    "base_defense": 80,
+    "base_speed": 110,
+    "base_sp_attack": 130,
+    "base_sp_defense": 110,
+    "types": [
+      17,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 0,
+    "egg_cycles": 120,
+    "friendship": 90,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Eon",
+    "species_name": "Latios",
+    "nat_dex_num": 381,
+    "height": 20,
+    "weight": 600,
+    "description": "Incluso oculto, detecta la ubicación de\nlos demás y capta sus emociones\ntelepáticamente. Es tan inteligente\nque entiende el lenguaje humano.",
+    "body_color": 1,
+    "enemy_mon_elevation": 6,
+    "is_sub_legendary": true,
+    "perfect_iv_count": 3,
+    "form_species_ids": [
+      381,
+      945
+    ]
+  },
+  "382": {
+    "base_hp": 100,
+    "base_attack": 100,
+    "base_defense": 90,
+    "base_speed": 90,
+    "base_sp_attack": 150,
+    "base_sp_defense": 140,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 3,
+    "exp_yield": 335,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      2,
+      0,
+      0
+    ],
+    "category_name": "Cuenca mar",
+    "species_name": "Kyogre",
+    "nat_dex_num": 382,
+    "height": 45,
+    "weight": 3520,
+    "description": "En la mitología se considera a Kyogre\ncomo el creador del mar. Tras largos años\nde enfrentamiento con Groudon,\nse echó a dormir en el fondo del mar.",
+    "body_color": 1,
+    "is_restricted_legendary": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      382,
+      954
+    ]
+  },
+  "383": {
+    "base_hp": 100,
+    "base_attack": 150,
+    "base_defense": 140,
+    "base_speed": 90,
+    "base_sp_attack": 100,
+    "base_sp_defense": 90,
+    "types": [
+      5,
+      5
+    ],
+    "catch_rate": 3,
+    "exp_yield": 335,
+    "ev_yield_attack": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      70,
+      0,
+      0
+    ],
+    "category_name": "Continente",
+    "species_name": "Groudon",
+    "nat_dex_num": 383,
+    "height": 35,
+    "weight": 9500,
+    "description": "En la mitología se considera a Groudon\nel creador de la tierra. Duerme enterrado\nen magma y dicen que, al despertar, hace\nque los volcanes entren en erupción.",
+    "is_restricted_legendary": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      383,
+      955
+    ]
+  },
+  "384": {
+    "base_hp": 105,
+    "base_attack": 150,
+    "base_defense": 90,
+    "base_speed": 95,
+    "base_sp_attack": 150,
+    "base_sp_defense": 90,
+    "types": [
+      17,
+      3
+    ],
+    "catch_rate": 3,
+    "exp_yield": 340,
+    "ev_yield_attack": 2,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      76,
+      0,
+      0
+    ],
+    "category_name": "Cielo",
+    "species_name": "Rayquaza",
+    "nat_dex_num": 384,
+    "height": 70,
+    "weight": 2065,
+    "description": "Este Pokémon vuela sin parar por la\ncapa de ozono. Dicen que, si Kyogre\ny Groudon fueran a luchar, bajaría\na tierra firme.",
+    "body_color": 3,
+    "enemy_mon_elevation": 6,
+    "is_restricted_legendary": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      384,
+      953
+    ]
+  },
+  "385": {
+    "base_hp": 100,
+    "base_attack": 100,
+    "base_defense": 100,
+    "base_speed": 100,
+    "base_sp_attack": 100,
+    "base_sp_defense": 100,
+    "types": [
+      9,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_hp": 3,
+    "item_common": 144,
+    "item_rare": 144,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 100,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      32,
+      0,
+      0
+    ],
+    "category_name": "Deseo",
+    "species_name": "Jirachi",
+    "nat_dex_num": 385,
+    "height": 3,
+    "weight": 11,
+    "description": "Dicen que Jirachi hace que se cumplan\nlos deseos. Mientras duerme, una\nresistente capa cristalina lo envuelve\npara protegerlo de los enemigos.",
+    "body_color": 2,
+    "enemy_mon_elevation": 14,
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true
+  },
+  "386": {
+    "base_hp": 50,
+    "base_attack": 150,
+    "base_defense": 50,
+    "base_speed": 150,
+    "base_sp_attack": 150,
+    "base_sp_defense": 50,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 300,
+    "ev_yield_attack": 1,
+    "ev_yield_speed": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      46,
+      0,
+      0
+    ],
+    "category_name": "ADN",
+    "species_name": "Deoxys",
+    "nat_dex_num": 386,
+    "height": 17,
+    "weight": 608,
+    "description": "Deoxys emerged from a virus that came\nfrom space. It is highly intelligent and\ncan shoot lasers from the crystalline\norgan on its chest.",
+    "is_mythical": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      386,
+      1054,
+      1055,
+      1056
+    ]
+  },
+  "406": {
+    "base_hp": 40,
+    "base_attack": 30,
+    "base_defense": 35,
+    "base_speed": 55,
+    "base_sp_attack": 50,
+    "base_sp_defense": 70,
+    "types": [
+      13,
+      4
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_sp_attack": 1,
+    "item_rare": 432,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      30,
+      38,
+      102
+    ],
+    "category_name": "Brote",
+    "species_name": "Budew",
+    "nat_dex_num": 406,
+    "height": 2,
+    "weight": 12,
+    "description": "En invierno cierra su capullo para\nprotegerse del frío. En primavera\nel capullo se abre y esparce polen.",
+    "body_color": 3,
+    "pokemon_jump_type": 3,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 315,
+        "params": [
+          {
+            "condition": 3,
+            "arg1": 160
+          },
+          {
+            "condition": 2,
+            "arg1": 3
+          }
+        ]
+      }
+    ]
+  },
+  "407": {
+    "base_hp": 60,
+    "base_attack": 70,
+    "base_defense": 65,
+    "base_speed": 90,
+    "base_sp_attack": 125,
+    "base_sp_defense": 105,
+    "types": [
+      13,
+      4
+    ],
+    "catch_rate": 75,
+    "exp_yield": 258,
+    "ev_yield_sp_attack": 3,
+    "item_rare": 432,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      6,
+      7
+    ],
+    "abilities": [
+      30,
+      38,
+      101
+    ],
+    "category_name": "Ramillete",
+    "species_name": "Roserade",
+    "nat_dex_num": 407,
+    "height": 9,
+    "weight": 145,
+    "description": "Atrae a las presas con un dulce aroma\ny las derrota con los látigos espinosos\nde sus brazos.",
+    "body_color": 3
+  },
+  "433": {
+    "base_hp": 45,
+    "base_attack": 30,
+    "base_defense": 50,
+    "base_speed": 45,
+    "base_sp_attack": 65,
+    "base_sp_defense": 50,
+    "types": [
+      15,
+      15
+    ],
+    "catch_rate": 120,
+    "exp_yield": 57,
+    "ev_yield_sp_attack": 1,
+    "item_rare": 467,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      0,
+      0
+    ],
+    "category_name": "Cascabel",
+    "species_name": "Chingling",
+    "nat_dex_num": 433,
+    "height": 2,
+    "weight": 6,
+    "description": "Emite chillidos en unas frecuencias\nimperceptibles para las personas.\nCuando empieza no puede parar.",
+    "body_color": 2,
+    "evolutions": [
+      {
+        "method": 1,
+        "target_species": 358,
+        "params": [
+          {
+            "condition": 3,
+            "arg1": 160
+          },
+          {
+            "condition": 1,
+            "arg1": 3
+          }
+        ]
+      }
+    ]
+  },
+  "475": {
+    "base_hp": 68,
+    "base_attack": 125,
+    "base_defense": 65,
+    "base_speed": 80,
+    "base_sp_attack": 65,
+    "base_sp_defense": 115,
+    "types": [
+      15,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 259,
+    "ev_yield_attack": 3,
+    "gender_ratio": 0,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      80,
+      292,
+      154
+    ],
+    "category_name": "Cuchilla",
+    "species_name": "Gallade",
+    "nat_dex_num": 475,
+    "height": 16,
+    "weight": 520,
+    "description": "Cuando quiere proteger a alguien,\nextiende los codos como si fueran\nespadas y lucha con fiereza.",
+    "body_color": 8,
+    "form_species_ids": [
+      475,
+      950
+    ]
+  },
+  "476": {
+    "base_hp": 60,
+    "base_attack": 55,
+    "base_defense": 145,
+    "base_speed": 40,
+    "base_sp_attack": 75,
+    "base_sp_defense": 150,
+    "types": [
+      6,
+      9
+    ],
+    "catch_rate": 60,
+    "exp_yield": 184,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 2,
+    "item_rare": 428,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      5,
+      42,
+      159
+    ],
+    "category_name": "Brújula",
+    "species_name": "Probopass",
+    "nat_dex_num": 476,
+    "height": 14,
+    "weight": 3400,
+    "description": "Controla magnéticamente sus tres\nMini-Narices y ataca a sus enemigos\ndesde tres direcciones diferentes.",
+    "body_color": 7,
+    "enemy_mon_elevation": 6
+  },
+  "477": {
+    "base_hp": 45,
+    "base_attack": 100,
+    "base_defense": 135,
+    "base_speed": 45,
+    "base_sp_attack": 65,
+    "base_sp_defense": 135,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 263,
+    "ev_yield_defense": 1,
+    "ev_yield_sp_defense": 2,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      46,
+      0,
+      119
+    ],
+    "category_name": "Grilletes",
+    "species_name": "Dusknoir",
+    "nat_dex_num": 477,
+    "height": 22,
+    "weight": 1066,
+    "description": "La antena de la cabeza captura ondas\nde radio lejanas que le permiten\nsecuestrar a gente.",
+    "body_color": 4,
+    "enemy_mon_elevation": 6
+  },
+  "478": {
+    "base_hp": 70,
+    "base_attack": 80,
+    "base_defense": 70,
+    "base_speed": 110,
+    "base_sp_attack": 80,
+    "base_sp_defense": 70,
+    "types": [
+      16,
+      8
+    ],
+    "catch_rate": 75,
+    "exp_yield": 168,
+    "ev_yield_speed": 2,
+    "gender_ratio": 254,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      10
+    ],
+    "abilities": [
+      81,
+      0,
+      130
+    ],
+    "category_name": "Tierra fría",
+    "species_name": "Froslass",
+    "nat_dex_num": 478,
+    "height": 13,
+    "weight": 266,
+    "description": "Congela a sus enemigos con un aliento\ngélido de 50 grados bajo cero.\nEstá hueco por dentro.",
+    "body_color": 8,
+    "enemy_mon_elevation": 7,
+    "form_species_ids": [
+      478,
+      1531
+    ]
+  },
+  "862": {
+    "base_hp": 93,
+    "base_attack": 90,
+    "base_defense": 101,
+    "base_speed": 95,
+    "base_sp_attack": 60,
+    "base_sp_defense": 81,
+    "types": [
+      18,
+      1
+    ],
+    "catch_rate": 45,
+    "exp_yield": 260,
+    "ev_yield_defense": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      120,
+      62,
+      128
+    ],
+    "category_name": "Bloqueador",
+    "species_name": "Obstagoon",
+    "nat_dex_num": 862,
+    "height": 16,
+    "weight": 460,
+    "description": "La potencia de su voz es realmente\npasmosa. La técnica que usa para intimidar\nal rival mientras grita recibe el\nnombre de Obstrucción.",
+    "body_color": 7
+  },
+  "927": {
+    "base_hp": 70,
+    "base_attack": 110,
+    "base_defense": 75,
+    "base_speed": 145,
+    "base_sp_attack": 145,
+    "base_sp_defense": 85,
+    "types": [
+      13,
+      17
+    ],
+    "catch_rate": 45,
+    "exp_yield": 315,
+    "ev_yield_speed": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      14
+    ],
+    "abilities": [
+      31,
+      31,
+      31
+    ],
+    "category_name": "Monte",
+    "species_name": "Sceptile",
+    "nat_dex_num": 254,
+    "height": 19,
+    "weight": 552,
+    "description": "Gracias al poder en sus patas rápidas,\npuede llegar a su rival en un abrir\ny cerrar de ojos. Puede cortar su cola\npara tirarla como un misil hacia el rival.",
+    "body_color": 3,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      254,
+      927
+    ]
+  },
+  "928": {
+    "base_hp": 80,
+    "base_attack": 160,
+    "base_defense": 80,
+    "base_speed": 100,
+    "base_sp_attack": 130,
+    "base_sp_defense": 80,
+    "types": [
+      11,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 315,
+    "ev_yield_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      3,
+      3,
+      3
+    ],
+    "category_name": "Llameante",
+    "species_name": "Blaziken",
+    "nat_dex_num": 257,
+    "height": 19,
+    "weight": 520,
+    "description": "Al desatar una ráfaga de patadas,\nsus piernas pueden comenzar a arder\ndebido a la fricción con el aire.\nSiempre son un orgullo para él.",
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      257,
+      928
+    ]
+  },
+  "929": {
+    "base_hp": 100,
+    "base_attack": 150,
+    "base_defense": 110,
+    "base_speed": 70,
+    "base_sp_attack": 95,
+    "base_sp_defense": 110,
+    "types": [
+      12,
+      5
+    ],
+    "catch_rate": 45,
+    "exp_yield": 318,
+    "ev_yield_attack": 3,
+    "gender_ratio": 31,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 3,
+    "egg_groups": [
+      1,
+      2
+    ],
+    "abilities": [
+      33,
+      33,
+      33
+    ],
+    "category_name": "Pez lodo",
+    "species_name": "Swampert",
+    "nat_dex_num": 260,
+    "height": 19,
+    "weight": 1020,
+    "description": "Al Mega Evolucionar, la fuerza que\nemplea para moverse en el agua aumenta.\nPuede usar su poder tenaz tanto en\ntierra como en el agua.",
+    "body_color": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      260,
+      929
+    ]
+  },
+  "930": {
+    "base_hp": 68,
+    "base_attack": 85,
+    "base_defense": 65,
+    "base_speed": 100,
+    "base_sp_attack": 165,
+    "base_sp_defense": 135,
+    "types": [
+      15,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 309,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      182,
+      182,
+      182
+    ],
+    "category_name": "Envolvente",
+    "species_name": "Gardevoir",
+    "nat_dex_num": 282,
+    "height": 16,
+    "weight": 484,
+    "description": "Al abrir su corazón, Mega Gardevoir se\nvuelve capaz de usar un poder enorme.\nSe dice que la placa roja en su pecho es\nuna manifestación física de su corazón.",
+    "body_color": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      282,
+      930
+    ]
+  },
+  "931": {
+    "base_hp": 50,
+    "base_attack": 85,
+    "base_defense": 125,
+    "base_speed": 20,
+    "base_sp_attack": 85,
+    "base_sp_defense": 115,
+    "types": [
+      18,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 168,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      156,
+      156,
+      156
+    ],
+    "category_name": "Oscuridad",
+    "species_name": "Sableye",
+    "nat_dex_num": 302,
+    "height": 5,
+    "weight": 1610,
+    "description": "Baño en la energía de Mega Evolución,\nla gema en su pecho se expande, rasga\nsu piel y cae fuera.",
+    "body_color": 6,
+    "pokemon_jump_type": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      302,
+      931
+    ]
+  },
+  "932": {
+    "base_hp": 50,
+    "base_attack": 105,
+    "base_defense": 125,
+    "base_speed": 50,
+    "base_sp_attack": 55,
+    "base_sp_defense": 95,
+    "types": [
+      9,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 168,
+    "ev_yield_attack": 1,
+    "ev_yield_defense": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 4,
+    "egg_groups": [
+      5,
+      6
+    ],
+    "abilities": [
+      37,
+      37,
+      37
+    ],
+    "category_name": "Tramposo",
+    "species_name": "Mawile",
+    "nat_dex_num": 303,
+    "height": 10,
+    "weight": 235,
+    "description": "Sus dos mandíbulas se agitan de forma\nviolenta como si tuvieran voluntad\npropia. Un mordisco de ellas puede\nconvertir una roca en polvo.",
+    "body_color": 4,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      303,
+      932
+    ]
+  },
+  "933": {
+    "base_hp": 70,
+    "base_attack": 140,
+    "base_defense": 230,
+    "base_speed": 50,
+    "base_sp_attack": 60,
+    "base_sp_defense": 80,
+    "types": [
+      9,
+      9
+    ],
+    "catch_rate": 45,
+    "exp_yield": 315,
+    "ev_yield_defense": 3,
+    "item_rare": 437,
+    "gender_ratio": 127,
+    "egg_cycles": 35,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      1,
+      1
+    ],
+    "abilities": [
+      111,
+      111,
+      111
+    ],
+    "category_name": "Cor. Férrea",
+    "species_name": "Aggron",
+    "nat_dex_num": 306,
+    "height": 22,
+    "weight": 3950,
+    "description": "Cuando Aggron Mega Evoluciona,\nsu capacidad destructiva\npuede convertir un tanque blindado\nen chatarra.",
+    "body_color": 7,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      306,
+      933
+    ]
+  },
+  "934": {
+    "base_hp": 60,
+    "base_attack": 100,
+    "base_defense": 85,
+    "base_speed": 100,
+    "base_sp_attack": 80,
+    "base_sp_defense": 85,
+    "types": [
+      2,
+      15
+    ],
+    "catch_rate": 90,
+    "exp_yield": 179,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      8,
+      8
+    ],
+    "abilities": [
+      74,
+      74,
+      74
+    ],
+    "category_name": "Meditador",
+    "species_name": "Medicham",
+    "nat_dex_num": 308,
+    "height": 13,
+    "weight": 315,
+    "description": "Utiliza su voluntad para crear\nbrazos adicionales. Cuanto más ha\nentrenado su espíritu, más realistas y\ndextrales se vuelven.",
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      308,
+      934
+    ]
+  },
+  "935": {
+    "base_hp": 70,
+    "base_attack": 75,
+    "base_defense": 80,
+    "base_speed": 135,
+    "base_sp_attack": 135,
+    "base_sp_defense": 80,
+    "types": [
+      14,
+      14
+    ],
+    "catch_rate": 45,
+    "exp_yield": 201,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 5,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      22,
+      22,
+      22
+    ],
+    "category_name": "Descarga",
+    "species_name": "Manectric",
+    "nat_dex_num": 310,
+    "height": 18,
+    "weight": 440,
+    "description": "Ha acumulado demasiada electricidad\nen su cuerpo, irritandolo. Su velocidad\nexplosiva es igual a la de un rayo.",
+    "body_color": 2,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      310,
+      935
+    ]
+  },
+  "936": {
+    "base_hp": 70,
+    "base_attack": 140,
+    "base_defense": 70,
+    "base_speed": 105,
+    "base_sp_attack": 110,
+    "base_sp_defense": 65,
+    "types": [
+      12,
+      18
+    ],
+    "catch_rate": 60,
+    "exp_yield": 196,
+    "ev_yield_attack": 2,
+    "item_rare": 399,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      12,
+      12
+    ],
+    "abilities": [
+      173,
+      173,
+      173
+    ],
+    "category_name": "Brutal",
+    "species_name": "Sharpedo",
+    "nat_dex_num": 319,
+    "height": 25,
+    "weight": 1303,
+    "description": "Los patrones amarillos que lleva son\nviejas cicatrices. La energía de la\nMega Evolución corre a través de ellas,\ncausándole dolor agudo y sufrimiento.",
+    "body_color": 1,
+    "enemy_mon_elevation": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      319,
+      936
+    ]
+  },
+  "937": {
+    "base_hp": 70,
+    "base_attack": 120,
+    "base_defense": 100,
+    "base_speed": 20,
+    "base_sp_attack": 145,
+    "base_sp_defense": 105,
+    "types": [
+      11,
+      5
+    ],
+    "catch_rate": 150,
+    "exp_yield": 196,
+    "ev_yield_attack": 1,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      125,
+      125,
+      125
+    ],
+    "category_name": "Erupción",
+    "species_name": "Camerupt",
+    "nat_dex_num": 323,
+    "height": 25,
+    "weight": 3205,
+    "description": "Los jorobas de su espalda se han\ntransformado en un volcán grande y\nactivo. Odia el agua y la humedad,\nposee una personalidad muy explosiva.",
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      323,
+      937
+    ]
+  },
+  "938": {
+    "base_hp": 75,
+    "base_attack": 110,
+    "base_defense": 110,
+    "base_speed": 80,
+    "base_sp_attack": 110,
+    "base_sp_defense": 105,
+    "types": [
+      17,
+      19
+    ],
+    "catch_rate": 45,
+    "exp_yield": 207,
+    "ev_yield_sp_defense": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 1,
+    "egg_groups": [
+      4,
+      14
+    ],
+    "abilities": [
+      182,
+      182,
+      182
+    ],
+    "category_name": "Cantor",
+    "species_name": "Altaria",
+    "nat_dex_num": 334,
+    "height": 15,
+    "weight": 206,
+    "description": "Canta con una voz que es aún más\nhermosa que antes de Mega Evolucionar.\nSus plumas se han agrandado para\nprotegerse y brillan con resplandor.",
+    "body_color": 1,
+    "enemy_mon_elevation": 6,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      334,
+      938
+    ]
+  },
+  "939": {
+    "base_hp": 64,
+    "base_attack": 165,
+    "base_defense": 75,
+    "base_speed": 75,
+    "base_sp_attack": 93,
+    "base_sp_defense": 83,
+    "types": [
+      8,
+      8
+    ],
+    "catch_rate": 45,
+    "exp_yield": 194,
+    "ev_yield_attack": 2,
+    "item_rare": 438,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 4,
+    "egg_groups": [
+      11,
+      11
+    ],
+    "abilities": [
+      158,
+      158,
+      158
+    ],
+    "category_name": "Marioneta",
+    "species_name": "Banette",
+    "nat_dex_num": 354,
+    "height": 12,
+    "weight": 130,
+    "description": "La energía extraordinaria amplifica su\npoder de maldición hasta el punto de que\nno puede evitar maldecir incluso a su\npropio Entrenador.",
+    "body_color": 4,
+    "enemy_mon_elevation": 5,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      354,
+      939
+    ]
+  },
+  "940": {
+    "base_hp": 65,
+    "base_attack": 150,
+    "base_defense": 60,
+    "base_speed": 115,
+    "base_sp_attack": 115,
+    "base_sp_defense": 60,
+    "types": [
+      18,
+      18
+    ],
+    "catch_rate": 30,
+    "exp_yield": 198,
+    "ev_yield_attack": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 25,
+    "friendship": 35,
+    "growth_rate": 3,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      156,
+      156,
+      156
+    ],
+    "category_name": "Catástrofe",
+    "species_name": "Absol",
+    "nat_dex_num": 359,
+    "height": 12,
+    "weight": 490,
+    "description": "A medida que la energía de la Mega lo\nllena, su pelaje se eriza. Lo que se ve en\nsu espalda no son alas reales, y\nno es capaz de volar.",
+    "body_color": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      359,
+      940,
+      1556
+    ]
+  },
+  "941": {
+    "base_hp": 80,
+    "base_attack": 120,
+    "base_defense": 80,
+    "base_speed": 100,
+    "base_sp_attack": 120,
+    "base_sp_defense": 80,
+    "types": [
+      16,
+      16
+    ],
+    "catch_rate": 75,
+    "exp_yield": 203,
+    "ev_yield_hp": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 20,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      6,
+      10
+    ],
+    "abilities": [
+      174,
+      174,
+      174
+    ],
+    "category_name": "Cara",
+    "species_name": "Glalie",
+    "nat_dex_num": 362,
+    "height": 21,
+    "weight": 3502,
+    "description": "El poder de la Mega fue tan fuerte\nque rompió su mandíbula. Su incapacidad\npara comer bien le enfada.",
+    "body_color": 7,
+    "enemy_mon_elevation": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      362,
+      941
+    ]
+  },
+  "942": {
+    "base_hp": 95,
+    "base_attack": 145,
+    "base_defense": 130,
+    "base_speed": 120,
+    "base_sp_attack": 120,
+    "base_sp_defense": 90,
+    "types": [
+      17,
+      3
+    ],
+    "catch_rate": 45,
+    "exp_yield": 350,
+    "ev_yield_attack": 3,
+    "item_rare": 439,
+    "gender_ratio": 127,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      14,
+      14
+    ],
+    "abilities": [
+      184,
+      184,
+      184
+    ],
+    "category_name": "Dragón",
+    "species_name": "Salamence",
+    "nat_dex_num": 373,
+    "height": 18,
+    "weight": 1126,
+    "description": "La Mega alimenta su brutalidad, y\npuede incluso volverse contra el amo\nque lo crió. Se apodó como “el creciente\nempapado en sangre.”",
+    "body_color": 1,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      373,
+      942
+    ]
+  },
+  "943": {
+    "base_hp": 80,
+    "base_attack": 145,
+    "base_defense": 150,
+    "base_speed": 110,
+    "base_sp_attack": 105,
+    "base_sp_defense": 110,
+    "types": [
+      9,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 350,
+    "ev_yield_defense": 3,
+    "item_rare": 441,
+    "gender_ratio": 255,
+    "egg_cycles": 40,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      10,
+      10
+    ],
+    "abilities": [
+      181,
+      181,
+      181
+    ],
+    "category_name": "Pata hierro",
+    "species_name": "Metagross",
+    "nat_dex_num": 376,
+    "height": 25,
+    "weight": 9429,
+    "description": "Cuando sabe que no puede ganar, clava\nlas garras de sus patas en su rival y\ncomienza la cuenta regresiva para una\ngran explosión.",
+    "body_color": 1,
+    "enemy_mon_elevation": 4,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      376,
+      943
+    ]
+  },
+  "944": {
+    "base_hp": 80,
+    "base_attack": 100,
+    "base_defense": 120,
+    "base_speed": 110,
+    "base_sp_attack": 140,
+    "base_sp_defense": 150,
+    "types": [
+      17,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 350,
+    "ev_yield_sp_defense": 3,
+    "gender_ratio": 254,
+    "egg_cycles": 120,
+    "friendship": 90,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      26,
+      26
+    ],
+    "category_name": "Eon",
+    "species_name": "Latias",
+    "nat_dex_num": 380,
+    "height": 18,
+    "weight": 520,
+    "description": "Es más pequeño que Mega Latios.\nEs más ágil y puede hacer giros\nmuy bruscos. Cuando Mega Evoluciona, su\nfuerza defensiva crece mucho.",
+    "body_color": 6,
+    "enemy_mon_elevation": 8,
+    "is_sub_legendary": true,
+    "is_mega_evolution": true,
+    "perfect_iv_count": 3,
+    "form_species_ids": [
+      380,
+      944
+    ]
+  },
+  "945": {
+    "base_hp": 80,
+    "base_attack": 130,
+    "base_defense": 100,
+    "base_speed": 110,
+    "base_sp_attack": 160,
+    "base_sp_defense": 120,
+    "types": [
+      17,
+      15
+    ],
+    "catch_rate": 3,
+    "exp_yield": 350,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 0,
+    "egg_cycles": 120,
+    "friendship": 90,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      26,
+      26,
+      26
+    ],
+    "category_name": "Eon",
+    "species_name": "Latios",
+    "nat_dex_num": 381,
+    "height": 23,
+    "weight": 700,
+    "description": "Es más grande que Mega Latias y puede\nalcanzar mayores velocidades en vuelo.\nPuede usar su velocidad en batalla\npara desatar una ráfaga de ataques.",
+    "body_color": 6,
+    "enemy_mon_elevation": 8,
+    "is_sub_legendary": true,
+    "is_mega_evolution": true,
+    "perfect_iv_count": 3,
+    "form_species_ids": [
+      381,
+      945
+    ]
+  },
+  "950": {
+    "base_hp": 68,
+    "base_attack": 165,
+    "base_defense": 95,
+    "base_speed": 110,
+    "base_sp_attack": 65,
+    "base_sp_defense": 115,
+    "types": [
+      15,
+      2
+    ],
+    "catch_rate": 45,
+    "exp_yield": 309,
+    "ev_yield_attack": 3,
+    "gender_ratio": 0,
+    "egg_cycles": 20,
+    "friendship": 35,
+    "growth_rate": 5,
+    "egg_groups": [
+      8,
+      11
+    ],
+    "abilities": [
+      39,
+      39,
+      39
+    ],
+    "category_name": "Cuchilla",
+    "species_name": "Gallade",
+    "nat_dex_num": 475,
+    "height": 16,
+    "weight": 564,
+    "description": "Tiene una apariencia caballeresca.\nPuede usar su poder para transformar\nsus brazos en cuchillas y luchar\nusando un estilo de doble empuñadura.",
+    "body_color": 8,
+    "is_mega_evolution": true,
+    "form_species_ids": [
+      475,
+      950
+    ]
+  },
+  "953": {
+    "base_hp": 105,
+    "base_attack": 180,
+    "base_defense": 100,
+    "base_speed": 115,
+    "base_sp_attack": 180,
+    "base_sp_defense": 100,
+    "types": [
+      17,
+      3
+    ],
+    "catch_rate": 3,
+    "exp_yield": 390,
+    "ev_yield_attack": 2,
+    "ev_yield_sp_attack": 1,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      191,
+      191,
+      191
+    ],
+    "category_name": "Cielo",
+    "species_name": "Rayquaza",
+    "nat_dex_num": 384,
+    "height": 108,
+    "weight": 3920,
+    "description": "Las partículas fluyen desde los hilos\nque salen desde su mandíbula. Pueden\ncontrolar la densidad y humedad del\naire, permitiendo que manipule el clima.",
+    "body_color": 3,
+    "enemy_mon_elevation": 4,
+    "is_restricted_legendary": true,
+    "is_mega_evolution": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      384,
+      953
+    ]
+  },
+  "954": {
+    "base_hp": 100,
+    "base_attack": 150,
+    "base_defense": 90,
+    "base_speed": 90,
+    "base_sp_attack": 180,
+    "base_sp_defense": 160,
+    "types": [
+      12,
+      12
+    ],
+    "catch_rate": 3,
+    "exp_yield": 385,
+    "ev_yield_sp_attack": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      189,
+      189,
+      0
+    ],
+    "category_name": "Cuenca mar",
+    "species_name": "Kyogre",
+    "nat_dex_num": 382,
+    "height": 98,
+    "weight": 4300,
+    "description": "Cuando Kyogre rugió, el agua brotó\ny los mares se expandieron.\nNubes oscuras cubrieron el mundo,\ny el diluvio cayó sobre todos…",
+    "body_color": 1,
+    "is_restricted_legendary": true,
+    "is_primal_reversion": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      382,
+      954
+    ]
+  },
+  "955": {
+    "base_hp": 100,
+    "base_attack": 180,
+    "base_defense": 160,
+    "base_speed": 90,
+    "base_sp_attack": 150,
+    "base_sp_defense": 90,
+    "types": [
+      5,
+      11
+    ],
+    "catch_rate": 3,
+    "exp_yield": 385,
+    "ev_yield_attack": 3,
+    "gender_ratio": 255,
+    "egg_cycles": 120,
+    "friendship": 0,
+    "growth_rate": 5,
+    "egg_groups": [
+      15,
+      15
+    ],
+    "abilities": [
+      190,
+      190,
+      0
+    ],
+    "category_name": "Continente",
+    "species_name": "Groudon",
+    "nat_dex_num": 383,
+    "height": 50,
+    "weight": 9997,
+    "description": "Cuando Groudon aulló, la tierra se hinchó y\nel suelo se expandió. El sol brillaba en lo alto\ny todo el mundo alrededor de la criatura\nquedó envuelto en un calor incandescente.",
+    "is_restricted_legendary": true,
+    "is_primal_reversion": true,
+    "perfect_iv_count": 3,
+    "is_frontier_banned": true,
+    "form_species_ids": [
+      383,
+      955
+    ]
+  },
+  "987": {
+    "base_hp": 38,
+    "base_attack": 30,
+    "base_defense": 41,
+    "base_speed": 60,
+    "base_sp_attack": 30,
+    "base_sp_defense": 41,
+    "types": [
+      18,
+      1
+    ],
+    "catch_rate": 255,
+    "exp_yield": 56,
+    "ev_yield_speed": 1,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      82,
+      95
+    ],
+    "category_name": "Mapachito",
+    "species_name": "Zigzagoon",
+    "nat_dex_num": 263,
+    "height": 4,
+    "weight": 175,
+    "description": "Su inquietud lo mantiene\nmoviendose en zigzag. Chocará\nadrede con otros para comenzar peleas.\nSe cree que es la forma más antigua.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "is_galarian_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 20,
+        "target_species": 988
+      }
+    ],
+    "form_species_ids": [
+      263,
+      987
+    ]
+  },
+  "988": {
+    "base_hp": 78,
+    "base_attack": 70,
+    "base_defense": 61,
+    "base_speed": 100,
+    "base_sp_attack": 50,
+    "base_sp_defense": 61,
+    "types": [
+      18,
+      1
+    ],
+    "catch_rate": 90,
+    "exp_yield": 147,
+    "ev_yield_speed": 2,
+    "gender_ratio": 127,
+    "egg_cycles": 15,
+    "friendship": 50,
+    "growth_rate": 0,
+    "egg_groups": [
+      5,
+      5
+    ],
+    "abilities": [
+      53,
+      82,
+      95
+    ],
+    "category_name": "Lanzado",
+    "species_name": "Linoone",
+    "nat_dex_num": 264,
+    "height": 5,
+    "weight": 325,
+    "description": "Es muy agresivo y desafiará\na oponentes más fuertes que él\nmismo. Usa su lengua larga para provocar\na sus rivales y luego arremeter fuerza.",
+    "body_color": 8,
+    "pokemon_jump_type": 1,
+    "is_galarian_form": true,
+    "evolutions": [
+      {
+        "method": 1,
+        "param": 35,
+        "target_species": 862,
+        "params": [
+          {
+            "condition": 1,
+            "arg1": 3
+          }
+        ]
+      }
+    ],
+    "form_species_ids": [
+      264,
+      988
+    ]
+  }
+}

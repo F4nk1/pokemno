@@ -1,0 +1,190 @@
+[
+  {
+    "header_id": "MC_HEADER_MR_STONE",
+    "symbol": "sMrStoneMatchCallHeader",
+    "type": "MC_TYPE_NPC",
+    "map_sec": "MAPSEC_RUSTBORO_CITY",
+    "flag": "0xFFFF",
+    "name": "Señor Peñas",
+    "desc": "Presidente Devon"
+  },
+  {
+    "header_id": "MC_HEADER_PROF_BIRCH",
+    "symbol": "sProfBirchMatchCallHeader",
+    "type": "MC_TYPE_BIRCH",
+    "map_sec": "",
+    "flag": "FLAG_ENABLE_PROF_BIRCH_MATCH_CALL",
+    "name": "Birch",
+    "desc": "Profesor {PKMN}"
+  },
+  {
+    "header_id": "MC_HEADER_BRENDAN",
+    "symbol": "sBrendanMatchCallHeader",
+    "type": "MC_TYPE_RIVAL",
+    "map_sec": "",
+    "flag": "FLAG_ENABLE_RIVAL_MATCH_CALL",
+    "name": "gText_ExpandedPlaceholder_Brendan",
+    "desc": "gText_MayBrendanMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_MAY",
+    "symbol": "sMayMatchCallHeader",
+    "type": "MC_TYPE_RIVAL",
+    "map_sec": "",
+    "flag": "FLAG_ENABLE_RIVAL_MATCH_CALL",
+    "name": "gText_ExpandedPlaceholder_May",
+    "desc": "gText_MayBrendanMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_WALLY",
+    "symbol": "sWallyMatchCallHeader",
+    "type": "MC_TYPE_WALLY",
+    "map_sec": "",
+    "flag": "FLAG_ENABLE_WALLY_MATCH_CALL",
+    "desc": "Amante {PKMN}"
+  },
+  {
+    "header_id": "MC_HEADER_NORMAN",
+    "symbol": "sNormanMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_PETALBURG_CITY",
+    "flag": "FLAG_ENABLE_NORMAN_MATCH_CALL",
+    "name": "Papá",
+    "desc": "De confianza"
+  },
+  {
+    "header_id": "MC_HEADER_MOM",
+    "symbol": "sMomMatchCallHeader",
+    "type": "MC_TYPE_NPC",
+    "map_sec": "MAPSEC_LITTLEROOT_TOWN",
+    "flag": "FLAG_ENABLE_MOM_MATCH_CALL",
+    "name": "Mamá",
+    "desc": "Calma y cariño"
+  },
+  {
+    "header_id": "MC_HEADER_STEVEN",
+    "symbol": "sStevenMatchCallHeader",
+    "type": "MC_TYPE_NPC",
+    "map_sec": "MAPSEC_NONE",
+    "flag": "FLAG_REGISTERED_STEVEN_POKENAV",
+    "name": "Máximo",
+    "desc": "Duro como acero"
+  },
+  {
+    "header_id": "MC_HEADER_SCOTT",
+    "symbol": "sScottMatchCallHeader",
+    "type": "",
+    "map_sec": "MAPSEC_NONE",
+    "flag": "FLAG_ENABLE_SCOTT_MATCH_CALL",
+    "name": "Treto",
+    "desc": "Ojos huidizos"
+  },
+  {
+    "header_id": "MC_HEADER_ROXANNE",
+    "symbol": "sRoxanneMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_RUSTBORO_CITY",
+    "flag": "FLAG_ENABLE_ROXANNE_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Rocosa"
+  },
+  {
+    "header_id": "MC_HEADER_BRAWLY",
+    "symbol": "sBrawlyMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_DEWFORD_TOWN",
+    "flag": "FLAG_ENABLE_BRAWLY_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Luchador"
+  },
+  {
+    "header_id": "MC_HEADER_WATTSON",
+    "symbol": "sWattsonMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_MAUVILLE_CITY",
+    "flag": "FLAG_ENABLE_WATTSON_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Electrizante"
+  },
+  {
+    "header_id": "MC_HEADER_FLANNERY",
+    "symbol": "sFlanneryMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_LAVARIDGE_TOWN",
+    "flag": "FLAG_ENABLE_FLANNERY_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Ardiente"
+  },
+  {
+    "header_id": "MC_HEADER_WINONA",
+    "symbol": "sWinonaMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_FORTREE_CITY",
+    "flag": "FLAG_ENABLE_WINONA_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Celestial"
+  },
+  {
+    "header_id": "MC_HEADER_TATE_LIZA",
+    "symbol": "sTateLizaMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_MOSSDEEP_CITY",
+    "flag": "FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Dúo místico"
+  },
+  {
+    "header_id": "MC_HEADER_JUAN",
+    "symbol": "sJuanMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_SOOTOPOLIS_CITY",
+    "flag": "FLAG_ENABLE_JUAN_MATCH_CALL",
+    "name": "NULL",
+    "desc": "Don Juan"
+  },
+  {
+    "header_id": "MC_HEADER_SIDNEY",
+    "symbol": "sSidneyMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_EVER_GRANDE_CITY",
+    "flag": "FLAG_REGISTERED_SIDNEY",
+    "name": "NULL",
+    "desc": "gText_EliteFourMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_PHOEBE",
+    "symbol": "sPhoebeMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_EVER_GRANDE_CITY",
+    "flag": "FLAG_REGISTERED_PHOEBE",
+    "name": "NULL",
+    "desc": "gText_EliteFourMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_GLACIA",
+    "symbol": "sGlaciaMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_EVER_GRANDE_CITY",
+    "flag": "FLAG_REGISTERED_GLACIA",
+    "name": "NULL",
+    "desc": "gText_EliteFourMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_DRAKE",
+    "symbol": "sDrakeMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_EVER_GRANDE_CITY",
+    "flag": "FLAG_REGISTERED_DRAKE",
+    "name": "NULL",
+    "desc": "gText_EliteFourMatchCallDesc"
+  },
+  {
+    "header_id": "MC_HEADER_WALLACE",
+    "symbol": "sWallaceMatchCallHeader",
+    "type": "MC_TYPE_LEADER",
+    "map_sec": "MAPSEC_EVER_GRANDE_CITY",
+    "flag": "FLAG_REGISTERED_WALLACE",
+    "name": "NULL",
+    "desc": "Campeón"
+  }
+]

@@ -1,0 +1,392 @@
+{
+  "contest": [
+    {
+      "category": "CONTEST_CATEGORY_COOL",
+      "species": "SPECIES_ZIGZAGOON",
+      "mon_name": "HANDSOME",
+      "category_name": "carisma"
+    },
+    {
+      "category": "CONTEST_CATEGORY_BEAUTY",
+      "species": "SPECIES_SKITTY",
+      "mon_name": "VINNY",
+      "category_name": "belleza"
+    },
+    {
+      "category": "CONTEST_CATEGORY_CUTE",
+      "species": "SPECIES_POOCHYENA",
+      "mon_name": "MOREME",
+      "category_name": "dulzura"
+    },
+    {
+      "category": "CONTEST_CATEGORY_SMART",
+      "species": "SPECIES_KECLEON",
+      "mon_name": "IRONHARD",
+      "category_name": "ingenio"
+    },
+    {
+      "category": "CONTEST_CATEGORY_TOUGH",
+      "species": "SPECIES_PIKACHU",
+      "mon_name": "MUSCLE",
+      "category_name": "dureza"
+    }
+  ],
+  "quizzes": [
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_CAN_T",
+        "EC_WORD_LIKELY_TO",
+        "EC_WORD_POKEMON",
+        "EC_WORD_THE",
+        "EC_WORD_QUES",
+        "EC_WORD_SWARM",
+        "EC_WORD_POKEDEX",
+        "EC_WORD_DROUGHT"
+      ],
+      "answer": "EC_WORD_POKEDEX",
+      "prize": "ITEM_GLITTER_MAIL"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_WHERE",
+        "EC_WORD_IS",
+        "EC_WORD_CHILD_S_PLAY",
+        "EC_WORD_QUES",
+        "EC_WORD_RUBY",
+        "EC_WORD_SAPPHIRE",
+        "EC_WORD_WHAT"
+      ],
+      "answer": "EC_WORD_DARK",
+      "prize": "ITEM_BEAD_MAIL"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_EVEN_SO",
+        "EC_WORD_SERIOUSLY",
+        "EC_WORD_WITHOUT",
+        "EC_WORD_EVOLUTION",
+        "EC_WORD_QUES",
+        "EC_WORD_LEVEL",
+        "EC_WORD_INSOMNIA",
+        "EC_WORD_CUTE_CHARM"
+      ],
+      "answer": "EC_WORD_LEVEL",
+      "prize": "ITEM_TROPIC_MAIL"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_IS",
+        "EC_WORD_VERY",
+        "EC_WORD_SILKY",
+        "EC_WORD_QUES",
+        "EC_WORD_WEEK",
+        "EC_WORD_FLOWERS",
+        "EC_WORD_AGE"
+      ],
+      "answer": "EC_WORD_FLOWERS",
+      "prize": "ITEM_MAX_ETHER"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_WHERE",
+        "EC_WORD_IS",
+        "EC_WORD_APPROVED",
+        "EC_WORD_QUES",
+        "EC_WORD_EGG",
+        "EC_WORD_LETTER",
+        "EC_WORD_DIGITAL"
+      ],
+      "answer": "EC_WORD_EGG",
+      "prize": "ITEM_MAX_ETHER"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_RECOMMEND",
+        "EC_WORD_THAT_S",
+        "EC_WORD_QUES",
+        "EC_WORD_ILLUMINATE",
+        "EC_WORD_OWN_TEMPO",
+        "EC_WORD_SWIFT_SWIM"
+      ],
+      "answer": "EC_WORD_OWN_TEMPO",
+      "prize": "ITEM_MAX_ETHER"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_LAY",
+        "EC_WORD_LIKE",
+        "EC_WORD_LIKELY_TO",
+        "EC_WORD_QUES",
+        "EC_WORD_RADIO",
+        "EC_WORD_TOURNAMENT",
+        "EC_WORD_TELEVISION"
+      ],
+      "answer": "EC_WORD_ROCK",
+      "prize": "ITEM_WATMEL_BERRY"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_LAY",
+        "EC_WORD_LIKE",
+        "EC_WORD_WASN_T",
+        "EC_WORD_QUES",
+        "EC_WORD_ROCK",
+        "EC_WORD_CUTENESS",
+        "EC_WORD_NATURE"
+      ],
+      "answer": "EC_WORD_SHADOW_TAG",
+      "prize": "ITEM_BELUE_BERRY"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_RECOMMEND",
+        "EC_WORD_A_TINY_BIT",
+        "EC_WORD_POISON",
+        "EC_WORD_QUES",
+        "EC_WORD_GUTS",
+        "EC_WORD_IMMUNITY",
+        "EC_WORD_SHED_SKIN"
+      ],
+      "answer": "EC_WORD_IMMUNITY",
+      "prize": "ITEM_DURIN_BERRY"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_IS",
+        "EC_WORD_FAMILY",
+        "EC_WORD_QUES",
+        "EC_WORD_SILKY",
+        "EC_WORD_GRANDFATHER",
+        "EC_WORD_YOU_VE"
+      ],
+      "answer": "EC_WORD_POKEMON",
+      "prize": "ITEM_LUXURY_BALL"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_CAN_T",
+        "EC_WORD_STORES",
+        "EC_WORD_POKEMON",
+        "EC_WORD_THE",
+        "EC_WORD_QUES",
+        "EC_WORD_PC",
+        "EC_WORD_DEPT_STORE",
+        "EC_WORD_TEACHER"
+      ],
+      "answer": "EC_WORD_PC",
+      "prize": "ITEM_TM_HYPER_BEAM"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_LAY",
+        "EC_WORD_WITHOUT",
+        "EC_WORD_MESSAGE",
+        "EC_WORD_QUES",
+        "EC_WORD_BIKE",
+        "EC_WORD_LOCOMOTIVE",
+        "EC_WORD_RADIO"
+      ],
+      "answer": "EC_WORD_TELEVISION",
+      "prize": "ITEM_BIG_PEARL"
+    },
+    {
+      "question": [
+        "EC_WORD_QUES_EXCL",
+        "EC_WORD_DOWN",
+        "EC_WORD_WENT",
+        "EC_WORD_FOR_NOW",
+        "EC_WORD_POKEMON",
+        "EC_WORD_QUES",
+        "EC_WORD_PHONE",
+        "EC_WORD_PLUSH_DOLL",
+        "EC_WORD_LETTER"
+      ],
+      "answer": "EC_WORD_PLUSH_DOLL",
+      "prize": "ITEM_STAR_PIECE"
+    },
+    {
+      "question": [
+        "EC_WORD_IS",
+        "EC_WORD_FUNNY",
+        "EC_WORD_NOT_VERY",
+        "EC_WORD_A_TINY_BIT",
+        "EC_WORD_STEEL",
+        "EC_WORD_ICE",
+        "EC_WORD_GROUND"
+      ],
+      "answer": "EC_WORD_ICE",
+      "prize": "ITEM_RARE_CANDY"
+    },
+    {
+      "question": [
+        "EC_WORD_DARK",
+        "EC_WORD_IS",
+        "EC_WORD_FUNNY",
+        "EC_WORD_NOT_VERY",
+        "EC_WORD_PSYCHIC",
+        "EC_WORD_GUARD"
+      ],
+      "answer": "EC_WORD_FIGHTING",
+      "prize": "ITEM_RARE_CANDY"
+    },
+    {
+      "question": [
+        "EC_WORD_GHOST",
+        "EC_WORD_IS",
+        "EC_WORD_FUNNY",
+        "EC_WORD_NOT_VERY",
+        "EC_WORD_NORMAL",
+        "EC_WORD_DARK"
+      ],
+      "answer": "EC_WORD_DARK",
+      "prize": "ITEM_PREMIER_BALL"
+    }
+  ],
+  "favors": [
+    {
+      "request": "slippery",
+      "accepted_items": [
+        "ITEM_REPEL",
+        "ITEM_SUPER_REPEL",
+        "ITEM_MAX_REPEL",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_BURN_HEAL",
+        "ITEM_BELUE_BERRY",
+        "ITEM_AWAKENING",
+        "ITEM_ICE_HEAL",
+        "ITEM_REVIVE",
+        "ITEM_MAX_REVIVE",
+        "ITEM_ENERGY_POWDER",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_LUXURY_BALL"
+    },
+    {
+      "request": "roundish",
+      "accepted_items": [
+        "ITEM_FLUFFY_TAIL",
+        "ITEM_PEARL",
+        "ITEM_BIG_PEARL",
+        "ITEM_HARD_STONE",
+        "ITEM_SMOKE_BALL",
+        "ITEM_SHOAL_SHELL",
+        "ITEM_TINY_MUSHROOM",
+        "ITEM_BIG_MUSHROOM",
+        "ITEM_PECHA_BERRY",
+        "ITEM_ASPEAR_BERRY",
+        "ITEM_ORAN_BERRY",
+        "ITEM_GREPA_BERRY",
+        "ITEM_MAGOST_BERRY",
+        "ITEM_WATMEL_BERRY",
+        "ITEM_POKE_BALL",
+        "ITEM_ULTRA_BALL",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_NUGGET"
+    },
+    {
+      "request": "wham-ish",
+      "accepted_items": [
+        "ITEM_REVIVAL_HERB",
+        "ITEM_POTION",
+        "ITEM_FRESH_WATER",
+        "ITEM_SODA_POP",
+        "ITEM_LEMONADE",
+        "ITEM_HARD_STONE",
+        "ITEM_LIGHT_BALL",
+        "ITEM_LAVA_COOKIE",
+        "ITEM_CHESTO_BERRY",
+        "ITEM_NANAB_BERRY",
+        "ITEM_WEPEAR_BERRY",
+        "ITEM_KELPSY_BERRY",
+        "ITEM_NOMEL_BERRY",
+        "ITEM_DURIN_BERRY",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_PROTEIN"
+    },
+    {
+      "request": "shiny",
+      "accepted_items": [
+        "ITEM_HEAL_POWDER",
+        "ITEM_X_SPEED",
+        "ITEM_X_ATTACK",
+        "ITEM_X_DEFENSE",
+        "ITEM_BLUE_FLUTE",
+        "ITEM_YELLOW_FLUTE",
+        "ITEM_RED_FLUTE",
+        "ITEM_BLACK_FLUTE",
+        "ITEM_WHITE_FLUTE",
+        "ITEM_NUGGET",
+        "ITEM_SUN_STONE",
+        "ITEM_STARDUST",
+        "ITEM_STAR_PIECE",
+        "ITEM_PEARL",
+        "ITEM_BIG_PEARL",
+        "ITEM_TWISTED_SPOON",
+        "ITEM_SILVER_POWDER",
+        "ITEM_BRIGHT_POWDER",
+        "ITEM_LUXURY_BALL",
+        "ITEM_PREMIER_BALL",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_HEART_SCALE"
+    },
+    {
+      "request": "sticky",
+      "accepted_items": [
+        "ITEM_ENERGY_ROOT",
+        "ITEM_FULL_RESTORE",
+        "ITEM_MAX_POTION",
+        "ITEM_DIRE_HIT",
+        "ITEM_X_ACCURACY",
+        "ITEM_GUARD_SPEC",
+        "ITEM_WATMEL_BERRY",
+        "ITEM_LEFTOVERS",
+        "ITEM_TINY_MUSHROOM",
+        "ITEM_HEART_SCALE",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_RARE_CANDY"
+    },
+    {
+      "request": "pointy",
+      "accepted_items": [
+        "ITEM_QUICK_CLAW",
+        "ITEM_POISON_BARB",
+        "ITEM_SHARP_BEAK",
+        "ITEM_DRAGON_FANG",
+        "ITEM_TAMATO_BERRY",
+        "ITEM_DURIN_BERRY",
+        "ITEM_PETAYA_BERRY",
+        "ITEM_SALAC_BERRY",
+        "ITEM_STARDUST",
+        "ITEM_STAR_PIECE",
+        "ITEM_NONE"
+      ],
+      "prize": "ITEM_PP_MAX"
+    }
+  ]
+}

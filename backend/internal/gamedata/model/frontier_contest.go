@@ -59,6 +59,19 @@ type ContestOpponent struct {
 	Filter       ContestFilter                         `json:"filter,omitempty"`
 }
 
+// ContestWinnerDefault define un cuadro ganador inicial por defecto de la Sala de Concursos
+// (PBH: gDefaultContestWinners en src/data/contest_opponents.h:144-219).
+type ContestWinnerDefault struct {
+	Personality uint32                    `json:"personality,omitempty"`
+	OTID        uint32                    `json:"ot_id,omitempty"`
+	Species     constants.SpeciesID       `json:"species"`
+	ContestCat  constants.ContestCategory `json:"contest_category"`
+	MonName     string                    `json:"mon_name"`
+	TrainerName string                    `json:"trainer_name"`
+	ContestRank constants.ContestRank     `json:"contest_rank"`
+	IsShiny     bool                      `json:"is_shiny,omitempty"`
+}
+
 // BattleFrontierTrainer define un entrenador de las instalaciones del Frente Batalla (PBH: struct BattleFrontierTrainer).
 type BattleFrontierTrainer struct {
 	FacilityClass constants.FacilityClass                              `json:"facility_class"`

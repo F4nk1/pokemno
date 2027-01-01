@@ -1,0 +1,1087 @@
+{
+  "0": {
+    "id": 0,
+    "name": "MESA PEQUEÑA",
+    "permission": 0,
+    "shape": 0,
+    "category": 0,
+    "description": "Mesa pequeña para\nuna sola persona."
+  },
+  "1": {
+    "id": 1,
+    "name": "MESA PEQUEÑA",
+    "permission": 0,
+    "shape": 0,
+    "category": 0,
+    "price": 3000,
+    "description": "Mesa pequeña para\nuna sola persona."
+  },
+  "10": {
+    "id": 10,
+    "name": "SILLA PEQUEÑA",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña para\nuna persona."
+  },
+  "100": {
+    "id": 100,
+    "name": "MUÑECO SEEDOT",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de SEEDOT.\nPonlo en una mesa\no tapete."
+  },
+  "101": {
+    "id": 101,
+    "name": "COJÍN PIKA",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de PIKACHU.\nPonlo en una mesa\no tapete."
+  },
+  "102": {
+    "id": 102,
+    "name": "COJÍN REDONDO",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de MARILL.\nPonlo en una mesa\no tapete."
+  },
+  "103": {
+    "id": 103,
+    "name": "COJÍN BESO",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de SMOOCHUM.\nPonlo en una mesa\no tapete."
+  },
+  "104": {
+    "id": 104,
+    "name": "COJÍN ZIGZAGOON",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de ZIGZA-\nGOON. Ponlo en\nuna mesa o tapete."
+  },
+  "105": {
+    "id": 105,
+    "name": "COJÍN SPINDA",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de SPINDA.\nPonlo en una mesa\no tapete."
+  },
+  "106": {
+    "id": 106,
+    "name": "COJÍN DIAMANTE",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín de SABLEYE.\nPonlo en una mesa\no tapete."
+  },
+  "107": {
+    "id": 107,
+    "name": "COJÍN BALL",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín con forma de\nBALL. Ponlo en una\nmesa o tapete."
+  },
+  "108": {
+    "id": 108,
+    "name": "COJÍN PLANTA",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín estampado de\nplanta. Ponlo en una\nmesa o tapete."
+  },
+  "109": {
+    "id": 109,
+    "name": "COJÍN FUEGO",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín estampado de\nfuego. Ponlo en una\nmesa o tapete."
+  },
+  "11": {
+    "id": 11,
+    "name": "SILLA POKéMON",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña con\nforma de POKé BALL."
+  },
+  "110": {
+    "id": 110,
+    "name": "COJÍN AGUA",
+    "permission": 4,
+    "shape": 0,
+    "category": 7,
+    "price": 2000,
+    "description": "Cojín estampado de\nagua. Ponlo en una\nmesa o tapete."
+  },
+  "111": {
+    "id": 111,
+    "name": "MUÑECO SNORLAX",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "112": {
+    "id": 112,
+    "name": "MUÑECO RHYDON",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "113": {
+    "id": 113,
+    "name": "MUÑECO LAPRAS",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "114": {
+    "id": 114,
+    "name": "MUÑECO VENUSAUR",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "115": {
+    "id": 115,
+    "name": "MUÑECO CHARIZAR",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "116": {
+    "id": 116,
+    "name": "MUÑ. BLASTOISE",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "117": {
+    "id": 117,
+    "name": "MUÑECO WAILMER",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "118": {
+    "id": 118,
+    "name": "MUÑECO REGIROCK",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "119": {
+    "id": 119,
+    "name": "MUÑECO REGICE",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "12": {
+    "id": 12,
+    "name": "SILLA PESADA",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde acero."
+  },
+  "120": {
+    "id": 120,
+    "name": "MUÑ. REGISTEEL",
+    "permission": 4,
+    "shape": 5,
+    "category": 6,
+    "price": 10000,
+    "description": "Muñeco grande.\nPonlo en una mesa\no tapete."
+  },
+  "13": {
+    "id": 13,
+    "name": "SILLA BONITA",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde cristal."
+  },
+  "14": {
+    "id": 14,
+    "name": "SILLA CÓMODA",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde hojas."
+  },
+  "15": {
+    "id": 15,
+    "name": "SILLA RÚSTICA",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde madera."
+  },
+  "16": {
+    "id": 16,
+    "name": "SILLA LADRILLO",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde ladrillo."
+  },
+  "17": {
+    "id": 17,
+    "name": "SILLA DE CAMPO",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde troncos."
+  },
+  "18": {
+    "id": 18,
+    "name": "SILLA FUERTE",
+    "permission": 1,
+    "shape": 0,
+    "category": 1,
+    "price": 2000,
+    "description": "Silla pequeña\nde piedra."
+  },
+  "19": {
+    "id": 19,
+    "name": "PLANTA ROJA",
+    "permission": 2,
+    "shape": 5,
+    "category": 2,
+    "price": 3000,
+    "description": "Maceta con planta\nde color rojo vivo."
+  },
+  "2": {
+    "id": 2,
+    "name": "MESA POKéMON",
+    "permission": 0,
+    "shape": 0,
+    "category": 0,
+    "price": 3000,
+    "description": "Mesa pequeña con\nforma de POKé BALL."
+  },
+  "20": {
+    "id": 20,
+    "name": "PL. TROPICAL",
+    "permission": 2,
+    "shape": 5,
+    "category": 2,
+    "price": 3000,
+    "description": "Exuberante planta\ntropical."
+  },
+  "21": {
+    "id": 21,
+    "name": "FLORES BONITAS",
+    "permission": 2,
+    "shape": 5,
+    "category": 2,
+    "price": 3000,
+    "description": "Maceta llena de\nflores muy bonitas."
+  },
+  "22": {
+    "id": 22,
+    "name": "PL. COLORIDA",
+    "permission": 2,
+    "shape": 4,
+    "category": 2,
+    "price": 5000,
+    "description": "Macetón lleno de\nflores de colores."
+  },
+  "23": {
+    "id": 23,
+    "name": "PLANTA GRANDE",
+    "permission": 2,
+    "shape": 4,
+    "category": 2,
+    "price": 5000,
+    "description": "Planta grande con\nforma de sombrilla."
+  },
+  "24": {
+    "id": 24,
+    "name": "PLANTA ENORME",
+    "permission": 2,
+    "shape": 4,
+    "category": 2,
+    "price": 5000,
+    "description": "Planta enorme\ne imponente."
+  },
+  "25": {
+    "id": 25,
+    "name": "LADRILLO ROJO",
+    "permission": 0,
+    "shape": 5,
+    "category": 3,
+    "price": 500,
+    "description": "Ladrillo de color\nrojo. Ponle cosas\nencima."
+  },
+  "26": {
+    "id": 26,
+    "name": "LADR. AMARILLO",
+    "permission": 0,
+    "shape": 5,
+    "category": 3,
+    "price": 500,
+    "description": "Ladrillo de color\namarillo. Ponle\ncosas encima."
+  },
+  "27": {
+    "id": 27,
+    "name": "LADRILLO AZUL",
+    "permission": 0,
+    "shape": 5,
+    "category": 3,
+    "price": 500,
+    "description": "Ladrillo de color\nazul. Ponle cosas\nencima."
+  },
+  "28": {
+    "id": 28,
+    "name": "GLOBO ROJO",
+    "permission": 1,
+    "shape": 0,
+    "category": 3,
+    "price": 500,
+    "description": "Globo rojo de agua.\nSi lo pisas, explota."
+  },
+  "29": {
+    "id": 29,
+    "name": "GLOBO AZUL",
+    "permission": 1,
+    "shape": 0,
+    "category": 3,
+    "price": 500,
+    "description": "Globo azul de agua.\nSi lo pisas, explota."
+  },
+  "3": {
+    "id": 3,
+    "name": "MESA PESADA",
+    "permission": 0,
+    "shape": 9,
+    "category": 0,
+    "price": 6000,
+    "description": "Mesa grande de\nacero. Decórala."
+  },
+  "30": {
+    "id": 30,
+    "name": "GLOBO AMARILLO",
+    "permission": 1,
+    "shape": 0,
+    "category": 3,
+    "price": 500,
+    "description": "Globo amarillo de\nagua. Si lo pisas,\nexplota."
+  },
+  "31": {
+    "id": 31,
+    "name": "TIENDA ROJA",
+    "permission": 1,
+    "shape": 8,
+    "category": 3,
+    "price": 10000,
+    "description": "Tienda grande roja.\nSirve de escondite."
+  },
+  "32": {
+    "id": 32,
+    "name": "TIENDA AZUL",
+    "permission": 1,
+    "shape": 8,
+    "category": 3,
+    "price": 10000,
+    "description": "Tienda grande azul.\nSirve de escondite."
+  },
+  "33": {
+    "id": 33,
+    "name": "TABLA",
+    "permission": 1,
+    "shape": 5,
+    "category": 3,
+    "price": 3000,
+    "description": "Colócala sobre un\nagujero y cruza  \nal otro lado."
+  },
+  "34": {
+    "id": 34,
+    "name": "TOBOGÁN",
+    "permission": 1,
+    "shape": 7,
+    "category": 3,
+    "price": 8000,
+    "description": "Sirve para \ndeslizarse desde\nuna plataforma."
+  },
+  "35": {
+    "id": 35,
+    "name": "VALLA LARGA",
+    "permission": 0,
+    "shape": 0,
+    "category": 3,
+    "price": 500,
+    "description": "Pequeña valla que\nbloquea el paso."
+  },
+  "36": {
+    "id": 36,
+    "name": "VALLA ANCHA",
+    "permission": 0,
+    "shape": 0,
+    "category": 3,
+    "price": 500,
+    "description": "Pequeña valla que\nbloquea el paso."
+  },
+  "37": {
+    "id": 37,
+    "name": "NEUMÁTICO",
+    "permission": 0,
+    "shape": 4,
+    "category": 3,
+    "price": 800,
+    "description": "Neumático viejo.\nPonle cosas encima."
+  },
+  "38": {
+    "id": 38,
+    "name": "PODIO",
+    "permission": 1,
+    "shape": 3,
+    "category": 3,
+    "price": 7000,
+    "description": "Gran pedestal\ncon escalones."
+  },
+  "39": {
+    "id": 39,
+    "name": "BOLA DE LODO",
+    "permission": 1,
+    "shape": 0,
+    "category": 3,
+    "price": 200,
+    "description": "Gran bola de lodo\nque se deshace\nsi la pisas."
+  },
+  "4": {
+    "id": 4,
+    "name": "MESA RÚSTICA",
+    "permission": 0,
+    "shape": 9,
+    "category": 0,
+    "price": 6000,
+    "description": "Mesa grande de\nmadera. Decórala."
+  },
+  "40": {
+    "id": 40,
+    "name": "PUERTA RARA",
+    "permission": 1,
+    "shape": 5,
+    "category": 3,
+    "price": 3000,
+    "description": "Es extraña, pero\npuede atravesarse\nsin problema."
+  },
+  "41": {
+    "id": 41,
+    "name": "ADORNO ARENA",
+    "permission": 2,
+    "shape": 5,
+    "category": 3,
+    "price": 3000,
+    "description": "Adorno de arena\nque se desmorona\ncon sólo tocarlo."
+  },
+  "42": {
+    "id": 42,
+    "name": "ESCUDO PLATA",
+    "permission": 2,
+    "shape": 5,
+    "category": 3,
+    "description": "Se gana al vencer \n50 veces seguidas \nen TORRE BATALLA."
+  },
+  "43": {
+    "id": 43,
+    "name": "ESCUDO DE ORO",
+    "permission": 2,
+    "shape": 5,
+    "category": 3,
+    "description": "Premio por 100 \nvictorias seguidas\nen TORRE BATALLA."
+  },
+  "44": {
+    "id": 44,
+    "name": "ADORNO CRISTAL",
+    "permission": 2,
+    "shape": 5,
+    "category": 3,
+    "description": "Réplica en cristal\nde una escultura\ndel MUSEO DE ARTE."
+  },
+  "45": {
+    "id": 45,
+    "name": "TELEVISIÓN",
+    "permission": 0,
+    "shape": 0,
+    "category": 3,
+    "price": 3000,
+    "description": "Tele de juguete\nde color gris."
+  },
+  "46": {
+    "id": 46,
+    "name": "TELE REDONDA",
+    "permission": 0,
+    "shape": 0,
+    "category": 3,
+    "price": 4000,
+    "description": "Tele de juguete con\nforma de SEEDOT."
+  },
+  "47": {
+    "id": 47,
+    "name": "TELE BONITA",
+    "permission": 0,
+    "shape": 0,
+    "category": 3,
+    "price": 4000,
+    "description": "Tele de juguete con\nforma de SKITTY."
+  },
+  "48": {
+    "id": 48,
+    "name": "TAPETE BRILLO",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 2000,
+    "description": "Tapete viejo que\nbrilla si lo pisas."
+  },
+  "49": {
+    "id": 49,
+    "name": "TAPETE MUELLE",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 2000,
+    "description": "Tapete mágico\nque te hace saltar\nsi lo pisas."
+  },
+  "5": {
+    "id": 5,
+    "name": "MESA CÓMODA",
+    "permission": 0,
+    "shape": 9,
+    "category": 0,
+    "price": 6000,
+    "description": "Mesa grande de\nhojas. Decórala."
+  },
+  "50": {
+    "id": 50,
+    "name": "TAPETE GIRO",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 2000,
+    "description": "Tapete mágico\nque te hace girar\nsi lo pisas."
+  },
+  "51": {
+    "id": 51,
+    "name": "TAP. DO MENOR",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que suena\nen do menor,\nsi lo pisas."
+  },
+  "52": {
+    "id": 52,
+    "name": "TAPETE NOTA RE",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nre, si lo pisas."
+  },
+  "53": {
+    "id": 53,
+    "name": "TAPETE NOTA MI",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nmi, si lo pisas."
+  },
+  "54": {
+    "id": 54,
+    "name": "TAPETE NOTA FA",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nfa, si lo pisas."
+  },
+  "55": {
+    "id": 55,
+    "name": "TAP. NOTA SOL",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nsol, si lo pisas."
+  },
+  "56": {
+    "id": 56,
+    "name": "TAPETE NOTA LA",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nla, si lo pisas."
+  },
+  "57": {
+    "id": 57,
+    "name": "TAPETE NOTA SI",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que toca\nsi, si lo pisas."
+  },
+  "58": {
+    "id": 58,
+    "name": "TAP. DO MAYOR",
+    "permission": 1,
+    "shape": 0,
+    "category": 4,
+    "price": 500,
+    "description": "Tapete que suena\nen do mayor,\nsi lo pisas."
+  },
+  "59": {
+    "id": 59,
+    "name": "TAPETE SURF",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde SURF.\nPonle cosas encima."
+  },
+  "6": {
+    "id": 6,
+    "name": "MESA BONITA",
+    "permission": 0,
+    "shape": 8,
+    "category": 0,
+    "price": 9000,
+    "description": "Mesa enorme de\ncristal. Decórala\ncon muchas cosas."
+  },
+  "60": {
+    "id": 60,
+    "name": "TAPETE TRUENO",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde TRUENO.\nPonle cosas encima."
+  },
+  "61": {
+    "id": 61,
+    "name": "TAP. LLAMARADA",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde LLAMARADA.\nPonle cosas encima."
+  },
+  "62": {
+    "id": 62,
+    "name": "T. NIEVE POLVO",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde NIEVE POLVO.\nPonle cosas encima."
+  },
+  "63": {
+    "id": 63,
+    "name": "TAP. ATRACCIÓN",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde ATRACCIÓN.\nPonle cosas encima."
+  },
+  "64": {
+    "id": 64,
+    "name": "TAPETE FISURA",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde FISURA.\nPonle cosas encima."
+  },
+  "65": {
+    "id": 65,
+    "name": "TAPETE PÚAS",
+    "permission": 1,
+    "shape": 8,
+    "category": 4,
+    "price": 4000,
+    "description": "Tapete con dibujo\nde PÚAS.\nPonle cosas encima."
+  },
+  "66": {
+    "id": 66,
+    "name": "P. POKé BALL",
+    "permission": 3,
+    "shape": 0,
+    "category": 5,
+    "price": 1000,
+    "description": "Póster pequeño de\nPOKé BALL."
+  },
+  "67": {
+    "id": 67,
+    "name": "PÓSTER VERDE",
+    "permission": 3,
+    "shape": 0,
+    "category": 5,
+    "price": 1000,
+    "description": "Póster pequeño\nde TREECKO."
+  },
+  "68": {
+    "id": 68,
+    "name": "PÓSTER ROJO",
+    "permission": 3,
+    "shape": 0,
+    "category": 5,
+    "price": 1000,
+    "description": "Póster pequeño\nde TORCHIC."
+  },
+  "69": {
+    "id": 69,
+    "name": "PÓSTER AZUL",
+    "permission": 3,
+    "shape": 0,
+    "category": 5,
+    "price": 1000,
+    "description": "Póster pequeño\nde MUDKIP."
+  },
+  "7": {
+    "id": 7,
+    "name": "MESA LADRILLO",
+    "permission": 0,
+    "shape": 8,
+    "category": 0,
+    "price": 9000,
+    "description": "Mesa enorme de\nladrillo. Decórala\ncon muchas cosas."
+  },
+  "70": {
+    "id": 70,
+    "name": "PÓSTER BONITO",
+    "permission": 3,
+    "shape": 0,
+    "category": 5,
+    "price": 1000,
+    "description": "Póster pequeño\nde AZURILL."
+  },
+  "71": {
+    "id": 71,
+    "name": "PÓSTER PIKA",
+    "permission": 3,
+    "shape": 1,
+    "category": 5,
+    "price": 1500,
+    "description": "Póster grande\nde PIKACHU\ny PICHU."
+  },
+  "72": {
+    "id": 72,
+    "name": "PÓSTER GRANDE",
+    "permission": 3,
+    "shape": 1,
+    "category": 5,
+    "price": 1500,
+    "description": "Póster grande\nde SEVIPER."
+  },
+  "73": {
+    "id": 73,
+    "name": "PÓSTER MAR",
+    "permission": 3,
+    "shape": 1,
+    "category": 5,
+    "price": 1500,
+    "description": "Póster grande\nde RELICANTH."
+  },
+  "74": {
+    "id": 74,
+    "name": "PÓSTER CIELO",
+    "permission": 3,
+    "shape": 1,
+    "category": 5,
+    "price": 1500,
+    "description": "Póster grande\nde WINGULL."
+  },
+  "75": {
+    "id": 75,
+    "name": "PÓSTER BESO",
+    "permission": 3,
+    "shape": 1,
+    "category": 5,
+    "price": 1500,
+    "description": "Póster grande\nde SMOOCHUM."
+  },
+  "76": {
+    "id": 76,
+    "name": "MUÑECO PICHU",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de PICHU.\nPonlo en una\nmesa o tapete."
+  },
+  "77": {
+    "id": 77,
+    "name": "MUÑECO PIKACHU",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de PIKACHU.\nPonlo en una\nmesa o tapete."
+  },
+  "78": {
+    "id": 78,
+    "name": "MUÑECO MARILL",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de MARILL.\nPonlo en una\nmesa o tapete."
+  },
+  "79": {
+    "id": 79,
+    "name": "MUÑECO TOGEPI",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de TOGEPI.\nPonlo en una\nmesa o tapete."
+  },
+  "8": {
+    "id": 8,
+    "name": "MESA DE CAMPO",
+    "permission": 0,
+    "shape": 8,
+    "category": 0,
+    "price": 9000,
+    "description": "Mesa enorme de\ntroncos. Decórala\ncon muchas cosas."
+  },
+  "80": {
+    "id": 80,
+    "name": "MUÑ. CYNDAQUIL",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nCYNDAQUIL. Ponlo en\nuna mesa o tapete."
+  },
+  "81": {
+    "id": 81,
+    "name": "MUÑ. CHIKORITA",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nCHIKORITA. Ponlo en\nuna mesa o tapete."
+  },
+  "82": {
+    "id": 82,
+    "name": "MUÑ. TOTODILE",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nTOTODILE. Ponlo en\nuna mesa o tapete."
+  },
+  "83": {
+    "id": 83,
+    "name": "MUÑ. JIGGLYPUFF",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de JIGGLY-\nPUFF. Ponlo en una\nmesa o tapete."
+  },
+  "84": {
+    "id": 84,
+    "name": "MUÑECO MEOWTH",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de MEOWTH.\nPonlo en una\nmesa o tapete."
+  },
+  "85": {
+    "id": 85,
+    "name": "MUÑECO CLEFAIRY",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nCLEFAIRY. Ponlo en\nuna mesa o tapete."
+  },
+  "86": {
+    "id": 86,
+    "name": "MUÑECO DITTO",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de DITTO.\nPonlo en una mesa\no tapete."
+  },
+  "87": {
+    "id": 87,
+    "name": "MUÑECO SMOOCHUM",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de SMOO-\nCHUM. Ponlo en\nuna mesa o tapete."
+  },
+  "88": {
+    "id": 88,
+    "name": "MUÑECO TREECKO",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nTREECKO. Ponlo en\nuna mesa o tapete."
+  },
+  "89": {
+    "id": 89,
+    "name": "MUÑECO TORCHIC",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de\nTORCHIC. Ponlo en\nuna mesa o tapete."
+  },
+  "9": {
+    "id": 9,
+    "name": "MESA FUERTE",
+    "permission": 0,
+    "shape": 8,
+    "category": 0,
+    "price": 9000,
+    "description": "Mesa enorme de\npiedra. Decórala\ncon muchas cosas."
+  },
+  "90": {
+    "id": 90,
+    "name": "MUÑECO MUDKIP",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de MUDKIP.\nPonlo en una mesa\no tapete."
+  },
+  "91": {
+    "id": 91,
+    "name": "MUÑECO DUSKULL",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de DUSKULL.\nPonlo en una mesa\no tapete."
+  },
+  "92": {
+    "id": 92,
+    "name": "MUÑECO WYNAUT",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de WYNAUT.\nPonlo en una mesa\no tapete."
+  },
+  "93": {
+    "id": 93,
+    "name": "MUÑECO BALTOY",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de BALTOY.\nPonlo en una mesa\no tapete."
+  },
+  "94": {
+    "id": 94,
+    "name": "MUÑECO KECLEON",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de KECLEON.\nPonlo en una mesa\no tapete."
+  },
+  "95": {
+    "id": 95,
+    "name": "MUÑECO AZURILL",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de AZURILL.\nPonlo en una mesa\no tapete."
+  },
+  "96": {
+    "id": 96,
+    "name": "MUÑECO SKITTY",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de SKITTY.\nPonlo en una mesa\no tapete."
+  },
+  "97": {
+    "id": 97,
+    "name": "MUÑECO SWABLU",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de SWABLU.\nPonlo en una mesa\no tapete."
+  },
+  "98": {
+    "id": 98,
+    "name": "MUÑECO GULPIN",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de GULPIN.\nPonlo en una mesa\no tapete."
+  },
+  "99": {
+    "id": 99,
+    "name": "MUÑECO LOTAD",
+    "permission": 4,
+    "shape": 0,
+    "category": 6,
+    "price": 3000,
+    "description": "Muñeco de LOTAD.\nPonlo en una mesa\no tapete."
+  }
+}

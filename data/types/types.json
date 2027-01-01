@@ -1,0 +1,153 @@
+{
+  "0": {
+    "name": "No",
+    "generic": "a move",
+    "is_special_case_type": true
+  },
+  "1": {
+    "name": "Normal",
+    "generic": "a NORMAL move",
+    "z_move": 848,
+    "max_move": 884
+  },
+  "10": {
+    "name": "???",
+    "generic": "a ??? move",
+    "damage_category": 1,
+    "is_special_case_type": true
+  },
+  "11": {
+    "name": "Fuego",
+    "generic": "a FIRE move",
+    "z_move": 857,
+    "max_move": 893,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "12": {
+    "name": "Agua",
+    "generic": "a WATER move",
+    "z_move": 858,
+    "max_move": 894,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "13": {
+    "name": "Planta",
+    "generic": "a GRASS move",
+    "z_move": 859,
+    "max_move": 895,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "14": {
+    "name": "Eléctrico",
+    "generic": "an ELECTRIC move",
+    "z_move": 860,
+    "max_move": 896,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "15": {
+    "name": "Psíquico",
+    "generic": "a PSYCHIC move",
+    "z_move": 861,
+    "max_move": 897,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "16": {
+    "name": "Hielo",
+    "generic": "an ICE move",
+    "z_move": 862,
+    "max_move": 898,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "17": {
+    "name": "Dragón",
+    "generic": "a DRAGON move",
+    "z_move": 863,
+    "max_move": 899,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "18": {
+    "name": "Siniestro",
+    "generic": "a DARK move",
+    "z_move": 864,
+    "max_move": 900,
+    "damage_category": 1,
+    "is_hidden_power_type": true
+  },
+  "19": {
+    "name": "Hada",
+    "generic": "a FAIRY move",
+    "z_move": 865,
+    "max_move": 901,
+    "damage_category": 1
+  },
+  "2": {
+    "name": "Lucha",
+    "generic": "a FIGHTING move",
+    "z_move": 849,
+    "max_move": 885,
+    "is_hidden_power_type": true
+  },
+  "20": {
+    "name": "Estelar",
+    "generic": "a STELLAR move",
+    "z_move": 848,
+    "max_move": 884,
+    "is_special_case_type": true
+  },
+  "3": {
+    "name": "Volador",
+    "generic": "a FLYING move",
+    "z_move": 850,
+    "max_move": 886,
+    "is_hidden_power_type": true
+  },
+  "4": {
+    "name": "Veneno",
+    "generic": "a POISON move",
+    "z_move": 851,
+    "max_move": 887,
+    "is_hidden_power_type": true
+  },
+  "5": {
+    "name": "Tierra",
+    "generic": "a GROUND move",
+    "z_move": 852,
+    "max_move": 888,
+    "is_hidden_power_type": true
+  },
+  "6": {
+    "name": "Roca",
+    "generic": "a ROCK move",
+    "z_move": 853,
+    "max_move": 889,
+    "is_hidden_power_type": true
+  },
+  "7": {
+    "name": "Bicho",
+    "generic": "a BUG move",
+    "z_move": 854,
+    "max_move": 890,
+    "is_hidden_power_type": true
+  },
+  "8": {
+    "name": "Fantasma",
+    "generic": "a GHOST move",
+    "z_move": 855,
+    "max_move": 891,
+    "is_hidden_power_type": true
+  },
+  "9": {
+    "name": "Acero",
+    "generic": "a STEEL move",
+    "z_move": 856,
+    "max_move": 892,
+    "is_hidden_power_type": true
+  }
+}

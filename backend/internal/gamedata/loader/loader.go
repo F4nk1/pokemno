@@ -258,6 +258,7 @@ func loadSpeciesDir(dir string, snap *catalog.CatalogSnapshot) error {
 	}
 	var formChangeFiles []string
 	var fusionFiles []string
+	var pokedexOrderFiles []string
 
 	for _, f := range files {
 		base := filepath.Base(f)
@@ -266,6 +267,8 @@ func loadSpeciesDir(dir string, snap *catalog.CatalogSnapshot) error {
 			formChangeFiles = append(formChangeFiles, f)
 		case "fusions.json":
 			fusionFiles = append(fusionFiles, f)
+		case "pokedex_orders.json":
+			pokedexOrderFiles = append(pokedexOrderFiles, f)
 		default:
 			var chunk map[constants.SpeciesID]model.SpeciesInfo
 			if err := decodeStrictFile(f, &chunk); err != nil {
@@ -300,6 +303,20 @@ func loadSpeciesDir(dir string, snap *catalog.CatalogSnapshot) error {
 		for id, list := range fusionMap {
 			snap.Fusions[id] = list
 		}
+	}
+
+	for _, f := range pokedexOrderFiles {
+		var orders struct {
+			Alphabetical []constants.NationalDexOrder `json:"alphabetical"`
+			Weight       []constants.NationalDexOrder `json:"weight"`
+			Height       []constants.NationalDexOrder `json:"height"`
+		}
+		if err := decodeStrictFile(f, &orders); err != nil {
+			return err
+		}
+		snap.PokedexOrderAlphabetical = orders.Alphabetical
+		snap.PokedexOrderWeight = orders.Weight
+		snap.PokedexOrderHeight = orders.Height
 	}
 	return nil
 }
@@ -357,6 +374,15 @@ func loadLearnsetsDir(dir string, snap *catalog.CatalogSnapshot) error {
 			sp.TeachableLearnset = moves
 			snap.Species[id] = sp
 		}
+	}
+
+	tutorPath := filepath.Join(dir, "tutor_moves.json")
+	if exists(tutorPath) {
+		var tutors []constants.Move
+		if err := decodeStrictFile(tutorPath, &tutors); err != nil {
+			return err
+		}
+		snap.TutorMoves = tutors
 	}
 	return nil
 }
@@ -469,6 +495,21 @@ func loadItemsDir(dir string, snap *catalog.CatalogSnapshot) error {
 			}
 			for id, tree := range trees {
 				snap.ApricornTrees[id] = tree
+			}
+		case "item_effects.json":
+			var rawEffects map[string][]uint16
+			if err := decodeStrictFile(f, &rawEffects); err != nil {
+				return err
+			}
+			for name, arr := range rawEffects {
+				bytesArr := make([]uint8, len(arr))
+				for i, v := range arr {
+					if v > 255 {
+						return fmt.Errorf("loader: %q effect %q[%d] = %d exceeds uint8", f, name, i, v)
+					}
+					bytesArr[i] = uint8(v)
+				}
+				snap.ItemEffects[name] = bytesArr
 			}
 		default:
 			var chunk map[constants.Item]model.ItemInfo
@@ -631,6 +672,14 @@ func loadContestDir(dir string, snap *catalog.CatalogSnapshot) error {
 		}
 		snap.ContestOpponents = append(snap.ContestOpponents, opps...)
 	}
+	winnersPath := filepath.Join(dir, "default_winners.json")
+	if exists(winnersPath) {
+		var winners []model.ContestWinnerDefault
+		if err := decodeStrictFile(winnersPath, &winners); err != nil {
+			return err
+		}
+		snap.DefaultContestWinners = append(snap.DefaultContestWinners, winners...)
+	}
 	return nil
 }
 
@@ -775,6 +824,11 @@ func loadSocialDir(dir string, snap *catalog.CatalogSnapshot) error {
 	}
 	if p := filepath.Join(dir, "match_call.json"); exists(p) {
 		if err := decodeStrictFile(p, &snap.MatchCallDirectory); err != nil {
+			return err
+		}
+	}
+	if p := filepath.Join(dir, "ingame_trades.json"); exists(p) {
+		if err := decodeStrictFile(p, &snap.InGameTrades); err != nil {
 			return err
 		}
 	}

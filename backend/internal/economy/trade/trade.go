@@ -10,6 +10,7 @@ import (
 	"github.com/F4nk1/pokemno/backend/internal/constants"
 	"github.com/F4nk1/pokemno/backend/internal/core/rng"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata/catalog"
+	"github.com/F4nk1/pokemno/backend/internal/gamedata/model"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata/text"
 	"github.com/F4nk1/pokemno/backend/internal/mon/entity"
 	"github.com/F4nk1/pokemno/backend/internal/mon/pokedex"
@@ -21,288 +22,35 @@ import (
 const TradeMonFromPC = 1
 
 // InGameTrade define un intercambio con un NPC dentro del juego (PBH: struct InGameTrade en src/trade.c:149-163).
-type InGameTrade struct {
-	Nickname         string
-	Species          constants.SpeciesID
-	IVs              [constants.NumStats]uint8 // HP, Atk, Def, Speed, SpAtk, SpDef
-	AbilityNum       uint8
-	OTID             uint32
-	Conditions       [constants.ContestCategoriesCount]uint8 // Cool, Beauty, Cute, Smart, Tough
-	Personality      uint32
-	HeldItem         constants.Item
-	MailNum          uint8 // MailNone (0xFF) si no lleva carta
-	OTName           string
-	OTGender         constants.Gender
-	Sheen            uint8
-	RequestedSpecies constants.SpeciesID
-}
+// Cargado desde data/social/ingame_trades.json vía CatalogSnapshot.InGameTrades.
+type InGameTrade = model.InGameTrade
 
 // NumInGameTrades es el total de intercambios in-game definidos en src/data/trade.h (4 Hoenn + 9 FRLG).
 const NumInGameTrades = 13
 
-var inGameTrades = [NumInGameTrades]InGameTrade{
-	constants.InGameTradeSeedot: {
-		Nickname:         "SITOT",
-		Species:          constants.SpeciesSeedot,
-		IVs:              [constants.NumStats]uint8{5, 4, 5, 4, 4, 4},
-		AbilityNum:       1,
-		OTID:             38726,
-		Conditions:       [constants.ContestCategoriesCount]uint8{30, 5, 5, 5, 5},
-		Personality:      0x84,
-		HeldItem:         constants.ItemChestoBerry,
-		MailNum:          constants.MailNone,
-		OTName:           "QUICO",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesRalts,
-	},
-	constants.InGameTradePlusle: {
-		Nickname:         "PUSLE",
-		Species:          constants.SpeciesPlusle,
-		IVs:              [constants.NumStats]uint8{4, 4, 4, 5, 5, 4},
-		AbilityNum:       0,
-		OTID:             73996,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 30, 5, 5},
-		Personality:      0x6F,
-		HeldItem:         constants.ItemWoodMail,
-		MailNum:          0,
-		OTName:           "RENATO",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesVolbeat,
-	},
-	constants.InGameTradeHorsea: {
-		Nickname:         "HORSI",
-		Species:          constants.SpeciesHorsea,
-		IVs:              [constants.NumStats]uint8{5, 4, 4, 4, 5, 4},
-		AbilityNum:       0,
-		OTID:             46285,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 5, 30},
-		Personality:      0x7F,
-		HeldItem:         constants.ItemWaveMail,
-		MailNum:          1,
-		OTName:           "SERGIO",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesBagon,
-	},
-	constants.InGameTradeMeowth: {
-		Nickname:         "MEOWOW",
-		Species:          constants.SpeciesMeowth,
-		IVs:              [constants.NumStats]uint8{4, 5, 4, 5, 4, 4},
-		AbilityNum:       0,
-		OTID:             91481,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 30, 5},
-		Personality:      0x8B,
-		HeldItem:         constants.ItemRetroMail,
-		MailNum:          2,
-		OTName:           "ISA",
-		OTGender:         constants.Female,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesSkitty,
-	},
-	// FRLG (src/data/trade.h:1031-1208, rama por defecto no-FIRERED)
-	constants.InGameTradeMrMime: {
-		Nickname:         "MIMIEN",
-		Species:          constants.SpeciesMrMime,
-		IVs:              [constants.NumStats]uint8{20, 15, 17, 24, 23, 22},
-		AbilityNum:       0,
-		OTID:             1985,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 30, 5},
-		Personality:      0x00009CAE,
-		HeldItem:         constants.ItemNone,
-		MailNum:          constants.MailNone,
-		OTName:           "REYLEY",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesAbra,
-	},
-	constants.InGameTradeJynx: {
-		Nickname:         "ZYNX",
-		Species:          constants.SpeciesJynx,
-		IVs:              [constants.NumStats]uint8{18, 17, 18, 22, 25, 21},
-		AbilityNum:       0,
-		OTID:             36728,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 30, 5, 5, 5},
-		Personality:      0x498A2E1D,
-		HeldItem:         constants.ItemFabMail,
-		MailNum:          3,
-		OTName:           "DONTAE",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesPoliwhirl,
-	},
-	constants.InGameTradeNidoran: {
-		Nickname:         "MR. NIDO",
-		Species:          constants.SpeciesNidoranM,
-		IVs:              [constants.NumStats]uint8{19, 25, 18, 22, 22, 15},
-		AbilityNum:       0,
-		OTID:             63184,
-		Conditions:       [constants.ContestCategoriesCount]uint8{30, 5, 5, 5, 5},
-		Personality:      0x4C970B9E,
-		HeldItem:         constants.ItemTinyMushroom,
-		MailNum:          constants.MailNone,
-		OTName:           "SAIGE",
-		OTGender:         constants.Female,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesNidoranF,
-	},
-	constants.InGameTradeFarfetchd: {
-		Nickname:         "CH'DING",
-		Species:          constants.SpeciesFarfetchd,
-		IVs:              [constants.NumStats]uint8{20, 25, 21, 24, 15, 20},
-		AbilityNum:       0,
-		OTID:             8810,
-		Conditions:       [constants.ContestCategoriesCount]uint8{30, 5, 5, 5, 5},
-		Personality:      0x151943D7,
-		HeldItem:         constants.ItemStick,
-		MailNum:          constants.MailNone,
-		OTName:           "ELYSSA",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesSpearow,
-	},
-	constants.InGameTradeNidorinoa: {
-		Nickname:         "NINO",
-		Species:          constants.SpeciesNidorino,
-		IVs:              [constants.NumStats]uint8{19, 18, 25, 22, 15, 22},
-		AbilityNum:       0,
-		OTID:             13637,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 5, 30},
-		Personality:      0x00EECA19,
-		HeldItem:         constants.ItemNone,
-		MailNum:          constants.MailNone,
-		OTName:           "TURNER",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesNidorina,
-	},
-	constants.InGameTradeLickitung: {
-		Nickname:         "MARC",
-		Species:          constants.SpeciesLickitung,
-		IVs:              [constants.NumStats]uint8{24, 19, 21, 15, 23, 21},
-		AbilityNum:       0,
-		OTID:             1239,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 5, 30},
-		Personality:      0x451308AB,
-		HeldItem:         constants.ItemNone,
-		MailNum:          constants.MailNone,
-		OTName:           "HADEN",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesSlowbro,
-	},
-	constants.InGameTradeElectrode: {
-		Nickname:         "ESPHERE",
-		Species:          constants.SpeciesElectrode,
-		IVs:              [constants.NumStats]uint8{19, 16, 18, 25, 25, 19},
-		AbilityNum:       1,
-		OTID:             50298,
-		Conditions:       [constants.ContestCategoriesCount]uint8{30, 5, 5, 5, 5},
-		Personality:      0x06341016,
-		HeldItem:         constants.ItemNone,
-		MailNum:          constants.MailNone,
-		OTName:           "CLIFTON",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesRaichu,
-	},
-	constants.InGameTradeTangela: {
-		Nickname:         "TANGENY",
-		Species:          constants.SpeciesTangela,
-		IVs:              [constants.NumStats]uint8{22, 17, 25, 16, 23, 20},
-		AbilityNum:       0,
-		OTID:             60042,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 30, 5, 5},
-		Personality:      0x5C77ECFA,
-		HeldItem:         constants.ItemStardust,
-		MailNum:          constants.MailNone,
-		OTName:           "NORMA",
-		OTGender:         constants.Female,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesVenonat,
-	},
-	constants.InGameTradeSeel: {
-		Nickname:         "SEELOR",
-		Species:          constants.SpeciesSeel,
-		IVs:              [constants.NumStats]uint8{24, 15, 22, 16, 23, 22},
-		AbilityNum:       0,
-		OTID:             9853,
-		Conditions:       [constants.ContestCategoriesCount]uint8{5, 5, 5, 5, 30},
-		Personality:      0x482CAC89,
-		HeldItem:         constants.ItemNone,
-		MailNum:          constants.MailNone,
-		OTName:           "GARETT",
-		OTGender:         constants.Male,
-		Sheen:            10,
-		RequestedSpecies: constants.SpeciesPonyta,
-	},
+// InGameTrades devuelve una copia de solo lectura de la tabla sIngameTrades cargada en snap.
+func InGameTrades(snap *catalog.CatalogSnapshot) []InGameTrade {
+	if snap == nil || len(snap.InGameTrades.Trades) == 0 {
+		return nil
+	}
+	out := make([]InGameTrade, len(snap.InGameTrades.Trades))
+	copy(out, snap.InGameTrades.Trades)
+	return out
 }
 
-var inGameTradeMail = [4][constants.MailWordsCount]constants.ECWord{
-	{
-		constants.ECWordBe,
-		constants.ECWordNice,
-		constants.ECWordTo,
-		constants.ECPokemon(uint16(constants.SpeciesPlusle)),
-		constants.ECWordExcl,
-		constants.ECPokemon(uint16(constants.SpeciesVolbeat)),
-		constants.ECWordWill,
-		constants.ECWordBe,
-		constants.ECWordFantastic,
-	},
-	{
-		constants.ECWordI,
-		constants.ECWordWill,
-		constants.ECWordMake,
-		constants.ECPokemon(uint16(constants.SpeciesBagon)),
-		constants.ECWordTough,
-		constants.ECWordPlease,
-		constants.ECWordTrain,
-		constants.ECPokemon(uint16(constants.SpeciesHorsea)),
-		constants.ECWordWell,
-	},
-	{
-		constants.ECWordThankYou,
-		constants.ECWordFor,
-		constants.ECPokemon(uint16(constants.SpeciesSkitty)),
-		constants.ECPokemonNational(uint16(constants.SpeciesMeowth)),
-		constants.ECWordCries,
-		constants.ECWordIn,
-		constants.ECWordA,
-		constants.ECWordCute,
-		constants.ECWordWay,
-	},
-	{
-		constants.ECWordThatS,
-		constants.ECWordA,
-		constants.ECWordHealthy,
-		constants.ECPokemon(uint16(constants.SpeciesJynx)),
-		constants.ECWordExcl,
-		constants.ECWordBe,
-		constants.ECWordKind,
-		constants.ECWordTo,
-		constants.ECWordIt,
-	},
-}
-
-// InGameTrades devuelve una copia de solo lectura de la tabla completa sIngameTrades.
-func InGameTrades() [NumInGameTrades]InGameTrade {
-	return inGameTrades
-}
-
-// GetInGameTrade devuelve la definición del intercambio NPC indicado (PBH: sIngameTrades[id]).
-func GetInGameTrade(id constants.InGameTradeID) (InGameTrade, bool) {
-	if int(id) >= len(inGameTrades) {
+// GetInGameTrade devuelve la definición del intercambio NPC indicado desde CatalogSnapshot
+// (PBH: sIngameTrades[id]).
+func GetInGameTrade(snap *catalog.CatalogSnapshot, id constants.InGameTradeID) (InGameTrade, bool) {
+	if snap == nil || int(id) >= len(snap.InGameTrades.Trades) {
 		return InGameTrade{}, false
 	}
-	return inGameTrades[id], true
+	return snap.InGameTrades.Trades[id], true
 }
 
 // GetInGameTradeSpeciesInfo devuelve (especieSolicitada, especieOfrecida) del intercambio NPC
 // (PBH: GetInGameTradeSpeciesInfo en src/trade.c:4499-4505).
-func GetInGameTradeSpeciesInfo(id constants.InGameTradeID) (requested, offered constants.SpeciesID, ok bool) {
-	tr, found := GetInGameTrade(id)
+func GetInGameTradeSpeciesInfo(snap *catalog.CatalogSnapshot, id constants.InGameTradeID) (requested, offered constants.SpeciesID, ok bool) {
+	tr, found := GetInGameTrade(snap, id)
 	if !found {
 		return constants.SpeciesNone, constants.SpeciesNone, false
 	}
@@ -318,12 +66,12 @@ func GetTradeSpecies(boxMon *entity.BoxPokemon) constants.SpeciesID {
 }
 
 // GetInGameTradeMail construye la Carta adjunta a un Pokémon de intercambio NPC
-// (PBH: GetInGameTradeMail en src/trade.c:4566-4582).
-func GetInGameTradeMail(tr InGameTrade) entity.Mail {
+// usando las plantillas cargadas en snap.InGameTrades.Mail (PBH: GetInGameTradeMail en src/trade.c:4566-4582).
+func GetInGameTradeMail(snap *catalog.CatalogSnapshot, tr InGameTrade) entity.Mail {
 	var mail entity.Mail
 	entity.ClearMail(&mail)
-	if int(tr.MailNum) < len(inGameTradeMail) {
-		mail.Words = inGameTradeMail[tr.MailNum]
+	if snap != nil && int(tr.MailNum) < len(snap.InGameTrades.Mail) {
+		mail.Words = snap.InGameTrades.Mail[tr.MailNum]
 	}
 	mail.PlayerName = text.PadNameString(tr.OTName, ' ')
 	mail.TrainerID = [constants.TrainerIDLength]uint8{
@@ -347,7 +95,7 @@ func CreateInGameTradePokemon(
 	playerBoxMon *entity.BoxPokemon,
 	tradeID constants.InGameTradeID,
 ) (mon entity.Pokemon, tradeMail *entity.Mail, ok bool) {
-	tr, found := GetInGameTrade(tradeID)
+	tr, found := GetInGameTrade(snap, tradeID)
 	if !found || playerBoxMon == nil {
 		return mon, nil, false
 	}
@@ -371,7 +119,7 @@ func CreateInGameTradePokemon(
 
 	if tr.HeldItem != constants.ItemNone {
 		if entity.ItemIsMail(tr.HeldItem) {
-			m := GetInGameTradeMail(tr)
+			m := GetInGameTradeMail(snap, tr)
 			tradeMail = &m
 			mon.Mail = 0
 			mon.Box.HeldItem = tr.HeldItem

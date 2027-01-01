@@ -13,6 +13,7 @@ package contest
 
 import (
 	"github.com/F4nk1/pokemno/backend/internal/constants"
+	"github.com/F4nk1/pokemno/backend/internal/gamedata/catalog"
 	"github.com/F4nk1/pokemno/backend/internal/gamedata/model"
 	"github.com/F4nk1/pokemno/backend/internal/mon/entity"
 )
@@ -80,22 +81,27 @@ var contestExcitementTable = [constants.ContestCategoriesCount][constants.Contes
 	},
 }
 
-// Cuadros ganadores por defecto de la Sala de Concursos
-// (PBH: gDefaultContestWinners en src/data/contest_opponents.h:144-219).
-var defaultContestWinners = [constants.MuseumContestWinnersStart]ContestWinner{
-	{OTID: contestAITrainerID, Species: constants.SpeciesElectrike, ContestCat: constants.ContestCategoryCute, MonName: "ELETRI", TrainerName: "ERORO", ContestRank: constants.ContestRankNormal},
-	{OTID: contestAITrainerID, Species: constants.SpeciesTropius, ContestCat: constants.ContestCategoryCool, MonName: "TROPILI", TrainerName: "ALAN", ContestRank: constants.ContestRankHyper},
-	{OTID: contestAITrainerID, Species: constants.SpeciesXatu, ContestCat: constants.ContestCategoryBeauty, MonName: "CHATU", TrainerName: "JULIA", ContestRank: constants.ContestRankNormal},
-	{OTID: contestAITrainerID, Species: constants.SpeciesPlusle, ContestCat: constants.ContestCategoryTough, MonName: "PUSLITO", TrainerName: "LEIO", ContestRank: constants.ContestRankMaster},
-	{OTID: contestAITrainerID, Species: constants.SpeciesShuppet, ContestCat: constants.ContestCategorySmart, MonName: "CHUPETE", TrainerName: "MELADIA", ContestRank: constants.ContestRankSuper},
-	{OTID: contestAITrainerID, Species: constants.SpeciesZangoose, ContestCat: constants.ContestCategoryCool, MonName: "ZANGO", TrainerName: "JANA", ContestRank: constants.ContestRankHyper},
-	{OTID: contestAITrainerID, Species: constants.SpeciesLoudred, ContestCat: constants.ContestCategoryBeauty, MonName: "LOUDED", TrainerName: "BASILIO", ContestRank: constants.ContestRankHyper},
-	{OTID: contestAITrainerID, Species: constants.SpeciesDelcatty, ContestCat: constants.ContestCategoryCute, MonName: "KITSY", TrainerName: "OTILIO", ContestRank: constants.ContestRankMaster},
-}
-
-// DefaultContestWinners devuelve una copia de los 8 cuadros ganadores por defecto de PBH.
-func DefaultContestWinners() [constants.MuseumContestWinnersStart]ContestWinner {
-	return defaultContestWinners
+// DefaultContestWinners devuelve los cuadros ganadores por defecto de la Sala de Concursos
+// cargados en CatalogSnapshot (data/contest/default_winners.json; PBH: gDefaultContestWinners).
+func DefaultContestWinners(snap *catalog.CatalogSnapshot) [constants.MuseumContestWinnersStart]ContestWinner {
+	var out [constants.MuseumContestWinnersStart]ContestWinner
+	if snap == nil {
+		return out
+	}
+	for i := 0; i < len(out) && i < len(snap.DefaultContestWinners); i++ {
+		w := snap.DefaultContestWinners[i]
+		out[i] = ContestWinner{
+			Personality: w.Personality,
+			OTID:        w.OTID,
+			Species:     w.Species,
+			ContestCat:  w.ContestCat,
+			MonName:     w.MonName,
+			TrainerName: w.TrainerName,
+			ContestRank: w.ContestRank,
+			IsShiny:     w.IsShiny,
+		}
+	}
+	return out
 }
 
 // ResetLinkContestBoolean reinicia el indicador de concurso por enlace
@@ -116,13 +122,18 @@ func (m *ContestManager) ResetContestLinkResults() {
 }
 
 // ClearContestWinnerPicsInContestHall restaura los 8 cuadros de la Sala a los valores PBH por defecto
-// (PBH: ClearContestWinnerPicsInContestHall en src/contest.c:5528-5534).
+// leídos de CatalogSnapshot (PBH: ClearContestWinnerPicsInContestHall en src/contest.c:5528-5534).
 func (m *ContestManager) ClearContestWinnerPicsInContestHall() {
 	if m == nil || m.State == nil {
 		return
 	}
+	var snap *catalog.CatalogSnapshot
+	if m.Session != nil {
+		snap = m.Session.Snapshot
+	}
+	defaults := DefaultContestWinners(snap)
 	for i := 0; i < int(constants.MuseumContestWinnersStart); i++ {
-		m.State.ContestWinners[i] = defaultContestWinners[i]
+		m.State.ContestWinners[i] = defaults[i]
 	}
 }
 

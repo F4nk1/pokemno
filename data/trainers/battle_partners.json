@@ -1,0 +1,99 @@
+{
+  "1": {
+    "0": {
+      "items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trainer_pic": 71,
+      "trainer_back_pic": 155
+    },
+    "1": {
+      "ai_flags": 7,
+      "party": [
+        {
+          "ev": [
+            0,
+            252,
+            252,
+            6,
+            0,
+            0
+          ],
+          "iv": 1073741823,
+          "moves": [
+            113,
+            94,
+            115,
+            232
+          ],
+          "species": 375,
+          "lvl": 42,
+          "ball": 28,
+          "nature": 2,
+          "gender": 3,
+          "dynamax_level": 10
+        },
+        {
+          "ev": [
+            252,
+            0,
+            0,
+            6,
+            252,
+            0
+          ],
+          "iv": 1073741823,
+          "moves": [
+            92,
+            332,
+            182,
+            211
+          ],
+          "species": 227,
+          "lvl": 43,
+          "ball": 28,
+          "nature": 8,
+          "gender": 3,
+          "dynamax_level": 10
+        },
+        {
+          "ev": [
+            0,
+            252,
+            0,
+            252,
+            6,
+            0
+          ],
+          "iv": 1073741823,
+          "moves": [
+            87,
+            182,
+            76,
+            337
+          ],
+          "species": 306,
+          "lvl": 44,
+          "ball": 28,
+          "nature": 3,
+          "gender": 3,
+          "dynamax_level": 10
+        }
+      ],
+      "items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trainer_class": 50,
+      "trainer_pic": 81,
+      "trainer_name": "STEVEN",
+      "party_size": 3,
+      "trainer_back_pic": 162
+    }
+  }
+}

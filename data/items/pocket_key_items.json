@@ -1,0 +1,598 @@
+{
+  "120": {
+    "field_use_func": "ItemUseOutOfBattle_EscapeRope",
+    "description": "Úsala para escapar\ninstantáneamente de\ncuevas o calabozos.",
+    "name": "Cuerda huida",
+    "plural_name": "Cuerdas huida",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2,
+    "fling_power": 30
+  },
+  "690": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Aumenta la probabilidad\nde encontrar huevos\nen la guardería.",
+    "name": "Amuleto oval",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "691": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Aumenta probabilidad\nde encontrar Pokémon\nvariocolor.",
+    "name": "Amuleto iris",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "692": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un amuleto que aumenta\nla probabilidad de\ncapturas críticas.",
+    "name": "Amuleto captura",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "693": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un amuleto que aumenta\ncantidad de experiencia\nganada en batalla.",
+    "name": "Amuleto experiencia",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "694": {
+    "field_use_func": "ItemUseOutOfBattle_RotomCatalog",
+    "description": "Un catálogo lleno de\ndispositivos que le\ngustan a Rotom.",
+    "name": "Catálogo Rotom",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "695": {
+    "field_use_func": "ItemUseOutOfBattle_FormChange",
+    "description": "Los ramos hechos con\nesto se ofrecen como\nun gesto de gratitud.",
+    "name": "Gracídea",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "696": {
+    "field_use_func": "ItemUseOutOfBattle_FormChange",
+    "description": "Este cristal devuelve\na un Pokémon a su\nforma original.",
+    "name": "Espejo veraz",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "697": {
+    "field_use_func": "ItemUseOutOfBattle_Fusion",
+    "description": "Divisor que fusiona\na Kyurem con un\ncierto Pokémon.",
+    "name": "Punta ADN",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "698": {
+    "field_use_func": "ItemUseOutOfBattle_ZygardeCube",
+    "description": "Un objeto para almacenar\nlos Núcleos y Células\nde Zygarde.",
+    "name": "Arca de Zygarde",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "699": {
+    "field_use_func": "ItemUseOutOfBattle_FormChange",
+    "description": "Una botella usada para\nsellar a un cierto\nPokémon hace mucho tiempo.",
+    "name": "Vasija castigo",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "700": {
+    "field_use_func": "ItemUseOutOfBattle_Fusion",
+    "description": "Un dispositivo para fusionar\ny separar a Necrozma\nusando a Solgaleo.",
+    "name": "Necrosol",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "701": {
+    "field_use_func": "ItemUseOutOfBattle_Fusion",
+    "description": "Un dispositivo para fusionar\ny separar a Necrozma\nusando a Lunala.",
+    "name": "Necroluna",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "702": {
+    "field_use_func": "ItemUseOutOfBattle_Fusion",
+    "description": "Riendas que unen a\nCalyrex con su\namado corcel.",
+    "name": "Riendas unión",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "703": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Permite que los Pokémon\ncon su Megapiedra\nMegaevolucionen.",
+    "name": "Mega-aro",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "704": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un extraño anillo\nque permite el uso\nde los movimientos Z.",
+    "name": "Superpulsera Z",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "705": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Si lleva una estrella\ndeseo, permite\ndinamaxizar Pokémon.",
+    "name": "Maximuñequera",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "706": {
+    "secondary_id": 2,
+    "field_use_func": "ItemUseOutOfBattle_Bike",
+    "description": "Una bicicleta plegable\nque es más rápida que\nlas zapatillas.",
+    "name": "Bicicleta",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "707": {
+    "field_use_func": "ItemUseOutOfBattle_Bike",
+    "description": "Una bicicleta plegable\nque duplica tu\nvelocidad o más.",
+    "name": "Bici carrera",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "708": {
+    "secondary_id": 1,
+    "field_use_func": "ItemUseOutOfBattle_Bike",
+    "description": "Una bicicleta plegable\ncapaz de hacer saltos\ny caballitos.",
+    "name": "Acro Bici",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "709": {
+    "field_use_func": "ItemUseOutOfBattle_Rod",
+    "description": "Úsala en cualquier\ncuerpo de agua para\npescar Pokémon salvajes.",
+    "name": "Caña vieja",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "710": {
+    "secondary_id": 1,
+    "field_use_func": "ItemUseOutOfBattle_Rod",
+    "description": "Una caña de pescar\ndecentemente buena\npara pescar Pokémon.",
+    "name": "Caña buena",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "711": {
+    "secondary_id": 2,
+    "field_use_func": "ItemUseOutOfBattle_Rod",
+    "description": "La mejor caña de pescar\npara pescar Pokémon.",
+    "name": "Súper caña",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "712": {
+    "field_use_func": "ItemUseOutOfBattle_Itemfinder",
+    "description": "Un dispositivo que\nseñala un objeto invisible\ncon sonido.",
+    "name": "Zahorí",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "713": {
+    "field_use_func": "ItemUseOutOfBattle_TownMap",
+    "description": "Se puede ver en\ncualquier momento. Muestra\ntu ubicación actual.",
+    "name": "Mapa",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "714": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Unidad recargable que\nmarca a Entrenadores\nlistos para batallar.",
+    "name": "Buscapelea",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "715": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un estuche conveniente\nque guarda MTs y MOs.",
+    "name": "Tubo MT-MO",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "716": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un contenedor conveniente\nque guarda bayas.",
+    "name": "Saco bayas",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "717": {
+    "field_use_func": "ItemUseOutOfBattle_PokemonBoxLink",
+    "description": "Este dispositivo otorga\nacceso al Sistema de\n{PKMN}.",
+    "name": "Caja de Pokémon",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "718": {
+    "field_use_func": "ItemUseOutOfBattle_CoinCase",
+    "description": "Una caja que guarda\nhasta 9999 Monedas.",
+    "name": "Monedero",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "719": {
+    "field_use_func": "ItemUseOutOfBattle_PowderJar",
+    "description": "Aquí puedes guardar\npolvo de bayas",
+    "name": "Bote polvos",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "720": {
+    "field_use_func": "ItemUseOutOfBattle_WailmerPail",
+    "description": "Una herramienta utilizada\npara regar bayas\ny plantas.",
+    "name": "Wailmegadera",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "721": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una herramienta usada\npara buscar Pokémon\nocultos en la hierba.",
+    "name": "Pokéradar",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "722": {
+    "field_use_func": "ItemUseOutOfBattle_PokeblockCase",
+    "description": "Una caja para guardar\nPokécubos hechos con\nuna Licuadora de bayas.",
+    "name": "Tubo Pokécubos",
+    "importance": 1,
+    "pocket": 4,
+    "type": 3
+  },
+  "723": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un saco usado para\nrecoger y guardar\ncenizas volcánicas.",
+    "name": "Saco hollín",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "724": {
+    "field_use_func": "ItemUseOutOfBattle_PokeFlute",
+    "description": "Una flauta melodiosa\nque despierta a los\nPokémon.",
+    "name": "Pokéflauta",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4,
+    "battle_usage": 12
+  },
+  "725": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Almacena información\nsobre personas famosas\npara consulta instantánea.",
+    "name": "Memorín",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "726": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un televisor sintonizado\na un programa de consejos\npara Entrenadores.",
+    "name": "Poké Tele",
+    "importance": 1,
+    "pocket": 4,
+    "type": 2
+  },
+  "727": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "El ticket necesario\npara navegar en un\nferry.",
+    "name": "Ticket del barco",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "728": {
+    "secondary_id": 1,
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "El ticket para un\nferry a una Isla\ndel Sur.",
+    "name": "Ticket eón",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "729": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un ticket necesario\npara abordar el barco\na Roca Ombligo.",
+    "name": "Misti-ticket",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "730": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un ticket necesario\npara abordar el barco\na Isla Origen.",
+    "name": "Ori-ticket",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "731": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un mapa marino descolorido\nque muestra el camino\na una isla determinada.",
+    "name": "Mapa viejo",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "732": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una carta de Máximo\ndel Presidente de\nDevon S.A.",
+    "name": "Carta a Máximo",
+    "importance": 2,
+    "pocket": 4,
+    "type": 4
+  },
+  "733": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un paquete que contiene\nlas partes de la máquina de\nDevon.",
+    "name": "Piezas Devon",
+    "importance": 2,
+    "pocket": 4,
+    "type": 4
+  },
+  "734": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Gafas prácticas que\nprotegen los ojos de\ntormentas del desierto.",
+    "name": "Gafas aislantes",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "735": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un dispositivo de Devon\nque señala cualquier\nPokémon invisible.",
+    "name": "Detector Devon",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "736": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave para acceder\nal sótano del edificio\nde Devon.",
+    "name": "Llave del sótano",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "737": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un dispositivo encontrado\ndentro de la\nNao Abandonada.",
+    "name": "Escáner",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "738": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "La llave del\nalmacén dentro de\nla Nao Abandonada.",
+    "name": "Llave del almacén",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "739": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave que abre una\npuerta dentro de\nla Nao Abandonada.",
+    "name": "Llave habitación 1",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "740": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave que abre una\npuerta dentro de\nla Nao Abandonada.",
+    "name": "Llave habitación 2",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "741": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave que abre una\npuerta dentro de\nla Nao Abandonada.",
+    "name": "Llave habitación 4",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "742": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave que abre una\npuerta dentro de\nla Nao Abandonada.",
+    "name": "Llave habitación 6",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "743": {
+    "field_use_func": "ItemUseOutOfBattle_FormChange",
+    "description": "Un meteorito encontrado\nen la Cascada Meteoro.",
+    "name": "Meteorito",
+    "importance": 1,
+    "pocket": 4,
+    "type": 1
+  },
+  "744": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un objeto en forma de\nmedalla con el símbolo\ndel Equipo Magma.",
+    "name": "Signo Magma",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "745": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "El pase necesario\npara entrar en los\nConcursos Pokémon.",
+    "name": "Pase de concurso",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "746": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Paquete para el Prof.\nOak enviado por un\nempleado de la tienda.",
+    "name": "Paquete",
+    "importance": 2,
+    "pocket": 4,
+    "type": 4
+  },
+  "747": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "La llave de la\nentrada del Gimnasio\nde Isla Canela.",
+    "name": "Llave secreta",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "748": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un cupón para\nobtener una bicicleta\nen la tienda de bicicletas.",
+    "name": "Bono bici",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "749": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Dentadura dorada perdida\npor Guardia de Zona Safari.",
+    "name": "Dentadura de oro",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "750": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Tarjeta que abre las\npuertas de la Torre\nRadio",
+    "name": "Llave magnética",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "751": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una llave de ascensor\nusada en la Guarida\ndel Team Rocket.",
+    "name": "Llave del ascensor",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "752": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Hace que los Pokémon\ninvisibles sean visibles.",
+    "name": "Visor Silph",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "753": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un pase para los ferris\nentre la Isla Prima,\nSecunda y Tera.",
+    "name": "Tri-ticket",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "754": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Para los ferris que van\na Ciudad Carmín y Archi7.",
+    "name": "Iris-ticket",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "755": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un té que quita la sed\npreparado por una\nanciana.",
+    "name": "Té",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "756": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una gema roja y\nbrillante que simboliza\nla pasión.",
+    "name": "Rubí",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "757": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Una gema azul brillante\nque simboliza\nla honestidad.",
+    "name": "Zafiro",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "770": {
+    "field_use_func": "ItemUseOutOfBattle_EvolutionStone",
+    "description": "Un pergamino peculiar\ncon secretos del\ncamino oscuro.",
+    "effect": "gItemEffect_EvoItem",
+    "name": "Manuscrito sombras",
+    "importance": 1,
+    "pocket": 4,
+    "sort_type": 15,
+    "type": 1
+  },
+  "771": {
+    "field_use_func": "ItemUseOutOfBattle_EvolutionStone",
+    "description": "Un pergamino peculiar\ncon secretos del\ncamino acuático.",
+    "effect": "gItemEffect_EvoItem",
+    "name": "Manuscrito aguas",
+    "importance": 1,
+    "pocket": 4,
+    "sort_type": 15,
+    "type": 1
+  },
+  "772": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "La energía acumulada\npuede usarse para\ncausar Terastalización.",
+    "name": "Orbe Teracristal",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  },
+  "813": {
+    "field_use_func": "ItemUseOutOfBattle_CannotUse",
+    "description": "Un amuleto que aumenta\nlas esquirlas obtenidas\nen las Tera Incursiones.",
+    "name": "Amuleto cristalino",
+    "importance": 1,
+    "pocket": 4,
+    "type": 4
+  }
+}

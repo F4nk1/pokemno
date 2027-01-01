@@ -1,0 +1,3767 @@
+{
+  "level_50_rounds": [
+    [
+      {
+        "species": 311,
+        "lvl": 35,
+        "ability_num": 255,
+        "moves": [
+          86,
+          209,
+          227,
+          0
+        ]
+      },
+      {
+        "species": 312,
+        "lvl": 35,
+        "ability_num": 255,
+        "moves": [
+          86,
+          85,
+          98,
+          0
+        ]
+      },
+      {
+        "species": 25,
+        "lvl": 37,
+        "ability_num": 255,
+        "moves": [
+          86,
+          85,
+          21,
+          0
+        ]
+      },
+      {
+        "species": 125,
+        "lvl": 37,
+        "ability_num": 255,
+        "moves": [
+          9,
+          129,
+          103,
+          0
+        ]
+      },
+      {
+        "species": 45,
+        "lvl": 39,
+        "ability_num": 255,
+        "moves": [
+          78,
+          202,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 310,
+        "lvl": 39,
+        "ability_num": 255,
+        "moves": [
+          86,
+          87,
+          98,
+          0
+        ]
+      },
+      {
+        "species": 286,
+        "lvl": 40,
+        "ability_num": 255,
+        "moves": [
+          78,
+          264,
+          202,
+          183
+        ]
+      },
+      {
+        "species": 135,
+        "lvl": 40,
+        "ability_num": 255,
+        "moves": [
+          86,
+          87,
+          42,
+          98
+        ]
+      }
+    ],
+    [
+      {
+        "species": 316,
+        "lvl": 36,
+        "ability_num": 255,
+        "moves": [
+          92,
+          124,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 315,
+        "lvl": 36,
+        "ability_num": 255,
+        "moves": [
+          92,
+          202,
+          345,
+          80
+        ]
+      },
+      {
+        "species": 12,
+        "lvl": 38,
+        "ability_num": 255,
+        "moves": [
+          77,
+          16,
+          60,
+          0
+        ]
+      },
+      {
+        "species": 336,
+        "lvl": 38,
+        "ability_num": 255,
+        "moves": [
+          305,
+          207,
+          242,
+          342
+        ]
+      },
+      {
+        "species": 227,
+        "lvl": 40,
+        "ability_num": 255,
+        "moves": [
+          92,
+          19,
+          211,
+          0
+        ]
+      },
+      {
+        "species": 272,
+        "lvl": 40,
+        "ability_num": 1,
+        "moves": [
+          92,
+          182,
+          291,
+          240
+        ]
+      },
+      {
+        "species": 169,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          92,
+          109,
+          212,
+          44
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          92,
+          325,
+          101,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 58,
+        "lvl": 37,
+        "ability_num": 255,
+        "moves": [
+          172,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 37,
+        "lvl": 37,
+        "ability_num": 255,
+        "moves": [
+          261,
+          53,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 219,
+        "lvl": 39,
+        "ability_num": 1,
+        "moves": [
+          53,
+          157,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 39,
+        "ability_num": 255,
+        "moves": [
+          261,
+          98,
+          53,
+          0
+        ]
+      },
+      {
+        "species": 308,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          7,
+          136,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 110,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          261,
+          53,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          261,
+          109,
+          212,
+          325
+        ]
+      },
+      {
+        "species": 229,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          53,
+          44,
+          76,
+          315
+        ]
+      }
+    ],
+    [
+      {
+        "species": 206,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          180,
+          92,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 354,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          288,
+          261,
+          101,
+          0
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          288,
+          180,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          288,
+          261,
+          315,
+          0
+        ]
+      },
+      {
+        "species": 359,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          44,
+          332,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          261,
+          182,
+          92,
+          247
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          288,
+          92,
+          180,
+          0
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          288,
+          180,
+          101,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 93,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          101,
+          85,
+          188,
+          0
+        ]
+      },
+      {
+        "species": 358,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          38,
+          92,
+          94,
+          182
+        ]
+      },
+      {
+        "species": 338,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          89,
+          157,
+          126,
+          92
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          94,
+          180,
+          247,
+          220
+        ]
+      },
+      {
+        "species": 344,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          89,
+          246,
+          120,
+          94
+        ]
+      },
+      {
+        "species": 110,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          188,
+          120,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 330,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          89,
+          242,
+          337,
+          225
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          85,
+          94,
+          202,
+          101
+        ]
+      }
+    ],
+    [
+      {
+        "species": 50,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          157,
+          163,
+          91,
+          0
+        ]
+      },
+      {
+        "species": 328,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          157,
+          89,
+          202,
+          0
+        ]
+      },
+      {
+        "species": 360,
+        "lvl": 42,
+        "ability_num": 0,
+        "moves": [
+          194,
+          150,
+          68,
+          243
+        ]
+      },
+      {
+        "species": 50,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          89,
+          157,
+          222,
+          92
+        ]
+      },
+      {
+        "species": 328,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          157,
+          89,
+          202,
+          182
+        ]
+      },
+      {
+        "species": 360,
+        "lvl": 44,
+        "ability_num": 0,
+        "moves": [
+          68,
+          243,
+          194,
+          0
+        ]
+      },
+      {
+        "species": 202,
+        "lvl": 45,
+        "ability_num": 0,
+        "moves": [
+          68,
+          243,
+          194,
+          0
+        ]
+      },
+      {
+        "species": 51,
+        "lvl": 45,
+        "ability_num": 1,
+        "moves": [
+          157,
+          188,
+          89,
+          182
+        ]
+      }
+    ],
+    [
+      {
+        "species": 362,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          58,
+          242,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 215,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          58,
+          306,
+          180,
+          0
+        ]
+      },
+      {
+        "species": 87,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          59,
+          38,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 221,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          58,
+          89,
+          92,
+          0
+        ]
+      },
+      {
+        "species": 124,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          59,
+          142,
+          94,
+          0
+        ]
+      },
+      {
+        "species": 91,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          58,
+          57,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 365,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          59,
+          34,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 131,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          47,
+          34,
+          58,
+          94
+        ]
+      }
+    ],
+    [
+      {
+        "species": 110,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          120,
+          188,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 101,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          120,
+          85,
+          205,
+          0
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          194,
+          122,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 76,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          120,
+          182,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 204,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          153,
+          38,
+          202,
+          0
+        ]
+      },
+      {
+        "species": 338,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          153,
+          83,
+          149,
+          0
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          153,
+          92,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 275,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          153,
+          202,
+          76,
+          182
+        ]
+      }
+    ],
+    [
+      {
+        "species": 202,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          68,
+          243,
+          219,
+          194
+        ]
+      },
+      {
+        "species": 375,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          89,
+          92,
+          188,
+          94
+        ]
+      },
+      {
+        "species": 103,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          121,
+          94,
+          95,
+          0
+        ]
+      },
+      {
+        "species": 199,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          247,
+          57,
+          58,
+          53
+        ]
+      },
+      {
+        "species": 178,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          109,
+          247,
+          94,
+          211
+        ]
+      },
+      {
+        "species": 65,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          94,
+          7,
+          8,
+          92
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          94,
+          85,
+          57,
+          58
+        ]
+      },
+      {
+        "species": 196,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          94,
+          91,
+          247,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 76,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          120,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 208,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          231,
+          242,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 139,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          57,
+          341,
+          246,
+          0
+        ]
+      },
+      {
+        "species": 337,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          95,
+          149,
+          153,
+          0
+        ]
+      },
+      {
+        "species": 213,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          92,
+          182,
+          35,
+          0
+        ]
+      },
+      {
+        "species": 348,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          246,
+          182,
+          332,
+          0
+        ]
+      },
+      {
+        "species": 346,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          188,
+          202,
+          109,
+          0
+        ]
+      },
+      {
+        "species": 142,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          63,
+          157,
+          44,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 62,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          66,
+          264,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 297,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          252,
+          57,
+          264,
+          0
+        ]
+      },
+      {
+        "species": 286,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          147,
+          264,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 308,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          9,
+          7,
+          8,
+          264
+        ]
+      },
+      {
+        "species": 107,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          9,
+          7,
+          8,
+          264
+        ]
+      },
+      {
+        "species": 106,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          25,
+          264,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 214,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          224,
+          89,
+          264,
+          157
+        ]
+      },
+      {
+        "species": 68,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          157,
+          89,
+          264,
+          69
+        ]
+      }
+    ],
+    [
+      {
+        "species": 195,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          240,
+          57,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 357,
+        "lvl": 41,
+        "ability_num": 255,
+        "moves": [
+          241,
+          76,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 247,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          201,
+          89,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 131,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          258,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 332,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          201,
+          202,
+          76,
+          0
+        ]
+      },
+      {
+        "species": 136,
+        "lvl": 44,
+        "ability_num": 255,
+        "moves": [
+          241,
+          53,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 365,
+        "lvl": 45,
+        "ability_num": 255,
+        "moves": [
+          258,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 130,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          240,
+          87,
+          56,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 204,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          153,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 213,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          92,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 49,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          318,
+          77,
+          79,
+          94
+        ]
+      },
+      {
+        "species": 212,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          98,
+          232,
+          210,
+          228
+        ]
+      },
+      {
+        "species": 214,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          224,
+          280,
+          89,
+          157
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          153,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 348,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          352,
+          182,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          247,
+          92,
+          180,
+          288
+        ]
+      }
+    ],
+    [
+      {
+        "species": 302,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          101,
+          94,
+          332,
+          0
+        ]
+      },
+      {
+        "species": 215,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          58,
+          269,
+          185,
+          98
+        ]
+      },
+      {
+        "species": 342,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          152,
+          58,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 275,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          153,
+          247,
+          332,
+          202
+        ]
+      },
+      {
+        "species": 332,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          92,
+          202,
+          302,
+          0
+        ]
+      },
+      {
+        "species": 359,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          44,
+          182,
+          163,
+          0
+        ]
+      },
+      {
+        "species": 229,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          315,
+          242,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 197,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          94,
+          247,
+          231,
+          98
+        ]
+      }
+    ],
+    [
+      {
+        "species": 224,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          190,
+          58,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 87,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          352,
+          58,
+          29,
+          0
+        ]
+      },
+      {
+        "species": 279,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          182,
+          48,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 195,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          89,
+          317,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 272,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          182,
+          76,
+          92,
+          58
+        ]
+      },
+      {
+        "species": 199,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          94,
+          29,
+          207,
+          0
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          352,
+          85,
+          109,
+          59
+        ]
+      },
+      {
+        "species": 9,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          56,
+          44,
+          58,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 355,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          101,
+          261,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 93,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          92,
+          180,
+          95,
+          247
+        ]
+      },
+      {
+        "species": 354,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          247,
+          180,
+          261,
+          0
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          195,
+          180,
+          212,
+          0
+        ]
+      },
+      {
+        "species": 302,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          247,
+          212,
+          91,
+          101
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          261,
+          92,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          247,
+          180,
+          288,
+          182
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          94,
+          194,
+          180,
+          101
+        ]
+      }
+    ],
+    [
+      {
+        "species": 303,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          242,
+          92,
+          58,
+          0
+        ]
+      },
+      {
+        "species": 82,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          85,
+          86,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 208,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          88,
+          38,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 212,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          232,
+          163,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          153,
+          92,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 227,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          211,
+          92,
+          19,
+          182
+        ]
+      },
+      {
+        "species": 306,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          89,
+          36,
+          57,
+          58
+        ]
+      },
+      {
+        "species": 376,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          89,
+          94,
+          247,
+          280
+        ]
+      }
+    ],
+    [
+      {
+        "species": 148,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          86,
+          92,
+          58,
+          0
+        ]
+      },
+      {
+        "species": 329,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          89,
+          225,
+          242,
+          211
+        ]
+      },
+      {
+        "species": 334,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          89,
+          337,
+          47,
+          182
+        ]
+      },
+      {
+        "species": 330,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          89,
+          337,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 142,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          89,
+          157,
+          337,
+          0
+        ]
+      },
+      {
+        "species": 130,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          89,
+          57,
+          37,
+          44
+        ]
+      },
+      {
+        "species": 230,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          56,
+          58,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 6,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          53,
+          264,
+          126,
+          231
+        ]
+      }
+    ],
+    [
+      {
+        "species": 59,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          126,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 62,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          56,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 26,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          87,
+          86,
+          21,
+          0
+        ]
+      },
+      {
+        "species": 134,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          57,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 135,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          85,
+          42,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 136,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          53,
+          44,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          53,
+          261,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          58,
+          57,
+          85,
+          94
+        ]
+      }
+    ],
+    [
+      {
+        "species": 115,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          63,
+          53,
+          57,
+          146
+        ]
+      },
+      {
+        "species": 277,
+        "lvl": 42,
+        "ability_num": 255,
+        "moves": [
+          332,
+          63,
+          92,
+          0
+        ]
+      },
+      {
+        "species": 217,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          63,
+          89,
+          264,
+          182
+        ]
+      },
+      {
+        "species": 233,
+        "lvl": 46,
+        "ability_num": 255,
+        "moves": [
+          60,
+          63,
+          247,
+          58
+        ]
+      },
+      {
+        "species": 128,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          89,
+          63,
+          57,
+          85
+        ]
+      },
+      {
+        "species": 22,
+        "lvl": 48,
+        "ability_num": 255,
+        "moves": [
+          63,
+          19,
+          119,
+          182
+        ]
+      },
+      {
+        "species": 143,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          63,
+          34,
+          247,
+          89
+        ]
+      },
+      {
+        "species": 289,
+        "lvl": 50,
+        "ability_num": 255,
+        "moves": [
+          63,
+          89,
+          247,
+          58
+        ]
+      }
+    ]
+  ],
+  "open_level_rounds": [
+    [
+      {
+        "species": 311,
+        "lvl": 15,
+        "ability_num": 255,
+        "moves": [
+          86,
+          209,
+          227,
+          0
+        ]
+      },
+      {
+        "species": 312,
+        "lvl": 15,
+        "ability_num": 255,
+        "moves": [
+          86,
+          85,
+          98,
+          0
+        ]
+      },
+      {
+        "species": 25,
+        "lvl": 13,
+        "ability_num": 255,
+        "moves": [
+          86,
+          85,
+          21,
+          0
+        ]
+      },
+      {
+        "species": 125,
+        "lvl": 13,
+        "ability_num": 255,
+        "moves": [
+          9,
+          129,
+          103,
+          0
+        ]
+      },
+      {
+        "species": 45,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          78,
+          202,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 310,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          86,
+          87,
+          98,
+          0
+        ]
+      },
+      {
+        "species": 286,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          78,
+          264,
+          202,
+          183
+        ]
+      },
+      {
+        "species": 135,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          86,
+          87,
+          42,
+          98
+        ]
+      }
+    ],
+    [
+      {
+        "species": 316,
+        "lvl": 14,
+        "ability_num": 255,
+        "moves": [
+          92,
+          124,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 315,
+        "lvl": 14,
+        "ability_num": 255,
+        "moves": [
+          92,
+          202,
+          345,
+          80
+        ]
+      },
+      {
+        "species": 12,
+        "lvl": 12,
+        "ability_num": 255,
+        "moves": [
+          77,
+          16,
+          60,
+          0
+        ]
+      },
+      {
+        "species": 336,
+        "lvl": 12,
+        "ability_num": 255,
+        "moves": [
+          305,
+          207,
+          242,
+          342
+        ]
+      },
+      {
+        "species": 227,
+        "lvl": 7,
+        "ability_num": 255,
+        "moves": [
+          92,
+          19,
+          211,
+          0
+        ]
+      },
+      {
+        "species": 272,
+        "lvl": 7,
+        "ability_num": 1,
+        "moves": [
+          92,
+          182,
+          291,
+          240
+        ]
+      },
+      {
+        "species": 169,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          92,
+          109,
+          212,
+          44
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          92,
+          325,
+          101,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 58,
+        "lvl": 13,
+        "ability_num": 255,
+        "moves": [
+          172,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 37,
+        "lvl": 13,
+        "ability_num": 255,
+        "moves": [
+          261,
+          53,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 219,
+        "lvl": 11,
+        "ability_num": 1,
+        "moves": [
+          53,
+          157,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 11,
+        "ability_num": 255,
+        "moves": [
+          261,
+          98,
+          53,
+          0
+        ]
+      },
+      {
+        "species": 308,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          7,
+          136,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 110,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          261,
+          53,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          261,
+          109,
+          212,
+          325
+        ]
+      },
+      {
+        "species": 229,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          53,
+          44,
+          76,
+          315
+        ]
+      }
+    ],
+    [
+      {
+        "species": 206,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          180,
+          92,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 354,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          288,
+          261,
+          101,
+          0
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          288,
+          180,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          288,
+          261,
+          315,
+          0
+        ]
+      },
+      {
+        "species": 359,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          44,
+          332,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          261,
+          182,
+          92,
+          247
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          288,
+          92,
+          180,
+          0
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          288,
+          180,
+          101,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 93,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          101,
+          85,
+          188,
+          0
+        ]
+      },
+      {
+        "species": 358,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          38,
+          92,
+          94,
+          182
+        ]
+      },
+      {
+        "species": 338,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          89,
+          157,
+          126,
+          92
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          94,
+          180,
+          247,
+          220
+        ]
+      },
+      {
+        "species": 344,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          89,
+          246,
+          120,
+          94
+        ]
+      },
+      {
+        "species": 110,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          188,
+          120,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 330,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          89,
+          242,
+          337,
+          225
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          85,
+          94,
+          202,
+          101
+        ]
+      }
+    ],
+    [
+      {
+        "species": 50,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          157,
+          163,
+          91,
+          0
+        ]
+      },
+      {
+        "species": 328,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          157,
+          89,
+          202,
+          0
+        ]
+      },
+      {
+        "species": 360,
+        "lvl": 8,
+        "ability_num": 0,
+        "moves": [
+          194,
+          150,
+          68,
+          243
+        ]
+      },
+      {
+        "species": 50,
+        "lvl": 8,
+        "ability_num": 1,
+        "moves": [
+          89,
+          157,
+          222,
+          92
+        ]
+      },
+      {
+        "species": 328,
+        "lvl": 6,
+        "ability_num": 1,
+        "moves": [
+          157,
+          89,
+          202,
+          182
+        ]
+      },
+      {
+        "species": 360,
+        "lvl": 6,
+        "ability_num": 0,
+        "moves": [
+          68,
+          243,
+          194,
+          0
+        ]
+      },
+      {
+        "species": 202,
+        "lvl": 5,
+        "ability_num": 0,
+        "moves": [
+          68,
+          243,
+          194,
+          0
+        ]
+      },
+      {
+        "species": 51,
+        "lvl": 5,
+        "ability_num": 1,
+        "moves": [
+          157,
+          188,
+          89,
+          182
+        ]
+      }
+    ],
+    [
+      {
+        "species": 362,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          58,
+          242,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 215,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          58,
+          306,
+          180,
+          0
+        ]
+      },
+      {
+        "species": 87,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          59,
+          38,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 221,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          58,
+          89,
+          92,
+          0
+        ]
+      },
+      {
+        "species": 124,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          59,
+          142,
+          94,
+          0
+        ]
+      },
+      {
+        "species": 91,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          58,
+          57,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 365,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          59,
+          34,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 131,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          47,
+          34,
+          58,
+          94
+        ]
+      }
+    ],
+    [
+      {
+        "species": 110,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          120,
+          188,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 101,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          120,
+          85,
+          205,
+          0
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          194,
+          122,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 76,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          120,
+          182,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 204,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          153,
+          38,
+          202,
+          0
+        ]
+      },
+      {
+        "species": 338,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          153,
+          83,
+          149,
+          0
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          153,
+          92,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 275,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          153,
+          202,
+          76,
+          182
+        ]
+      }
+    ],
+    [
+      {
+        "species": 202,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          68,
+          243,
+          219,
+          194
+        ]
+      },
+      {
+        "species": 375,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          89,
+          92,
+          188,
+          94
+        ]
+      },
+      {
+        "species": 103,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          121,
+          94,
+          95,
+          0
+        ]
+      },
+      {
+        "species": 199,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          247,
+          57,
+          58,
+          53
+        ]
+      },
+      {
+        "species": 178,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          109,
+          247,
+          94,
+          211
+        ]
+      },
+      {
+        "species": 65,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          94,
+          7,
+          8,
+          92
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          94,
+          85,
+          57,
+          58
+        ]
+      },
+      {
+        "species": 196,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          94,
+          91,
+          247,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 76,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          120,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 208,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          231,
+          242,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 139,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          57,
+          341,
+          246,
+          0
+        ]
+      },
+      {
+        "species": 337,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          95,
+          149,
+          153,
+          0
+        ]
+      },
+      {
+        "species": 213,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          92,
+          182,
+          35,
+          0
+        ]
+      },
+      {
+        "species": 348,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          246,
+          182,
+          332,
+          0
+        ]
+      },
+      {
+        "species": 346,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          188,
+          202,
+          109,
+          0
+        ]
+      },
+      {
+        "species": 142,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          63,
+          157,
+          44,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 62,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          66,
+          264,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 297,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          252,
+          57,
+          264,
+          0
+        ]
+      },
+      {
+        "species": 286,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          147,
+          264,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 308,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          9,
+          7,
+          8,
+          264
+        ]
+      },
+      {
+        "species": 107,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          9,
+          7,
+          8,
+          264
+        ]
+      },
+      {
+        "species": 106,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          25,
+          264,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 214,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          224,
+          89,
+          264,
+          157
+        ]
+      },
+      {
+        "species": 68,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          157,
+          89,
+          264,
+          69
+        ]
+      }
+    ],
+    [
+      {
+        "species": 195,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          240,
+          57,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 357,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          241,
+          76,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 247,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          201,
+          89,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 131,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          258,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 332,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          201,
+          202,
+          76,
+          0
+        ]
+      },
+      {
+        "species": 136,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          241,
+          53,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 365,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          258,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 130,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          240,
+          87,
+          56,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 204,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          153,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 213,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          92,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 49,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          318,
+          77,
+          79,
+          94
+        ]
+      },
+      {
+        "species": 212,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          98,
+          232,
+          210,
+          228
+        ]
+      },
+      {
+        "species": 214,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          224,
+          280,
+          89,
+          157
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          153,
+          89,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 348,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          352,
+          182,
+          157,
+          0
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          247,
+          92,
+          180,
+          288
+        ]
+      }
+    ],
+    [
+      {
+        "species": 302,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          101,
+          94,
+          332,
+          0
+        ]
+      },
+      {
+        "species": 215,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          58,
+          269,
+          185,
+          98
+        ]
+      },
+      {
+        "species": 342,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          152,
+          58,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 275,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          153,
+          247,
+          332,
+          202
+        ]
+      },
+      {
+        "species": 332,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          92,
+          202,
+          302,
+          0
+        ]
+      },
+      {
+        "species": 359,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          44,
+          182,
+          163,
+          0
+        ]
+      },
+      {
+        "species": 229,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          315,
+          242,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 197,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          94,
+          247,
+          231,
+          98
+        ]
+      }
+    ],
+    [
+      {
+        "species": 224,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          190,
+          58,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 87,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          352,
+          58,
+          29,
+          0
+        ]
+      },
+      {
+        "species": 279,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          182,
+          48,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 195,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          89,
+          317,
+          57,
+          0
+        ]
+      },
+      {
+        "species": 272,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          182,
+          76,
+          92,
+          58
+        ]
+      },
+      {
+        "species": 199,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          94,
+          29,
+          207,
+          0
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          352,
+          85,
+          109,
+          59
+        ]
+      },
+      {
+        "species": 9,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          56,
+          44,
+          58,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "species": 355,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          101,
+          261,
+          247,
+          182
+        ]
+      },
+      {
+        "species": 93,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          92,
+          180,
+          95,
+          247
+        ]
+      },
+      {
+        "species": 354,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          247,
+          180,
+          261,
+          0
+        ]
+      },
+      {
+        "species": 200,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          195,
+          180,
+          212,
+          0
+        ]
+      },
+      {
+        "species": 302,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          247,
+          212,
+          91,
+          101
+        ]
+      },
+      {
+        "species": 356,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          261,
+          92,
+          247,
+          0
+        ]
+      },
+      {
+        "species": 292,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          247,
+          180,
+          288,
+          182
+        ]
+      },
+      {
+        "species": 94,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          94,
+          194,
+          180,
+          101
+        ]
+      }
+    ],
+    [
+      {
+        "species": 303,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          242,
+          92,
+          58,
+          0
+        ]
+      },
+      {
+        "species": 82,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          85,
+          86,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 208,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          88,
+          38,
+          89,
+          0
+        ]
+      },
+      {
+        "species": 212,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          232,
+          163,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 205,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          153,
+          92,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 227,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          211,
+          92,
+          19,
+          182
+        ]
+      },
+      {
+        "species": 306,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          89,
+          36,
+          57,
+          58
+        ]
+      },
+      {
+        "species": 376,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          89,
+          94,
+          247,
+          280
+        ]
+      }
+    ],
+    [
+      {
+        "species": 148,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          86,
+          92,
+          58,
+          0
+        ]
+      },
+      {
+        "species": 329,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          89,
+          225,
+          242,
+          211
+        ]
+      },
+      {
+        "species": 334,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          89,
+          337,
+          47,
+          182
+        ]
+      },
+      {
+        "species": 330,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          89,
+          337,
+          126,
+          0
+        ]
+      },
+      {
+        "species": 142,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          89,
+          157,
+          337,
+          0
+        ]
+      },
+      {
+        "species": 130,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          89,
+          57,
+          37,
+          44
+        ]
+      },
+      {
+        "species": 230,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          56,
+          58,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 6,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          53,
+          264,
+          126,
+          231
+        ]
+      }
+    ],
+    [
+      {
+        "species": 59,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          126,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 62,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          56,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 26,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          87,
+          86,
+          21,
+          0
+        ]
+      },
+      {
+        "species": 134,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          57,
+          58,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 135,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          85,
+          42,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 136,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          53,
+          44,
+          0,
+          0
+        ]
+      },
+      {
+        "species": 38,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          53,
+          261,
+          182,
+          0
+        ]
+      },
+      {
+        "species": 121,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          58,
+          57,
+          85,
+          94
+        ]
+      }
+    ],
+    [
+      {
+        "species": 115,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          63,
+          53,
+          57,
+          146
+        ]
+      },
+      {
+        "species": 277,
+        "lvl": 10,
+        "ability_num": 255,
+        "moves": [
+          332,
+          63,
+          92,
+          0
+        ]
+      },
+      {
+        "species": 217,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          63,
+          89,
+          264,
+          182
+        ]
+      },
+      {
+        "species": 233,
+        "lvl": 8,
+        "ability_num": 255,
+        "moves": [
+          60,
+          63,
+          247,
+          58
+        ]
+      },
+      {
+        "species": 128,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          89,
+          63,
+          57,
+          85
+        ]
+      },
+      {
+        "species": 22,
+        "lvl": 6,
+        "ability_num": 255,
+        "moves": [
+          63,
+          19,
+          119,
+          182
+        ]
+      },
+      {
+        "species": 143,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          63,
+          34,
+          247,
+          89
+        ]
+      },
+      {
+        "species": 289,
+        "lvl": 5,
+        "ability_num": 255,
+        "moves": [
+          63,
+          89,
+          247,
+          58
+        ]
+      }
+    ]
+  ],
+  "requirements": [
+    {
+      "type": 10,
+      "moves": [
+        34,
+        78,
+        86,
+        122,
+        137,
+        192,
+        209,
+        225,
+        395,
+        435,
+        609,
+        677,
+        681,
+        825
+      ],
+      "abilities": [
+        9
+      ]
+    },
+    {
+      "type": 10,
+      "moves": [
+        40,
+        123,
+        124,
+        188,
+        398,
+        441,
+        824,
+        77,
+        92,
+        139,
+        305,
+        624,
+        635
+      ],
+      "abilities": [
+        38
+      ]
+    },
+    {
+      "type": 10,
+      "moves": [
+        261,
+        436,
+        503,
+        517,
+        545,
+        551,
+        592,
+        682,
+        735,
+        743,
+        776,
+        822
+      ],
+      "abilities": [
+        49
+      ]
+    },
+    {
+      "type": 10,
+      "moves": [
+        288,
+        180,
+        754
+      ],
+      "abilities": [
+        46
+      ]
+    },
+    {
+      "type": 10,
+      "abilities": [
+        26
+      ]
+    },
+    {
+      "type": 10,
+      "abilities": [
+        23,
+        71
+      ]
+    },
+    {
+      "type": 16
+    },
+    {
+      "type": 10,
+      "moves": [
+        120,
+        153,
+        730
+      ]
+    },
+    {
+      "type": 15
+    },
+    {
+      "type": 6
+    },
+    {
+      "type": 2
+    },
+    {
+      "type": 10,
+      "moves": [
+        240,
+        201,
+        258,
+        241
+      ],
+      "abilities": [
+        245,
+        2,
+        117,
+        70,
+        45
+      ]
+    },
+    {
+      "type": 7
+    },
+    {
+      "type": 18
+    },
+    {
+      "type": 12
+    },
+    {
+      "type": 8
+    },
+    {
+      "type": 9
+    },
+    {
+      "type": 17
+    },
+    {
+      "type": 10,
+      "evo_items": [
+        211,
+        212,
+        213
+      ]
+    },
+    {
+      "type": 1,
+      "moves": [
+        63,
+        416,
+        37,
+        34,
+        38
+      ]
+    }
+  ]
+}

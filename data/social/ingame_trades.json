@@ -1,0 +1,388 @@
+{
+  "trades": [
+    {
+      "nickname": "SITOT",
+      "species": 273,
+      "ivs": [
+        5,
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "ability_num": 1,
+      "ot_id": 38726,
+      "conditions": [
+        30,
+        5,
+        5,
+        5,
+        5
+      ],
+      "personality": 132,
+      "held_item": 515,
+      "mail_num": 255,
+      "ot_name": "QUICO",
+      "sheen": 10,
+      "requested_species": 280
+    },
+    {
+      "nickname": "PUSLE",
+      "species": 311,
+      "ivs": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "ot_id": 73996,
+      "conditions": [
+        5,
+        5,
+        30,
+        5,
+        5
+      ],
+      "personality": 111,
+      "held_item": 203,
+      "mail_num": 0,
+      "ot_name": "RENATO",
+      "sheen": 10,
+      "requested_species": 313
+    },
+    {
+      "nickname": "HORSI",
+      "species": 116,
+      "ivs": [
+        5,
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "ot_id": 46285,
+      "conditions": [
+        5,
+        5,
+        5,
+        5,
+        30
+      ],
+      "personality": 127,
+      "held_item": 204,
+      "mail_num": 1,
+      "ot_name": "SERGIO",
+      "sheen": 10,
+      "requested_species": 371
+    },
+    {
+      "nickname": "MEOWOW",
+      "species": 52,
+      "ivs": [
+        4,
+        5,
+        4,
+        5,
+        4,
+        4
+      ],
+      "ot_id": 91481,
+      "conditions": [
+        5,
+        5,
+        5,
+        30,
+        5
+      ],
+      "personality": 139,
+      "held_item": 210,
+      "mail_num": 2,
+      "ot_name": "ISA",
+      "ot_gender": 1,
+      "sheen": 10,
+      "requested_species": 300
+    },
+    {
+      "nickname": "MIMIEN",
+      "species": 122,
+      "ivs": [
+        20,
+        15,
+        17,
+        24,
+        23,
+        22
+      ],
+      "ot_id": 1985,
+      "conditions": [
+        5,
+        5,
+        5,
+        30,
+        5
+      ],
+      "personality": 40110,
+      "mail_num": 255,
+      "ot_name": "REYLEY",
+      "sheen": 10,
+      "requested_species": 63
+    },
+    {
+      "nickname": "ZYNX",
+      "species": 124,
+      "ivs": [
+        18,
+        17,
+        18,
+        22,
+        25,
+        21
+      ],
+      "ot_id": 36728,
+      "conditions": [
+        5,
+        30,
+        5,
+        5,
+        5
+      ],
+      "personality": 1233792541,
+      "held_item": 209,
+      "mail_num": 3,
+      "ot_name": "DONTAE",
+      "sheen": 10,
+      "requested_species": 61
+    },
+    {
+      "nickname": "MR. NIDO",
+      "species": 32,
+      "ivs": [
+        19,
+        25,
+        18,
+        22,
+        22,
+        15
+      ],
+      "ot_id": 63184,
+      "conditions": [
+        30,
+        5,
+        5,
+        5,
+        5
+      ],
+      "personality": 1284967326,
+      "held_item": 137,
+      "mail_num": 255,
+      "ot_name": "SAIGE",
+      "ot_gender": 1,
+      "sheen": 10,
+      "requested_species": 29
+    },
+    {
+      "nickname": "CH'DING",
+      "species": 83,
+      "ivs": [
+        20,
+        25,
+        21,
+        24,
+        15,
+        20
+      ],
+      "ot_id": 8810,
+      "conditions": [
+        30,
+        5,
+        5,
+        5,
+        5
+      ],
+      "personality": 353977303,
+      "held_item": 393,
+      "mail_num": 255,
+      "ot_name": "ELYSSA",
+      "sheen": 10,
+      "requested_species": 21
+    },
+    {
+      "nickname": "NINO",
+      "species": 33,
+      "ivs": [
+        19,
+        18,
+        25,
+        22,
+        15,
+        22
+      ],
+      "ot_id": 13637,
+      "conditions": [
+        5,
+        5,
+        5,
+        5,
+        30
+      ],
+      "personality": 15649305,
+      "mail_num": 255,
+      "ot_name": "TURNER",
+      "sheen": 10,
+      "requested_species": 30
+    },
+    {
+      "nickname": "MARC",
+      "species": 108,
+      "ivs": [
+        24,
+        19,
+        21,
+        15,
+        23,
+        21
+      ],
+      "ot_id": 1239,
+      "conditions": [
+        5,
+        5,
+        5,
+        5,
+        30
+      ],
+      "personality": 1158875307,
+      "mail_num": 255,
+      "ot_name": "HADEN",
+      "sheen": 10,
+      "requested_species": 80
+    },
+    {
+      "nickname": "ESPHERE",
+      "species": 101,
+      "ivs": [
+        19,
+        16,
+        18,
+        25,
+        25,
+        19
+      ],
+      "ability_num": 1,
+      "ot_id": 50298,
+      "conditions": [
+        30,
+        5,
+        5,
+        5,
+        5
+      ],
+      "personality": 104075286,
+      "mail_num": 255,
+      "ot_name": "CLIFTON",
+      "sheen": 10,
+      "requested_species": 26
+    },
+    {
+      "nickname": "TANGENY",
+      "species": 114,
+      "ivs": [
+        22,
+        17,
+        25,
+        16,
+        23,
+        20
+      ],
+      "ot_id": 60042,
+      "conditions": [
+        5,
+        5,
+        30,
+        5,
+        5
+      ],
+      "personality": 1551363322,
+      "held_item": 143,
+      "mail_num": 255,
+      "ot_name": "NORMA",
+      "ot_gender": 1,
+      "sheen": 10,
+      "requested_species": 48
+    },
+    {
+      "nickname": "SEELOR",
+      "species": 86,
+      "ivs": [
+        24,
+        15,
+        22,
+        16,
+        23,
+        22
+      ],
+      "ot_id": 9853,
+      "conditions": [
+        5,
+        5,
+        5,
+        5,
+        30
+      ],
+      "personality": 1210887305,
+      "mail_num": 255,
+      "ot_name": "GARETT",
+      "sheen": 10,
+      "requested_species": 77
+    }
+  ],
+  "mail": [
+    [
+      4102,
+      4658,
+      4143,
+      311,
+      3072,
+      313,
+      4096,
+      4102,
+      3643
+    ],
+    [
+      2561,
+      4096,
+      5662,
+      371,
+      1075,
+      5649,
+      6159,
+      116,
+      5184
+    ],
+    [
+      2065,
+      4139,
+      300,
+      10804,
+      3094,
+      4151,
+      4128,
+      1048,
+      3107
+    ],
+    [
+      3613,
+      4128,
+      5147,
+      124,
+      3072,
+      4102,
+      5183,
+      4143,
+      4137
+    ]
+  ]
+}

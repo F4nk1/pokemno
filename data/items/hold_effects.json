@@ -1,0 +1,273 @@
+{
+  "0": {},
+  "1": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "10": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "100": {},
+  "101": {
+    "on_target_after_hit": true
+  },
+  "102": {
+    "on_target_after_hit": true
+  },
+  "103": {},
+  "104": {},
+  "105": {
+    "on_target_after_hit": true
+  },
+  "106": {
+    "on_target_after_hit": true
+  },
+  "107": {
+    "on_target_after_hit": true
+  },
+  "108": {},
+  "109": {},
+  "11": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "110": {},
+  "111": {
+    "on_switch_in": true,
+    "on_effect": true
+  },
+  "112": {},
+  "113": {},
+  "114": {},
+  "115": {},
+  "116": {},
+  "117": {
+    "on_switch_in": true,
+    "on_effect": true
+  },
+  "118": {
+    "on_attacker_after_hit": true
+  },
+  "119": {},
+  "12": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "120": {
+    "on_attacker_after_hit": true
+  },
+  "121": {},
+  "122": {},
+  "123": {
+    "mirror_herb": true
+  },
+  "124": {},
+  "125": {},
+  "126": {},
+  "127": {
+    "on_effect": true,
+    "booster_energy": true
+  },
+  "128": {},
+  "129": {
+    "on_switch_in": true
+  },
+  "13": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "14": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "15": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "16": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "17": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "18": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "19": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "2": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "20": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "21": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "22": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "23": {
+    "white_herb": true,
+    "white_herb_end_turn": true,
+    "on_fling": true
+  },
+  "24": {},
+  "25": {},
+  "26": {},
+  "27": {},
+  "28": {
+    "on_target_after_hit": true,
+    "on_attacker_after_hit": true,
+    "on_fling": true
+  },
+  "29": {},
+  "3": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "30": {
+    "on_attacker_after_hit": true
+  },
+  "31": {
+    "on_switch_in": true
+  },
+  "32": {},
+  "33": {},
+  "34": {},
+  "35": {},
+  "36": {},
+  "37": {},
+  "38": {},
+  "39": {},
+  "4": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "40": {},
+  "41": {
+    "leftovers": true
+  },
+  "42": {},
+  "43": {},
+  "44": {
+    "life_orb_shell_bell": true
+  },
+  "45": {},
+  "46": {},
+  "47": {},
+  "48": {},
+  "49": {},
+  "5": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "50": {},
+  "51": {},
+  "52": {},
+  "53": {},
+  "54": {},
+  "55": {},
+  "56": {},
+  "57": {},
+  "58": {},
+  "59": {},
+  "6": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "60": {
+    "life_orb_shell_bell": true
+  },
+  "61": {},
+  "62": {},
+  "63": {},
+  "64": {},
+  "65": {},
+  "66": {},
+  "67": {},
+  "68": {
+    "orbs": true
+  },
+  "69": {
+    "orbs": true
+  },
+  "7": {
+    "on_switch_in": true,
+    "on_attacker_after_hit": true
+  },
+  "70": {
+    "on_target_after_hit": true,
+    "orbs": true
+  },
+  "71": {},
+  "72": {
+    "leftovers": true
+  },
+  "73": {},
+  "74": {},
+  "75": {},
+  "76": {},
+  "77": {},
+  "78": {},
+  "79": {
+    "on_target_after_hit": true
+  },
+  "8": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "80": {},
+  "81": {},
+  "82": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "83": {
+    "on_switch_in": true,
+    "on_hp_threshold": true
+  },
+  "84": {},
+  "85": {
+    "on_target_after_hit": true
+  },
+  "86": {
+    "on_target_after_hit": true
+  },
+  "87": {
+    "kee_maranga_berry": true
+  },
+  "88": {
+    "kee_maranga_berry": true
+  },
+  "89": {},
+  "9": {
+    "on_switch_in": true,
+    "on_status_change": true
+  },
+  "90": {},
+  "91": {},
+  "92": {},
+  "93": {},
+  "94": {},
+  "95": {
+    "on_target_after_hit": true
+  },
+  "96": {
+    "on_switch_in": true,
+    "on_target_after_hit": true
+  },
+  "97": {},
+  "98": {},
+  "99": {}
+}

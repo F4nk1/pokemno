@@ -1,0 +1,7533 @@
+[
+  {
+    "mode": 0,
+    "num_trainers": 8,
+    "num_floors": 4,
+    "checksum": 335365,
+    "floors": [
+      {
+        "trainer_num_1": 17,
+        "trainer_num_2": 18,
+        "trainers": [
+          {
+            "name": "ALAINA",
+            "facility_class": 12,
+            "speech_before": [
+              4122,
+              3618,
+              1566,
+              7720,
+              4641,
+              65535
+            ],
+            "speech_win": [
+              4132,
+              3590,
+              4108,
+              3603,
+              4641,
+              65535
+            ],
+            "speech_lose": [
+              7695,
+              4107,
+              3617,
+              8223,
+              9387,
+              65535
+            ],
+            "speech_after": [
+              7712,
+              4147,
+              1565,
+              1107,
+              7712,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 200,
+                "held_item": 459,
+                "moves": [
+                  247,
+                  94,
+                  85,
+                  109
+                ],
+                "evs": [
+                  0,
+                  155,
+                  0,
+                  255,
+                  100,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "nickname": "MISDREAVUS",
+                "friendship": 255
+              },
+              {
+                "species": 338,
+                "held_item": 469,
+                "moves": [
+                  94,
+                  53,
+                  157,
+                  347
+                ],
+                "evs": [
+                  200,
+                  0,
+                  100,
+                  0,
+                  110,
+                  100
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "personality": 15,
+                "nickname": "SOLROCK",
+                "friendship": 255
+              },
+              {
+                "species": 344,
+                "held_item": 473,
+                "moves": [
+                  89,
+                  94,
+                  247,
+                  58
+                ],
+                "evs": [
+                  255,
+                  0,
+                  135,
+                  0,
+                  0,
+                  120
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "personality": 12,
+                "nickname": "CLAYDOL",
+                "friendship": 255
+              },
+              {
+                "species": 110,
+                "held_item": 569,
+                "moves": [
+                  188,
+                  247,
+                  218,
+                  194
+                ],
+                "evs": [
+                  110,
+                  200,
+                  0,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "personality": 128,
+                "nickname": "WEEZING"
+              },
+              {
+                "species": 337,
+                "held_item": 469,
+                "moves": [
+                  94,
+                  58,
+                  157,
+                  347
+                ],
+                "evs": [
+                  200,
+                  0,
+                  100,
+                  0,
+                  110,
+                  100
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "personality": 15,
+                "nickname": "LUNATONE",
+                "friendship": 255
+              },
+              {
+                "species": 330,
+                "held_item": 442,
+                "moves": [
+                  89,
+                  337,
+                  242,
+                  53
+                ],
+                "evs": [
+                  0,
+                  155,
+                  0,
+                  255,
+                  100,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  24,
+                  24,
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "personality": 131,
+                "nickname": "FLYGON",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "ALFONSI",
+            "facility_class": 46,
+            "speech_before": [
+              7712,
+              3604,
+              4137,
+              3606,
+              6691,
+              65535
+            ],
+            "speech_win": [
+              7181,
+              3604,
+              4099,
+              9776,
+              3100,
+              65535
+            ],
+            "speech_lose": [
+              4099,
+              3590,
+              3604,
+              4123,
+              3603,
+              65535
+            ],
+            "speech_after": [
+              3073,
+              3590,
+              7712,
+              4147,
+              6691,
+              3072
+            ],
+            "mons": [
+              {
+                "species": 364,
+                "held_item": 430,
+                "moves": [
+                  59,
+                  301,
+                  227,
+                  258
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "SEALEO",
+                "friendship": 255
+              },
+              {
+                "species": 181,
+                "held_item": 428,
+                "moves": [
+                  87,
+                  86,
+                  178,
+                  113
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "AMPHAROS",
+                "friendship": 255
+              },
+              {
+                "species": 67,
+                "held_item": 431,
+                "moves": [
+                  223,
+                  189,
+                  68,
+                  184
+                ],
+                "evs": [
+                  255,
+                  255,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 78,
+                "nickname": "MACHOKE",
+                "friendship": 255
+              },
+              {
+                "species": 136,
+                "held_item": 426,
+                "moves": [
+                  126,
+                  44,
+                  98,
+                  28
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 40,
+                "nickname": "FLAREON",
+                "friendship": 255
+              },
+              {
+                "species": 82,
+                "held_item": 428,
+                "moves": [
+                  192,
+                  86,
+                  103,
+                  319
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "nickname": "MAGNETON",
+                "friendship": 255
+              },
+              {
+                "species": 127,
+                "held_item": 462,
+                "moves": [
+                  12,
+                  280,
+                  207,
+                  185
+                ],
+                "evs": [
+                  200,
+                  0,
+                  155,
+                  0,
+                  0,
+                  155
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 133,
+                "nickname": "PINSIR",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs1NSYmGxwdJSY6OzU7CDE7LCwsKyQkJCQsOzssOwgtOzs7Oys7Ozs7NTs1NTsIMzsyITArOzIhMCs7LCs7CDM1Ozs7LDU7OzsrOzsrOwg0LDsyITArMjA7KzIwLDsIMTU7OzU7LDs7NSw7OzU1CDEsMjArMjA1OysyITAsLAgxNTs7Kzs7KzssOzU7OzsIMSwyMCsyMCs7MjArMjA7CDE1NTUrOzsrOzs1Kzs1NQgxKywsLDIwKzIwLCw7LCwIMSs7OzU7Oys7OzU7Ozs7CDEsMjArOzssMjAsMjA7NQgxOzs7LDs7Ozs7Ozs7OywICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            16357,
+            1025,
+            48621,
+            33829,
+            57277,
+            545,
+            32383,
+            2369,
+            32637,
+            2321,
+            32759,
+            16641,
+            31225,
+            2051,
+            65535
+          ],
+          "trainer_coords": [
+            27,
+            45
+          ],
+          "trainer_directions": 33,
+          "trainer_ranges": 33
+        }
+      },
+      {
+        "trainer_num_1": 19,
+        "trainer_num_2": 20,
+        "trainers": [
+          {
+            "name": "TEODORO",
+            "facility_class": 10,
+            "speech_before": [
+              3588,
+              4098,
+              3584,
+              1595,
+              3598,
+              1131
+            ],
+            "speech_win": [
+              3132,
+              3132,
+              3132,
+              3132,
+              3122,
+              3122
+            ],
+            "speech_lose": [
+              4132,
+              3590,
+              3611,
+              9499,
+              5642,
+              8207
+            ],
+            "speech_after": [
+              3604,
+              4154,
+              3636,
+              9479,
+              7707,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 307,
+                "held_item": 469,
+                "moves": [
+                  264,
+                  182,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "personality": 128,
+                "nickname": "MEDITITE",
+                "friendship": 255
+              },
+              {
+                "species": 214,
+                "held_item": 469,
+                "moves": [
+                  264,
+                  182,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "ability_num": 1,
+                "personality": 128,
+                "nickname": "HERACROSS",
+                "friendship": 255
+              },
+              {
+                "species": 237,
+                "held_item": 473,
+                "moves": [
+                  264,
+                  182,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "personality": 3,
+                "nickname": "HITMONTOP",
+                "friendship": 255
+              },
+              {
+                "species": 66,
+                "held_item": 569,
+                "moves": [
+                  264,
+                  279,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "personality": 78,
+                "nickname": "MACHOP",
+                "friendship": 255
+              },
+              {
+                "species": 127,
+                "held_item": 569,
+                "moves": [
+                  264,
+                  279,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "personality": 128,
+                "nickname": "PINSIR",
+                "friendship": 255
+              },
+              {
+                "species": 107,
+                "held_item": 469,
+                "moves": [
+                  264,
+                  279,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "personality": 3,
+                "nickname": "HITMONCHAN",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "JAIDA",
+            "facility_class": 2,
+            "speech_before": [
+              4149,
+              7684,
+              3590,
+              4149,
+              3590,
+              6678
+            ],
+            "speech_win": [
+              4149,
+              3590,
+              6678,
+              3598,
+              3631,
+              2608
+            ],
+            "speech_lose": [
+              3074,
+              4156,
+              6678,
+              3603,
+              7711,
+              3075
+            ],
+            "speech_after": [
+              4132,
+              3590,
+              4128,
+              3584,
+              3618,
+              2608
+            ],
+            "mons": [
+              {
+                "species": 37,
+                "held_item": 522,
+                "moves": [
+                  261,
+                  109,
+                  39,
+                  315
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "VULPIX",
+                "friendship": 255
+              },
+              {
+                "species": 312,
+                "held_item": 469,
+                "moves": [
+                  86,
+                  204,
+                  227,
+                  209
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 140,
+                "nickname": "MINUN",
+                "friendship": 255
+              },
+              {
+                "species": 315,
+                "held_item": 522,
+                "moves": [
+                  92,
+                  73,
+                  230,
+                  202
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "ROSELIA",
+                "friendship": 255
+              },
+              {
+                "species": 122,
+                "held_item": 523,
+                "moves": [
+                  219,
+                  115,
+                  113,
+                  94
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 130,
+                "nickname": "MR. MIME",
+                "friendship": 255
+              },
+              {
+                "species": 311,
+                "held_item": 523,
+                "moves": [
+                  240,
+                  113,
+                  270,
+                  87
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 5,
+                "nickname": "PLUSLE",
+                "friendship": 255
+              },
+              {
+                "species": 175,
+                "held_item": 523,
+                "moves": [
+                  113,
+                  115,
+                  266,
+                  118
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 55,
+                "nickname": "TOGEPI",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "0dXV1dnZGxwdxcbO1dvVCNHLxMTb28TExMzMzMvbywjRy9vbFxcX29vb29vL28sI0cvb1RcXF9XV1dXfy9vLCNHL28sXFx/Ly8TE28vbywjRy9vL29vEy8vf1dXL28sI0cvby9vb28vL28TEy9vLCNHL28vb29vLy9XV38vbywjRy9vL29vby8vExNvL28sI0cvby9vb28vL39XVy9vLCNHL28vb29vExNvExMTbywjRy9vLm5ubm5ub29XV1csI0cTby9vb29vbm9vLy8vLCNHb28vb29vb25vby8vLywjR29vE29vb29ub28TExMQICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            29691,
+            16395,
+            16395,
+            20971,
+            21387,
+            20923,
+            20875,
+            20971,
+            20875,
+            20923,
+            20483,
+            20511,
+            4127,
+            4127,
+            65535
+          ],
+          "trainer_coords": [
+            180,
+            233
+          ],
+          "trainer_directions": 3,
+          "trainer_ranges": 53
+        }
+      },
+      {
+        "trainer_num_1": 21,
+        "trainer_num_2": 22,
+        "trainers": [
+          {
+            "name": "SALVA",
+            "facility_class": 66,
+            "speech_before": [
+              4149,
+              3590,
+              5676,
+              9763,
+              3084,
+              65535
+            ],
+            "speech_win": [
+              3074,
+              4156,
+              5676,
+              3614,
+              9763,
+              3075
+            ],
+            "speech_lose": [
+              7690,
+              4149,
+              2604,
+              4657,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3074,
+              3609,
+              4132,
+              3597,
+              3628,
+              3075
+            ],
+            "mons": [
+              {
+                "species": 134,
+                "held_item": 469,
+                "moves": [
+                  114,
+                  270,
+                  321,
+                  352
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 55,
+                "nickname": "VAPOREON"
+              },
+              {
+                "species": 85,
+                "held_item": 465,
+                "moves": [
+                  114,
+                  161,
+                  269,
+                  259
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 138,
+                "nickname": "DODRIO"
+              },
+              {
+                "species": 139,
+                "held_item": 462,
+                "moves": [
+                  114,
+                  56,
+                  321,
+                  213
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 20,
+                "nickname": "OMASTAR",
+                "friendship": 255
+              },
+              {
+                "species": 108,
+                "held_item": 515,
+                "moves": [
+                  187,
+                  156,
+                  189,
+                  207
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 8,
+                "nickname": "LICKITUNG",
+                "friendship": 255
+              },
+              {
+                "species": 80,
+                "held_item": 472,
+                "moves": [
+                  187,
+                  189,
+                  207,
+                  133
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 148,
+                "nickname": "SLOWBRO"
+              },
+              {
+                "species": 264,
+                "held_item": 522,
+                "moves": [
+                  187,
+                  156,
+                  189,
+                  207
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  20,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 8,
+                "nickname": "LINOONE",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "VERO",
+            "facility_class": 2,
+            "speech_before": [
+              4108,
+              3613,
+              9479,
+              3587,
+              3613,
+              1036
+            ],
+            "speech_win": [
+              4108,
+              5123,
+              3605,
+              4122,
+              1036,
+              65535
+            ],
+            "speech_lose": [
+              4122,
+              1036,
+              3594,
+              4097,
+              4616,
+              65535
+            ],
+            "speech_after": [
+              3073,
+              4097,
+              3610,
+              4632,
+              7707,
+              3072
+            ],
+            "mons": [
+              {
+                "species": 300,
+                "held_item": 469,
+                "moves": [
+                  244,
+                  38,
+                  247,
+                  231
+                ],
+                "evs": [
+                  0,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 203,
+                "nickname": "SKITTY",
+                "friendship": 255
+              },
+              {
+                "species": 308,
+                "held_item": 462,
+                "moves": [
+                  244,
+                  136,
+                  25,
+                  157
+                ],
+                "evs": [
+                  252,
+                  6,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 13,
+                "nickname": "MEDICHAM"
+              },
+              {
+                "species": 234,
+                "held_item": 473,
+                "moves": [
+                  244,
+                  216,
+                  89,
+                  247
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "STANTLER"
+              },
+              {
+                "species": 31,
+                "held_item": 569,
+                "moves": [
+                  276,
+                  44,
+                  204,
+                  260
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  20,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "NIDOQUEEN"
+              },
+              {
+                "species": 38,
+                "held_item": 569,
+                "moves": [
+                  315,
+                  98,
+                  180,
+                  39
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 215,
+                "nickname": "NINETALES",
+                "friendship": 255
+              },
+              {
+                "species": 6,
+                "held_item": 569,
+                "moves": [
+                  315,
+                  251,
+                  184,
+                  45
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 40,
+                "nickname": "CHARIZARD",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTU1NSYmExQVOCYuNTU7CGljZGRkZHFxcXJkZGRjcwhpY3Nzc3Nzc3Nzc3NzY3MIaWNzc3Nzc3Nzc3Nzc2NzCGljQ0FAQUJBQUpCQUFjcwhpY3Nzc3Nzc3Nkc3NzY3MIaWNBQ0tDQ0FCQkBBQGNzCGljc3Nkc3Nzc3Nzc3NjcwhpY0FAQkJBQUJKQkFCY3MIaWNzc3Nzc3NzZHNzc2NzCGljQUJBQ0tBQUFAQ0FjcwhpY3Nzc3Nkc3Nzc3NzY3MIaWNBQENBQkJBSkJBQmNzCGlkc3Nzc3Nzc2Rzc3NkcwhpQ0NBQkJBQ0FBQEJBQnMIaUJzc3Nzc3Nzc3Nzc0JzCA==",
+          "collision_data": [
+            897,
+            31805,
+            16389,
+            16389,
+            16389,
+            16453,
+            16389,
+            18437,
+            16389,
+            16453,
+            16389,
+            16901,
+            16389,
+            16453,
+            1,
+            1
+          ],
+          "trainer_coords": [
+            37,
+            41
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 51
+        }
+      },
+      {
+        "trainer_num_1": 23,
+        "trainer_num_2": 24,
+        "trainers": [
+          {
+            "name": "GRUNO",
+            "facility_class": 30,
+            "speech_before": [
+              4162,
+              4126,
+              3590,
+              1565,
+              3133,
+              65535
+            ],
+            "speech_win": [
+              5642,
+              3618,
+              1088,
+              3642,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              5642,
+              3618,
+              1088,
+              3641,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              7712,
+              4147,
+              6149,
+              7194,
+              65535,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 65,
+                "held_item": 570,
+                "moves": [
+                  285,
+                  7,
+                  8,
+                  115
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 65,
+                "nickname": "ALAKAZAM",
+                "friendship": 255
+              },
+              {
+                "species": 242,
+                "held_item": 472,
+                "moves": [
+                  285,
+                  121,
+                  85,
+                  47
+                ],
+                "evs": [
+                  0,
+                  0,
+                  255,
+                  0,
+                  155,
+                  100
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "BLISSEY",
+                "friendship": 255
+              },
+              {
+                "species": 326,
+                "held_item": 435,
+                "moves": [
+                  285,
+                  94,
+                  109,
+                  156
+                ],
+                "evs": [
+                  110,
+                  0,
+                  200,
+                  0,
+                  200,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 140,
+                "nickname": "GRUMPIG",
+                "friendship": 255
+              },
+              {
+                "species": 282,
+                "held_item": 569,
+                "moves": [
+                  285,
+                  138,
+                  95,
+                  182
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "GARDEVOIR",
+                "friendship": 255
+              },
+              {
+                "species": 49,
+                "held_item": 459,
+                "moves": [
+                  285,
+                  324,
+                  79,
+                  92
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 128,
+                "nickname": "VENOMOTH",
+                "friendship": 255
+              },
+              {
+                "species": 196,
+                "held_item": 522,
+                "moves": [
+                  285,
+                  60,
+                  129,
+                  213
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 15,
+                "nickname": "ESPEON",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "CRISTILA",
+            "facility_class": 13,
+            "speech_before": [
+              3611,
+              5123,
+              1025,
+              4158,
+              3602,
+              9531
+            ],
+            "speech_win": [
+              3604,
+              4154,
+              3613,
+              1562,
+              3598,
+              1025
+            ],
+            "speech_lose": [
+              1575,
+              3611,
+              1025,
+              3590,
+              4099,
+              7690
+            ],
+            "speech_after": [
+              1025,
+              7712,
+              4107,
+              3586,
+              9446,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 110,
+                "held_item": 432,
+                "moves": [
+                  92,
+                  188,
+                  108,
+                  114
+                ],
+                "evs": [
+                  255,
+                  255,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "WEEZING",
+                "friendship": 255
+              },
+              {
+                "species": 44,
+                "held_item": 429,
+                "moves": [
+                  80,
+                  235,
+                  241,
+                  76
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 140,
+                "nickname": "GLOOM",
+                "friendship": 255
+              },
+              {
+                "species": 89,
+                "held_item": 459,
+                "moves": [
+                  103,
+                  50,
+                  188,
+                  151
+                ],
+                "evs": [
+                  255,
+                  255,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "MUK",
+                "friendship": 255
+              },
+              {
+                "species": 357,
+                "held_item": 460,
+                "moves": [
+                  241,
+                  76,
+                  230,
+                  332
+                ],
+                "evs": [
+                  0,
+                  120,
+                  0,
+                  255,
+                  135,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 131,
+                "nickname": "TROPIUS",
+                "friendship": 255
+              },
+              {
+                "species": 182,
+                "held_item": 464,
+                "moves": [
+                  230,
+                  80,
+                  78,
+                  188
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 6,
+                "nickname": "BELLOSSOM",
+                "friendship": 255
+              },
+              {
+                "species": 154,
+                "held_item": 429,
+                "moves": [
+                  75,
+                  34,
+                  73,
+                  235
+                ],
+                "evs": [
+                  0,
+                  200,
+                  0,
+                  110,
+                  200,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 31,
+                "nickname": "MEGANIUM",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7OzkmGxwdJTk6Ozs7CB8XFxcXKyQkJCs7Ozs7OwgzFxcXFys7OzsrNTU7NTUIMxcXFxcrOzs7KywsOywsCDMXHxcXKzs7OysXFxcXFwg0FywXFys7OzssFxcXFxcIFxcXFxcsOzs7OxcXFxcXCB8XFxcXHxc7OzsXFxcXFwgzFxcXFys7Ozs1HxcXHxcINBcXFxcrOzs7Kyw7OysXCBcXFx8XKzs7OysXFxcsFwgfFxcsFys7OzsrFzsfOxcIMxcXFxcrOzs7Kxc7KzsXCDMXFxcXKzU1NSsXOyw7Fwg0FxcXFywsLCwsFxcXFxcICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            1985,
+            33857,
+            33911,
+            33857,
+            42049,
+            1025,
+            1,
+            33793,
+            33893,
+            1093,
+            5185,
+            33865,
+            33865,
+            34753,
+            65535
+          ],
+          "trainer_coords": [
+            71,
+            167
+          ],
+          "trainer_directions": 1,
+          "trainer_ranges": 51
+        }
+      }
+    ]
+  },
+  {
+    "mode": 1,
+    "num_trainers": 8,
+    "num_floors": 4,
+    "checksum": 347157,
+    "floors": [
+      {
+        "trainer_num_1": 41,
+        "trainer_num_2": 42,
+        "trainers": [
+          {
+            "name": "TIRENO",
+            "facility_class": 32,
+            "speech_before": [
+              3618,
+              9945,
+              7174,
+              4154,
+              3084,
+              65535
+            ],
+            "speech_win": [
+              3614,
+              1561,
+              4107,
+              3611,
+              8199,
+              9945
+            ],
+            "speech_lose": [
+              1582,
+              4107,
+              3614,
+              9945,
+              3589,
+              3628
+            ],
+            "speech_after": [
+              8227,
+              3620,
+              3614,
+              2057,
+              3587,
+              7698
+            ],
+            "mons": [
+              {
+                "species": 225,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  150,
+                  258,
+                  182
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 138,
+                "nickname": "DELIBIRD",
+                "friendship": 255
+              },
+              {
+                "species": 35,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  322,
+                  113,
+                  236
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 13,
+                "nickname": "CLEFAIRY",
+                "friendship": 255
+              },
+              {
+                "species": 25,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  45,
+                  39,
+                  97
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 13,
+                "nickname": "PIKACHU",
+                "friendship": 255
+              },
+              {
+                "species": 183,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  111,
+                  39,
+                  203
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 138,
+                "nickname": "MARILL",
+                "friendship": 255
+              },
+              {
+                "species": 39,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  47,
+                  50,
+                  156
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 13,
+                "nickname": "JIGGLYPUFF",
+                "friendship": 255
+              },
+              {
+                "species": 176,
+                "held_item": 523,
+                "moves": [
+                  217,
+                  204,
+                  186,
+                  273
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 38,
+                "nickname": "TOGETIC",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "ELISIA",
+            "facility_class": 19,
+            "speech_before": [
+              3074,
+              6168,
+              3614,
+              8201,
+              9332,
+              3075
+            ],
+            "speech_win": [
+              4132,
+              3590,
+              4108,
+              8226,
+              3597,
+              1576
+            ],
+            "speech_lose": [
+              3614,
+              9332,
+              5642,
+              3610,
+              4617,
+              65535
+            ],
+            "speech_after": [
+              3073,
+              7699,
+              4621,
+              3590,
+              4097,
+              3072
+            ],
+            "mons": [
+              {
+                "species": 40,
+                "held_item": 425,
+                "moves": [
+                  205,
+                  111,
+                  47,
+                  138
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 193,
+                "nickname": "WIGGLYTUFF",
+                "friendship": 255
+              },
+              {
+                "species": 302,
+                "held_item": 425,
+                "moves": [
+                  310,
+                  185,
+                  197,
+                  109
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 135,
+                "nickname": "SABLEYE",
+                "friendship": 255
+              },
+              {
+                "species": 326,
+                "held_item": 425,
+                "moves": [
+                  60,
+                  277,
+                  340,
+                  248
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 10,
+                "nickname": "GRUMPIG",
+                "friendship": 255
+              },
+              {
+                "species": 222,
+                "held_item": 425,
+                "moves": [
+                  61,
+                  350,
+                  115,
+                  113
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 18,
+                "nickname": "CORSOLA",
+                "friendship": 255
+              },
+              {
+                "species": 366,
+                "held_item": 425,
+                "moves": [
+                  250,
+                  334,
+                  203,
+                  109
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 10,
+                "nickname": "CLAMPERL",
+                "friendship": 255
+              },
+              {
+                "species": 121,
+                "held_item": 425,
+                "moves": [
+                  291,
+                  196,
+                  129,
+                  285
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 10,
+                "nickname": "STARMIE",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVODk6Ozs7CEBBQUFBQUJDQ0NDQ0BBQQhA+0NBQUFCQENBQkJC+0EIQEH7QUFBQkBDQUND+0BBCEBBQftDQUJAQ0ND+0FAQQhAQUFBQkJCQENDQ0FBQEEIQEFBQf7+/vv+/v5BQUBBCEBBQUH+/v77/v7+QUFAQQhAQUJB/vv7+/v7/kFBQEEIQEFBQf7+/vv+/v5BQUBBCEBBQUH+/v77/v7+QUFAQQhAQkFDQ0NBQEJCQkJBQEEIQEBB+0FBQUFBQUH7QUBBCEBA+0NDQUFBQkJCQvtAQQhA+0NDQUFDQ0NDQ0ND+0EIQEJCQkJCQkJCQkJCQkJCCA==",
+          "collision_data": [
+            897,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "trainer_coords": [
+            133,
+            137
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 51
+        }
+      },
+      {
+        "trainer_num_1": 43,
+        "trainer_num_2": 44,
+        "trainers": [
+          {
+            "name": "BELANA",
+            "facility_class": 55,
+            "speech_before": [
+              3074,
+              4126,
+              1568,
+              3589,
+              1542,
+              3075
+            ],
+            "speech_win": [
+              10259,
+              3590,
+              4126,
+              3110,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              10259,
+              3590,
+              4122,
+              3092,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3613,
+              7717,
+              3587,
+              3627,
+              526,
+              4154
+            ],
+            "mons": [
+              {
+                "species": 39,
+                "held_item": 459,
+                "moves": [
+                  47,
+                  304,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "nickname": "JIGGLYPUFF",
+                "friendship": 255
+              },
+              {
+                "species": 124,
+                "held_item": 459,
+                "moves": [
+                  195,
+                  313,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "nickname": "JYNX",
+                "friendship": 255
+              },
+              {
+                "species": 295,
+                "held_item": 459,
+                "moves": [
+                  336,
+                  304,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 150,
+                "nickname": "EXPLOUD",
+                "friendship": 255
+              },
+              {
+                "species": 359,
+                "held_item": 459,
+                "moves": [
+                  14,
+                  163,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 150,
+                "nickname": "ABSOL",
+                "friendship": 255
+              },
+              {
+                "species": 17,
+                "held_item": 459,
+                "moves": [
+                  297,
+                  332,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 150,
+                "nickname": "PIDGEOTTO",
+                "friendship": 255
+              },
+              {
+                "species": 334,
+                "held_item": 459,
+                "moves": [
+                  349,
+                  332,
+                  213,
+                  0
+                ],
+                "evs": [
+                  85,
+                  85,
+                  85,
+                  85,
+                  85,
+                  85
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "nickname": "ALTARIA",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "CELTO",
+            "facility_class": 5,
+            "speech_before": [
+              4128,
+              3584,
+              3631,
+              6656,
+              65535,
+              65535
+            ],
+            "speech_win": [
+              3074,
+              4098,
+              3584,
+              4129,
+              6656,
+              3075
+            ],
+            "speech_lose": [
+              4109,
+              3586,
+              3617,
+              9431,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3588,
+              4147,
+              3584,
+              3628,
+              3586,
+              6656
+            ],
+            "mons": [
+              {
+                "species": 358,
+                "held_item": 469,
+                "moves": [
+                  253,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 13,
+                "nickname": "CHIMECHO",
+                "friendship": 255
+              },
+              {
+                "species": 293,
+                "held_item": 469,
+                "moves": [
+                  253,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 13,
+                "nickname": "WHISMUR",
+                "friendship": 255
+              },
+              {
+                "species": 193,
+                "held_item": 469,
+                "moves": [
+                  253,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 138,
+                "nickname": "YANMA",
+                "friendship": 255
+              },
+              {
+                "species": 314,
+                "held_item": 459,
+                "moves": [
+                  227,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 10,
+                "nickname": "ILLUMISE",
+                "friendship": 255
+              },
+              {
+                "species": 363,
+                "held_item": 469,
+                "moves": [
+                  227,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 10,
+                "nickname": "SPHEAL",
+                "friendship": 255
+              },
+              {
+                "species": 288,
+                "held_item": 469,
+                "moves": [
+                  227,
+                  213,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 135,
+                "nickname": "VIGOROTH",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVODk6Ozs7CJGbnJZAQJablkBAlpucmwicm5ZA29tAlkDb20KWm5sIkZZA29vb29vb29vbQpacCJFC29vW1tbb1tbW29tCmwiWQtvW1tbW1tbW1tbbQpYIlkLb1tbW1tbW1tbW20KWCJZC29bW1tbW1tbW1ttClgiWQtvb1tbW1tbW1tvbQpYIkZZC29vW1tbW1tvbQpabCJGblkLb29bW1tvbQpabnAicm5uWQtvb1tvbQpabm5sIlpubm5ZB29vbQpabm5yWCNaWnJublkHbQpabm5uW1gic1pabnJuWQJabnJuW1pwICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            65535
+          ],
+          "trainer_coords": [
+            131,
+            139
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 119
+        }
+      },
+      {
+        "trainer_num_1": 45,
+        "trainer_num_2": 46,
+        "trainers": [
+          {
+            "name": "RIQUE",
+            "facility_class": 21,
+            "speech_before": [
+              4147,
+              3618,
+              1576,
+              4641,
+              65535,
+              65535
+            ],
+            "speech_win": [
+              3614,
+              1558,
+              7707,
+              3590,
+              5642,
+              4641
+            ],
+            "speech_lose": [
+              3131,
+              7712,
+              4098,
+              3584,
+              1542,
+              7176
+            ],
+            "speech_after": [
+              3074,
+              3590,
+              4122,
+              8226,
+              1558,
+              3075
+            ],
+            "mons": [
+              {
+                "species": 194,
+                "held_item": 524,
+                "moves": [
+                  240,
+                  281,
+                  57,
+                  114
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  6,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 140,
+                "nickname": "WOOPER",
+                "friendship": 255
+              },
+              {
+                "species": 60,
+                "held_item": 525,
+                "moves": [
+                  57,
+                  58,
+                  54,
+                  95
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  6,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 3,
+                "nickname": "POLIWAG",
+                "friendship": 255
+              },
+              {
+                "species": 54,
+                "held_item": 527,
+                "moves": [
+                  95,
+                  57,
+                  50,
+                  69
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "PSYDUCK",
+                "friendship": 255
+              },
+              {
+                "species": 112,
+                "held_item": 433,
+                "moves": [
+                  89,
+                  222,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 150,
+                "nickname": "RHYDON"
+              },
+              {
+                "species": 111,
+                "held_item": 433,
+                "moves": [
+                  89,
+                  222,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "RHYHORN"
+              },
+              {
+                "species": 104,
+                "held_item": 433,
+                "moves": [
+                  89,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 128,
+                "nickname": "CUBONE"
+              }
+            ]
+          },
+          {
+            "name": "FENELA",
+            "facility_class": 19,
+            "speech_before": [
+              3611,
+              1074,
+              1034,
+              3604,
+              4154,
+              3591
+            ],
+            "speech_win": [
+              3611,
+              1074,
+              1034,
+              4107,
+              3618,
+              9998
+            ],
+            "speech_lose": [
+              4128,
+              3618,
+              9998,
+              3589,
+              3639,
+              526
+            ],
+            "speech_after": [
+              3611,
+              1074,
+              1034,
+              3604,
+              5696,
+              4634
+            ],
+            "mons": [
+              {
+                "species": 81,
+                "held_item": 428,
+                "moves": [
+                  87,
+                  192,
+                  209,
+                  84
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 140,
+                "nickname": "MAGNEMITE",
+                "friendship": 255
+              },
+              {
+                "species": 125,
+                "held_item": 428,
+                "moves": [
+                  87,
+                  85,
+                  9,
+                  351
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 65,
+                "nickname": "ELECTABUZZ",
+                "friendship": 255
+              },
+              {
+                "species": 180,
+                "held_item": 428,
+                "moves": [
+                  87,
+                  85,
+                  351,
+                  84
+                ],
+                "evs": [
+                  250,
+                  0,
+                  0,
+                  0,
+                  130,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "nickname": "FLAAFFY",
+                "friendship": 255
+              },
+              {
+                "species": 343,
+                "held_item": 425,
+                "moves": [
+                  153,
+                  120,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "BALTOY"
+              },
+              {
+                "species": 204,
+                "held_item": 425,
+                "moves": [
+                  153,
+                  120,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "PINECO"
+              },
+              {
+                "species": 100,
+                "held_item": 425,
+                "moves": [
+                  153,
+                  120,
+                  0,
+                  0
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 128,
+                "nickname": "VOLTORB"
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5GxwdODk6Ozs7CJGbm5ubm4SEhJqbm5ubmwgXsqGhoaGhoaGhobAXsqEIF7sXFxcXFxcXFxe7FxcXCBeyoaGhoaGhoaGhsBeyoQgXFxe7FxcXFxe7FxcXFxcIF7KhoaGhoaGhoaGwF7KhCBcXuxcXFxe7FxcXFxcXFwgXsqGhoaGhoaGhobAXsqEIFxcXFxe7FxcXF7sXFxcXCBeyoaGhoaGhoaGhsBeyoQgXFxcXFxcXFxe7Fxe7FxcIF7KhoaGhoaGhoaGwF7KhCBcXFxe7FxcXFxcXFxcXFwgXsqGhoaGhoaGhobAXsqEIF7u7u7u7u7u7u7u7F7u7CA==",
+          "collision_data": [
+            897,
+            897,
+            32759,
+            1,
+            32759,
+            1,
+            32759,
+            1,
+            32759,
+            1,
+            32759,
+            1,
+            32759,
+            1,
+            32759,
+            1
+          ],
+          "trainer_coords": [
+            25,
+            30
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 68
+        }
+      },
+      {
+        "trainer_num_1": 47,
+        "trainer_num_2": 48,
+        "trainers": [
+          {
+            "name": "FINTIA",
+            "facility_class": 42,
+            "speech_before": [
+              2561,
+              5662,
+              3596,
+              3584,
+              3614,
+              1117
+            ],
+            "speech_win": [
+              3074,
+              3590,
+              7712,
+              4108,
+              4655,
+              3075
+            ],
+            "speech_lose": [
+              4132,
+              3590,
+              4109,
+              3610,
+              1040,
+              65535
+            ],
+            "speech_after": [
+              3614,
+              1117,
+              4107,
+              3614,
+              8199,
+              9840
+            ],
+            "mons": [
+              {
+                "species": 201,
+                "held_item": 429,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  30,
+                  31,
+                  30,
+                  31,
+                  30,
+                  31
+                ],
+                "personality": 514,
+                "nickname": "UNOWN",
+                "friendship": 255
+              },
+              {
+                "species": 201,
+                "held_item": 427,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  30,
+                  31,
+                  31,
+                  30,
+                  30,
+                  31
+                ],
+                "personality": 65537,
+                "nickname": "UNOWN",
+                "friendship": 255
+              },
+              {
+                "species": 201,
+                "held_item": 431,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  30,
+                  30,
+                  30,
+                  30,
+                  30,
+                  30
+                ],
+                "personality": 258,
+                "nickname": "UNOWN",
+                "friendship": 255
+              },
+              {
+                "species": 327,
+                "held_item": 522,
+                "moves": [
+                  298,
+                  146,
+                  347,
+                  226
+                ],
+                "evs": [
+                  110,
+                  0,
+                  200,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 2298386447,
+                "nickname": "SPINDA",
+                "friendship": 255
+              },
+              {
+                "species": 311,
+                "held_item": 459,
+                "moves": [
+                  270,
+                  85,
+                  97,
+                  226
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "PLUSLE",
+                "friendship": 255
+              },
+              {
+                "species": 313,
+                "held_item": 523,
+                "moves": [
+                  270,
+                  324,
+                  76,
+                  236
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "VOLBEAT",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "FRANCISCO",
+            "facility_class": 41,
+            "speech_before": [
+              3604,
+              4154,
+              6678,
+              3605,
+              1565,
+              7721
+            ],
+            "speech_win": [
+              3074,
+              4109,
+              2613,
+              3587,
+              1582,
+              3075
+            ],
+            "speech_lose": [
+              2561,
+              7712,
+              5709,
+              7712,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3115,
+              3118,
+              3115,
+              65535,
+              65535,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 327,
+                "held_item": 522,
+                "moves": [
+                  298,
+                  146,
+                  347,
+                  226
+                ],
+                "evs": [
+                  110,
+                  0,
+                  200,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3800563864,
+                "nickname": "SPINDA",
+                "friendship": 255
+              },
+              {
+                "species": 312,
+                "held_item": 459,
+                "moves": [
+                  270,
+                  85,
+                  97,
+                  226
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 140,
+                "nickname": "MINUN",
+                "friendship": 255
+              },
+              {
+                "species": 314,
+                "held_item": 523,
+                "moves": [
+                  270,
+                  273,
+                  85,
+                  236
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "ILLUMISE",
+                "friendship": 255
+              },
+              {
+                "species": 201,
+                "held_item": 426,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  30,
+                  31,
+                  30,
+                  30,
+                  30,
+                  31
+                ],
+                "personality": 770,
+                "nickname": "UNOWN",
+                "friendship": 255
+              },
+              {
+                "species": 201,
+                "held_item": 433,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  255,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  30,
+                  31,
+                  31,
+                  30,
+                  30
+                ],
+                "personality": 515,
+                "nickname": "UNOWN",
+                "friendship": 255
+              },
+              {
+                "species": 201,
+                "held_item": 435,
+                "moves": [
+                  237,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  30,
+                  30,
+                  31,
+                  31
+                ],
+                "personality": 769,
+                "nickname": "UNOWN",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVODk6Ozs7CGlAbUFzQV5BcUJFRUVFRQhDc2RzQ3Nkc0FzRUVFRUUIZUBzQm1Cc0JtQkVFRUVFCGxzQXNkc0BzZHNAc0JzQQhpQG1Bc0BtQ3NDbUJzQm0IQHNkc0NzZHNBc2RzQXNkCGVCc0JtQXNAbUJzQW1Ccwhsc0FzZHNCc2RzQnNkc0IIaUBtQXNBbUJzQ21Bc0NtCEBzZHNDc2RzQ3Nkc0JzZAhlQnNCbUNzQm1Cc0FtQHMIbHNAc2RzQXNkc0JzZHNCCGlAbUJzQm1Dc0BtQXNAbQhAc2RzQHNkc0BzZHNDc2QICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            1,
+            8705,
+            1,
+            34945,
+            1,
+            8739,
+            1,
+            34953,
+            1,
+            8739,
+            1,
+            34953,
+            1,
+            8739,
+            65535
+          ],
+          "trainer_coords": [
+            42,
+            46
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 51
+        }
+      }
+    ]
+  },
+  {
+    "mode": 2,
+    "num_trainers": 8,
+    "num_floors": 4,
+    "checksum": 414451,
+    "floors": [
+      {
+        "trainer_num_1": 49,
+        "trainer_num_2": 50,
+        "trainers": [
+          {
+            "name": "MELENIA",
+            "facility_class": 69,
+            "speech_before": [
+              3087,
+              3087,
+              3087,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_win": [
+              3101,
+              3107,
+              3107,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              3131,
+              3131,
+              3131,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3094,
+              4097,
+              1107,
+              3590,
+              4622,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 192,
+                "held_item": 521,
+                "moves": [
+                  80,
+                  320,
+                  113,
+                  241
+                ],
+                "evs": [
+                  255,
+                  0,
+                  155,
+                  0,
+                  0,
+                  100
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "nickname": "SUNFLORA",
+                "friendship": 255
+              },
+              {
+                "species": 114,
+                "held_item": 462,
+                "moves": [
+                  202,
+                  79,
+                  133,
+                  241
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  0,
+                  255
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 145,
+                "nickname": "TANGELA",
+                "friendship": 255
+              },
+              {
+                "species": 3,
+                "held_item": 472,
+                "moves": [
+                  76,
+                  89,
+                  235,
+                  241
+                ],
+                "evs": [
+                  100,
+                  110,
+                  100,
+                  0,
+                  100,
+                  100
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 31,
+                "nickname": "VENUSAUR",
+                "friendship": 255
+              },
+              {
+                "species": 171,
+                "held_item": 521,
+                "moves": [
+                  209,
+                  352,
+                  109,
+                  240
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "LANTURN",
+                "friendship": 255
+              },
+              {
+                "species": 310,
+                "held_item": 469,
+                "moves": [
+                  85,
+                  29,
+                  44,
+                  240
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "MANECTRIC",
+                "friendship": 255
+              },
+              {
+                "species": 243,
+                "held_item": 459,
+                "moves": [
+                  87,
+                  242,
+                  46,
+                  240
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "RAIKOU",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "BERNAR",
+            "facility_class": 26,
+            "speech_before": [
+              7712,
+              4118,
+              1582,
+              3618,
+              5167,
+              1576
+            ],
+            "speech_win": [
+              5642,
+              3617,
+              1561,
+              5166,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              4109,
+              3617,
+              2613,
+              8214,
+              3605,
+              1040
+            ],
+            "speech_after": [
+              4109,
+              8224,
+              9545,
+              65535,
+              65535,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 369,
+                "held_item": 462,
+                "moves": [
+                  246,
+                  352,
+                  300,
+                  240
+                ],
+                "evs": [
+                  155,
+                  0,
+                  100,
+                  0,
+                  0,
+                  255
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 47,
+                "nickname": "RELICANTH",
+                "friendship": 255
+              },
+              {
+                "species": 55,
+                "held_item": 405,
+                "moves": [
+                  57,
+                  60,
+                  280,
+                  240
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "GOLDUCK",
+                "friendship": 255
+              },
+              {
+                "species": 9,
+                "held_item": 473,
+                "moves": [
+                  56,
+                  44,
+                  243,
+                  240
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 40,
+                "nickname": "BLASTOISE",
+                "friendship": 255
+              },
+              {
+                "species": 219,
+                "held_item": 462,
+                "moves": [
+                  257,
+                  157,
+                  182,
+                  241
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  0,
+                  255
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 147,
+                "nickname": "MAGCARGO",
+                "friendship": 255
+              },
+              {
+                "species": 78,
+                "held_item": 465,
+                "moves": [
+                  126,
+                  340,
+                  98,
+                  241
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "RAPIDASH",
+                "friendship": 255
+              },
+              {
+                "species": 146,
+                "held_item": 459,
+                "moves": [
+                  143,
+                  332,
+                  46,
+                  241
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "MOLTRES",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "8fX79ebmGxQV+Pn6+/v7CPHr++vs7Oz55u719fX19Qjx6/vr+5ub++vs7Ozs7OsI8ev765vb25vs+/X19fvrCPHr++v1lZX19fXr7Ov76wjt6/vs7Ozs7Ozs6/vr++sI9Ov79fX19fX19ev76/vrCPHr++vs7Ozs7Ozs++v77Ajx6/vr+/X19fX19fXr9fsI8ez76/vs7Ozs7Ozs7Ov7CPH19ev19fX19fX19fvr+wjx7Ozs7Ozs7Ozs7Ov76/sI8fX19fX19fX19fXr++v7CPHs7Ozs7Ozs7Ozs7Pvs+wjx+/v7+/v7+/v7+/v7+/sICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            24065,
+            20735,
+            20611,
+            20539,
+            24555,
+            49195,
+            24555,
+            20489,
+            22525,
+            4101,
+            32757,
+            21,
+            32757,
+            1,
+            65535
+          ],
+          "trainer_coords": [
+            52,
+            55
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 34
+        }
+      },
+      {
+        "trainer_num_1": 51,
+        "trainer_num_2": 52,
+        "trainers": [
+          {
+            "name": "ARANO",
+            "facility_class": 14,
+            "speech_before": [
+              4121,
+              3590,
+              4108,
+              5125,
+              3607,
+              4121
+            ],
+            "speech_win": [
+              4108,
+              5125,
+              1033,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              4122,
+              3603,
+              3587,
+              9821,
+              7194,
+              65535
+            ],
+            "speech_after": [
+              4109,
+              5170,
+              3587,
+              5663,
+              9821,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 235,
+                "held_item": 471,
+                "moves": [
+                  89,
+                  247,
+                  332,
+                  286
+                ],
+                "evs": [
+                  252,
+                  6,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 138,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              },
+              {
+                "species": 235,
+                "held_item": 515,
+                "moves": [
+                  156,
+                  86,
+                  53,
+                  286
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 135,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              },
+              {
+                "species": 235,
+                "held_item": 462,
+                "moves": [
+                  298,
+                  199,
+                  329,
+                  153
+                ],
+                "evs": [
+                  252,
+                  6,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 13,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              },
+              {
+                "species": 235,
+                "held_item": 471,
+                "moves": [
+                  94,
+                  57,
+                  85,
+                  286
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 10,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              },
+              {
+                "species": 235,
+                "held_item": 472,
+                "moves": [
+                  92,
+                  182,
+                  261,
+                  286
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 10,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              },
+              {
+                "species": 235,
+                "held_item": 462,
+                "moves": [
+                  298,
+                  199,
+                  329,
+                  194
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 138,
+                "nickname": "SMEARGLE",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "LUCA",
+            "facility_class": 17,
+            "speech_before": [
+              3609,
+              1554,
+              4122,
+              3602,
+              1045,
+              65535
+            ],
+            "speech_win": [
+              4122,
+              1045,
+              3605,
+              3591,
+              7694,
+              65535
+            ],
+            "speech_lose": [
+              3074,
+              3590,
+              7712,
+              4122,
+              1045,
+              3075
+            ],
+            "speech_after": [
+              4122,
+              1045,
+              3594,
+              4108,
+              3610,
+              4617
+            ],
+            "mons": [
+              {
+                "species": 120,
+                "held_item": 472,
+                "moves": [
+                  293,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "ability_num": 1,
+                "personality": 10,
+                "nickname": "STARYU",
+                "friendship": 255
+              },
+              {
+                "species": 52,
+                "held_item": 462,
+                "moves": [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 13,
+                "nickname": "MEOWTH",
+                "friendship": 255
+              },
+              {
+                "species": 257,
+                "held_item": 459,
+                "moves": [
+                  299,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 40,
+                "nickname": "BLAZIKEN",
+                "friendship": 255
+              },
+              {
+                "species": 104,
+                "held_item": 394,
+                "moves": [
+                  155,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  0,
+                  0,
+                  252
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "ability_num": 1,
+                "personality": 22,
+                "nickname": "CUBONE",
+                "friendship": 255
+              },
+              {
+                "species": 15,
+                "held_item": 473,
+                "moves": [
+                  41,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "personality": 138,
+                "nickname": "BEEDRILL",
+                "friendship": 255
+              },
+              {
+                "species": 20,
+                "held_item": 469,
+                "moves": [
+                  162,
+                  0,
+                  0,
+                  0
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "ability_num": 1,
+                "personality": 13,
+                "nickname": "RATICATE",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7OzkmGxwdJTk6Ozs7CC07Ozs1LCMkIyw1Ozs7OwiUh5uHjIeLh4yHjIeVh5sIkY+bj5uPjI+bj5uPjI+VCI2XlZebl5WXlZebl5uXjAiUh4yHm4eMh4uHm5ubh5sIkY+bj5WPm4+Mj5WblY+bCJGXlZeMl5WXlZeMm4yXlQiRh4yHm4eMh4uHm4eVh4wIjY+bj5WPm4+Mj5uPjI+bCJSXlZeMl5uXlZeVl5uXmwiRh4yHlYeVh4uHjIebh5sIkY+Vj4uPjI+Mj5uPlY+bCJGXjJeMl5uXm5ebl4uXmwiRm5ubm5ubm5ubm5uMm5sICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            1985,
+            35489,
+            521,
+            21847,
+            41601,
+            129,
+            23917,
+            8835,
+            137,
+            56661,
+            8353,
+            2689,
+            32093,
+            9,
+            65535
+          ],
+          "trainer_coords": [
+            105,
+            109
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 51
+        }
+      },
+      {
+        "trainer_num_1": 53,
+        "trainer_num_2": 54,
+        "trainers": [
+          {
+            "name": "BREIDEN",
+            "facility_class": 43,
+            "speech_before": [
+              5670,
+              3602,
+              3597,
+              3627,
+              526,
+              65535
+            ],
+            "speech_win": [
+              5670,
+              3597,
+              3627,
+              526,
+              3589,
+              1542
+            ],
+            "speech_lose": [
+              5670,
+              3590,
+              7712,
+              7174,
+              3630,
+              1541
+            ],
+            "speech_after": [
+              5670,
+              3590,
+              4149,
+              3590,
+              6678,
+              1107
+            ],
+            "mons": [
+              {
+                "species": 5,
+                "held_item": 426,
+                "moves": [
+                  83,
+                  82,
+                  53,
+                  163
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  25,
+                  25,
+                  25,
+                  25,
+                  25,
+                  25
+                ],
+                "personality": 50,
+                "nickname": "CHARMELEON",
+                "friendship": 100
+              },
+              {
+                "species": 8,
+                "held_item": 427,
+                "moves": [
+                  56,
+                  130,
+                  240,
+                  182
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  25,
+                  25,
+                  25,
+                  25,
+                  25,
+                  25
+                ],
+                "nickname": "WARTORTLE",
+                "friendship": 100
+              },
+              {
+                "species": 2,
+                "held_item": 429,
+                "moves": [
+                  76,
+                  235,
+                  74,
+                  230
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  6,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  25,
+                  25,
+                  25,
+                  25,
+                  25,
+                  25
+                ],
+                "nickname": "IVYSAUR",
+                "friendship": 100
+              },
+              {
+                "species": 153,
+                "held_item": 429,
+                "moves": [
+                  76,
+                  219,
+                  113,
+                  34
+                ],
+                "evs": [
+                  250,
+                  130,
+                  0,
+                  0,
+                  130,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  25,
+                  25,
+                  25,
+                  25,
+                  25,
+                  25
+                ],
+                "personality": 50,
+                "nickname": "BAYLEEF",
+                "friendship": 100
+              },
+              {
+                "species": 159,
+                "held_item": 427,
+                "moves": [
+                  184,
+                  163,
+                  56,
+                  103
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  25,
+                  25,
+                  25,
+                  25,
+                  25,
+                  25
+                ],
+                "personality": 3,
+                "nickname": "CROCONAW",
+                "friendship": 100
+              },
+              {
+                "species": 156,
+                "held_item": 426,
+                "moves": [
+                  98,
+                  53,
+                  172,
+                  129
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 40,
+                "nickname": "QUILAVA",
+                "friendship": 100
+              }
+            ]
+          },
+          {
+            "name": "ANIYA",
+            "facility_class": 16,
+            "speech_before": [
+              3074,
+              4126,
+              3618,
+              520,
+              526,
+              3075
+            ],
+            "speech_win": [
+              2561,
+              7708,
+              4122,
+              7694,
+              3597,
+              7695
+            ],
+            "speech_lose": [
+              4128,
+              3591,
+              1107,
+              7694,
+              3605,
+              7701
+            ],
+            "speech_after": [
+              7712,
+              4149,
+              3590,
+              1582,
+              7174,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 238,
+                "held_item": 570,
+                "moves": [
+                  58,
+                  94,
+                  186,
+                  313
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 50,
+                "nickname": "SMOOCHUM",
+                "friendship": 50
+              },
+              {
+                "species": 298,
+                "held_item": 469,
+                "moves": [
+                  57,
+                  47,
+                  240,
+                  59
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 200,
+                "nickname": "AZURILL",
+                "friendship": 50
+              },
+              {
+                "species": 239,
+                "held_item": 465,
+                "moves": [
+                  7,
+                  87,
+                  8,
+                  86
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "nickname": "ELEKID",
+                "friendship": 50
+              },
+              {
+                "species": 173,
+                "held_item": 462,
+                "moves": [
+                  25,
+                  186,
+                  47,
+                  118
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "nickname": "CLEFFA",
+                "friendship": 50
+              },
+              {
+                "species": 360,
+                "held_item": 472,
+                "moves": [
+                  227,
+                  68,
+                  243,
+                  194
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 132,
+                "nickname": "WYNAUT",
+                "friendship": 50
+              },
+              {
+                "species": 240,
+                "held_item": 471,
+                "moves": [
+                  126,
+                  109,
+                  9,
+                  112
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 15,
+                "nickname": "MAGBY",
+                "friendship": 50
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVODk6Ozs7CGlGRkZGRkZGRkZGRkZ8RghpRnpzc3N5c3NzfXNzc0YIaUZzRkZGRkZGRkZGRkZGCGlGc3N7c3xze3N6c3NzRghpRkZGRkZGRkZGRkZGekYIaUZzc3Nzc318c3xze3NGCGlGRkZGRkZ8RkZGRkZGRgiRRpubm0Y7OztGm5ubm0YIkUabm5tGOzs7Rpubm5tGCJFGm5ubRjs7O0abm5ubRgjxRkZGRkZGeEZGRkZGRkYI8Ub7+/v7+/t6+/v7+/t8CPFGRkZGRkZGRkZGRkZG+wh8+3v7evt5+7P7fft++30ICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            32763,
+            16387,
+            24575,
+            16387,
+            32763,
+            16387,
+            32511,
+            17475,
+            17475,
+            17475,
+            32511,
+            16385,
+            32765,
+            1,
+            65535
+          ],
+          "trainer_coords": [
+            150,
+            152
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 17
+        }
+      },
+      {
+        "trainer_num_1": 56,
+        "trainer_num_2": 55,
+        "trainers": [
+          {
+            "name": "DANE",
+            "facility_class": 4,
+            "speech_before": [
+              4128,
+              6708,
+              3589,
+              3639,
+              526,
+              65535
+            ],
+            "speech_win": [
+              3604,
+              4154,
+              3602,
+              6684,
+              3605,
+              1565
+            ],
+            "speech_lose": [
+              3073,
+              3639,
+              526,
+              7712,
+              4137,
+              3072
+            ],
+            "speech_after": [
+              3608,
+              6708,
+              4137,
+              3584,
+              2617,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 185,
+                "held_item": 523,
+                "moves": [
+                  157,
+                  335,
+                  92,
+                  153
+                ],
+                "evs": [
+                  100,
+                  255,
+                  0,
+                  0,
+                  0,
+                  155
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 128,
+                "nickname": "SUDOWOODO",
+                "friendship": 255
+              },
+              {
+                "species": 199,
+                "held_item": 471,
+                "moves": [
+                  57,
+                  94,
+                  59,
+                  50
+                ],
+                "evs": [
+                  255,
+                  0,
+                  255,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 140,
+                "nickname": "SLOWKING",
+                "friendship": 255
+              },
+              {
+                "species": 244,
+                "held_item": 570,
+                "moves": [
+                  53,
+                  347,
+                  83,
+                  46
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "ENTEI",
+                "friendship": 255
+              },
+              {
+                "species": 107,
+                "held_item": 469,
+                "moves": [
+                  5,
+                  197,
+                  68,
+                  327
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "HITMONCHAN",
+                "friendship": 255
+              },
+              {
+                "species": 226,
+                "held_item": 472,
+                "moves": [
+                  57,
+                  109,
+                  213,
+                  332
+                ],
+                "evs": [
+                  255,
+                  0,
+                  255,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 6,
+                "nickname": "MANTINE",
+                "friendship": 255
+              },
+              {
+                "species": 145,
+                "held_item": 459,
+                "moves": [
+                  85,
+                  65,
+                  86,
+                  97
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 24,
+                "nickname": "ZAPDOS",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "FANI",
+            "facility_class": 51,
+            "speech_before": [
+              4121,
+              1542,
+              3587,
+              3617,
+              7717,
+              65535
+            ],
+            "speech_win": [
+              3589,
+              1542,
+              3604,
+              9499,
+              3586,
+              2563
+            ],
+            "speech_lose": [
+              4128,
+              1107,
+              9499,
+              3605,
+              8226,
+              1558
+            ],
+            "speech_after": [
+              3589,
+              1595,
+              7712,
+              4149,
+              3590,
+              5694
+            ],
+            "mons": [
+              {
+                "species": 106,
+                "held_item": 469,
+                "moves": [
+                  25,
+                  170,
+                  116,
+                  136
+                ],
+                "evs": [
+                  255,
+                  255,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "HITMONLEE",
+                "friendship": 255
+              },
+              {
+                "species": 233,
+                "held_item": 471,
+                "moves": [
+                  199,
+                  59,
+                  176,
+                  94
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "PORYGON2",
+                "friendship": 255
+              },
+              {
+                "species": 245,
+                "held_item": 570,
+                "moves": [
+                  57,
+                  347,
+                  243,
+                  54
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "SUICUNE",
+                "friendship": 255
+              },
+              {
+                "species": 229,
+                "held_item": 462,
+                "moves": [
+                  53,
+                  242,
+                  46,
+                  261
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "HOUNDOOM",
+                "friendship": 255
+              },
+              {
+                "species": 234,
+                "held_item": 472,
+                "moves": [
+                  109,
+                  207,
+                  244,
+                  36
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 3,
+                "nickname": "STANTLER",
+                "friendship": 255
+              },
+              {
+                "species": 144,
+                "held_item": 430,
+                "moves": [
+                  59,
+                  329,
+                  54,
+                  332
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  15,
+                  15,
+                  15,
+                  15,
+                  15,
+                  15
+                ],
+                "personality": 15,
+                "nickname": "ARTICUNO",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "8fv7+/n5Gxwd5ebu9fv7CO319fX7++zs7Ovs7Oz7+wj07Ozs+/v7+/vr+/v7+/sI8fX19fX19fX76/v19fX1CPHr7Ozs6+zs++z77Ozs7Ajx6/v7++v79fv1+/v7+/sI8ev79fvr++v76/X19fv7CPHr++v76/vr++vs7Oz7+wjx6/vr++v76/vr+/X19fUI8ev76/vr++v76/vs7OzsCPHr++v76/vr++v7+/v7+wjx6/vr++v76/vr9fX19fsI8ez76/vs++v77Ozs7Oz7CPH7++v7+/vr+/v7+/v7+wjx+/vs+/v77Pv7+/v7+/sICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            1017,
+            61505,
+            65,
+            32607,
+            17409,
+            17729,
+            21881,
+            21825,
+            21855,
+            21825,
+            21825,
+            21885,
+            4353,
+            4353,
+            65535
+          ],
+          "trainer_coords": [
+            40,
+            91
+          ],
+          "trainer_directions": 33,
+          "trainer_ranges": 51
+        }
+      }
+    ]
+  },
+  {
+    "mode": 3,
+    "num_trainers": 8,
+    "num_floors": 4,
+    "checksum": 401215,
+    "floors": [
+      {
+        "trainer_num_1": 57,
+        "trainer_num_2": 58,
+        "trainers": [
+          {
+            "name": "ALFI",
+            "facility_class": 3,
+            "speech_before": [
+              1577,
+              3598,
+              3596,
+              1074,
+              3587,
+              526
+            ],
+            "speech_win": [
+              7174,
+              4121,
+              1565,
+              2561,
+              7712,
+              5652
+            ],
+            "speech_lose": [
+              1582,
+              4107,
+              8197,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3607,
+              4099,
+              3602,
+              7683,
+              526,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 143,
+                "held_item": 462,
+                "moves": [
+                  25,
+                  247,
+                  280,
+                  89
+                ],
+                "evs": [
+                  6,
+                  252,
+                  252,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 53,
+                "nickname": "SNORLAX",
+                "friendship": 255
+              },
+              {
+                "species": 241,
+                "held_item": 472,
+                "moves": [
+                  38,
+                  247,
+                  213,
+                  208
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "MILTANK",
+                "friendship": 255
+              },
+              {
+                "species": 217,
+                "held_item": 462,
+                "moves": [
+                  38,
+                  242,
+                  280,
+                  332
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 127,
+                "nickname": "URSARING",
+                "friendship": 255
+              },
+              {
+                "species": 289,
+                "held_item": 515,
+                "moves": [
+                  63,
+                  247,
+                  280,
+                  156
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  0,
+                  0,
+                  252
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 128,
+                "nickname": "SLAKING",
+                "friendship": 255
+              },
+              {
+                "species": 115,
+                "held_item": 472,
+                "moves": [
+                  25,
+                  247,
+                  213,
+                  252
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "KANGASKHAN",
+                "friendship": 255
+              },
+              {
+                "species": 335,
+                "held_item": 471,
+                "moves": [
+                  306,
+                  247,
+                  280,
+                  46
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 128,
+                "nickname": "ZANGOOSE",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "EDI",
+            "facility_class": 31,
+            "speech_before": [
+              3611,
+              1567,
+              7712,
+              3634,
+              4158,
+              5124
+            ],
+            "speech_win": [
+              3614,
+              1558,
+              5642,
+              1567,
+              3589,
+              3628
+            ],
+            "speech_lose": [
+              3101,
+              3088,
+              3118,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              4147,
+              5656,
+              3584,
+              2604,
+              3598,
+              7694
+            ],
+            "mons": [
+              {
+                "species": 199,
+                "held_item": 472,
+                "moves": [
+                  94,
+                  57,
+                  58,
+                  285
+                ],
+                "evs": [
+                  200,
+                  0,
+                  110,
+                  0,
+                  200,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "SLOWKING",
+                "friendship": 255
+              },
+              {
+                "species": 196,
+                "held_item": 522,
+                "moves": [
+                  94,
+                  44,
+                  347,
+                  115
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 40,
+                "nickname": "ESPEON",
+                "friendship": 255
+              },
+              {
+                "species": 121,
+                "held_item": 473,
+                "moves": [
+                  94,
+                  57,
+                  85,
+                  58
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 15,
+                "nickname": "STARMIE",
+                "friendship": 255
+              },
+              {
+                "species": 94,
+                "held_item": 522,
+                "moves": [
+                  94,
+                  85,
+                  7,
+                  8
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 15,
+                "nickname": "GENGAR",
+                "friendship": 255
+              },
+              {
+                "species": 282,
+                "held_item": 569,
+                "moves": [
+                  94,
+                  85,
+                  345,
+                  194
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 15,
+                "nickname": "GARDEVOIR",
+                "friendship": 255
+              },
+              {
+                "species": 65,
+                "held_item": 522,
+                "moves": [
+                  94,
+                  105,
+                  86,
+                  213
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 15,
+                "nickname": "ALAKAZAM",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5GxQVODk6Ozs7CDE7Ozs7Oyw5OTo7Ozs7OwgxOwgICAgIOwgICAgIOzsIaXMITU1NTdFNTU1NCGlzCEA7CFVVVVXRVVVVVQgxQQhpQQjF2dnZmtnZ2cYIQXMIaTsI1Nubc3Nzm9vMCDFzCGk7CM2bc3NEc3Ob1QgxcwhpOwjU25tzc3Ob28wIMXMIaUEI0dvb25vb29vbCEFzCEA7CAjHx9vb28fHCAgxQQhpO01NZ2fb29tnZ01NMXMIaTtVVdfX0dvb19dVVTFzCGk7OTk5OTo7Ozk5OTk6cwhpc3Nzc3Nzc3Nzc3Nzc3MICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            513,
+            16121,
+            16121,
+            16121,
+            8201,
+            12313,
+            8201,
+            12313,
+            8201,
+            12313,
+            12313,
+            15481,
+            1,
+            1,
+            65535
+          ],
+          "trainer_coords": [
+            116,
+            122
+          ],
+          "trainer_directions": 35,
+          "trainer_ranges": 85
+        }
+      },
+      {
+        "trainer_num_1": 59,
+        "trainer_num_2": 60,
+        "trainers": [
+          {
+            "name": "RODI",
+            "facility_class": 3,
+            "speech_before": [
+              7712,
+              4121,
+              1542,
+              3598,
+              9998,
+              65535
+            ],
+            "speech_win": [
+              2561,
+              4121,
+              1542,
+              3587,
+              7717,
+              7710
+            ],
+            "speech_lose": [
+              9998,
+              4107,
+              5125,
+              3612,
+              1536,
+              65535
+            ],
+            "speech_after": [
+              10269,
+              3587,
+              1576,
+              10262,
+              65535,
+              65535
+            ],
+            "mons": [
+              {
+                "species": 277,
+                "held_item": 472,
+                "moves": [
+                  332,
+                  97,
+                  263,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "SWELLOW",
+                "friendship": 255
+              },
+              {
+                "species": 68,
+                "held_item": 472,
+                "moves": [
+                  67,
+                  157,
+                  263,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "MACHAMP",
+                "friendship": 255
+              },
+              {
+                "species": 217,
+                "held_item": 472,
+                "moves": [
+                  182,
+                  157,
+                  263,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "URSARING",
+                "friendship": 255
+              },
+              {
+                "species": 99,
+                "held_item": 521,
+                "moves": [
+                  216,
+                  182,
+                  152,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 128,
+                "nickname": "KINGLER",
+                "friendship": 255
+              },
+              {
+                "species": 248,
+                "held_item": 521,
+                "moves": [
+                  157,
+                  242,
+                  89,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 128,
+                "nickname": "TYRANITAR",
+                "friendship": 255
+              },
+              {
+                "species": 149,
+                "held_item": 521,
+                "moves": [
+                  34,
+                  86,
+                  89,
+                  213
+                ],
+                "evs": [
+                  252,
+                  252,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 128,
+                "nickname": "DRAGONITE",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "CARLA",
+            "facility_class": 18,
+            "speech_before": [
+              2561,
+              3589,
+              1542,
+              7712,
+              4147,
+              9998
+            ],
+            "speech_win": [
+              2562,
+              7707,
+              4126,
+              3590,
+              5676,
+              9998
+            ],
+            "speech_lose": [
+              5642,
+              3618,
+              1576,
+              7720,
+              8204,
+              65535
+            ],
+            "speech_after": [
+              4122,
+              1107,
+              7694,
+              3590,
+              3627,
+              526
+            ],
+            "mons": [
+              {
+                "species": 135,
+                "held_item": 459,
+                "moves": [
+                  85,
+                  86,
+                  213,
+                  207
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 10,
+                "nickname": "JOLTEON",
+                "friendship": 255
+              },
+              {
+                "species": 65,
+                "held_item": 465,
+                "moves": [
+                  94,
+                  8,
+                  213,
+                  207
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 10,
+                "nickname": "ALAKAZAM",
+                "friendship": 255
+              },
+              {
+                "species": 121,
+                "held_item": 471,
+                "moves": [
+                  57,
+                  94,
+                  109,
+                  207
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 10,
+                "nickname": "STARMIE",
+                "friendship": 255
+              },
+              {
+                "species": 356,
+                "held_item": 472,
+                "moves": [
+                  228,
+                  182,
+                  213,
+                  261
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 130,
+                "nickname": "DUSCLOPS",
+                "friendship": 255
+              },
+              {
+                "species": 38,
+                "held_item": 460,
+                "moves": [
+                  315,
+                  109,
+                  261,
+                  213
+                ],
+                "evs": [
+                  6,
+                  0,
+                  0,
+                  252,
+                  252,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 210,
+                "nickname": "NINETALES",
+                "friendship": 255
+              },
+              {
+                "species": 354,
+                "held_item": 469,
+                "moves": [
+                  247,
+                  185,
+                  213,
+                  261
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 133,
+                "nickname": "BANETTE",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVODk6Ozs7CJFGRkZGRkZGRkZGRkZGeAiRRpt8m5ubfZt8m3ubepsIkUZ9RkZGRkZGRkZGRkZGCJFGm36bm5t9m36bs5ubmwiRRkZGRkZGRkZGRkZGRpsIkUabfZt8m3ubept8m5ubCJFGm0ZGRkZGRkZGRkZGRgiRRpt8m32bfpubm32bfpsIkUZGRkZGRkZGRkZGRkazCJHWlpubltbb1pabm5bWmwjWlpubltbb29vWlpubltYIlpubltbb29vb29aWm5uWCNaWm5uW1tvb29aWm5uW1giR1pabm5bW29aWm5uW1psICAgICAgICAgICAgICAgICA==",
+          "collision_data": [
+            897,
+            32765,
+            16385,
+            24575,
+            16385,
+            32765,
+            16385,
+            24575,
+            16385,
+            32765,
+            1,
+            1,
+            1,
+            1,
+            1,
+            65535
+          ],
+          "trainer_coords": [
+            167,
+            231
+          ],
+          "trainer_directions": 1,
+          "trainer_ranges": 51
+        }
+      },
+      {
+        "trainer_num_1": 61,
+        "trainer_num_2": 62,
+        "trainers": [
+          {
+            "name": "TEREN",
+            "facility_class": 9,
+            "speech_before": [
+              2059,
+              3104,
+              3133,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_win": [
+              2059,
+              2060,
+              2064,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              2059,
+              2067,
+              3115,
+              3082,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3074,
+              4107,
+              5123,
+              3636,
+              2576,
+              3075
+            ],
+            "mons": [
+              {
+                "species": 202,
+                "held_item": 472,
+                "moves": [
+                  243,
+                  68,
+                  219,
+                  227
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 148,
+                "nickname": "WOBBUFFET",
+                "friendship": 255
+              },
+              {
+                "species": 295,
+                "held_item": 515,
+                "moves": [
+                  304,
+                  68,
+                  156,
+                  157
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 133,
+                "nickname": "EXPLOUD"
+              },
+              {
+                "species": 169,
+                "held_item": 465,
+                "moves": [
+                  212,
+                  109,
+                  332,
+                  92
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "nickname": "CROBAT",
+                "friendship": 255
+              },
+              {
+                "species": 51,
+                "held_item": 459,
+                "moves": [
+                  104,
+                  182,
+                  216,
+                  188
+                ],
+                "evs": [
+                  6,
+                  252,
+                  0,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 13,
+                "nickname": "DUGTRIO",
+                "friendship": 255
+              },
+              {
+                "species": 101,
+                "held_item": 570,
+                "moves": [
+                  259,
+                  243,
+                  85,
+                  113
+                ],
+                "evs": [
+                  252,
+                  0,
+                  252,
+                  0,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 5,
+                "nickname": "ELECTRODE"
+              },
+              {
+                "species": 94,
+                "held_item": 469,
+                "moves": [
+                  109,
+                  212,
+                  202,
+                  261
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  0,
+                  6
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 20,
+                "nickname": "GENGAR",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "CARLOTA",
+            "facility_class": 22,
+            "speech_before": [
+              2059,
+              1571,
+              3133,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_win": [
+              2059,
+              3125,
+              2064,
+              65535,
+              65535,
+              65535
+            ],
+            "speech_lose": [
+              2059,
+              3082,
+              3115,
+              3082,
+              65535,
+              65535
+            ],
+            "speech_after": [
+              3074,
+              5696,
+              1045,
+              3636,
+              2569,
+              3075
+            ],
+            "mons": [
+              {
+                "species": 131,
+                "held_item": 462,
+                "moves": [
+                  57,
+                  58,
+                  195,
+                  47
+                ],
+                "evs": [
+                  250,
+                  0,
+                  130,
+                  0,
+                  0,
+                  130
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 130,
+                "nickname": "LAPRAS"
+              },
+              {
+                "species": 359,
+                "held_item": 469,
+                "moves": [
+                  195,
+                  38,
+                  182,
+                  259
+                ],
+                "evs": [
+                  252,
+                  0,
+                  6,
+                  252,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 138,
+                "nickname": "ABSOL"
+              },
+              {
+                "species": 334,
+                "held_item": 465,
+                "moves": [
+                  195,
+                  182,
+                  337,
+                  126
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  0,
+                  6,
+                  252
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "nickname": "ALTARIA"
+              },
+              {
+                "species": 87,
+                "held_item": 515,
+                "moves": [
+                  58,
+                  324,
+                  156,
+                  195
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  252,
+                  6,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 20,
+                "nickname": "DEWGONG"
+              },
+              {
+                "species": 186,
+                "held_item": 459,
+                "moves": [
+                  56,
+                  59,
+                  170,
+                  195
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  0,
+                  6,
+                  252
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 20,
+                "nickname": "POLITOED"
+              },
+              {
+                "species": 105,
+                "held_item": 462,
+                "moves": [
+                  195,
+                  89,
+                  68,
+                  182
+                ],
+                "evs": [
+                  252,
+                  0,
+                  0,
+                  6,
+                  0,
+                  252
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 23,
+                "nickname": "MAROWAK"
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "0dvb29nZGxQVmJmam5ubCNHb29vV1cP5ho6Vm5ubmwjR29vVy8vL+4uLi5Wbm5sI0dvVy8vLy/uLi4uLlZubCNHby8vLy8v7i4uLi4ubmwjR1cvLy8vL+4yLi4uLlZsI0cvLy8vMzPv7jIuLi4ubCNHMzMzM+/X79fuLi4uLmwjR1dXV1fvs++z7i4uLi5sI0cvLy8v19fv79YuLi4ubCNHMy8vLy8v7+4uLi4uMmwjR28vLy8vL+/WLi4uLm5sI0dvMy8vLy/uLi4uLjJubCNHb28zLy8v7i4uLjJubmwjR29vbzMzL+4yMjJubm5sI0dvb29vbzPubm5ubm5ubCA==",
+          "collision_data": [
+            897,
+            513,
+            3809,
+            7921,
+            16121,
+            16121,
+            32381,
+            30781,
+            701,
+            30781,
+            32381,
+            15993,
+            16121,
+            7921,
+            3809,
+            513
+          ],
+          "trainer_coords": [
+            103,
+            167
+          ],
+          "trainer_directions": 1,
+          "trainer_ranges": 51
+        }
+      },
+      {
+        "trainer_num_1": 63,
+        "trainer_num_2": 64,
+        "trainers": [
+          {
+            "name": "NORALA",
+            "facility_class": 69,
+            "speech_before": [
+              3073,
+              7699,
+              7700,
+              7696,
+              5134,
+              3072
+            ],
+            "speech_win": [
+              3073,
+              7699,
+              7700,
+              7696,
+              5126,
+              3072
+            ],
+            "speech_lose": [
+              3073,
+              7699,
+              7700,
+              7696,
+              4655,
+              3072
+            ],
+            "speech_after": [
+              3073,
+              7699,
+              7700,
+              7696,
+              8204,
+              3072
+            ],
+            "mons": [
+              {
+                "species": 205,
+                "held_item": 462,
+                "moves": [
+                  153,
+                  89,
+                  213,
+                  191
+                ],
+                "evs": [
+                  110,
+                  200,
+                  0,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "FORRETRESS",
+                "friendship": 255
+              },
+              {
+                "species": 101,
+                "held_item": 569,
+                "moves": [
+                  153,
+                  85,
+                  129,
+                  113
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "ability_num": 1,
+                "personality": 12,
+                "nickname": "ELECTRODE",
+                "friendship": 255
+              },
+              {
+                "species": 103,
+                "held_item": 473,
+                "moves": [
+                  153,
+                  95,
+                  94,
+                  76
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 127,
+                "nickname": "EXEGGUTOR",
+                "friendship": 255
+              },
+              {
+                "species": 356,
+                "held_item": 472,
+                "moves": [
+                  286,
+                  182,
+                  58,
+                  89
+                ],
+                "evs": [
+                  110,
+                  0,
+                  200,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 147,
+                "nickname": "DUSCLOPS",
+                "friendship": 255
+              },
+              {
+                "species": 38,
+                "held_item": 460,
+                "moves": [
+                  286,
+                  182,
+                  315,
+                  109
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 15,
+                "nickname": "NINETALES",
+                "friendship": 255
+              },
+              {
+                "species": 354,
+                "held_item": 459,
+                "moves": [
+                  286,
+                  182,
+                  85,
+                  87
+                ],
+                "evs": [
+                  255,
+                  0,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 150,
+                "nickname": "BANETTE",
+                "friendship": 255
+              }
+            ]
+          },
+          {
+            "name": "GAB",
+            "facility_class": 68,
+            "speech_before": [
+              3073,
+              7699,
+              7700,
+              7696,
+              4641,
+              3072
+            ],
+            "speech_win": [
+              3073,
+              7699,
+              1045,
+              3590,
+              4122,
+              3072
+            ],
+            "speech_lose": [
+              3073,
+              3604,
+              4123,
+              3602,
+              1045,
+              3072
+            ],
+            "speech_after": [
+              3073,
+              3604,
+              4123,
+              3591,
+              1042,
+              3072
+            ],
+            "mons": [
+              {
+                "species": 373,
+                "held_item": 473,
+                "moves": [
+                  157,
+                  53,
+                  337,
+                  332
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  0,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 149,
+                "nickname": "SALAMENCE",
+                "friendship": 255
+              },
+              {
+                "species": 94,
+                "held_item": 522,
+                "moves": [
+                  94,
+                  202,
+                  261,
+                  194
+                ],
+                "evs": [
+                  0,
+                  0,
+                  0,
+                  255,
+                  255,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 140,
+                "nickname": "GENGAR",
+                "friendship": 255
+              },
+              {
+                "species": 130,
+                "held_item": 459,
+                "moves": [
+                  349,
+                  63,
+                  44,
+                  89
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "GYARADOS",
+                "friendship": 255
+              },
+              {
+                "species": 94,
+                "held_item": 569,
+                "moves": [
+                  153,
+                  212,
+                  247,
+                  109
+                ],
+                "evs": [
+                  0,
+                  255,
+                  0,
+                  255,
+                  0,
+                  0
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 3,
+                "nickname": "GENGAR",
+                "friendship": 255
+              },
+              {
+                "species": 356,
+                "held_item": 472,
+                "moves": [
+                  212,
+                  109,
+                  261,
+                  247
+                ],
+                "evs": [
+                  110,
+                  0,
+                  200,
+                  0,
+                  0,
+                  200
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 20,
+                "nickname": "DUSCLOPS",
+                "friendship": 255
+              },
+              {
+                "species": 200,
+                "held_item": 469,
+                "moves": [
+                  212,
+                  109,
+                  195,
+                  247
+                ],
+                "evs": [
+                  180,
+                  0,
+                  180,
+                  0,
+                  0,
+                  150
+                ],
+                "ot_id": 268435456,
+                "ivs": [
+                  31,
+                  31,
+                  31,
+                  31,
+                  31,
+                  31
+                ],
+                "personality": 133,
+                "nickname": "MISDREAVUS",
+                "friendship": 255
+              }
+            ]
+          }
+        ],
+        "map": {
+          "metatile_data": "MTs7Ozk5ExQVOTk6Ozs7CJb79v329vtG+/b2/fb7mwj7m/v2+/v7Rvv7+/b7m/sI9vub+/tGRptGRvv7m/v2CP32+5tGNjabNjZGm/v2/Qj2+/tGm0ZG20ZGm0b7+/YI9vtGNkab29bbm0Y2Rvv2CPv7Rjab29bW1tubNkb7+wiWm5ubm9bWltbW25ubm5YI+/tGNpvb1tbW25s2Rvv7CPb7RjZGm9vW25tGNkb79gj2+/tGm0ZG20ZGm0b7+/YI/fb7m0Y2Nps2Nkab+/b9CPb7m/v7RkabRkb7+5v79gj7m/v2+/v7Rvv7+/b7m/sIlvv2/fb2+0b79vb99vubCA==",
+          "collision_data": [
+            897,
+            257,
+            257,
+            1729,
+            2081,
+            5841,
+            10281,
+            8201,
+            1,
+            8201,
+            10281,
+            5841,
+            2081,
+            1729,
+            257,
+            257
+          ],
+          "trainer_coords": [
+            103,
+            167
+          ],
+          "trainer_directions": 1,
+          "trainer_ranges": 51
+        }
+      }
+    ]
+  }
+]

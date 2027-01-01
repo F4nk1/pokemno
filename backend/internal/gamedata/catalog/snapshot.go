@@ -45,6 +45,7 @@ type CatalogSnapshot struct {
 	Abilities                map[constants.Ability]model.AbilityInfo
 	Natures                  map[constants.Nature]model.NatureInfo
 	Items                    map[constants.Item]model.ItemInfo
+	ItemEffects              map[string][]uint8
 	HoldEffects              map[constants.HoldEffect]model.HoldEffectInfo
 	Berries                  map[uint8]model.BerryInfo
 	ApricornTrees            map[uint16]model.ApricornTree
@@ -59,6 +60,7 @@ type CatalogSnapshot struct {
 	PoolRules                map[model.PoolRuleset]model.PoolRules
 	ContestEffects           map[constants.ContestEffectID]model.ContestEffectInfo
 	ContestOpponents         []model.ContestOpponent
+	DefaultContestWinners    []model.ContestWinnerDefault
 	FrontierMons             map[constants.FrontierMonID]model.TrainerMon
 	FrontierTrainers         map[constants.FrontierTrainerID]model.BattleFrontierTrainer
 	Apprentices              []model.ApprenticeTrainer
@@ -84,6 +86,7 @@ type CatalogSnapshot struct {
 	EasyChatGroups           []model.EasyChatGroupData
 	LilycoveLady             model.LilycoveLadyData
 	MatchCallDirectory       []model.MatchCallDirectoryEntry
+	InGameTrades             model.InGameTradesCatalog
 	Strings                  text.StringTable
 	ActiveOverrides          []Override
 }
@@ -99,6 +102,7 @@ func NewEmptySnapshot(version string) *CatalogSnapshot {
 		Abilities:                make(map[constants.Ability]model.AbilityInfo),
 		Natures:                  make(map[constants.Nature]model.NatureInfo),
 		Items:                    make(map[constants.Item]model.ItemInfo),
+		ItemEffects:              make(map[string][]uint8),
 		HoldEffects:              make(map[constants.HoldEffect]model.HoldEffectInfo),
 		Berries:                  make(map[uint8]model.BerryInfo),
 		ApricornTrees:            make(map[uint16]model.ApricornTree),
@@ -211,6 +215,17 @@ func (s *CatalogSnapshot) Validate() error {
 			if sp.ItemRare != constants.ItemNone {
 				if _, ok := s.Items[sp.ItemRare]; !ok {
 					errs = append(errs, fmt.Errorf("species %d: item_rare references unknown item %d", speciesID, sp.ItemRare))
+				}
+			}
+		}
+	}
+
+	// 1b. Validar referencias de ItemInfo.Effect hacia ItemEffects cuando están cargados
+	if len(s.Items) > 0 && len(s.ItemEffects) > 0 {
+		for itemID, it := range s.Items {
+			if it.Effect != "" {
+				if _, ok := s.ItemEffects[it.Effect]; !ok {
+					errs = append(errs, fmt.Errorf("item %d (%s): references unknown item_effect %q", itemID, it.Name, it.Effect))
 				}
 			}
 		}
@@ -419,6 +434,32 @@ func (s *CatalogSnapshot) Validate() error {
 						}
 					}
 				}
+			}
+		}
+	}
+
+	// 8. Validar intercambios NPC y ganadores por defecto de concursos
+	for i, tr := range s.InGameTrades.Trades {
+		if hasSpecies && tr.Species != constants.SpeciesNone {
+			if _, ok := s.Species[tr.Species]; !ok {
+				errs = append(errs, fmt.Errorf("ingame_trades[%d]: references unknown species %d", i, tr.Species))
+			}
+		}
+		if hasSpecies && tr.RequestedSpecies != constants.SpeciesNone {
+			if _, ok := s.Species[tr.RequestedSpecies]; !ok {
+				errs = append(errs, fmt.Errorf("ingame_trades[%d]: references unknown requested_species %d", i, tr.RequestedSpecies))
+			}
+		}
+		if hasItems && tr.HeldItem != constants.ItemNone {
+			if _, ok := s.Items[tr.HeldItem]; !ok {
+				errs = append(errs, fmt.Errorf("ingame_trades[%d]: references unknown held_item %d", i, tr.HeldItem))
+			}
+		}
+	}
+	for i, w := range s.DefaultContestWinners {
+		if hasSpecies && w.Species != constants.SpeciesNone {
+			if _, ok := s.Species[w.Species]; !ok {
+				errs = append(errs, fmt.Errorf("default_contest_winners[%d]: references unknown species %d", i, w.Species))
 			}
 		}
 	}

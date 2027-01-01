@@ -1,0 +1,60 @@
+{
+  "0": {
+    "base_hp": 0,
+    "base_attack": 0,
+    "base_defense": 0,
+    "base_speed": 0,
+    "base_sp_attack": 0,
+    "base_sp_defense": 0,
+    "types": [
+      0,
+      0
+    ],
+    "catch_rate": 0,
+    "exp_yield": 0,
+    "gender_ratio": 0,
+    "egg_cycles": 0,
+    "friendship": 0,
+    "growth_rate": 0,
+    "egg_groups": [
+      0,
+      0
+    ],
+    "abilities": [
+      0,
+      0,
+      0
+    ],
+    "category_name": "Unknown",
+    "species_name": "??????????",
+    "description": "Este es un Pokémon recién descubierto.\nActualmente está bajo investigación.\nNo hay información detallada disponible\nen este momento."
+  },
+  "1573": {
+    "base_hp": 0,
+    "base_attack": 0,
+    "base_defense": 0,
+    "base_speed": 0,
+    "base_sp_attack": 0,
+    "base_sp_defense": 0,
+    "types": [
+      0,
+      0
+    ],
+    "catch_rate": 0,
+    "exp_yield": 0,
+    "gender_ratio": 0,
+    "egg_cycles": 0,
+    "friendship": 0,
+    "growth_rate": 0,
+    "egg_groups": [
+      0,
+      0
+    ],
+    "abilities": [
+      0,
+      0,
+      0
+    ],
+    "species_name": ""
+  }
+}
