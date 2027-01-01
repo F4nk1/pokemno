@@ -272,6 +272,7 @@ class OverworldHudScreen(
     private lateinit var bagWindow: BagWindow
     private lateinit var battleUiOverlay: BattleUiOverlay
     private lateinit var dialogueOverlay: DialogueOverlay
+    private lateinit var pcBoxWindow: PcBoxWindow
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -298,6 +299,7 @@ class OverworldHudScreen(
         buildBagWindow()
         buildBattleUiOverlay()
         buildDialogueOverlay()
+        buildPcBoxWindow()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -415,6 +417,49 @@ class OverworldHudScreen(
         }
     }
 
+    fun openPcBoxForQa(
+        boxIndex: Int = 0,
+        showTooltipSlotIndex: Int? = null,
+        longNameTest: Boolean = false,
+        searchFilter: String? = null,
+        openReleaseConfirm: Boolean = false,
+    ) {
+        openPcBox()
+        pcBoxWindow.setupForQa(
+            boxIndex = boxIndex,
+            showTooltipSlotIndex = showTooltipSlotIndex,
+            longNameTest = longNameTest,
+            searchFilter = searchFilter,
+            openReleaseConfirm = openReleaseConfirm,
+        )
+    }
+
+    fun openPcBox() {
+        closeDockPopup()
+        closePartyActionMenu()
+        if (bagWindow.isVisible) bagWindow.close()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (pcBoxWindow.stage == null) {
+            uiStage.addActor(pcBoxWindow)
+        }
+        pcBoxWindow.open()
+    }
+
+    private fun buildPcBoxWindow() {
+        pcBoxWindow = PcBoxWindow(
+            theme = theme,
+            router = router,
+            platformBridge = platformBridge,
+            isMobile = isMobile,
+            onNotice = { msg ->
+                toast.show(msg)
+                chatPanel.appendMessage(ChatMessage(com.pokemno.client.gdx.uikit.ChatChannel.SYSTEM, "", msg))
+            },
+        )
+    }
+
     fun openDialogueForQa(kind: String) {
         when (kind) {
             "pc" -> openPcTerminalDialogue(instantReveal = true)
@@ -463,7 +508,7 @@ class OverworldHudScreen(
                     textEs = "¿A qué función deseas acceder?",
                     choices = listOf(
                         DialogueChoice("pc", "PC de Entrenador") {
-                            toast.show("Caja PC — Pantalla 8")
+                            openPcBox()
                         },
                         DialogueChoice("gtl", "Mercado Global") {
                             toast.show("Mercado Global — ventana social pospuesta")
@@ -1578,6 +1623,7 @@ class OverworldHudScreen(
                 addMenuRow("battle-ui", "Combate (vista UI)", UiIcon.PVP) { openBattleUi() }
                 addMenuRow("dialogue-npc", "Diálogo NPC", UiIcon.CHAT) { openNpcTutorDialogue() }
                 addMenuRow("dialogue-pc", "Terminal PC (opciones)", UiIcon.INFO) { openPcTerminalDialogue() }
+                addMenuRow("pc-box", "Caja PC", UiIcon.LIST) { openPcBox() }
                 addMenuRow("settings", "Ajustes", UiIcon.GEAR, "M") { openSettings() }
                 addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [Esc] Menú, [1-4] Barra, [M] Ajustes") }
                 addMenuRow("customize", "Personalización", UiIcon.CUSTOMIZE) { toast.show("Personalización de entrenador") }
@@ -1790,6 +1836,9 @@ class OverworldHudScreen(
             val topClear = (h - hotbarContainer.y + sp.sm).coerceAtLeast(56f)
             dialogueOverlay.layoutOverlay(topClearance = topClear)
         }
+        if (pcBoxWindow.isVisible) {
+            pcBoxWindow.updateResponsiveSize(centerOnStage = false)
+        }
 
         // Toast centered near top below hotbar
         toast.setPosition(
@@ -1827,6 +1876,7 @@ class OverworldHudScreen(
         bagWindow.applyTheme(theme)
         battleUiOverlay.applyTheme(theme)
         dialogueOverlay.applyTheme(theme)
+        pcBoxWindow.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()

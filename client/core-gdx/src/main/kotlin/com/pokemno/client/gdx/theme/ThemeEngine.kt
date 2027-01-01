@@ -97,6 +97,12 @@ class ThemeEngine : Disposable {
     private lateinit var dialogueTailDrawable: Drawable
     private lateinit var dialogueChoicePanelPatch: Drawable
     private lateinit var dialogueChoiceRowPatches: Map<UiControlState, Drawable>
+    private lateinit var pcSidebarPatch: Drawable
+    private lateinit var pcPreviewBoxPatch: Drawable
+    private lateinit var pcStoragePatch: Drawable
+    private lateinit var pcSlotPatches: Map<UiControlState, Drawable>
+    private lateinit var pcPartySlotPatches: Map<UiControlState, Drawable>
+    private lateinit var pcEmptySlotPatch: Drawable
 
     private lateinit var standardBtnPatches: Map<UiControlState, Drawable>
     private lateinit var dangerBtnPatches: Map<UiControlState, Drawable>
@@ -248,6 +254,14 @@ class ThemeEngine : Disposable {
     fun dialogueTailDrawable(): Drawable = dialogueTailDrawable
     fun dialogueChoicePanelDrawable(): Drawable = dialogueChoicePanelPatch
     fun dialogueChoiceRowDrawable(state: UiControlState): Drawable = dialogueChoiceRowPatches.getValue(state)
+    fun pcSidebarDrawable(): Drawable = pcSidebarPatch
+    fun pcPreviewBoxDrawable(): Drawable = pcPreviewBoxPatch
+    fun pcStorageDrawable(): Drawable = pcStoragePatch
+    fun pcSlotDrawable(state: UiControlState, isParty: Boolean, isEmpty: Boolean): Drawable = when {
+        isEmpty && state == UiControlState.NORMAL -> pcEmptySlotPatch
+        isParty -> pcPartySlotPatches.getValue(state)
+        else -> pcSlotPatches.getValue(state)
+    }
 
     // Component drawables by 5 explicit states
     fun buttonStateDrawable(variant: UiButtonVariant, state: UiControlState): Drawable = when (variant) {
@@ -405,6 +419,26 @@ class ThemeEngine : Disposable {
             UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.controlPressedBg, c.dialogueChoiceSelectedBorder),
             UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.dialogueChoiceSelectedBg, c.dialogueChoiceSelectedBorder),
             UiControlState.DISABLED to bakeFlatBox(14, rCtrl, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+        )
+
+        // PC Deposit Box (9139-9151)
+        pcSidebarPatch = bakeFlatBox(14, 0, t, c.pcSidebarBg, c.windowBorder)
+        pcPreviewBoxPatch = bakeFlatBox(14, 0, t, c.pcPreviewBoxBg, c.windowBorder)
+        pcStoragePatch = bakeFlatBox(14, 0, 0, c.pcStorageBg, c.pcStorageBg)
+        pcEmptySlotPatch = bakeFlatBox(14, rSlot, t, c.pcSlotEmptyBg, c.pcSlotBorder)
+        pcSlotPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rSlot, t, c.pcSlotBg, c.pcSlotBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rSlot, t, c.pcSlotHoverBg, c.slotHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rSlot, t, c.pcSlotEmptyBg, c.slotSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rSlot, t, c.pcSlotSelectedBg, c.slotSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rSlot, t, c.pcSlotEmptyBg, c.pcSlotBorder),
+        )
+        pcPartySlotPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rSlot, t, c.pcSlotPartyBg, c.controlHoverBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rSlot, t, c.pcSlotHoverBg, c.slotHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rSlot, t, c.pcSlotEmptyBg, c.slotSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rSlot, t, c.pcSlotSelectedBg, c.slotSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rSlot, t, c.pcSlotEmptyBg, c.pcSlotBorder),
         )
 
         // 1. Standard button (5 states)

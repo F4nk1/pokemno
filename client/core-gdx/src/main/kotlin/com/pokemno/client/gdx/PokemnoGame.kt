@@ -229,6 +229,11 @@ class PokemnoGame(
                         "dialogue-pc" -> h.openDialogueForQa("pc")
                         "dialogue-npc" -> h.openDialogueForQa("npc")
                         "dialogue-compact-largo" -> h.openDialogueForQa("compact-largo")
+                        "pc-main" -> h.openPcBoxForQa(boxIndex = 0)
+                        "pc-tooltip" -> h.openPcBoxForQa(boxIndex = 0, showTooltipSlotIndex = 0)
+                        "pc-empty" -> h.openPcBoxForQa(boxIndex = 1)
+                        "pc-compact-largo" -> h.openPcBoxForQa(boxIndex = 0, longNameTest = true, openReleaseConfirm = true)
+                        "pc-fhd-filter" -> h.openPcBoxForQa(boxIndex = 0, searchFilter = "Agua")
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())
