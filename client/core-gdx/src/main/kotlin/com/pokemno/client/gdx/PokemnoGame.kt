@@ -13,6 +13,9 @@ import com.pokemno.client.gdx.screens.BattleMenuMode
 import com.pokemno.client.gdx.screens.DockPopupKind
 import com.pokemno.client.gdx.screens.OverworldHudScreen
 import com.pokemno.client.gdx.screens.PokedexRegion
+import com.pokemno.client.gdx.screens.PreGameCharacterSlot
+import com.pokemno.client.gdx.screens.PreGameFlowScreen
+import com.pokemno.client.gdx.screens.PreGameStep
 import com.pokemno.client.gdx.screens.TrainerCardModel
 import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
 import com.pokemno.client.gdx.theme.ThemeEngine
@@ -54,7 +57,9 @@ class PokemnoGame(
     private lateinit var gdxInputAdapter: GdxInputAdapter
 
     private var hudScreen: OverworldHudScreen? = null
+    private var preGameScreen: PreGameFlowScreen? = null
     private var galleryScreen: DesignSystemGalleryScreen? = null
+    private var activeScreenMode: String = "hud"
 
     private val safetyLoop = RenderSafetyLoop()
     private var lastWindowFocused: Boolean = true
@@ -83,31 +88,32 @@ class PokemnoGame(
         )
         syncInputWithSettings()
 
-        val activeStage = if (initialScreen == "gallery") {
-            val g = DesignSystemGalleryScreen(
-                platformBridge = platformBridge,
-                settingsStore = settingsStore,
-                theme = themeEngine,
-                router = inputRouter,
-                viewports = viewports,
-            )
-            if (captureEmptyList) g.toggleEmptyListForTest(true)
-            if (captureCollapsedChat) g.setChatExpandedForTest(false)
-            galleryScreen = g
-            g.uiStage
-        } else {
-            val h = OverworldHudScreen(
-                platformBridge = platformBridge,
-                settingsStore = settingsStore,
-                theme = themeEngine,
-                router = inputRouter,
-                viewports = viewports,
-                initialChatExpanded = captureChatOpen,
-            )
-            if (captureLongText) h.setLongTextAndChannelForQa()
-            if (captureEmptyList) h.setEmptyStatesForQa()
-            hudScreen = h
-            h.uiStage
+        activeScreenMode = initialScreen
+        val activeStage = when (initialScreen) {
+            "gallery" -> {
+                val g = DesignSystemGalleryScreen(
+                    platformBridge = platformBridge,
+                    settingsStore = settingsStore,
+                    theme = themeEngine,
+                    router = inputRouter,
+                    viewports = viewports,
+                )
+                if (captureEmptyList) g.toggleEmptyListForTest(true)
+                if (captureCollapsedChat) g.setChatExpandedForTest(false)
+                galleryScreen = g
+                g.uiStage
+            }
+            "login" -> {
+                val p = ensurePreGameScreen()
+                p.activateOverlay()
+                p.uiStage
+            }
+            else -> {
+                val h = ensureHudScreen()
+                if (captureLongText) h.setLongTextAndChannelForQa()
+                if (captureEmptyList) h.setEmptyStatesForQa()
+                h.uiStage
+            }
         }
 
         gdxInputAdapter = GdxInputAdapter(inputRouter)
@@ -162,21 +168,78 @@ class PokemnoGame(
         }
 
         if (themeEngine.syncWith(currentSettings)) {
-            hudScreen?.onThemeReloaded()
-            galleryScreen?.onThemeReloaded()
+            when (activeScreenMode) {
+                "login" -> preGameScreen?.onThemeReloaded()
+                "gallery" -> galleryScreen?.onThemeReloaded()
+                else -> hudScreen?.onThemeReloaded()
+            }
         }
 
         inputRouter.update(dt)
-        hudScreen?.update(dt)
-        galleryScreen?.update(dt)
+        when (activeScreenMode) {
+            "login" -> preGameScreen?.update(dt)
+            "gallery" -> galleryScreen?.update(dt)
+            else -> hudScreen?.update(dt)
+        }
+    }
+
+    private fun ensurePreGameScreen(): PreGameFlowScreen {
+        val existing = preGameScreen
+        if (existing != null) return existing
+        val created = PreGameFlowScreen(
+            platformBridge = platformBridge,
+            settingsStore = settingsStore,
+            theme = themeEngine,
+            router = inputRouter,
+            viewports = viewports,
+            initialStep = PreGameStep.LOGIN,
+            onEnterWorld = { slot -> switchToOverworld(slot) },
+        )
+        preGameScreen = created
+        return created
+    }
+
+    private fun ensureHudScreen(): OverworldHudScreen {
+        val existing = hudScreen
+        if (existing != null) return existing
+        val created = OverworldHudScreen(
+            platformBridge = platformBridge,
+            settingsStore = settingsStore,
+            theme = themeEngine,
+            router = inputRouter,
+            viewports = viewports,
+            initialChatExpanded = captureChatOpen,
+            onLogoutConfirmed = { switchToPreGameLogin() },
+        )
+        hudScreen = created
+        return created
+    }
+
+    private fun switchToOverworld(slot: PreGameCharacterSlot) {
+        val h = ensureHudScreen()
+        activeScreenMode = "hud"
+        h.activateWorldOverlay()
+        h.setActiveCharacter(slot)
+        Gdx.input.inputProcessor = InputMultiplexer(gdxInputAdapter, h.uiStage)
+    }
+
+    private fun switchToPreGameLogin() {
+        val p = ensurePreGameScreen()
+        activeScreenMode = "login"
+        p.resetToLogin()
+        p.activateOverlay()
+        Gdx.input.inputProcessor = InputMultiplexer(gdxInputAdapter, p.uiStage)
     }
 
     private fun renderFrame() {
         val bg = themeEngine.tokens.colors.worldBackdrop
         Gdx.gl.glClearColor(bg.r, bg.g, bg.b, 1f)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-        hudScreen?.renderWorldAndUi()
-        galleryScreen?.renderWorldAndUi()
+        when (activeScreenMode) {
+            "login" -> preGameScreen?.renderBackdropAndUi()
+            "gallery" -> galleryScreen?.renderWorldAndUi()
+            else -> hudScreen?.renderWorldAndUi()
+        }
 
         if (captureDir != null) {
             framesRendered++
@@ -188,11 +251,25 @@ class PokemnoGame(
                 val fbo = FrameBuffer(Pixmap.Format.RGBA8888, targetW, targetH, false)
                 fbo.begin()
                 viewports.resize(targetW, targetH, settingsStore.current.device.uiScale, settingsStore.current.device.worldIntegerZoom)
-                hudScreen?.update(0.016f)
-                galleryScreen?.update(0.016f)
+                when (activeScreenMode) {
+                    "login" -> preGameScreen?.update(0.016f)
+                    "gallery" -> galleryScreen?.update(0.016f)
+                    else -> hudScreen?.update(0.016f)
+                }
 
                 // Apply post-layout QA overlays if requested
-                hudScreen?.let { h ->
+                preGameScreen?.takeIf { activeScreenMode == "login" }?.let { p ->
+                    when (capturePopup.lowercase()) {
+                        "login-main" -> p.setupForQa(PreGameStep.LOGIN, focusPassword = true)
+                        "server-select" -> p.setupForQa(PreGameStep.SERVER_SELECT)
+                        "char-select" -> p.setupForQa(PreGameStep.CHARACTER_SELECT)
+                        "char-empty" -> p.setupForQa(PreGameStep.CHARACTER_SELECT, emptyCharacters = true)
+                        "login-compact" -> p.setupForQa(PreGameStep.LOGIN, longUsername = true, focusPassword = true)
+                        "char-fhd" -> p.setupForQa(PreGameStep.CHARACTER_SELECT)
+                    }
+                    p.update(0.016f)
+                }
+                hudScreen?.takeIf { activeScreenMode == "hud" }?.let { h ->
                     when (capturePopup.lowercase()) {
                         "menu" -> h.openDockPopupForQa(DockPopupKind.MENU)
                         "community" -> h.openDockPopupForQa(DockPopupKind.COMMUNITY)
@@ -265,8 +342,11 @@ class PokemnoGame(
                 val clearBg = themeEngine.tokens.colors.worldBackdrop
                 Gdx.gl.glClearColor(clearBg.r, clearBg.g, clearBg.b, 1f)
                 Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-                hudScreen?.renderWorldAndUi()
-                galleryScreen?.renderWorldAndUi()
+                when (activeScreenMode) {
+                    "login" -> preGameScreen?.renderBackdropAndUi()
+                    "gallery" -> galleryScreen?.renderWorldAndUi()
+                    else -> hudScreen?.renderWorldAndUi()
+                }
 
                 val pm = Pixmap.createFromFrameBuffer(0, 0, targetW, targetH)
                 fbo.end()
@@ -306,6 +386,7 @@ class PokemnoGame(
     override fun dispose() {
         settingsStore.flush()
         gdxInputAdapter.detachControllers()
+        preGameScreen?.dispose()
         hudScreen?.dispose()
         galleryScreen?.dispose()
         themeEngine.dispose()

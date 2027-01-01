@@ -16,7 +16,7 @@ fun main(args: Array<String>) {
             if (eq >= 0) clean.substring(0, eq) to clean.substring(eq + 1) else clean to "true"
         }
 
-    val screen = argMap["screen"] ?: "hud"
+    val screen = argMap["screen"] ?: "login"
     val width = argMap["width"]?.toIntOrNull()?.coerceIn(640, 3840) ?: 1280
     val height = argMap["height"]?.toIntOrNull()?.coerceIn(360, 2160) ?: 720
     val captureDir = argMap["capture-dir"]?.let { Paths.get(it) }?.also { Files.createDirectories(it) }

@@ -89,12 +89,12 @@ class TrainerCardWindow(
 
     private val headerStrip = Table()
     private val namePlate = Table()
-    private val nameLabel = Label("", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCardNameText)).apply {
+    private val nameLabel = Label("", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCard.nameText)).apply {
         setAlignment(Align.left)
         setEllipsis(true)
     }
-    private val wordmarkShadow = Label("POKEMNO", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCardWordmarkOutline))
-    private val wordmarkFill = Label("POKEMNO", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCardWordmarkFill))
+    private val wordmarkShadow = Label("POKEMNO", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCard.wordmarkOutline))
+    private val wordmarkFill = Label("POKEMNO", theme.labelStyle(FontRole.TITLE, theme.tokens.colors.trainerCard.wordmarkFill))
     private val closeBtn = Table()
     private val closeIconImg = Image().apply { setScaling(Scaling.fit) }
     private var closeHovered: Boolean = false
@@ -387,19 +387,20 @@ class TrainerCardWindow(
     private fun clampToStage() = setPositionClamped(x, y)
 
     private fun refreshCloseVisuals() {
-        val c = theme.tokens.colors
-        closeIconImg.drawable = theme.icons.drawable(UiIcon.CLOSE_X, c.trainerCardNameText)
-        closeBtn.background = if (closeHovered) theme.solidDrawable(c.trainerCardNamePlateBg) else null
+        val tc = theme.tokens.colors.trainerCard
+        closeIconImg.drawable = theme.icons.drawable(UiIcon.CLOSE_X, tc.nameText)
+        closeBtn.background = if (closeHovered) theme.solidDrawable(tc.namePlateBg) else null
     }
 
     override fun applyTheme(theme: ThemeEngine) {
         val c = theme.tokens.colors
+        val tc = c.trainerCard
         background = theme.trainerCardFrameDrawable()
         headerStrip.background = theme.trainerCardHeaderDrawable()
         namePlate.background = theme.trainerCardNamePlateDrawable()
-        nameLabel.style = theme.labelStyle(FontRole.TITLE, c.trainerCardNameText)
-        wordmarkShadow.style = theme.labelStyle(FontRole.TITLE, c.trainerCardWordmarkOutline)
-        wordmarkFill.style = theme.labelStyle(FontRole.TITLE, c.trainerCardWordmarkFill)
+        nameLabel.style = theme.labelStyle(FontRole.TITLE, tc.nameText)
+        wordmarkShadow.style = theme.labelStyle(FontRole.TITLE, tc.wordmarkOutline)
+        wordmarkFill.style = theme.labelStyle(FontRole.TITLE, tc.wordmarkFill)
         refreshCloseVisuals()
         issuedTab.background = theme.trainerCardIssuedTabDrawable()
         issuedLabel.style = theme.labelStyle(FontRole.CAPTION, c.textPrimary)

@@ -71,6 +71,7 @@ class OverworldHudScreen(
     private val router: InputRouter,
     private val viewports: DualViewportRig,
     initialChatExpanded: Boolean = false,
+    private val onLogoutConfirmed: (() -> Unit)? = null,
 ) : Disposable, ThemeAware {
 
     val uiStage: Stage = Stage(viewports.uiViewport)
@@ -78,6 +79,8 @@ class OverworldHudScreen(
     private val isMobile = platformBridge.deviceProfile.isMobile
 
     // Overworld state (crisp Nearest pixel-art preview)
+    private var activeTrainerName: String = "Bruno"
+    private var activeTrainerSpriteKey: String = "brendan"
     private var locationName: String = "Ruta 102"
     private var zoneTypeTag: String = "RUTA"
     private var channelNumber: Int = 1
@@ -444,6 +447,18 @@ class OverworldHudScreen(
         trainerCardWindow.setupForQa(customModel = customModel, hoverBadgeIndex = hoverBadgeIndex)
     }
 
+    fun setActiveCharacter(slot: PreGameCharacterSlot) {
+        activeTrainerName = slot.name
+        activeTrainerSpriteKey = slot.trainerSpriteKey
+        toast.show("Bienvenido a Hoenn, ${slot.name}")
+    }
+
+    fun activateWorldOverlay() {
+        router.overlayStack.clear()
+        installWorldOverlay()
+        layoutHud()
+    }
+
     fun openTrainerCard(overrideModel: TrainerCardModel? = null) {
         closeDockPopup()
         closePartyActionMenu()
@@ -457,6 +472,8 @@ class OverworldHudScreen(
             uiStage.addActor(trainerCardWindow)
         }
         val model = overrideModel ?: TrainerCardModel(
+            trainerName = activeTrainerName,
+            trainerSpriteKey = activeTrainerSpriteKey,
             moneyAmount = moneyAmount,
         )
         trainerCardWindow.open(model)
@@ -1022,7 +1039,13 @@ class OverworldHudScreen(
             theme = theme,
             router = router,
             isMobile = isMobile,
-            onConfirm = { toast.show("Cierre de sesión confirmado (Pantalla Inicio al final de Fase 3)") },
+            onConfirm = {
+                if (onLogoutConfirmed != null) {
+                    onLogoutConfirmed.invoke()
+                } else {
+                    toast.show("Cierre de sesión confirmado")
+                }
+            },
             onCancel = { toast.show("Cierre de sesión cancelado") },
         )
         uiStage.addActor(dlg)
