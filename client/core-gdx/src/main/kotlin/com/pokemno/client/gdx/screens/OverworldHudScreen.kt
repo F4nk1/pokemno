@@ -270,6 +270,7 @@ class OverworldHudScreen(
     }
     private lateinit var escMenuOverlay: EscMenuOverlay
     private lateinit var bagWindow: BagWindow
+    private lateinit var battleUiOverlay: BattleUiOverlay
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -294,6 +295,7 @@ class OverworldHudScreen(
         buildPeerNameplate()
         buildEscMenuOverlay()
         buildBagWindow()
+        buildBattleUiOverlay()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -409,6 +411,48 @@ class OverworldHudScreen(
             dockTooltip.positionAbove(anchor.x, anchor.y, uiStage.width, uiStage.height)
             dockTooltip.toFront()
         }
+    }
+
+    fun openBattleForQa(
+        mode: BattleMenuMode,
+        inspectMoveIndex: Int? = null,
+        emptyBagPocket: Boolean = false,
+        longMoveAndStatus: Boolean = false,
+        messageOverride: String? = null,
+    ) {
+        openBattleUi(mode)
+        battleUiOverlay.setModeForQa(
+            targetMode = mode,
+            inspectMoveIndex = inspectMoveIndex,
+            emptyBagPocket = emptyBagPocket,
+            longMoveAndStatus = longMoveAndStatus,
+            messageOverride = messageOverride,
+        )
+    }
+
+    fun openBattleUi(initialMode: BattleMenuMode = BattleMenuMode.MAIN) {
+        closeDockPopup()
+        closePartyActionMenu()
+        if (bagWindow.isVisible) bagWindow.close()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (battleUiOverlay.stage == null) {
+            uiStage.addActor(battleUiOverlay)
+        }
+        battleUiOverlay.open(initialMode)
+    }
+
+    private fun buildBattleUiOverlay() {
+        battleUiOverlay = BattleUiOverlay(
+            theme = theme,
+            router = router,
+            isMobile = isMobile,
+            onBattleClosed = { notice ->
+                toast.show(notice)
+                chatPanel.appendMessage(ChatMessage(com.pokemno.client.gdx.uikit.ChatChannel.BATTLE, "", notice))
+            },
+        )
     }
 
     fun openBagForQa(
@@ -1421,7 +1465,7 @@ class OverworldHudScreen(
                 }
             }
             DockPopupKind.PVP -> {
-                addMenuRow("matchmaking", "Emparejamiento", UiIcon.PVP) { toast.show("Cola JcJ lista") }
+                addMenuRow("matchmaking", "Vista de combate (UI)", UiIcon.PVP) { openBattleUi() }
                 addMenuRow("signup", "Inscripción a torneos", UiIcon.LIST) { toast.show("Sin torneos activos") }
                 addMenuRow("tournaments", "Torneos", UiIcon.INFO) { toast.show("Calendario de torneos") }
                 addMenuRow("pvp-stats", "Estadísticas JcJ", UiIcon.TRAINER_CARD) { toast.show("0 victorias / 0 derrotas") }
@@ -1429,6 +1473,7 @@ class OverworldHudScreen(
             DockPopupKind.MENU -> {
                 addMenuRow("esc-menu", "Menú principal", UiIcon.MENU_HAMBURGER, "Esc") { openEscMenu() }
                 addMenuRow("party", "Equipo", UiIcon.LIST) { openPartyInspectFromMenu() }
+                addMenuRow("battle-ui", "Combate (vista UI)", UiIcon.PVP) { openBattleUi() }
                 addMenuRow("settings", "Ajustes", UiIcon.GEAR, "M") { openSettings() }
                 addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [Esc] Menú, [1-4] Barra, [M] Ajustes") }
                 addMenuRow("customize", "Personalización", UiIcon.CUSTOMIZE) { toast.show("Personalización de entrenador") }
@@ -1617,12 +1662,15 @@ class OverworldHudScreen(
             positionDockPopup(key)
         }
 
-        // Update Esc Menu & Bag responsive sizing if open
+        // Update Esc Menu, Bag & Battle responsive sizing if open
         if (escMenuOverlay.isVisible) {
             escMenuOverlay.updateResponsiveWidth()
         }
         if (bagWindow.isVisible) {
             bagWindow.updateResponsiveSize(centerOnStage = false)
+        }
+        if (battleUiOverlay.isVisible) {
+            battleUiOverlay.updateResponsiveLayout()
         }
 
         // Toast centered near top below hotbar
@@ -1659,6 +1707,7 @@ class OverworldHudScreen(
         toast.applyTheme(theme)
         escMenuOverlay.applyTheme(theme)
         bagWindow.applyTheme(theme)
+        battleUiOverlay.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()

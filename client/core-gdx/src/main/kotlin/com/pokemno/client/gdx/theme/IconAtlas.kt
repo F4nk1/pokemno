@@ -55,6 +55,8 @@ enum class UiIcon {
     HELP,
     CUSTOMIZE,
     LEAF,
+    GENDER_MALE,
+    GENDER_FEMALE,
 }
 
 /**
@@ -73,6 +75,12 @@ class IconAtlas : Disposable {
     private val typeLoadFailed = mutableSetOf<String>()
     private val statusTextures = mutableMapOf<String, Texture>()
     private val statusLoadFailed = mutableSetOf<String>()
+    private val battleBackTextures = mutableMapOf<String, Texture>()
+    private val battleBackFailed = mutableSetOf<String>()
+    private val battleFrontTextures = mutableMapOf<String, Texture>()
+    private val battleFrontFailed = mutableSetOf<String>()
+    private val battleCatTextures = mutableMapOf<String, Texture>()
+    private val battleCatFailed = mutableSetOf<String>()
 
     init {
         for (icon in UiIcon.entries) {
@@ -109,6 +117,24 @@ class IconAtlas : Disposable {
     fun statusDrawable(statusKey: String): Drawable? {
         val key = statusKey.lowercase()
         val tex = statusTextures[key] ?: loadCachedNearest("icons/status/$key.png", key, statusTextures, statusLoadFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun battleBackDrawable(speciesKey: String): Drawable? {
+        val key = speciesKey.lowercase()
+        val tex = battleBackTextures[key] ?: loadCachedNearest("icons/battle/back/$key.png", key, battleBackTextures, battleBackFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun battleFrontDrawable(speciesKey: String): Drawable? {
+        val key = speciesKey.lowercase()
+        val tex = battleFrontTextures[key] ?: loadCachedNearest("icons/battle/front/$key.png", key, battleFrontTextures, battleFrontFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun battleCategoryDrawable(categoryKey: String): Drawable? {
+        val key = categoryKey.lowercase()
+        val tex = battleCatTextures[key] ?: loadCachedNearest("icons/battle/cat_$key.png", key, battleCatTextures, battleCatFailed) ?: return null
         return TextureRegionDrawable(TextureRegion(tex))
     }
 
@@ -211,6 +237,12 @@ class IconAtlas : Disposable {
         typeTextures.clear()
         statusTextures.values.forEach { it.dispose() }
         statusTextures.clear()
+        battleBackTextures.values.forEach { it.dispose() }
+        battleBackTextures.clear()
+        battleFrontTextures.values.forEach { it.dispose() }
+        battleFrontTextures.clear()
+        battleCatTextures.values.forEach { it.dispose() }
+        battleCatTextures.clear()
     }
 
     companion object {
@@ -844,6 +876,34 @@ class IconAtlas : Disposable {
                     "..####......",
                     ".##.........",
                     "............",
+                    "............",
+                )
+                UiIcon.GENDER_MALE -> listOf(
+                    "............",
+                    "......#####.",
+                    "........###.",
+                    ".......##.#.",
+                    "..####.##...",
+                    ".##..###....",
+                    ".#....#.....",
+                    ".#....#.....",
+                    ".##..##.....",
+                    "..####......",
+                    "............",
+                    "............",
+                )
+                UiIcon.GENDER_FEMALE -> listOf(
+                    "............",
+                    "....####....",
+                    "...##..##...",
+                    "...#....#...",
+                    "...#....#...",
+                    "...##..##...",
+                    "....####....",
+                    ".....##.....",
+                    "...######...",
+                    ".....##.....",
+                    ".....##.....",
                     "............",
                 )
             }

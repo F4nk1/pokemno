@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.PixmapIO
 import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.pokemno.client.gdx.input.GdxInputAdapter
 import com.pokemno.client.gdx.screens.BagPocket
+import com.pokemno.client.gdx.screens.BattleMenuMode
 import com.pokemno.client.gdx.screens.DockPopupKind
 import com.pokemno.client.gdx.screens.OverworldHudScreen
 import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
@@ -212,6 +213,13 @@ class PokemnoGame(
                         "bag-search-empty" -> h.openBagForQa(BagPocket.ITEMS, searchQuery = "ObjetoInexistente")
                         "bag-compact-largo" -> h.openBagForQa(BagPocket.TM_HM, longNames = true, tossConfirmItemId = "tm_ice_beam")
                         "bag-medicine" -> h.openBagForQa(BagPocket.MEDICINE, tooltipItemId = "potion")
+                        "battle-main" -> h.openBattleForQa(BattleMenuMode.MAIN)
+                        "battle-fight-tooltip" -> h.openBattleForQa(BattleMenuMode.FIGHT, inspectMoveIndex = 1)
+                        "battle-bag" -> h.openBattleForQa(BattleMenuMode.BAG)
+                        "battle-bag-empty" -> h.openBattleForQa(BattleMenuMode.BAG, emptyBagPocket = true)
+                        "battle-pokemon" -> h.openBattleForQa(BattleMenuMode.POKEMON)
+                        "battle-compact-largo" -> h.openBattleForQa(BattleMenuMode.FIGHT, longMoveAndStatus = true)
+                        "battle-fhd-msg" -> h.openBattleForQa(BattleMenuMode.MESSAGE, messageOverride = "¡Entrenador saca a Blastoise!")
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

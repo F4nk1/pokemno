@@ -103,6 +103,12 @@ class ThemeEngine : Disposable {
     private lateinit var battleBtnPatches: Map<UiControlState, Drawable>
     private lateinit var iconBtnPatches: Map<UiControlState, Drawable>
     private lateinit var battleCornerBracketPatch: Drawable
+    private lateinit var battleBottomBarPatch: Drawable
+    private lateinit var battleHudLightStripPatch: Drawable
+    private lateinit var battleHudDarkStripPatch: Drawable
+    private lateinit var battleEffectPillPatch: Drawable
+    private lateinit var battleHotbarPatch: Drawable
+    private lateinit var battleArenaBackdropDrawable: Drawable
 
     private lateinit var classicTabPatches: Map<UiControlState, Drawable>
     private lateinit var bagTrapezoidTabPatches: Map<UiControlState, Drawable>
@@ -264,6 +270,12 @@ class ThemeEngine : Disposable {
     }
 
     fun battleCornerBracketDrawable(): Drawable = battleCornerBracketPatch
+    fun battleBottomBarDrawable(): Drawable = battleBottomBarPatch
+    fun battleHudLightStripDrawable(): Drawable = battleHudLightStripPatch
+    fun battleHudDarkStripDrawable(): Drawable = battleHudDarkStripPatch
+    fun battleEffectPillDrawable(): Drawable = battleEffectPillPatch
+    fun battleHotbarDrawable(): Drawable = battleHotbarPatch
+    fun battleArenaBackdropDrawable(): Drawable = battleArenaBackdropDrawable
 
     fun tabStateDrawable(style: UiTabStyle, state: UiControlState): Drawable = when (style) {
         UiTabStyle.CLASSIC_TOP -> classicTabPatches.getValue(state)
@@ -432,6 +444,12 @@ class ThemeEngine : Disposable {
             b.cornerBracketThicknessPx,
             c.battleSelectedCorner,
         )
+        battleBottomBarPatch = bakeFlatBox(12, 0, 0, c.battleBarBg, c.battleBarBg)
+        battleHudLightStripPatch = bakeFlatBox(12, 0, t, c.battleHudPlateLight, c.battleHudPlateBorder)
+        battleHudDarkStripPatch = bakeFlatBox(12, 0, t, c.battleHudPlateDark, c.battleHudPlateBorder)
+        battleEffectPillPatch = bakeFlatBox(10, rSlot, 0, c.battleEffectPillBg, c.battleEffectPillBg)
+        battleHotbarPatch = bakeFlatBox(14, rWin, t, c.battleHotbarBg, c.battleHotbarBorder)
+        battleArenaBackdropDrawable = bakeBattleArenaBackdrop(c)
 
         // 5. Icon button (5 states)
         iconBtnPatches = mapOf(
@@ -781,6 +799,69 @@ class ThemeEngine : Disposable {
                 pm.drawPixel(x, y)
             }
         }
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    /**
+     * Sober low-res pixel-art Emerald field battle backdrop (9218-9308):
+     * muted misty horizon, soft ground plane, and crisp concentric grass battle ovals.
+     */
+    private fun bakeBattleArenaBackdrop(c: UiColors): TextureRegionDrawable {
+        val w = 320
+        val h = 180
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+
+        val horizonY = 50
+        val treelineY = 26
+        val mistColor = Color(c.battleSkyTop).lerp(c.battleSkyHorizon, 0.55f)
+        val distantHaze = Color(c.battleSkyTop).lerp(c.battleHudPlateDark, 0.14f)
+        for (y in 0 until h) {
+            val rowColor = when {
+                y < treelineY -> c.battleSkyTop
+                y < horizonY - 6 -> Color(c.battleSkyTop).lerp(distantHaze, (y - treelineY).toFloat() / (horizonY - 6 - treelineY))
+                y < horizonY -> mistColor
+                y < horizonY + 14 -> c.battleSkyHorizon
+                else -> Color(c.battleSkyHorizon).lerp(c.battleGroundBg, ((y - horizonY - 14).toFloat() / (h - horizonY - 14)).coerceIn(0f, 1f))
+            }
+            pm.setColor(rowColor)
+            pm.drawLine(0, y, w - 1, y)
+        }
+
+        // Subtle soft low-contrast distant horizon haze (no sharp castle blocks)
+        pm.setColor(distantHaze)
+        for (x in 0 until w) {
+            val wave = ((kotlin.math.sin(x * 0.045) * 3.0 + kotlin.math.cos(x * 0.11) * 2.0)).toInt()
+            val topY = (horizonY - 12 + wave).coerceIn(treelineY, horizonY - 2)
+            pm.drawLine(x, topY, x, horizonY - 3)
+        }
+
+        fun drawOvalPlatform(cx: Int, cy: Int, rx: Int, ry: Int) {
+            for (y in (cy - ry)..(cy + ry)) {
+                if (y !in 0 until h) continue
+                val dy = (y - cy).toFloat() / ry.toFloat()
+                for (x in (cx - rx)..(cx + rx)) {
+                    if (x !in 0 until w) continue
+                    val dx = (x - cx).toFloat() / rx.toFloat()
+                    val dist = dx * dx + dy * dy
+                    if (dist <= 1.0f) {
+                        val col = when {
+                            dist < 0.50f -> c.battlePlatformInner
+                            dist < 0.80f -> c.battlePlatformMid
+                            else -> c.battlePlatformOuter
+                        }
+                        pm.setColor(col)
+                        pm.drawPixel(x, y)
+                    }
+                }
+            }
+        }
+
+        // Upper-right foe grass platform + lower-left player grass platform (matching 9218 proportions)
+        drawOvalPlatform(cx = 224, cy = 84, rx = 60, ry = 14)
+        drawOvalPlatform(cx = 112, cy = 152, rx = 98, ry = 28)
+
         val tex = toNearestTexture(pm)
         return TextureRegionDrawable(TextureRegion(tex))
     }
