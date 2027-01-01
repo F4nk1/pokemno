@@ -12,6 +12,7 @@ import com.pokemno.client.gdx.screens.BagPocket
 import com.pokemno.client.gdx.screens.BattleMenuMode
 import com.pokemno.client.gdx.screens.DockPopupKind
 import com.pokemno.client.gdx.screens.OverworldHudScreen
+import com.pokemno.client.gdx.screens.PokedexRegion
 import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
 import com.pokemno.client.gdx.theme.ThemeEngine
 import com.pokemno.client.gdx.viewport.DualViewportRig
@@ -234,6 +235,10 @@ class PokemnoGame(
                         "pc-empty" -> h.openPcBoxForQa(boxIndex = 1)
                         "pc-compact-largo" -> h.openPcBoxForQa(boxIndex = 0, longNameTest = true, openReleaseConfirm = true)
                         "pc-fhd-filter" -> h.openPcBoxForQa(boxIndex = 0, searchFilter = "Agua")
+                        "pokedex-main" -> h.openPokedexForQa(hoverDexNumber = 1)
+                        "pokedex-empty" -> h.openPokedexForQa(searchFilter = "Mewtwo")
+                        "pokedex-compact-hoenn" -> h.openPokedexForQa(region = PokedexRegion.HOENN, routeOnly = true)
+                        "pokedex-fhd" -> h.openPokedexForQa(hoverDexNumber = 9)
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

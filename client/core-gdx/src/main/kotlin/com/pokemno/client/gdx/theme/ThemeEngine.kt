@@ -132,6 +132,7 @@ class ThemeEngine : Disposable {
 
     private lateinit var slotPatches: Map<UiControlState, Drawable>
     private lateinit var slotOwnedPatch: Drawable
+    private lateinit var slotTradeOwnedPatch: Drawable
 
     private lateinit var hpTrackPatch: Drawable
     private lateinit var hpFillPatches: Map<HpTone, Drawable>
@@ -318,6 +319,13 @@ class ThemeEngine : Disposable {
 
     fun slotStateDrawable(state: UiControlState, ownedBorder: Boolean = false): Drawable =
         if (state == UiControlState.NORMAL && ownedBorder) slotOwnedPatch else slotPatches.getValue(state)
+
+    fun pokedexTileDrawable(state: UiControlState, caughtOt: Boolean, ownedNonOt: Boolean): Drawable = when {
+        state == UiControlState.SELECTED || state == UiControlState.HOVER -> slotTradeOwnedPatch
+        caughtOt -> slotOwnedPatch
+        ownedNonOt -> slotTradeOwnedPatch
+        else -> slotPatches.getValue(state)
+    }
 
     fun hpTrackDrawable(): Drawable = hpTrackPatch
     fun hpFillDrawable(tone: HpTone): Drawable = hpFillPatches.getValue(tone)
@@ -578,6 +586,7 @@ class ThemeEngine : Disposable {
             UiControlState.DISABLED to bakeFlatBox(16, rSlot, t, c.slotDisabledBg, c.controlDisabledBorder),
         )
         slotOwnedPatch = bakeFlatBox(16, rSlot, 2, c.slotBg, c.slotOwnedBorder)
+        slotTradeOwnedPatch = bakeFlatBox(16, rSlot, 2, c.slotBg, c.slotSelectedBorder)
 
         // HP & EXP bars
         hpTrackPatch = bakeFlatBox(12, 0, t, c.hpTrackBg, c.hpTrackBorder)

@@ -259,6 +259,15 @@ data class DesignTokens(
             pcSlotBorder = hex("1C2126"),
             pcSlotDimmedTint = hex("FFFFFF", 0.26f),
 
+            // Pokédex (8787, 8827)
+            pokedexUnseenTint = hex("14171B"),
+            pokedexProgressTrack = hex("24282C"),
+            pokedexProgressSeen = hex("DCE1E8"),
+            pokedexProgressOwned = hex("5CB0FD"),
+            pokedexProgressCaughtOt = hex("77C64F"),
+            pokedexProgressAlpha = hex("E88B80"),
+            pokedexProgressShiny = hex("F0BF4D"),
+
             // Chat panel (8594: white prefix + cream/sky-blue body + sky-blue links)
             chatBg = hex("1B1F2A", 0.92f),
             chatBorder = hex("3B4352"),
@@ -584,6 +593,14 @@ data class UiColors(
     val pcSlotBorder: Color,
     val pcSlotDimmedTint: Color,
 
+    val pokedexUnseenTint: Color,
+    val pokedexProgressTrack: Color,
+    val pokedexProgressSeen: Color,
+    val pokedexProgressOwned: Color,
+    val pokedexProgressCaughtOt: Color,
+    val pokedexProgressAlpha: Color,
+    val pokedexProgressShiny: Color,
+
     val chatBg: Color,
     val chatBorder: Color,
     val chatInputBg: Color,
@@ -782,6 +799,16 @@ data class UiSizes(
     val pcSlotHeight: Float = 44f,
     val pcBoxTabHeight: Float = 26f,
     val pcSearchWidth: Float = 160f,
+    val pokedexWindowWidth: Float = 756f,
+    val pokedexWindowHeight: Float = 456f,
+    val pokedexWindowMinWidth: Float = 520f,
+    val pokedexWindowMinHeight: Float = 360f,
+    val pokedexTileWidth: Float = 54f,
+    val pokedexTileHeight: Float = 54f,
+    val pokedexRegionBtnWidth: Float = 152f,
+    val pokedexAdvBtnWidth: Float = 142f,
+    val pokedexTierBtnWidth: Float = 114f,
+    val pokedexProgressHeight: Float = 5f,
     val mobileDpadSize: Float = 144f,
     val mobileActionBtnSize: Float = 54f,
     val mobileMenuBtnWidth: Float = 116f,

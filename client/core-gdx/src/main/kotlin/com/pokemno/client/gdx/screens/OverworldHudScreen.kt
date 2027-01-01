@@ -273,6 +273,7 @@ class OverworldHudScreen(
     private lateinit var battleUiOverlay: BattleUiOverlay
     private lateinit var dialogueOverlay: DialogueOverlay
     private lateinit var pcBoxWindow: PcBoxWindow
+    private lateinit var pokedexWindow: PokedexWindow
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -300,6 +301,7 @@ class OverworldHudScreen(
         buildBattleUiOverlay()
         buildDialogueOverlay()
         buildPcBoxWindow()
+        buildPokedexWindow()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -415,6 +417,44 @@ class OverworldHudScreen(
             dockTooltip.positionAbove(anchor.x, anchor.y, uiStage.width, uiStage.height)
             dockTooltip.toFront()
         }
+    }
+
+    fun openPokedexForQa(
+        hoverDexNumber: Int? = null,
+        searchFilter: String? = null,
+        region: PokedexRegion = PokedexRegion.NATIONAL,
+        routeOnly: Boolean = false,
+    ) {
+        openPokedex()
+        pokedexWindow.setupForQa(
+            hoverDexNumber = hoverDexNumber,
+            searchFilter = searchFilter,
+            region = region,
+            routeOnly = routeOnly,
+        )
+    }
+
+    fun openPokedex() {
+        closeDockPopup()
+        closePartyActionMenu()
+        if (bagWindow.isVisible) bagWindow.close()
+        if (pcBoxWindow.isVisible) pcBoxWindow.close()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (pokedexWindow.stage == null) {
+            uiStage.addActor(pokedexWindow)
+        }
+        pokedexWindow.open()
+    }
+
+    private fun buildPokedexWindow() {
+        pokedexWindow = PokedexWindow(
+            theme = theme,
+            router = router,
+            platformBridge = platformBridge,
+            onNotice = { msg -> toast.show(msg) },
+        )
     }
 
     fun openPcBoxForQa(
@@ -766,7 +806,7 @@ class OverworldHudScreen(
                 override fun onOpenParty() = openPartyInspectFromMenu()
                 override fun onOpenBag() = openBag()
                 override fun onOpenTrainer() = toast.show("Ficha de Entrenador [C] — Pantalla 10")
-                override fun onOpenPokedex() = toast.show("Pokédex [N] — Pantalla 9")
+                override fun onOpenPokedex() = openPokedex()
                 override fun onOpenCustomization() = toast.show("Personalización de entrenador")
                 override fun onOpenFriends() = toast.show("Amigos [V] — ventana social pospuesta")
                 override fun onOpenTeam() = toast.show("Equipo / Clan [G] — ventana social pospuesta")
@@ -1467,8 +1507,7 @@ class OverworldHudScreen(
             toggleDockPopup(DockPopupKind.PVP)
         }
         addDockButton("pokedex", UiIcon.POKEDEX, "Pokédex", "N") {
-            closeDockPopup()
-            toast.show("Pokédex [N] — próximamente en Fase 3")
+            openPokedex()
         }
         addDockButton("egg", UiIcon.EGG, "Crianza (Sin huevo)", null, enabled = false) {}
 
@@ -1839,6 +1878,9 @@ class OverworldHudScreen(
         if (pcBoxWindow.isVisible) {
             pcBoxWindow.updateResponsiveSize(centerOnStage = false)
         }
+        if (pokedexWindow.isVisible) {
+            pokedexWindow.updateResponsiveSize(centerOnStage = false)
+        }
 
         // Toast centered near top below hotbar
         toast.setPosition(
@@ -1877,6 +1919,7 @@ class OverworldHudScreen(
         battleUiOverlay.applyTheme(theme)
         dialogueOverlay.applyTheme(theme)
         pcBoxWindow.applyTheme(theme)
+        pokedexWindow.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
