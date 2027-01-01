@@ -192,6 +192,11 @@ class PokemnoGame(
                         "menu" -> h.openDockPopupForQa(DockPopupKind.MENU)
                         "community" -> h.openDockPopupForQa(DockPopupKind.COMMUNITY)
                         "pvp" -> h.openDockPopupForQa(DockPopupKind.PVP)
+                        "esc-menu" -> h.openEscMenuForQa()
+                        "esc-confirm" -> {
+                            h.openEscMenuForQa()
+                            h.openProvisionalExitConfirmForQa()
+                        }
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())
@@ -217,6 +222,12 @@ class PokemnoGame(
                 for (y in 0 until pm.height) {
                     pixels.position((pm.height - 1 - y) * rowBytes)
                     pixels.get(row)
+                    // Force opaque PNG alpha to match actual on-screen compositor output (prevents FBO alpha washout)
+                    var aIdx = 3
+                    while (aIdx < rowBytes) {
+                        row[aIdx] = (-1).toByte()
+                        aIdx += 4
+                    }
                     outPixels.position(y * rowBytes)
                     outPixels.put(row)
                 }

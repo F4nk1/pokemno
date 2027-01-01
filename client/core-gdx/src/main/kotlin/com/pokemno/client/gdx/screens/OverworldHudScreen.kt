@@ -27,6 +27,7 @@ import com.pokemno.client.gdx.uikit.ChatMessage
 import com.pokemno.client.gdx.uikit.ChatPanel
 import com.pokemno.client.gdx.uikit.HpBar
 import com.pokemno.client.gdx.uikit.ModalWindow
+import com.pokemno.client.gdx.uikit.ProvisionalConfirmDialog
 import com.pokemno.client.gdx.uikit.ThemeAware
 import com.pokemno.client.gdx.uikit.ThemedLabel
 import com.pokemno.client.gdx.uikit.ToastBanner
@@ -167,6 +168,7 @@ class OverworldHudScreen(
     private val settingsOverlay = SettingsOverlay(settingsStore, platformBridge, theme, router) { msg ->
         toast.show(msg)
     }
+    private lateinit var escMenuOverlay: EscMenuOverlay
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -189,6 +191,7 @@ class OverworldHudScreen(
         buildPartyBar()
         buildBottomRightDock()
         buildPeerNameplate()
+        buildEscMenuOverlay()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -238,6 +241,14 @@ class OverworldHudScreen(
         openDockPopup(kind)
     }
 
+    fun openEscMenuForQa() {
+        openEscMenu()
+    }
+
+    fun openProvisionalExitConfirmForQa() {
+        openExitConfirmation()
+    }
+
     fun showSampleTooltipsForQa(target: String) {
         layoutHud()
         if (target == "hotbar" && hotbarSlotWidgets.isNotEmpty()) {
@@ -262,6 +273,109 @@ class OverworldHudScreen(
         }
     }
 
+    fun openEscMenu() {
+        closeDockPopup()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        if (!router.overlayStack.contains(escMenuOverlay.overlayId)) {
+            uiStage.addActor(escMenuOverlay)
+            escMenuOverlay.open(currentEscMenuState())
+        }
+    }
+
+    private fun currentEscMenuState(): EscMenuState = EscMenuState(
+        locationName = locationName,
+        zoneTypeTag = zoneTypeTag.lowercase().replaceFirstChar { it.uppercase() },
+        channelNumber = channelNumber,
+        clockText = clockText,
+        weatherText = weatherText,
+        moneyAmount = moneyAmount,
+        followerName = partyMembers.firstOrNull { it.isFollower }?.name,
+    )
+
+    private fun buildEscMenuOverlay() {
+        escMenuOverlay = EscMenuOverlay(
+            theme = theme,
+            router = router,
+            isMobile = isMobile,
+            actions = object : EscMenuActions {
+                override fun onOpenParty() = toast.show("Equipo — siguiente pantalla (Pantalla 3)")
+                override fun onOpenBag() = toast.show("Mochila [B] — Pantalla 4")
+                override fun onOpenTrainer() = toast.show("Ficha de Entrenador [C] — Pantalla 10")
+                override fun onOpenPokedex() = toast.show("Pokédex [N] — Pantalla 9")
+                override fun onOpenCustomization() = toast.show("Personalización de entrenador")
+                override fun onOpenFriends() = toast.show("Amigos [V] — ventana social pospuesta")
+                override fun onOpenTeam() = toast.show("Equipo / Clan [G] — ventana social pospuesta")
+                override fun onCycleChannel(): Int {
+                    channelNumber = (channelNumber % 5) + 1
+                    buildTopLeftInfo()
+                    layoutHud()
+                    toast.show("Cambiado al Canal $channelNumber")
+                    return channelNumber
+                }
+                override fun onNearbyPlayers() = toast.show("1 jugador cercano: Jorgitxxd")
+                override fun onCycleFollower(): String? {
+                    if (partyMembers.isEmpty()) {
+                        toast.show("No tienes Pokémon en el equipo")
+                        return null
+                    }
+                    val cur = partyMembers.indexOfFirst { it.isFollower }
+                    val nxt = (cur + 1) % partyMembers.size
+                    for (i in partyMembers.indices) {
+                        partyMembers[i] = partyMembers[i].copy(isFollower = i == nxt)
+                    }
+                    rebuildPartySlots()
+                    val name = partyMembers[nxt].name
+                    toast.show("Seguidor activo: $name")
+                    return name
+                }
+                override fun onOpenGtl() = toast.show("Mercado Global [P] — ventana social pospuesta")
+                override fun onOpenMail() = toast.show("Correo — ventana social pospuesta")
+                override fun onOpenGiftShop() = toast.show("Tienda de Regalos — pospuesta")
+                override fun onPvpAction(label: String) = toast.show("$label — pospuesto")
+                override fun onSessionInfo(label: String) = toast.show(label)
+                override fun onOpenSettings() = openSettings()
+                override fun onRequestLogout() = openLogoutConfirmation()
+                override fun onRequestExit() = openExitConfirmation()
+            },
+        )
+    }
+
+    private fun openLogoutConfirmation() {
+        val dlg = ProvisionalConfirmDialog(
+            dialogId = "confirm-logout",
+            title = "Cerrar sesión",
+            message = "¿Seguro que quieres volver a la pantalla de inicio de sesión?",
+            confirmLabel = "Cerrar sesión",
+            cancelLabel = "Cancelar",
+            isDestructive = false,
+            theme = theme,
+            router = router,
+            isMobile = isMobile,
+            onConfirm = { toast.show("Cierre de sesión confirmado (Pantalla Inicio al final de Fase 3)") },
+            onCancel = { toast.show("Cierre de sesión cancelado") },
+        )
+        uiStage.addActor(dlg)
+        dlg.open()
+    }
+
+    private fun openExitConfirmation() {
+        val dlg = ProvisionalConfirmDialog(
+            dialogId = "confirm-exit",
+            title = "Salir del juego",
+            message = "¿Seguro que quieres cerrar el cliente? El foco inicial está en Cancelar por seguridad.",
+            confirmLabel = "Salir",
+            cancelLabel = "Cancelar",
+            isDestructive = true,
+            theme = theme,
+            router = router,
+            isMobile = isMobile,
+            onConfirm = { toast.show("Salida confirmada (sin cerrar en modo prueba UI)") },
+            onCancel = { toast.show("Salida cancelada") },
+        )
+        uiStage.addActor(dlg)
+        dlg.open()
+    }
     fun openSettings() {
         closeDockPopup()
         if (!router.overlayStack.contains(settingsOverlay.modalId)) {
@@ -899,14 +1013,15 @@ class OverworldHudScreen(
                 addMenuRow("pvp-stats", "Estadísticas JcJ", UiIcon.TRAINER_CARD) { toast.show("0 victorias / 0 derrotas") }
             }
             DockPopupKind.MENU -> {
-                addMenuRow("party", "Equipo", UiIcon.LIST) { toast.show("Equipo — se migrará en Pantalla 3") }
+                addMenuRow("esc-menu", "Menú principal", UiIcon.MENU_HAMBURGER, "Esc") { openEscMenu() }
+                addMenuRow("party", "Equipo", UiIcon.LIST) { toast.show("Equipo — siguiente pantalla (Pantalla 3)") }
                 addMenuRow("settings", "Ajustes", UiIcon.GEAR, "M") { openSettings() }
-                addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [1-4] Barra, [M] Ajustes, [Esc] Menú") }
+                addMenuRow("help", "Ayuda", UiIcon.HELP) { toast.show("Atajos: [Esc] Menú, [1-4] Barra, [M] Ajustes") }
                 addMenuRow("customize", "Personalización", UiIcon.CUSTOMIZE) { toast.show("Personalización de entrenador") }
                 addMenuRow("instance", "Info. de instancia", UiIcon.INFO) { toast.show("Hoenn • Canal $channelNumber • 12 ms") }
                 addPopupDivider()
-                addMenuRow("logout", "Cerrar sesión", UiIcon.LOGOUT) { toast.show("Confirmación de cierre de sesión") }
-                addMenuRow("exit", "Salir", UiIcon.POWER, danger = true) { toast.show("Confirmación de salida segura") }
+                addMenuRow("logout", "Cerrar sesión", UiIcon.LOGOUT) { openLogoutConfirmation() }
+                addMenuRow("exit", "Salir", UiIcon.POWER, danger = true) { openExitConfirmation() }
             }
             DockPopupKind.NONE -> Unit
         }
@@ -1009,8 +1124,12 @@ class OverworldHudScreen(
                 closeOnCancel = false,
                 onAction = { action ->
                     when (action) {
+                        InputAction.CANCEL -> {
+                            openEscMenu()
+                            true
+                        }
                         InputAction.MENU -> {
-                            toggleDockPopup(DockPopupKind.MENU)
+                            openSettings()
                             true
                         }
                         InputAction.QUICK_1 -> { activateHotbarSlot(0); true }
@@ -1084,6 +1203,11 @@ class OverworldHudScreen(
             positionDockPopup(key)
         }
 
+        // Update Esc Menu responsive sizing if open
+        if (escMenuOverlay.isVisible) {
+            escMenuOverlay.updateResponsiveWidth()
+        }
+
         // Toast centered near top below hotbar
         toast.setPosition(
             (w - toast.width) * 0.5f,
@@ -1116,6 +1240,7 @@ class OverworldHudScreen(
         dockTooltip.applyTheme(theme)
         hotbarTooltip.applyTheme(theme)
         toast.applyTheme(theme)
+        escMenuOverlay.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
     }

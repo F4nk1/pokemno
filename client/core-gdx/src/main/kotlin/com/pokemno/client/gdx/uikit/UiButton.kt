@@ -107,8 +107,13 @@ class UiButton(
                     add(subtitleLabel).growX().center().padTop(sp.xxs)
                 }
             }
-            UiButtonVariant.MENU_ROW, UiButtonVariant.MENU_ROW_DANGER -> {
-                val h = if (isMobile) sz.menuRowHeightMobile else sz.menuRowHeightDesktop
+            UiButtonVariant.MENU_ROW, UiButtonVariant.MENU_ROW_DANGER,
+            UiButtonVariant.ESC_MENU_TILE, UiButtonVariant.ESC_MENU_DANGER -> {
+                val h = when {
+                    isMobile -> sz.menuRowHeightMobile
+                    variant == UiButtonVariant.ESC_MENU_TILE || variant == UiButtonVariant.ESC_MENU_DANGER -> sz.escMenuTileHeight
+                    else -> sz.menuRowHeightDesktop
+                }
                 pad(sp.xs, sp.md, sp.xs, sp.md)
                 defaults().minHeight(h - sp.md)
                 if (iconImage != null) {
@@ -116,12 +121,12 @@ class UiButton(
                     add(iconImage).size(iconDim, iconDim).padRight(sp.md)
                 }
                 titleLabel.setAlignment(Align.left)
-                add(titleLabel).growX().left().minWidth(0f)
+                add(titleLabel).growX().left().minWidth(0f).prefWidth(0f)
                 if (badgeLabel != null) {
                     add(badgeLabel).right().padLeft(sp.sm)
                 }
             }
-            UiButtonVariant.STANDARD, UiButtonVariant.DANGER -> {
+            UiButtonVariant.STANDARD, UiButtonVariant.DANGER, UiButtonVariant.ESC_HEADER_BTN -> {
                 val h = if (isMobile) sz.buttonHeightMobile else sz.buttonHeightDesktop
                 pad(sp.xs, sp.md, sp.xs, sp.md)
                 defaults().minHeight(h - sp.md)
@@ -236,12 +241,18 @@ class UiButton(
             subtitleLabel.setText(subtitleText ?: "")
         }
 
+        val isDarkTextHighlight = when (variant) {
+            UiButtonVariant.MENU_ROW, UiButtonVariant.MENU_ROW_DANGER ->
+                state == UiControlState.HOVER || state == UiControlState.PRESSED || state == UiControlState.SELECTED
+            UiButtonVariant.ESC_MENU_TILE, UiButtonVariant.ESC_MENU_DANGER ->
+                state == UiControlState.SELECTED
+            else -> false
+        }
+
         if (badgeLabel != null) {
             val badgeColor = when {
                 state == UiControlState.DISABLED -> c.textDisabled
-                (variant == UiButtonVariant.MENU_ROW || variant == UiButtonVariant.MENU_ROW_DANGER) &&
-                    (state == UiControlState.HOVER || state == UiControlState.PRESSED || state == UiControlState.SELECTED) ->
-                    c.menuRowHoverText
+                isDarkTextHighlight -> c.menuRowHoverText
                 else -> c.textMuted
             }
             badgeLabel.style = theme.labelStyle(FontRole.CAPTION, badgeColor)
@@ -251,10 +262,10 @@ class UiButton(
             val tint = when {
                 state == UiControlState.DISABLED -> c.textDisabled
                 iconTintOverride != null -> iconTintOverride.invoke()
-                (variant == UiButtonVariant.MENU_ROW || variant == UiButtonVariant.MENU_ROW_DANGER) &&
-                    (state == UiControlState.HOVER || state == UiControlState.PRESSED || state == UiControlState.SELECTED) ->
-                    c.menuRowHoverText
-                variant == UiButtonVariant.DANGER || variant == UiButtonVariant.MENU_ROW_DANGER -> c.dangerText
+                isDarkTextHighlight -> c.menuRowHoverText
+                variant == UiButtonVariant.DANGER ||
+                    variant == UiButtonVariant.MENU_ROW_DANGER ||
+                    variant == UiButtonVariant.ESC_MENU_DANGER -> c.dangerText
                 else -> c.iconTintDefault
             }
             iconImage.drawable = theme.icons.drawable(leadingIcon, tint)

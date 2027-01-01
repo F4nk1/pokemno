@@ -20,6 +20,9 @@ enum class UiButtonVariant {
     DANGER,
     MENU_ROW,
     MENU_ROW_DANGER,
+    ESC_MENU_TILE,
+    ESC_MENU_DANGER,
+    ESC_HEADER_BTN,
     BATTLE_COMMAND,
     ICON,
 }
@@ -82,12 +85,17 @@ class ThemeEngine : Disposable {
     private lateinit var hudRestPatch: Drawable
     private lateinit var hudActivePatch: Drawable
     private lateinit var popupPanelPatch: Drawable
+    private lateinit var escMenuPanelPatch: Drawable
+    private lateinit var escMenuBadgePatch: Drawable
     private lateinit var dockBarPatch: Drawable
     private lateinit var dialoguePatch: Drawable
 
     private lateinit var standardBtnPatches: Map<UiControlState, Drawable>
     private lateinit var dangerBtnPatches: Map<UiControlState, Drawable>
     private lateinit var menuRowPatches: Map<UiControlState, Drawable>
+    private lateinit var escTilePatches: Map<UiControlState, Drawable>
+    private lateinit var escDangerPatches: Map<UiControlState, Drawable>
+    private lateinit var escHeaderBtnPatches: Map<UiControlState, Drawable>
     private lateinit var battleBtnPatches: Map<UiControlState, Drawable>
     private lateinit var iconBtnPatches: Map<UiControlState, Drawable>
     private lateinit var battleCornerBracketPatch: Drawable
@@ -210,6 +218,8 @@ class ThemeEngine : Disposable {
     fun hudRestDrawable(): Drawable = hudRestPatch
     fun hudActiveDrawable(): Drawable = hudActivePatch
     fun popupPanelDrawable(): Drawable = popupPanelPatch
+    fun escMenuPanelDrawable(): Drawable = escMenuPanelPatch
+    fun escMenuBadgeDrawable(): Drawable = escMenuBadgePatch
     fun dockBarDrawable(): Drawable = dockBarPatch
 
     // Component drawables by 5 explicit states
@@ -217,6 +227,9 @@ class ThemeEngine : Disposable {
         UiButtonVariant.STANDARD -> standardBtnPatches.getValue(state)
         UiButtonVariant.DANGER -> dangerBtnPatches.getValue(state)
         UiButtonVariant.MENU_ROW, UiButtonVariant.MENU_ROW_DANGER -> menuRowPatches.getValue(state)
+        UiButtonVariant.ESC_MENU_TILE -> escTilePatches.getValue(state)
+        UiButtonVariant.ESC_MENU_DANGER -> escDangerPatches.getValue(state)
+        UiButtonVariant.ESC_HEADER_BTN -> escHeaderBtnPatches.getValue(state)
         UiButtonVariant.BATTLE_COMMAND -> battleBtnPatches.getValue(state)
         UiButtonVariant.ICON -> iconBtnPatches.getValue(state)
     }
@@ -225,12 +238,15 @@ class ThemeEngine : Disposable {
         val c = tokens.colors
         if (state == UiControlState.DISABLED) return c.textDisabled
         return when (variant) {
-            UiButtonVariant.MENU_ROW -> when (state) {
-                UiControlState.HOVER, UiControlState.PRESSED, UiControlState.SELECTED -> c.menuRowHoverText
+            UiButtonVariant.MENU_ROW, UiButtonVariant.ESC_MENU_TILE -> when (state) {
+                UiControlState.HOVER, UiControlState.PRESSED, UiControlState.SELECTED ->
+                    if (variant == UiButtonVariant.ESC_MENU_TILE && state != UiControlState.SELECTED) c.textPrimary else c.menuRowHoverText
                 else -> c.textPrimary
             }
-            UiButtonVariant.MENU_ROW_DANGER -> when (state) {
-                UiControlState.HOVER, UiControlState.PRESSED, UiControlState.SELECTED -> c.menuRowHoverText
+            UiButtonVariant.MENU_ROW_DANGER, UiButtonVariant.ESC_MENU_DANGER -> when (state) {
+                UiControlState.SELECTED -> c.menuRowHoverText
+                UiControlState.HOVER, UiControlState.PRESSED ->
+                    if (variant == UiButtonVariant.MENU_ROW_DANGER) c.menuRowHoverText else c.dangerText
                 else -> c.dangerText
             }
             UiButtonVariant.DANGER -> c.dangerText
@@ -331,6 +347,8 @@ class ThemeEngine : Disposable {
         hudRestPatch = bakeFlatBox(16, rCtrl, t, c.hudRestBg, c.hudRestBorder)
         hudActivePatch = bakeFlatBox(16, rCtrl, t, c.hudActiveBg, c.popupBorder)
         popupPanelPatch = bakeFlatBox(16, rWin, t, c.popupBg, c.popupBorder)
+        escMenuPanelPatch = bakeFlatBox(16, rWin, t, c.escMenuBg, c.escMenuBorder)
+        escMenuBadgePatch = bakeFlatBox(12, rSlot, 0, c.escMenuBadgeBg, c.escMenuBadgeBg)
         dockBarPatch = bakeFlatBox(16, rWin, t, c.dockBg, c.dockBorder)
 
         val frameBorder = ThemePalette.dialogueFrameAccent(dialogueFrameType, c.windowBorder)
@@ -363,6 +381,28 @@ class ThemeEngine : Disposable {
             UiControlState.DISABLED to bakeFlatBox(12, rCtrl, 0, c.menuRowBg, c.menuRowBg),
         )
 
+        // 3b. Esc Menu 4-column tiles (9025/9030: matte #2A2E3C tiles + warm amber selected)
+        escTilePatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, 0, c.escMenuTileBg, c.escMenuTileBg),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.escMenuTileHoverBg, c.escMenuBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.escMenuTilePressedBg, c.popupBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, 0, c.menuRowSelectedBg, c.menuRowSelectedBg),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, 0, c.controlDisabledBg, c.controlDisabledBg),
+        )
+        escDangerPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, 0, c.escMenuDangerBg, c.escMenuDangerBg),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.escMenuDangerHoverBg, c.dangerText),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.escMenuDangerPressedBg, c.dangerText),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, 0, c.menuRowSelectedBg, c.menuRowSelectedBg),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, 0, c.controlDisabledBg, c.controlDisabledBg),
+        )
+        escHeaderBtnPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.escMenuHeaderBtnBg, c.escMenuBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.escMenuHeaderBtnHoverBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.escMenuHeaderBtnPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.escMenuHeaderBtnHoverBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
         // 4. Battle 2x2 command button (5 states)
         battleBtnPatches = mapOf(
             UiControlState.NORMAL to bakeFlatBox(16, 0, t, c.battleBtnBg, c.battleBtnBorder),
