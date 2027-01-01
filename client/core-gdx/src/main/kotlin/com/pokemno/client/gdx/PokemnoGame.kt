@@ -13,6 +13,7 @@ import com.pokemno.client.gdx.screens.BattleMenuMode
 import com.pokemno.client.gdx.screens.DockPopupKind
 import com.pokemno.client.gdx.screens.OverworldHudScreen
 import com.pokemno.client.gdx.screens.PokedexRegion
+import com.pokemno.client.gdx.screens.TrainerCardModel
 import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
 import com.pokemno.client.gdx.theme.ThemeEngine
 import com.pokemno.client.gdx.viewport.DualViewportRig
@@ -239,6 +240,21 @@ class PokemnoGame(
                         "pokedex-empty" -> h.openPokedexForQa(searchFilter = "Mewtwo")
                         "pokedex-compact-hoenn" -> h.openPokedexForQa(region = PokedexRegion.HOENN, routeOnly = true)
                         "pokedex-fhd" -> h.openPokedexForQa(hoverDexNumber = 9)
+                        "trainer-main" -> h.openTrainerCardForQa()
+                        "trainer-tooltip" -> h.openTrainerCardForQa(hoverBadgeIndex = 5)
+                        "trainer-compact-largo" -> h.openTrainerCardForQa(
+                            customModel = TrainerCardModel(
+                                trainerName = "EntrenadorCampeonDeLaLigaDeHoennEsmeralda",
+                                issuedDateEs = "01/01/27",
+                                pokedexCount = 0,
+                                moneyAmount = 3_000,
+                                battlePoints = 0,
+                                hoursPlayed = 1,
+                                maxObedienceLevel = 20,
+                                badges = TrainerCardModel.defaultHoennBadges(earnedCount = 0),
+                            ),
+                        )
+                        "trainer-fhd" -> h.openTrainerCardForQa(hoverBadgeIndex = 0)
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

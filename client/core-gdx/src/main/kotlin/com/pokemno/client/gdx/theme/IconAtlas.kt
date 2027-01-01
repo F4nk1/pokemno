@@ -81,10 +81,16 @@ class IconAtlas : Disposable {
     private val battleFrontFailed = mutableSetOf<String>()
     private val battleCatTextures = mutableMapOf<String, Texture>()
     private val battleCatFailed = mutableSetOf<String>()
+    private val trainerTextures = mutableMapOf<String, Texture>()
+    private val trainerFailed = mutableSetOf<String>()
+    private val trainerStatTextures = mutableMapOf<String, Texture>()
 
     init {
         for (icon in UiIcon.entries) {
             uiTextures[icon] = bakeUiIcon(icon)
+        }
+        for (key in listOf("pokedex", "money", "bp", "clock", "obedience")) {
+            trainerStatTextures[key] = bakeTrainerStatIcon(key)
         }
     }
 
@@ -137,6 +143,21 @@ class IconAtlas : Disposable {
         val tex = battleCatTextures[key] ?: loadCachedNearest("icons/battle/cat_$key.png", key, battleCatTextures, battleCatFailed) ?: return null
         return TextureRegionDrawable(TextureRegion(tex))
     }
+
+    fun trainerFrontDrawable(trainerKey: String): Drawable? {
+        val key = "front_${trainerKey.lowercase()}"
+        val tex = trainerTextures[key] ?: loadCachedNearest("icons/trainer/${trainerKey.lowercase()}_front.png", key, trainerTextures, trainerFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun trainerBadgeDrawable(index: Int): Drawable? {
+        val key = "badge_$index"
+        val tex = trainerTextures[key] ?: loadCachedNearest("icons/trainer/badge_$index.png", key, trainerTextures, trainerFailed) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    fun trainerStatIconDrawable(statKey: String): Drawable? =
+        trainerStatTextures[statKey]?.let { TextureRegionDrawable(TextureRegion(it)) }
 
     private fun loadCachedNearest(
         path: String,
@@ -243,6 +264,10 @@ class IconAtlas : Disposable {
         battleFrontTextures.clear()
         battleCatTextures.values.forEach { it.dispose() }
         battleCatTextures.clear()
+        trainerTextures.values.forEach { it.dispose() }
+        trainerTextures.clear()
+        trainerStatTextures.values.forEach { it.dispose() }
+        trainerStatTextures.clear()
     }
 
     companion object {
@@ -919,6 +944,111 @@ class IconAtlas : Disposable {
                 val row = pattern[y]
                 for (x in 0 until w) {
                     if (row[x] == '#') {
+                        pm.drawPixel(x, y)
+                    }
+                }
+            }
+            return Texture(pm).apply {
+                setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+            }.also { pm.dispose() }
+        }
+
+        private fun bakeTrainerStatIcon(key: String): Texture {
+            val rows = when (key) {
+                "pokedex" -> listOf(
+                    "......oooo......",
+                    ".....owwwwo.....",
+                    "....owbbbwwo....",
+                    "...owwbbwwrro...",
+                    "..owwwwrrbrrro..",
+                    "..owwrrrrrrrro..",
+                    "..oowrrrrrrroo..",
+                    "...oowrrrrroo...",
+                    "....oorrrroo....",
+                    ".....oorroo.....",
+                    "......oooo......",
+                    "................",
+                )
+                "money" -> listOf(
+                    "..oooo..........",
+                    ".oYYYYo.........",
+                    ".oDYYDo.........",
+                    ".oYYYYo.........",
+                    ".oDYYDoooo......",
+                    ".oYYYYoYYYo.....",
+                    ".oDYYDoDYDo.....",
+                    ".oYYYYoYYYo.....",
+                    ".oDYYDoDYDo.....",
+                    ".oYYYYoYYYo.....",
+                    "..oooooooo......",
+                    "................",
+                )
+                "bp" -> listOf(
+                    "................",
+                    ".oooooo..oooooo.",
+                    ".oOOOOoo.oOOOOoo",
+                    ".oOOooOO.oOOooOO",
+                    ".oOOooOO.oOOooOO",
+                    ".oOOOOoo.oOOOOoo",
+                    ".oOOooOO.oOOooo.",
+                    ".oOOooOO.oOOo...",
+                    ".oOOOOoo.oOOo...",
+                    ".oooooo..oooo...",
+                    "................",
+                    "................",
+                )
+                "clock" -> listOf(
+                    "....oooooo......",
+                    "..oorrrrrroo....",
+                    ".orwwwwwwwwro...",
+                    ".orwwwowwwwro...",
+                    "orwwwwowwwwwro..",
+                    "orwwwwowwwwwro..",
+                    "orwwwwwooowwro..",
+                    ".orwwwwwwwwro...",
+                    ".orwwwwwwwwro...",
+                    "..oorrrrrroo....",
+                    "....oooooo......",
+                    "................",
+                )
+                else -> listOf(
+                    ".....oooooo.....",
+                    "....osssssso....",
+                    "...osggggggso...",
+                    "..osggssssggso..",
+                    ".osgssggggssgso.",
+                    ".osgsgLLLLgsgso.",
+                    ".osgsgLLLLgsgso.",
+                    "..osssggggssso..",
+                    "...oossssssoo...",
+                    "..osooosssooso..",
+                    "..ooo..oo..ooo..",
+                    "................",
+                )
+            }
+            val h = rows.size
+            val w = rows.first().length
+            val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+            pm.blending = Pixmap.Blending.None
+            pm.setColor(0f, 0f, 0f, 0f)
+            pm.fill()
+            for (y in 0 until h) {
+                for (x in 0 until w) {
+                    val col = when (rows[y][x]) {
+                        'o' -> Color(0.11f, 0.13f, 0.16f, 1f)
+                        'w' -> Color(0.95f, 0.96f, 0.98f, 1f)
+                        'r' -> Color(0.84f, 0.25f, 0.24f, 1f)
+                        'b' -> Color(0.32f, 0.65f, 0.94f, 1f)
+                        'Y' -> Color(0.98f, 0.86f, 0.30f, 1f)
+                        'D' -> Color(0.76f, 0.56f, 0.14f, 1f)
+                        'O' -> Color(0.96f, 0.60f, 0.18f, 1f)
+                        's' -> Color(0.78f, 0.82f, 0.86f, 1f)
+                        'g' -> Color(0.32f, 0.44f, 0.38f, 1f)
+                        'L' -> Color(0.55f, 0.84f, 0.52f, 1f)
+                        else -> null
+                    }
+                    if (col != null) {
+                        pm.setColor(col)
                         pm.drawPixel(x, y)
                     }
                 }

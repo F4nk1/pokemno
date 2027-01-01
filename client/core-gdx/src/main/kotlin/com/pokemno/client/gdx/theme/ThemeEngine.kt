@@ -164,6 +164,14 @@ class ThemeEngine : Disposable {
     private lateinit var sliderTrackPatch: Drawable
     private lateinit var sliderFillPatch: Drawable
 
+    private lateinit var trainerCardFramePatch: Drawable
+    private lateinit var trainerCardHeaderPatch: Drawable
+    private lateinit var trainerCardNamePlatePatch: Drawable
+    private lateinit var trainerCardIssuedTabDrawable: Drawable
+    private lateinit var trainerCardPortraitBoxDrawable: Drawable
+    private lateinit var trainerCardBadgeTrayPatch: Drawable
+    private lateinit var trainerCardBadgeSlotPatches: Map<UiControlState, Drawable>
+
     private var lastAppliedVisualSignature: String = ""
 
     init {
@@ -326,6 +334,14 @@ class ThemeEngine : Disposable {
         ownedNonOt -> slotTradeOwnedPatch
         else -> slotPatches.getValue(state)
     }
+
+    fun trainerCardFrameDrawable(): Drawable = trainerCardFramePatch
+    fun trainerCardHeaderDrawable(): Drawable = trainerCardHeaderPatch
+    fun trainerCardNamePlateDrawable(): Drawable = trainerCardNamePlatePatch
+    fun trainerCardIssuedTabDrawable(): Drawable = trainerCardIssuedTabDrawable
+    fun trainerCardPortraitBoxDrawable(): Drawable = trainerCardPortraitBoxDrawable
+    fun trainerCardBadgeTrayDrawable(): Drawable = trainerCardBadgeTrayPatch
+    fun trainerCardBadgeSlotDrawable(state: UiControlState): Drawable = trainerCardBadgeSlotPatches.getValue(state)
 
     fun hpTrackDrawable(): Drawable = hpTrackPatch
     fun hpFillDrawable(tone: HpTone): Drawable = hpFillPatches.getValue(tone)
@@ -662,6 +678,21 @@ class ThemeEngine : Disposable {
         toggleTrackOffPatch = bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlBorder)
         sliderTrackPatch = bakeFlatBox(12, rSlot, t, c.windowSubPanelBg, c.controlBorder)
         sliderFillPatch = solidDrawable(c.controlSelectedBorder)
+
+        // Ficha de Entrenador (8838)
+        trainerCardFramePatch = bakeFlatBox(18, 4, 3, c.trainerCardBodyBg, c.trainerCardOuterBorder)
+        trainerCardHeaderPatch = bakeTrainerCardHeader(c)
+        trainerCardNamePlatePatch = bakeBevelPlate(c.trainerCardNamePlateBg, c.trainerCardNamePlateBorder, c.trainerCardNamePlateHighlight)
+        trainerCardIssuedTabDrawable = bakeIssuedTab(c.trainerCardIssuedBg, c.trainerCardIssuedBorder)
+        trainerCardPortraitBoxDrawable = bakeTrainerPortraitGrid(c)
+        trainerCardBadgeTrayPatch = bakeBadgeTray(c)
+        trainerCardBadgeSlotPatches = mapOf(
+            UiControlState.NORMAL to bakeBevelPlate(c.trainerCardBadgeSlotBg, c.trainerCardBadgeSlotBorder, c.trainerCardBadgeSlotHighlight),
+            UiControlState.HOVER to bakeBevelPlate(c.trainerCardBadgeSlotHoverBg, c.controlHoverBorder, c.trainerCardBadgeSlotHighlight),
+            UiControlState.PRESSED to bakeBevelPlate(c.trainerCardBadgeSlotSelectedBg, c.controlSelectedBorder, c.trainerCardBadgeSlotHighlight),
+            UiControlState.SELECTED to bakeBevelPlate(c.trainerCardBadgeSlotSelectedBg, c.controlSelectedBorder, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeBevelPlate(c.trainerCardBadgeSlotBg, c.trainerCardBadgeSlotBorder, c.trainerCardBadgeSlotBorder),
+        )
     }
 
     private fun bakeFlatBox(
@@ -1020,6 +1051,103 @@ class ThemeEngine : Disposable {
         }
         val tex = toNearestTexture(pm)
         return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun bakeTrainerCardHeader(c: UiColors): NinePatchDrawable {
+        val w = 24
+        val h = 44
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        for (y in 0 until h) {
+            val col = when {
+                y == 0 -> c.trainerCardNamePlateHighlight
+                y == h - 1 -> c.trainerCardOuterBorder
+                (y / 2) % 2 == 0 -> c.trainerCardHeaderBg
+                else -> c.trainerCardHeaderStripe
+            }
+            pm.setColor(col)
+            pm.drawLine(0, y, w - 1, y)
+        }
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, 4, 4, 4, 4))
+    }
+
+    private fun bakeBevelPlate(bg: Color, darkEdge: Color, lightEdge: Color): NinePatchDrawable {
+        val size = 16
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(bg)
+        pm.fill()
+        pm.setColor(darkEdge)
+        pm.drawLine(0, 0, size - 1, 0)
+        pm.drawLine(0, 0, 0, size - 1)
+        pm.setColor(lightEdge)
+        pm.drawLine(0, size - 1, size - 1, size - 1)
+        pm.drawLine(size - 1, 1, size - 1, size - 1)
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, 3, 3, 3, 3))
+    }
+
+    private fun bakeIssuedTab(bg: Color, border: Color): NinePatchDrawable {
+        val w = 48
+        val h = 24
+        val chamfer = 12
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        for (y in 0 until h) {
+            val leftX = if (y > h - 1 - chamfer) (y - (h - 1 - chamfer)) else 0
+            for (x in leftX until w) {
+                val isEdge = x == leftX || y == h - 1
+                pm.setColor(if (isEdge) border else bg)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, chamfer + 2, 4, 2, 2))
+    }
+
+    private fun bakeTrainerPortraitGrid(c: UiColors): TextureRegionDrawable {
+        val w = 132
+        val h = 158
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        for (y in 0 until h) {
+            for (x in 0 until w) {
+                if (isOutsideCutCorner(x, y, w, h, 3)) continue
+                val outer = x == 0 || x == w - 1 || y == 0 || y == h - 1 || isBorderCutCorner(x, y, w, h, 3, 1)
+                val innerFrame = x == 1 || x == w - 2 || y == 1 || y == h - 2
+                val innerShadow = x == 2 || x == w - 3 || y == 2 || y == h - 3
+                val col = when {
+                    outer -> c.trainerCardOuterBorder
+                    innerFrame -> c.trainerCardPortraitBorder
+                    innerShadow -> c.trainerCardOuterBorder
+                    (x % 8 == 0) || (y % 8 == 0) -> c.trainerCardPortraitGrid
+                    else -> c.trainerCardPortraitBg
+                }
+                pm.setColor(col)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun bakeBadgeTray(c: UiColors): NinePatchDrawable {
+        val size = 16
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(c.trainerCardBadgeTrayBg)
+        pm.fill()
+        pm.setColor(c.trainerCardBadgeTrayTopLine)
+        pm.drawLine(0, 0, size - 1, 0)
+        pm.setColor(c.trainerCardOuterBorder)
+        pm.drawLine(0, size - 1, size - 1, size - 1)
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, 3, 3, 3, 3))
     }
 
     private fun toNearestTexture(pm: Pixmap): Texture {

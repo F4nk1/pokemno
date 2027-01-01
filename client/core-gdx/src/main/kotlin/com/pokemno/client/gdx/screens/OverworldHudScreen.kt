@@ -274,6 +274,7 @@ class OverworldHudScreen(
     private lateinit var dialogueOverlay: DialogueOverlay
     private lateinit var pcBoxWindow: PcBoxWindow
     private lateinit var pokedexWindow: PokedexWindow
+    private lateinit var trainerCardWindow: TrainerCardWindow
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -302,6 +303,7 @@ class OverworldHudScreen(
         buildDialogueOverlay()
         buildPcBoxWindow()
         buildPokedexWindow()
+        buildTrainerCardWindow()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -434,11 +436,46 @@ class OverworldHudScreen(
         )
     }
 
+    fun openTrainerCardForQa(
+        customModel: TrainerCardModel? = null,
+        hoverBadgeIndex: Int? = null,
+    ) {
+        openTrainerCard(customModel)
+        trainerCardWindow.setupForQa(customModel = customModel, hoverBadgeIndex = hoverBadgeIndex)
+    }
+
+    fun openTrainerCard(overrideModel: TrainerCardModel? = null) {
+        closeDockPopup()
+        closePartyActionMenu()
+        if (bagWindow.isVisible) bagWindow.close()
+        if (pcBoxWindow.isVisible) pcBoxWindow.close()
+        if (pokedexWindow.isVisible) pokedexWindow.close()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (trainerCardWindow.stage == null) {
+            uiStage.addActor(trainerCardWindow)
+        }
+        val model = overrideModel ?: TrainerCardModel(
+            moneyAmount = moneyAmount,
+        )
+        trainerCardWindow.open(model)
+    }
+
+    private fun buildTrainerCardWindow() {
+        trainerCardWindow = TrainerCardWindow(
+            theme = theme,
+            router = router,
+            onNotice = { msg -> toast.show(msg) },
+        )
+    }
+
     fun openPokedex() {
         closeDockPopup()
         closePartyActionMenu()
         if (bagWindow.isVisible) bagWindow.close()
         if (pcBoxWindow.isVisible) pcBoxWindow.close()
+        if (trainerCardWindow.isVisible) trainerCardWindow.close()
         dockTooltip.hideTooltip()
         hotbarTooltip.hideTooltip()
         partyHoverPopover.hidePopover()
@@ -805,7 +842,7 @@ class OverworldHudScreen(
             actions = object : EscMenuActions {
                 override fun onOpenParty() = openPartyInspectFromMenu()
                 override fun onOpenBag() = openBag()
-                override fun onOpenTrainer() = toast.show("Ficha de Entrenador [C] — Pantalla 10")
+                override fun onOpenTrainer() = openTrainerCard()
                 override fun onOpenPokedex() = openPokedex()
                 override fun onOpenCustomization() = toast.show("Personalización de entrenador")
                 override fun onOpenFriends() = toast.show("Amigos [V] — ventana social pospuesta")
@@ -1497,8 +1534,7 @@ class OverworldHudScreen(
             openBag()
         }
         addDockButton("trainer", UiIcon.TRAINER_CARD, "Ficha de Entrenador", "C") {
-            closeDockPopup()
-            toast.show("Ficha de Entrenador [C] — próximamente en Fase 3")
+            openTrainerCard()
         }
         addDockButton("community", UiIcon.COMMUNITY, "Comunidad", null) {
             toggleDockPopup(DockPopupKind.COMMUNITY)
@@ -1881,6 +1917,9 @@ class OverworldHudScreen(
         if (pokedexWindow.isVisible) {
             pokedexWindow.updateResponsiveSize(centerOnStage = false)
         }
+        if (trainerCardWindow.isVisible) {
+            trainerCardWindow.updateResponsiveSize(centerOnStage = false)
+        }
 
         // Toast centered near top below hotbar
         toast.setPosition(
@@ -1920,6 +1959,7 @@ class OverworldHudScreen(
         dialogueOverlay.applyTheme(theme)
         pcBoxWindow.applyTheme(theme)
         pokedexWindow.applyTheme(theme)
+        trainerCardWindow.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
