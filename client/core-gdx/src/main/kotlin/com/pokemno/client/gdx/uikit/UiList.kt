@@ -25,8 +25,10 @@ data class UiListEntry(
     val quantity: Int? = null,
     val trailingText: String? = null,
     val icon: UiIcon? = null,
+    val itemIconKey: String? = null,
     val enabled: Boolean = true,
     val forcedPreviewState: UiControlState? = null,
+    val onHoverChanged: ((Boolean, Actor) -> Unit)? = null,
     val onSelect: () -> Unit = {},
 ) {
     /** Canonical right-column display: always formatted as xN when quantity is provided. */
@@ -46,6 +48,8 @@ class UiList(
     private val columns: Int = 1,
     private val isMobile: Boolean = false,
     private val emptyText: String = "Sin elementos disponibles.",
+    private val rowHeightOverride: Float? = null,
+    private val transparentContainer: Boolean = false,
 ) : Table(), ThemeAware {
 
     private val contentTable = Table()
@@ -63,12 +67,12 @@ class UiList(
 
     init {
         val sp = theme.tokens.spacing
-        pad(sp.xs)
+        pad(if (transparentContainer) sp.none else sp.xs)
         contentTable.top().left()
         scrollPane = ScrollPane(contentTable, theme.scrollPaneStyle()).apply {
             setFadeScrollBars(false)
             setOverscroll(false, false)
-            setScrollingDisabled(true, false)
+            setScrollingDisabled(true, transparentContainer)
         }
         add(scrollPane).grow().minWidth(0f).prefWidth(0f)
 
@@ -96,7 +100,7 @@ class UiList(
             return
         }
 
-        val rowHeight = if (isMobile) sz.listRowHeightMobile else sz.listRowHeightDesktop
+        val rowHeight = rowHeightOverride ?: if (isMobile) sz.listRowHeightMobile else sz.listRowHeightDesktop
         entries.forEachIndexed { idx, entry ->
             val row = ListRow(
                 rowFocusId = "${focusScope.scopeId}:${entry.id}",
@@ -136,7 +140,7 @@ class UiList(
     }
 
     override fun applyTheme(theme: ThemeEngine) {
-        background = theme.listContainerDrawable()
+        background = if (transparentContainer) null else theme.listContainerDrawable()
         scrollPane.style = theme.scrollPaneStyle()
         emptyLabel.applyTheme(theme)
         rows.forEach { it.applyVisuals(theme) }
@@ -157,10 +161,12 @@ class UiList(
         private var pressed: Boolean = false
         private var focused: Boolean = false
 
-        private val iconImage: Image? = entry.icon?.let {
-            Image(theme.icons.drawable(it, theme.tokens.colors.iconTintDefault)).apply {
+        private val iconImage: Image? = when {
+            entry.itemIconKey != null -> Image().apply { setScaling(Scaling.none) }
+            entry.icon != null -> Image(theme.icons.drawable(entry.icon, theme.tokens.colors.iconTintDefault)).apply {
                 setScaling(Scaling.fit)
             }
+            else -> null
         }
         private val primaryLabel = Label(entry.primaryText, theme.labelStyle(FontRole.UI_BODY)).apply {
             setAlignment(Align.left)
@@ -191,7 +197,8 @@ class UiList(
             pad(sp.xxs, sp.md, sp.xxs, sp.md)
             left()
             if (iconImage != null) {
-                add(iconImage).size(sz.iconSm, sz.iconSm).padRight(sp.sm)
+                val iconDim = if (entry.itemIconKey != null) sz.itemIconSize else sz.iconSm
+                add(iconImage).size(iconDim, iconDim).padRight(sp.sm)
             }
             add(primaryLabel).growX().minWidth(0f).prefWidth(0f).left()
             if (trailingLabel != null) {
@@ -205,6 +212,7 @@ class UiList(
                             hovered = true
                             router.onPointerHover(focusId)
                             applyVisuals(theme)
+                            entry.onHoverChanged?.invoke(true, this@ListRow)
                         }
                     }
 
@@ -213,6 +221,7 @@ class UiList(
                             hovered = false
                             pressed = false
                             applyVisuals(theme)
+                            entry.onHoverChanged?.invoke(false, this@ListRow)
                         }
                     }
 
@@ -243,6 +252,9 @@ class UiList(
         override fun onFocusChanged(focused: Boolean) {
             this.focused = focused
             applyVisuals(theme)
+            if (entry.forcedPreviewState == null) {
+                entry.onHoverChanged?.invoke(focused, this)
+            }
         }
 
         override fun onActivate() {
@@ -260,9 +272,14 @@ class UiList(
             val secondaryColor = if (st == UiControlState.DISABLED) c.textDisabled else c.textSecondary
             primaryLabel.style = theme.labelStyle(FontRole.UI_BODY, primaryColor)
             trailingLabel?.style = theme.labelStyle(FontRole.STATS_MONO, secondaryColor)
-            if (entry.icon != null && iconImage != null) {
-                val tint = if (st == UiControlState.DISABLED) c.textDisabled else c.iconTintDefault
-                iconImage.drawable = theme.icons.drawable(entry.icon, tint)
+            if (iconImage != null) {
+                if (entry.itemIconKey != null) {
+                    val tint = if (st == UiControlState.DISABLED) c.slotDisabledIconTint else com.badlogic.gdx.graphics.Color.WHITE
+                    iconImage.drawable = theme.icons.itemDrawable(entry.itemIconKey, tint)
+                } else if (entry.icon != null) {
+                    val tint = if (st == UiControlState.DISABLED) c.textDisabled else c.iconTintDefault
+                    iconImage.drawable = theme.icons.drawable(entry.icon, tint)
+                }
             }
             invalidateHierarchy()
         }

@@ -26,13 +26,18 @@ open class DraggableWindow(
     private val headerIcon: UiIcon? = null,
     private val draggable: Boolean = true,
     private val closable: Boolean = true,
+    private val hasTopTabStrip: Boolean = false,
     private val onCloseRequested: (() -> Unit)? = null,
 ) : Table(), ThemeAware {
 
+    val topTabStripSlot: Table = Table()
     val headerBar: Table = Table()
     val headerAccessorySlot: Table = Table()
     val bodyContainer: Table = Table()
     val footerContainer: Table = Table()
+    private val windowFrame: Table = Table()
+
+    var onDragged: (() -> Unit)? = null
 
     private val titleIconImage: Image? = headerIcon?.let { icon ->
         Image(theme.icons.drawable(icon, theme.tokens.colors.windowHeaderText)).apply {
@@ -87,9 +92,21 @@ open class DraggableWindow(
         bodyContainer.top().left().pad(sp.md)
         footerContainer.right().pad(sp.none, sp.md, sp.md, sp.md)
 
-        add(headerBar).growX().minWidth(0f).prefWidth(0f).height(sz.windowTitleHeight).row()
-        add(bodyContainer).grow().minWidth(0f).prefWidth(0f).row()
-        add(footerContainer).growX().minWidth(0f).prefWidth(0f)
+        windowFrame.top().left()
+        windowFrame.add(headerBar).growX().minWidth(0f).prefWidth(0f).height(sz.windowTitleHeight).row()
+        windowFrame.add(bodyContainer).grow().minWidth(0f).prefWidth(0f).row()
+        windowFrame.add(footerContainer).growX().minWidth(0f).prefWidth(0f)
+
+        if (hasTopTabStrip) {
+            topTabStripSlot.bottom().center().padLeft(sp.lg).padRight(sp.lg)
+            // Overlap 2px over the header top border + highlight so the active trapezoid tab fuses seamlessly
+            add(topTabStripSlot).growX().minWidth(0f).prefWidth(0f).padBottom(-(theme.tokens.borders.thinPx * 2f)).row()
+            add(windowFrame).grow().minWidth(0f).prefWidth(0f)
+            // Ensure topTabStripSlot renders on top of the frame's top border line
+            topTabStripSlot.toFront()
+        } else {
+            add(windowFrame).grow().minWidth(0f).prefWidth(0f)
+        }
 
         // Any touch brings the draggable window to top z-order
         addListener(object : InputListener() {
@@ -105,6 +122,9 @@ open class DraggableWindow(
                     if (closeButton != null && event.target != null && event.target.isDescendantOf(closeButton)) {
                         return false
                     }
+                    if (event.target != null && event.target.isDescendantOf(headerAccessorySlot)) {
+                        return false
+                    }
                     toFront()
                     dragging = true
                     dragStartStage.set(event.stageX, event.stageY)
@@ -118,6 +138,7 @@ open class DraggableWindow(
                     val dx = event.stageX - dragStartStage.x
                     val dy = event.stageY - dragStartStage.y
                     setPositionClamped(windowStartX + dx, windowStartY + dy)
+                    onDragged?.invoke()
                 }
 
                 override fun touchUp(event: InputEvent, x: Float, y: Float, pointer: Int, button: Int) {
@@ -150,7 +171,8 @@ open class DraggableWindow(
     }
 
     private fun applyWindowBaseTheme(theme: ThemeEngine) {
-        background = theme.windowBodyDrawable()
+        background = null
+        windowFrame.background = theme.windowBodyDrawable()
         headerBar.background = theme.windowHeaderDrawable()
         titleLabel.style = theme.labelStyle(FontRole.TITLE, theme.tokens.colors.windowHeaderText)
         if (headerIcon != null && titleIconImage != null) {
@@ -161,6 +183,9 @@ open class DraggableWindow(
 
     override fun applyTheme(theme: ThemeEngine) {
         applyWindowBaseTheme(theme)
+        if (hasTopTabStrip) {
+            ModalWindow.propagateTheme(topTabStripSlot, theme)
+        }
         ModalWindow.propagateTheme(headerAccessorySlot, theme)
         ModalWindow.propagateTheme(bodyContainer, theme)
         ModalWindow.propagateTheme(footerContainer, theme)

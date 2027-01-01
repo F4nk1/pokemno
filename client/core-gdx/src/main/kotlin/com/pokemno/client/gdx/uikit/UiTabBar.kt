@@ -17,6 +17,7 @@ data class UiTabItem(
     val id: String,
     val label: String,
     val icon: UiIcon? = null,
+    val itemIconKey: String? = null,
     val enabled: Boolean = true,
     val forcedPreviewState: UiControlState? = null,
 )
@@ -49,10 +50,13 @@ class UiTabBar(
         items.forEachIndexed { idx, item ->
             val cell = TabCell(idx, item)
             tabCells += cell
-            if (tabStyle == UiTabStyle.SIDEBAR_VERTICAL) {
-                add(cell).width(sz.sidebarTabWidth).height(sz.sidebarTabHeight).padBottom(sp.xxs).row()
-            } else {
-                add(cell).height(sz.tabHeight).minWidth(sz.tabMinWidth).padRight(sp.xxs)
+            when (tabStyle) {
+                UiTabStyle.SIDEBAR_VERTICAL ->
+                    add(cell).width(sz.sidebarTabWidth).height(sz.sidebarTabHeight).padBottom(sp.xxs).row()
+                UiTabStyle.BAG_TRAPEZOID ->
+                    add(cell).growX().uniformX().height(sz.bagTabHeight).padRight(if (idx < items.lastIndex) sp.xxs else sp.none)
+                else ->
+                    add(cell).height(sz.tabHeight).minWidth(sz.tabMinWidth).padRight(sp.xxs)
             }
         }
         refreshTabs()
@@ -111,10 +115,12 @@ class UiTabBar(
         } else {
             null
         }
-        private val iconImage: Image? = item.icon?.let {
-            Image(theme.icons.drawable(it, theme.tokens.colors.iconTintMuted)).apply {
+        private val iconImage: Image? = when {
+            item.itemIconKey != null -> Image().apply { setScaling(Scaling.none) }
+            item.icon != null -> Image(theme.icons.drawable(item.icon, theme.tokens.colors.iconTintMuted)).apply {
                 setScaling(Scaling.fit)
             }
+            else -> null
         }
         private val label = Label(
             item.label,
@@ -147,6 +153,12 @@ class UiTabBar(
                 }
                 label.setAlignment(Align.left)
                 add(label).growX().left().minWidth(0f)
+            } else if (tabStyle == UiTabStyle.BAG_TRAPEZOID) {
+                pad(sp.xxs, sp.xs, sp.none, sp.xs)
+                center()
+                if (iconImage != null) {
+                    add(iconImage).size(sz.itemIconSize, sz.itemIconSize).center()
+                }
             } else {
                 pad(sp.xxs, sp.md, sp.xxs, sp.md)
                 center()
@@ -214,13 +226,23 @@ class UiTabBar(
                 sidebarIndicator.isVisible = (st == UiControlState.SELECTED)
             }
 
-            if (item.icon != null && iconImage != null) {
-                val iconTint = when (st) {
-                    UiControlState.DISABLED -> c.textDisabled
-                    UiControlState.SELECTED -> c.textPrimary
-                    else -> c.iconTintMuted
+            if (iconImage != null) {
+                if (item.itemIconKey != null) {
+                    val useFullColor = (st == UiControlState.SELECTED || st == UiControlState.HOVER)
+                    iconImage.drawable = if (useFullColor) {
+                        theme.icons.itemDrawable(item.itemIconKey)
+                    } else {
+                        theme.icons.itemDrawableDesaturated(item.itemIconKey)
+                            ?: theme.icons.itemDrawable(item.itemIconKey)
+                    }
+                } else if (item.icon != null) {
+                    val iconTint = when (st) {
+                        UiControlState.DISABLED -> c.textDisabled
+                        UiControlState.SELECTED -> c.textPrimary
+                        else -> c.iconTintMuted
+                    }
+                    iconImage.drawable = theme.icons.drawable(item.icon, iconTint)
                 }
-                iconImage.drawable = theme.icons.drawable(item.icon, iconTint)
             }
             invalidateHierarchy()
         }

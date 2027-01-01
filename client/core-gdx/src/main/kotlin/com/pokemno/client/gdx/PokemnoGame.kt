@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.PixmapIO
 import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.pokemno.client.gdx.input.GdxInputAdapter
+import com.pokemno.client.gdx.screens.BagPocket
 import com.pokemno.client.gdx.screens.DockPopupKind
 import com.pokemno.client.gdx.screens.OverworldHudScreen
 import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
@@ -204,6 +205,13 @@ class PokemnoGame(
                             h.showPartyPopoverForQa(2, withActions = false)
                         }
                         "party-actions" -> h.showPartyPopoverForQa(0, withActions = true)
+                        "bag-items" -> h.openBagForQa(BagPocket.ITEMS, tooltipItemId = "escape_rope")
+                        "bag-pokeballs" -> h.openBagForQa(BagPocket.POKE_BALLS, tooltipItemId = "poke_ball")
+                        "bag-tm-menu" -> h.openBagForQa(BagPocket.TM_HM, contextMenuItemId = "hm_surf")
+                        "bag-empty" -> h.openBagForQa(BagPocket.COSMETICS)
+                        "bag-search-empty" -> h.openBagForQa(BagPocket.ITEMS, searchQuery = "ObjetoInexistente")
+                        "bag-compact-largo" -> h.openBagForQa(BagPocket.TM_HM, longNames = true, tossConfirmItemId = "tm_ice_beam")
+                        "bag-medicine" -> h.openBagForQa(BagPocket.MEDICINE, tooltipItemId = "potion")
                     }
                     if (captureTooltip.isNotEmpty()) {
                         h.showSampleTooltipsForQa(captureTooltip.lowercase())

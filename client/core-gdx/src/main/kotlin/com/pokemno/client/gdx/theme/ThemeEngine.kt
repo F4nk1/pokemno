@@ -29,6 +29,7 @@ enum class UiButtonVariant {
 
 enum class UiTabStyle {
     CLASSIC_TOP,
+    BAG_TRAPEZOID,
     SIDEBAR_VERTICAL,
     CHAT_COMPACT,
 }
@@ -104,8 +105,10 @@ class ThemeEngine : Disposable {
     private lateinit var battleCornerBracketPatch: Drawable
 
     private lateinit var classicTabPatches: Map<UiControlState, Drawable>
+    private lateinit var bagTrapezoidTabPatches: Map<UiControlState, Drawable>
     private lateinit var chatTabPatches: Map<UiControlState, Drawable>
     private lateinit var sidebarTabPatches: Map<UiControlState, Drawable>
+    private lateinit var bagSearchInputPatches: Map<UiControlState, Drawable>
 
     private lateinit var listContainerPatch: Drawable
     private lateinit var listRowPatches: Map<UiControlState, Drawable>
@@ -264,9 +267,12 @@ class ThemeEngine : Disposable {
 
     fun tabStateDrawable(style: UiTabStyle, state: UiControlState): Drawable = when (style) {
         UiTabStyle.CLASSIC_TOP -> classicTabPatches.getValue(state)
+        UiTabStyle.BAG_TRAPEZOID -> bagTrapezoidTabPatches.getValue(state)
         UiTabStyle.SIDEBAR_VERTICAL -> sidebarTabPatches.getValue(state)
         UiTabStyle.CHAT_COMPACT -> chatTabPatches.getValue(state)
     }
+
+    fun bagSearchInputDrawable(state: UiControlState): Drawable = bagSearchInputPatches.getValue(state)
 
     fun listContainerDrawable(): Drawable = listContainerPatch
     fun listRowDrawable(state: UiControlState, alternate: Boolean = false): Drawable =
@@ -444,6 +450,20 @@ class ThemeEngine : Disposable {
             UiControlState.SELECTED to bakeTopTab(16, c.tabActiveBg, c.windowBorder, openBottom = true),
             UiControlState.DISABLED to bakeTopTab(16, c.tabDisabledBg, c.controlDisabledBorder, openBottom = false),
         )
+        bagTrapezoidTabPatches = mapOf(
+            UiControlState.NORMAL to bakeTrapezoidTab(c.tabInactiveBg, c.windowBorder, topHighlight = null, openBottom = false),
+            UiControlState.HOVER to bakeTrapezoidTab(c.tabHoverBg, c.controlHoverBorder, topHighlight = null, openBottom = false),
+            UiControlState.PRESSED to bakeTrapezoidTab(c.tabPressedBg, c.windowBorder, topHighlight = null, openBottom = false),
+            UiControlState.SELECTED to bakeTrapezoidTab(c.windowHeaderBg, c.windowBorder, topHighlight = c.windowHeaderTopLine, openBottom = true),
+            UiControlState.DISABLED to bakeTrapezoidTab(c.tabDisabledBg, c.controlDisabledBorder, topHighlight = null, openBottom = false),
+        )
+        bagSearchInputPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rCtrl, t, c.bagSearchBg, c.bagSearchBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rCtrl, t, c.bagSearchBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.bagSearchBg, c.bagSearchFocusBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.bagSearchBg, c.bagSearchFocusBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
         // Chat tabs (8594: inactive tabs have NO box; ONLY active tab has subtle slate pill)
         chatTabPatches = mapOf(
             UiControlState.NORMAL to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
@@ -617,6 +637,54 @@ class ThemeEngine : Disposable {
         }
         val tex = toNearestTexture(pm)
         return NinePatchDrawable(NinePatch(tex, 3, 3, 3, 3))
+    }
+
+    /**
+     * Crisp trapezoidal top tab matching Bag screenshots 8643-8689.
+     * Slanted 7px sides with 1px dark border; active tab leaves bottom open so it fuses
+     * seamlessly into the #3E505E window header bar.
+     */
+    private fun bakeTrapezoidTab(
+        bgColor: Color,
+        borderColor: Color,
+        topHighlight: Color?,
+        openBottom: Boolean,
+    ): NinePatchDrawable {
+        val w = 36
+        val h = 28
+        val slant = 7
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+
+        for (y in 0 until h) {
+            val inset = ((h - 1 - y) * slant) / (h - 1)
+            val left = inset
+            val right = w - 1 - inset
+            for (x in left..right) {
+                val isTopCorner = (y == 0 && (x == left || x == right))
+                if (isTopCorner) continue
+                val isBottomOverlap = openBottom && y >= h - 2
+                val isOuterEdge = when {
+                    isBottomOverlap -> x == left || x == right
+                    else -> y == 0 ||
+                        x == left ||
+                        x == right ||
+                        (y == 1 && (x == left + 1 || x == right - 1)) ||
+                        (!openBottom && y == h - 1)
+                }
+                val color = when {
+                    isOuterEdge -> borderColor
+                    topHighlight != null && y == 1 -> topHighlight
+                    else -> bgColor
+                }
+                pm.setColor(color)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, slant + 2, slant + 2, 4, 3))
     }
 
     private fun bakeCornerBrackets(

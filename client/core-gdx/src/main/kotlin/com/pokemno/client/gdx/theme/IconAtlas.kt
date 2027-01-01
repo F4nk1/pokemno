@@ -65,6 +65,7 @@ class IconAtlas : Disposable {
 
     private val uiTextures = mutableMapOf<UiIcon, Texture>()
     private val itemTextures = mutableMapOf<String, Texture>()
+    private val itemDesatTextures = mutableMapOf<String, Texture>()
     private val itemLoadFailed = mutableSetOf<String>()
     private val pokemonTextures = mutableMapOf<String, Texture>()
     private val pokemonLoadFailed = mutableSetOf<String>()
@@ -86,6 +87,11 @@ class IconAtlas : Disposable {
         val tex = itemTextures[itemKey] ?: loadItemTexture(itemKey) ?: return null
         val base = TextureRegionDrawable(TextureRegion(tex))
         return if (tint == Color.WHITE) base else base.tint(tint)
+    }
+
+    fun itemDrawableDesaturated(itemKey: String): Drawable? {
+        val tex = itemDesatTextures[itemKey] ?: loadDesaturatedItemTexture(itemKey) ?: return null
+        return TextureRegionDrawable(TextureRegion(tex))
     }
 
     fun pokemonDrawable(speciesKey: String, tint: Color = Color.WHITE): Drawable? {
@@ -158,11 +164,47 @@ class IconAtlas : Disposable {
         return tex
     }
 
+    private fun loadDesaturatedItemTexture(itemKey: String): Texture? {
+        if (itemKey in itemLoadFailed) return null
+        val path = "icons/items/$itemKey.png"
+        val handle = Gdx.files.internal(path).takeIf { it.exists() }
+            ?: Gdx.files.classpath(path).takeIf { it.exists() }
+        if (handle == null) {
+            itemLoadFailed += itemKey
+            return null
+        }
+        val src = Pixmap(handle)
+        val dst = Pixmap(src.width, src.height, Pixmap.Format.RGBA8888)
+        dst.blending = Pixmap.Blending.None
+        val c = Color()
+        for (y in 0 until src.height) {
+            for (x in 0 until src.width) {
+                Color.rgba8888ToColor(c, src.getPixel(x, y))
+                if (c.a <= 0.01f) {
+                    dst.setColor(0f, 0f, 0f, 0f)
+                } else {
+                    val luma = (0.299f * c.r + 0.587f * c.g + 0.114f * c.b) * 0.90f
+                    dst.setColor(luma, luma, luma, c.a)
+                }
+                dst.drawPixel(x, y)
+            }
+        }
+        src.dispose()
+        val tex = Texture(dst).apply {
+            setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+        }
+        dst.dispose()
+        itemDesatTextures[itemKey] = tex
+        return tex
+    }
+
     override fun dispose() {
         uiTextures.values.forEach { it.dispose() }
         uiTextures.clear()
         itemTextures.values.forEach { it.dispose() }
         itemTextures.clear()
+        itemDesatTextures.values.forEach { it.dispose() }
+        itemDesatTextures.clear()
         pokemonTextures.values.forEach { it.dispose() }
         pokemonTextures.clear()
         typeTextures.values.forEach { it.dispose() }

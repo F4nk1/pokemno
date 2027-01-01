@@ -34,6 +34,7 @@ class UiTooltip(
     private var titleText: String = ""
     private var keybindBadge: String? = null
     private var metadataLines: List<String> = emptyList()
+    private var extraMetadataLines: List<String> = emptyList()
     private var descriptionText: String = ""
 
     init {
@@ -55,10 +56,12 @@ class UiTooltip(
         title: String,
         metadata: List<String> = emptyList(),
         description: String = "",
+        extraMetadata: List<String> = emptyList(),
     ) {
         titleText = title
         keybindBadge = null
         metadataLines = metadata
+        extraMetadataLines = extraMetadata
         descriptionText = description
         rebuildContent()
         isVisible = true
@@ -73,6 +76,7 @@ class UiTooltip(
         titleText = label
         keybindBadge = keybind
         metadataLines = emptyList()
+        extraMetadataLines = emptyList()
         descriptionText = subtitle
         rebuildContent()
         isVisible = true
@@ -123,6 +127,15 @@ class UiTooltip(
                 for (line in metadataLines) {
                     val metaLbl = Label(line, theme.labelStyle(FontRole.CAPTION, c.tooltipLightMuted))
                     boxTable.add(metaLbl).left().padBottom(sp.xxs).row()
+                }
+            }
+
+            if (extraMetadataLines.isNotEmpty()) {
+                boxTable.add(Image(theme.solidDrawable(c.tooltipLightDivider)))
+                    .growX().height(sz.tooltipDividerHeight).padTop(sp.xs).padBottom(sp.xs).row()
+                for (line in extraMetadataLines) {
+                    val extraLbl = Label(line, theme.labelStyle(FontRole.CAPTION, c.tooltipLightMuted))
+                    boxTable.add(extraLbl).left().padBottom(sp.xxs).row()
                 }
             }
 

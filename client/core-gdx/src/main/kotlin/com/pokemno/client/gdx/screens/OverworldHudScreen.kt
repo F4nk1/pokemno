@@ -48,6 +48,7 @@ data class HudHotbarItem(
     val categoryEs: String,
     val itemIconKey: String,
     val fallbackIcon: UiIcon,
+    val id: String = itemIconKey,
 )
 
 enum class DockPopupKind {
@@ -92,8 +93,8 @@ class OverworldHudScreen(
     // Hotbar pages (9 slots per page)
     private var hotbarPage: Int = 0
     private var activeHotbarSlot: Int = -1
-    private val hotbarPages: List<List<HudHotbarItem?>> = listOf(
-        listOf(
+    private val hotbarPages: MutableList<MutableList<HudHotbarItem?>> = mutableListOf(
+        mutableListOf(
             HudHotbarItem("Bicicleta", "Objeto clave", "bicycle", UiIcon.KEY_ITEM),
             HudHotbarItem("Mapa", "Objeto clave", "town_map", UiIcon.KEY_ITEM),
             HudHotbarItem("Supercaña", "Objeto clave", "super_rod", UiIcon.KEY_ITEM),
@@ -104,7 +105,7 @@ class OverworldHudScreen(
             null,
             null,
         ),
-        listOf(
+        mutableListOf(
             HudHotbarItem("Poción", "Medicina", "potion", UiIcon.MEDICINE),
             HudHotbarItem("Poké Ball", "Poké Balls", "poke_ball", UiIcon.POKEBALL),
             HudHotbarItem("Ultra Ball", "Poké Balls", "ultra_ball", UiIcon.POKEBALL),
@@ -268,6 +269,7 @@ class OverworldHudScreen(
         toast.show(msg)
     }
     private lateinit var escMenuOverlay: EscMenuOverlay
+    private lateinit var bagWindow: BagWindow
 
     private val virtualDpad = VirtualDpad(theme, router)
     private val virtualButtons = VirtualActionButtons(theme, router)
@@ -291,6 +293,7 @@ class OverworldHudScreen(
         buildBottomRightDock()
         buildPeerNameplate()
         buildEscMenuOverlay()
+        buildBagWindow()
 
         uiStage.addActor(peerNameplate)
         uiStage.addActor(topLeftInfo)
@@ -408,6 +411,152 @@ class OverworldHudScreen(
         }
     }
 
+    fun openBagForQa(
+        pocket: BagPocket,
+        tooltipItemId: String? = null,
+        contextMenuItemId: String? = null,
+        tossConfirmItemId: String? = null,
+        searchQuery: String? = null,
+        longNames: Boolean = false,
+    ) {
+        openBag(pocket)
+        if (longNames) bagWindow.injectLongNamesForQa()
+        if (searchQuery != null) bagWindow.setSearchQueryForQa(searchQuery)
+        bagWindow.updateResponsiveSize(centerOnStage = true)
+        if (tooltipItemId != null) bagWindow.showTooltipForItemIdForQa(tooltipItemId)
+        if (contextMenuItemId != null) bagWindow.openContextMenuForItemIdForQa(contextMenuItemId)
+        if (tossConfirmItemId != null) bagWindow.openTossConfirmForItemIdForQa(tossConfirmItemId)
+    }
+
+    fun openBag(initialPocket: BagPocket? = null) {
+        closeDockPopup()
+        closePartyActionMenu()
+        dockTooltip.hideTooltip()
+        hotbarTooltip.hideTooltip()
+        partyHoverPopover.hidePopover()
+        if (bagWindow.stage == null) {
+            uiStage.addActor(bagWindow)
+        }
+        bagWindow.open(initialPocket)
+    }
+
+    private fun buildBagWindow() {
+        bagWindow = BagWindow(
+            theme = theme,
+            router = router,
+            platformBridge = platformBridge,
+            isMobile = isMobile,
+            actions = object : BagActions {
+                override fun onUseItem(item: BagItemModel): String? {
+                    if (partyMembers.isEmpty()) {
+                        return if (item.pocket == BagPocket.KEY_ITEMS || item.pocket == BagPocket.ITEMS) {
+                            "Usado ${item.nameEs}"
+                        } else {
+                            "No tienes Pokémon en el equipo"
+                        }
+                    }
+                    return when (item.id) {
+                        "potion", "super_potion", "hyper_potion", "full_restore", "oran_berry", "sitrus_berry" -> {
+                            val healAmt = when (item.id) {
+                                "potion" -> 20
+                                "super_potion" -> 50
+                                "hyper_potion" -> 200
+                                "oran_berry" -> 10
+                                "sitrus_berry" -> 35
+                                else -> 999
+                            }
+                            val idx = partyMembers.indexOfFirst { it.currentHp in 1 until it.maxHp }
+                            if (idx < 0) {
+                                "Ningún Pokémon necesita curar PS ahora"
+                            } else {
+                                val mon = partyMembers[idx]
+                                val nextHp = (mon.currentHp + healAmt).coerceAtMost(mon.maxHp)
+                                val nextStatus = if (item.id == "full_restore") null else mon.statusKey
+                                partyMembers[idx] = mon.copy(currentHp = nextHp, statusKey = nextStatus)
+                                rebuildPartySlots()
+                                "${mon.name} recuperó PS con ${item.nameEs} ($nextHp/${mon.maxHp})"
+                            }
+                        }
+                        "revive" -> {
+                            val idx = partyMembers.indexOfFirst { it.currentHp == 0 }
+                            if (idx < 0) {
+                                "Ningún Pokémon está debilitado"
+                            } else {
+                                val mon = partyMembers[idx]
+                                val nextHp = (mon.maxHp / 2).coerceAtLeast(1)
+                                partyMembers[idx] = mon.copy(currentHp = nextHp, statusKey = null)
+                                rebuildPartySlots()
+                                "${mon.name} volvió al combate con $nextHp/${mon.maxHp} PS"
+                            }
+                        }
+                        "antidote", "paralyze_heal", "awakening", "full_heal", "pecha_berry", "cheri_berry", "chesto_berry", "lum_berry" -> {
+                            val idx = partyMembers.indexOfFirst { it.statusKey != null && it.currentHp > 0 }
+                            if (idx < 0) {
+                                "Ningún Pokémon sufre problemas de estado"
+                            } else {
+                                val mon = partyMembers[idx]
+                                partyMembers[idx] = mon.copy(statusKey = null)
+                                rebuildPartySlots()
+                                "${mon.name} se curó del estado con ${item.nameEs}"
+                            }
+                        }
+                        "rare_candy" -> {
+                            val mon = partyMembers[0]
+                            val nextLv = (mon.level + 1).coerceAtMost(100)
+                            partyMembers[0] = mon.copy(level = nextLv)
+                            rebuildPartySlots()
+                            "${mon.name} subió al Nv. $nextLv"
+                        }
+                        else -> "Usado: ${item.nameEs}"
+                    }
+                }
+
+                override fun onGiveItemToParty(item: BagItemModel): String? {
+                    if (partyMembers.isEmpty()) {
+                        toast.show("No tienes Pokémon en el equipo")
+                        return null
+                    }
+                    val idx = partyMembers.indexOfFirst { !it.hasHeldItem }.takeIf { it >= 0 } ?: 0
+                    val mon = partyMembers[idx]
+                    partyMembers[idx] = mon.copy(heldItemKey = item.iconKey, heldItemNameEs = item.nameEs)
+                    rebuildPartySlots()
+                    return "${mon.name} ahora lleva ${item.nameEs}"
+                }
+
+                override fun isRegisteredInHotbar(itemId: String): Boolean =
+                    hotbarPages.any { page -> page.any { it?.id == itemId } }
+
+                override fun onToggleHotbarRegistration(item: BagItemModel): String {
+                    for (p in hotbarPages.indices) {
+                        val slotIdx = hotbarPages[p].indexOfFirst { it?.id == item.id }
+                        if (slotIdx >= 0) {
+                            hotbarPages[p][slotIdx] = null
+                            rebuildHotbarSlots()
+                            return "${item.nameEs} quitado de la barra rápida"
+                        }
+                    }
+                    val page = hotbarPages[hotbarPage]
+                    val freeIdx = page.indexOfFirst { it == null }
+                    val targetIdx = if (freeIdx >= 0) freeIdx else page.lastIndex
+                    page[targetIdx] = HudHotbarItem(
+                        name = item.nameEs,
+                        categoryEs = item.pocket.titleEs.lowercase().replaceFirstChar { it.uppercase() },
+                        itemIconKey = item.iconKey,
+                        fallbackIcon = item.pocket.fallbackIcon,
+                        id = item.id,
+                    )
+                    rebuildHotbarSlots()
+                    return "${item.nameEs} registrado en ranura [${targetIdx + 1}]"
+                }
+
+                override fun onNotice(message: String) {
+                    toast.show(message)
+                    chatPanel.appendMessage(ChatMessage(com.pokemno.client.gdx.uikit.ChatChannel.SYSTEM, "", message))
+                }
+            },
+        )
+    }
+
     fun openEscMenu() {
         closeDockPopup()
         dockTooltip.hideTooltip()
@@ -435,7 +584,7 @@ class OverworldHudScreen(
             isMobile = isMobile,
             actions = object : EscMenuActions {
                 override fun onOpenParty() = openPartyInspectFromMenu()
-                override fun onOpenBag() = toast.show("Mochila [B] — Pantalla 4")
+                override fun onOpenBag() = openBag()
                 override fun onOpenTrainer() = toast.show("Ficha de Entrenador [C] — Pantalla 10")
                 override fun onOpenPokedex() = toast.show("Pokédex [N] — Pantalla 9")
                 override fun onOpenCustomization() = toast.show("Personalización de entrenador")
@@ -1114,8 +1263,7 @@ class OverworldHudScreen(
         }
 
         addDockButton("bag", UiIcon.BAG, "Mochila", "B") {
-            closeDockPopup()
-            toast.show("Mochila [B] — se migrará en Pantalla 4")
+            openBag()
         }
         addDockButton("trainer", UiIcon.TRAINER_CARD, "Ficha de Entrenador", "C") {
             closeDockPopup()
@@ -1469,9 +1617,12 @@ class OverworldHudScreen(
             positionDockPopup(key)
         }
 
-        // Update Esc Menu responsive sizing if open
+        // Update Esc Menu & Bag responsive sizing if open
         if (escMenuOverlay.isVisible) {
             escMenuOverlay.updateResponsiveWidth()
+        }
+        if (bagWindow.isVisible) {
+            bagWindow.updateResponsiveSize(centerOnStage = false)
         }
 
         // Toast centered near top below hotbar
@@ -1507,6 +1658,7 @@ class OverworldHudScreen(
         hotbarTooltip.applyTheme(theme)
         toast.applyTheme(theme)
         escMenuOverlay.applyTheme(theme)
+        bagWindow.applyTheme(theme)
         partyHoverPopover.applyTheme(theme)
         buildPeerNameplate()
         invalidateHierarchyIfNeeded()
