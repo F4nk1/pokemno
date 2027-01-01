@@ -1,0 +1,711 @@
+package com.pokemno.client.gdx.theme
+
+import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.graphics.Pixmap
+import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.badlogic.gdx.graphics.g2d.NinePatch
+import com.badlogic.gdx.graphics.g2d.TextureRegion
+import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
+import com.badlogic.gdx.utils.Disposable
+import com.pokemno.client.gdx.uikit.UiControlState
+import com.pokemno.client.settings.ClientSettings
+
+enum class UiButtonVariant {
+    STANDARD,
+    DANGER,
+    MENU_ROW,
+    MENU_ROW_DANGER,
+    BATTLE_COMMAND,
+    ICON,
+}
+
+enum class UiTabStyle {
+    CLASSIC_TOP,
+    SIDEBAR_VERTICAL,
+    CHAT_COMPACT,
+}
+
+enum class HpTone {
+    HIGH,
+    MID,
+    LOW,
+    DISABLED,
+}
+
+/**
+ * Single centralized Theme Engine for the entire client UI.
+ * All surfaces, 1px borders, state drawables (normal/hover/pressed/selected/disabled),
+ * typography, spacing, sizes, and pixel-art icons are sourced exclusively from `tokens`.
+ */
+class ThemeEngine : Disposable {
+
+    val fontProvider: FontProvider = FontProvider()
+    val icons: IconAtlas = IconAtlas()
+
+    private val whiteTexture: Texture = createSolidTexture(Color.WHITE)
+
+    private val activeBakedTextures = mutableListOf<Texture>()
+    private val retiredBakedTextures = mutableListOf<Texture>()
+
+    var tokens: DesignTokens = DesignTokens.forPreset(
+        preset = ClientSettings().account.theme,
+        highContrastFocus = false,
+        colorblindMode = ClientSettings().account.colorblindMode,
+    )
+        private set
+
+    var palette: ThemePalette = ThemePalette.fromTokens(tokens)
+        private set
+
+    var dialogueFrameType: Int = 0
+        private set
+
+    var highContrastFocus: Boolean = false
+        private set
+
+    var reduceMotion: Boolean = false
+        private set
+
+    var version: Int = 0
+        private set
+
+    // Baked flat utilitarian drawables
+    private lateinit var windowBodyPatch: Drawable
+    private lateinit var windowHeaderPatch: Drawable
+    private lateinit var windowSubPanelPatch: Drawable
+    private lateinit var labelCellPatch: Drawable
+    private lateinit var hudRestPatch: Drawable
+    private lateinit var hudActivePatch: Drawable
+    private lateinit var popupPanelPatch: Drawable
+    private lateinit var dockBarPatch: Drawable
+    private lateinit var dialoguePatch: Drawable
+
+    private lateinit var standardBtnPatches: Map<UiControlState, Drawable>
+    private lateinit var dangerBtnPatches: Map<UiControlState, Drawable>
+    private lateinit var menuRowPatches: Map<UiControlState, Drawable>
+    private lateinit var battleBtnPatches: Map<UiControlState, Drawable>
+    private lateinit var iconBtnPatches: Map<UiControlState, Drawable>
+    private lateinit var battleCornerBracketPatch: Drawable
+
+    private lateinit var classicTabPatches: Map<UiControlState, Drawable>
+    private lateinit var chatTabPatches: Map<UiControlState, Drawable>
+    private lateinit var sidebarTabPatches: Map<UiControlState, Drawable>
+
+    private lateinit var listContainerPatch: Drawable
+    private lateinit var listRowPatches: Map<UiControlState, Drawable>
+    private lateinit var listRowAltPatch: Drawable
+
+    private lateinit var slotPatches: Map<UiControlState, Drawable>
+    private lateinit var slotOwnedPatch: Drawable
+
+    private lateinit var hpTrackPatch: Drawable
+    private lateinit var hpFillPatches: Map<HpTone, Drawable>
+    private lateinit var expTrackPatch: Drawable
+    private lateinit var expFillPatch: Drawable
+
+    private lateinit var tooltipLightPatch: Drawable
+    private lateinit var tooltipDarkPatch: Drawable
+    private lateinit var tooltipKeyBadgePatch: Drawable
+    private lateinit var tooltipLightPointer: Drawable
+    private lateinit var tooltipDarkPointer: Drawable
+    private lateinit var tooltipLightUpPointer: Drawable
+    private lateinit var tooltipDarkUpPointer: Drawable
+
+    private lateinit var hotbarSlotPatches: Map<UiControlState, Drawable>
+    private lateinit var hotbarEmptyPatch: Drawable
+    private lateinit var partySlotPatches: Map<UiControlState, Drawable>
+    private lateinit var nameplatePatch: Drawable
+
+    private lateinit var chatPanelPatch: Drawable
+    private lateinit var chatInputPatches: Map<UiControlState, Drawable>
+    private lateinit var chatCollapsedPatches: Map<UiControlState, Drawable>
+
+    private lateinit var focusRingPatch: Drawable
+    private lateinit var toggleTrackOnPatch: Drawable
+    private lateinit var toggleTrackOffPatch: Drawable
+    private lateinit var sliderTrackPatch: Drawable
+    private lateinit var sliderFillPatch: Drawable
+
+    private var lastAppliedVisualSignature: String = ""
+
+    init {
+        rebuildBakedDrawables()
+    }
+
+    fun syncWith(settings: ClientSettings): Boolean {
+        val acc = settings.account
+        val dev = settings.device
+        val sig = listOf(
+            acc.fontFamily,
+            acc.uiFontScale,
+            acc.dialogueFontScale,
+            acc.chatFontScale,
+            acc.theme,
+            acc.windowFrameType,
+            acc.colorblindMode,
+            acc.highContrastFocus,
+            acc.reduceMotion,
+            dev.uiScale,
+        ).joinToString("|")
+
+        val fontsRebuilt = fontProvider.ensureLoaded(acc)
+        if (sig == lastAppliedVisualSignature && !fontsRebuilt) {
+            return false
+        }
+
+        tokens = DesignTokens.forPreset(
+            preset = acc.theme,
+            highContrastFocus = acc.highContrastFocus,
+            colorblindMode = acc.colorblindMode,
+        )
+        palette = ThemePalette.fromTokens(tokens)
+        dialogueFrameType = acc.windowFrameType
+        highContrastFocus = acc.highContrastFocus
+        reduceMotion = acc.reduceMotion
+        rebuildBakedDrawables()
+        lastAppliedVisualSignature = sig
+        version++
+        return true
+    }
+
+    fun disposeRetiredAssets() {
+        fontProvider.disposeRetiredFonts()
+        retiredBakedTextures.forEach { it.dispose() }
+        retiredBakedTextures.clear()
+    }
+
+    fun font(role: FontRole): BitmapFont = fontProvider.fontFor(role)
+
+    fun solidDrawable(color: Color): Drawable =
+        TextureRegionDrawable(TextureRegion(whiteTexture)).tint(color)
+
+    fun labelStyle(role: FontRole = FontRole.UI_BODY, color: Color = tokens.colors.textPrimary): Label.LabelStyle =
+        Label.LabelStyle(font(role), color)
+
+    fun scrollPaneStyle(): ScrollPane.ScrollPaneStyle {
+        val w = tokens.sizes.scrollbarWidth
+        val thumb = solidDrawable(tokens.colors.scrollbarThumb).apply {
+            minWidth = w
+            minHeight = tokens.sizes.iconLg
+        }
+        val track = solidDrawable(tokens.colors.scrollbarTrack).apply {
+            minWidth = w
+        }
+        return ScrollPane.ScrollPaneStyle().apply {
+            vScroll = track
+            vScrollKnob = thumb
+        }
+    }
+
+    // Window & surface drawables
+    fun windowBodyDrawable(): Drawable = windowBodyPatch
+    fun windowHeaderDrawable(): Drawable = windowHeaderPatch
+    fun windowSubPanelDrawable(): Drawable = windowSubPanelPatch
+    fun labelCellDrawable(): Drawable = labelCellPatch
+    fun hudRestDrawable(): Drawable = hudRestPatch
+    fun hudActiveDrawable(): Drawable = hudActivePatch
+    fun popupPanelDrawable(): Drawable = popupPanelPatch
+    fun dockBarDrawable(): Drawable = dockBarPatch
+
+    // Component drawables by 5 explicit states
+    fun buttonStateDrawable(variant: UiButtonVariant, state: UiControlState): Drawable = when (variant) {
+        UiButtonVariant.STANDARD -> standardBtnPatches.getValue(state)
+        UiButtonVariant.DANGER -> dangerBtnPatches.getValue(state)
+        UiButtonVariant.MENU_ROW, UiButtonVariant.MENU_ROW_DANGER -> menuRowPatches.getValue(state)
+        UiButtonVariant.BATTLE_COMMAND -> battleBtnPatches.getValue(state)
+        UiButtonVariant.ICON -> iconBtnPatches.getValue(state)
+    }
+
+    fun buttonTextColor(variant: UiButtonVariant, state: UiControlState): Color {
+        val c = tokens.colors
+        if (state == UiControlState.DISABLED) return c.textDisabled
+        return when (variant) {
+            UiButtonVariant.MENU_ROW -> when (state) {
+                UiControlState.HOVER, UiControlState.PRESSED, UiControlState.SELECTED -> c.menuRowHoverText
+                else -> c.textPrimary
+            }
+            UiButtonVariant.MENU_ROW_DANGER -> when (state) {
+                UiControlState.HOVER, UiControlState.PRESSED, UiControlState.SELECTED -> c.menuRowHoverText
+                else -> c.dangerText
+            }
+            UiButtonVariant.DANGER -> c.dangerText
+            else -> c.textPrimary
+        }
+    }
+
+    fun battleCornerBracketDrawable(): Drawable = battleCornerBracketPatch
+
+    fun tabStateDrawable(style: UiTabStyle, state: UiControlState): Drawable = when (style) {
+        UiTabStyle.CLASSIC_TOP -> classicTabPatches.getValue(state)
+        UiTabStyle.SIDEBAR_VERTICAL -> sidebarTabPatches.getValue(state)
+        UiTabStyle.CHAT_COMPACT -> chatTabPatches.getValue(state)
+    }
+
+    fun listContainerDrawable(): Drawable = listContainerPatch
+    fun listRowDrawable(state: UiControlState, alternate: Boolean = false): Drawable =
+        if (state == UiControlState.NORMAL && alternate) listRowAltPatch else listRowPatches.getValue(state)
+
+    fun slotStateDrawable(state: UiControlState, ownedBorder: Boolean = false): Drawable =
+        if (state == UiControlState.NORMAL && ownedBorder) slotOwnedPatch else slotPatches.getValue(state)
+
+    fun hpTrackDrawable(): Drawable = hpTrackPatch
+    fun hpFillDrawable(tone: HpTone): Drawable = hpFillPatches.getValue(tone)
+    fun expTrackDrawable(): Drawable = expTrackPatch
+    fun expFillDrawable(): Drawable = expFillPatch
+
+    fun tooltipLightDrawable(): Drawable = tooltipLightPatch
+    fun tooltipDarkDrawable(): Drawable = tooltipDarkPatch
+    fun tooltipKeyBadgeDrawable(): Drawable = tooltipKeyBadgePatch
+    fun tooltipPointerDrawable(light: Boolean, pointUp: Boolean = false): Drawable = when {
+        pointUp && light -> tooltipLightUpPointer
+        pointUp && !light -> tooltipDarkUpPointer
+        light -> tooltipLightPointer
+        else -> tooltipDarkPointer
+    }
+
+    fun hotbarSlotDrawable(occupied: Boolean, state: UiControlState): Drawable =
+        if (!occupied && state == UiControlState.NORMAL) hotbarEmptyPatch else hotbarSlotPatches.getValue(state)
+
+    fun partySlotDrawable(state: UiControlState): Drawable = partySlotPatches.getValue(state)
+    fun nameplateDrawable(): Drawable = nameplatePatch
+
+    fun chatPanelDrawable(): Drawable = chatPanelPatch
+    fun chatInputDrawable(state: UiControlState): Drawable = chatInputPatches.getValue(state)
+    fun chatCollapsedDrawable(state: UiControlState): Drawable = chatCollapsedPatches.getValue(state)
+
+    // Backwards-compatible hooks for existing overlays before Fase 3 migration
+    fun modalPanelDrawable(): Drawable = windowBodyPatch
+    fun panelDrawable(): Drawable = windowSubPanelPatch
+    fun sidebarDrawable(): Drawable = windowBodyPatch
+    fun dialogueDrawable(): Drawable = dialoguePatch
+    fun focusRingDrawable(): Drawable = focusRingPatch
+    fun toggleTrackDrawable(enabled: Boolean): Drawable = if (enabled) toggleTrackOnPatch else toggleTrackOffPatch
+    fun toggleThumbDrawable(): Drawable = icons.drawable(UiIcon.CHECKMARK, tokens.colors.checkGreen)
+    fun sliderTrackDrawable(): Drawable = sliderTrackPatch
+    fun sliderFillDrawable(): Drawable = sliderFillPatch
+    fun caretRightDrawable(color: Color = tokens.colors.menuRowHoverBg): Drawable =
+        icons.drawable(UiIcon.CARET_RIGHT, color)
+    fun caretLeftDrawable(color: Color = tokens.colors.textSecondary): Drawable =
+        icons.drawable(UiIcon.CARET_LEFT, color)
+
+    fun buttonDrawable(
+        isPrimary: Boolean,
+        isDanger: Boolean,
+        isSuccess: Boolean,
+        focused: Boolean,
+        enabled: Boolean,
+    ): Drawable {
+        val state = when {
+            !enabled -> UiControlState.DISABLED
+            focused -> UiControlState.SELECTED
+            else -> UiControlState.NORMAL
+        }
+        return when {
+            isDanger -> dangerBtnPatches.getValue(state)
+            isPrimary || isSuccess -> standardBtnPatches.getValue(if (enabled) UiControlState.SELECTED else UiControlState.DISABLED)
+            else -> standardBtnPatches.getValue(state)
+        }
+    }
+
+    private fun rebuildBakedDrawables() {
+        retiredBakedTextures.addAll(activeBakedTextures)
+        activeBakedTextures.clear()
+
+        val c = tokens.colors
+        val b = tokens.borders
+        val rWin = b.cornerRadiusWindow
+        val rCtrl = b.cornerRadiusControl
+        val rSlot = b.cornerRadiusSlot
+        val t = b.thinPx
+
+        windowBodyPatch = bakeFlatBox(16, rWin, t, c.windowBodyBg, c.windowBorder)
+        windowHeaderPatch = bakeHeaderBar(16, c.windowHeaderBg, c.windowHeaderTopLine, c.windowBorder)
+        windowSubPanelPatch = bakeFlatBox(16, rSlot, t, c.windowSubPanelBg, c.windowInnerBorder)
+        labelCellPatch = bakeFlatBox(16, rCtrl, t, c.labelCellBg, c.labelCellBorder)
+
+        hudRestPatch = bakeFlatBox(16, rCtrl, t, c.hudRestBg, c.popupBorder)
+        hudActivePatch = bakeFlatBox(16, rCtrl, t, c.hudActiveBg, c.popupBorder)
+        popupPanelPatch = bakeFlatBox(16, rWin, t, c.popupBg, c.popupBorder)
+        dockBarPatch = bakeFlatBox(16, rWin, t, c.dockBg, c.dockBorder)
+
+        val frameBorder = ThemePalette.dialogueFrameAccent(dialogueFrameType, c.windowBorder)
+        dialoguePatch = bakeFlatBox(16, rWin, t, c.hudActiveBg, frameBorder)
+
+        // 1. Standard button (5 states)
+        standardBtnPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.controlBg, c.controlBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.controlHoverBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.controlPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.controlSelectedBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+
+        // 2. Danger / Exit button (5 states)
+        dangerBtnPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.dangerBg, c.controlBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.dangerHoverBg, c.dangerText),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.dangerPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.dangerSelectedBg, c.dangerText),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+
+        // 3. Menu popup row (5 states — amber/gold highlight #F0BF4D)
+        menuRowPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(12, rCtrl, 0, c.menuRowBg, c.menuRowBg),
+            UiControlState.HOVER to bakeFlatBox(12, rCtrl, 0, c.menuRowHoverBg, c.menuRowHoverBg),
+            UiControlState.PRESSED to bakeFlatBox(12, rCtrl, 0, c.menuRowPressedBg, c.menuRowPressedBg),
+            UiControlState.SELECTED to bakeFlatBox(12, rCtrl, 0, c.menuRowSelectedBg, c.menuRowSelectedBg),
+            UiControlState.DISABLED to bakeFlatBox(12, rCtrl, 0, c.menuRowBg, c.menuRowBg),
+        )
+
+        // 4. Battle 2x2 command button (5 states)
+        battleBtnPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, 0, t, c.battleBtnBg, c.battleBtnBorder),
+            UiControlState.HOVER to bakeFlatBox(16, 0, t, c.battleBtnHoverBg, c.battleBtnBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, 0, t, c.battleBtnPressedBg, c.battleBtnBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, 0, t, c.battleBtnSelectedBg, c.battleBtnBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, 0, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+        battleCornerBracketPatch = bakeCornerBrackets(
+            20,
+            b.cornerBracketLengthPx,
+            b.cornerBracketThicknessPx,
+            c.battleSelectedCorner,
+        )
+
+        // 5. Icon button (5 states)
+        iconBtnPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rCtrl, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+            UiControlState.HOVER to bakeFlatBox(14, rCtrl, t, c.dockActiveBg, c.popupDivider),
+            UiControlState.PRESSED to bakeFlatBox(14, rCtrl, t, c.windowSubPanelBg, c.popupBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rCtrl, t, c.dockActiveBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rCtrl, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+        )
+
+        // Tabs (5 states per style)
+        classicTabPatches = mapOf(
+            UiControlState.NORMAL to bakeTopTab(16, c.tabInactiveBg, c.windowBorder, openBottom = false),
+            UiControlState.HOVER to bakeTopTab(16, c.tabHoverBg, c.controlHoverBorder, openBottom = false),
+            UiControlState.PRESSED to bakeTopTab(16, c.tabPressedBg, c.windowBorder, openBottom = false),
+            UiControlState.SELECTED to bakeTopTab(16, c.tabActiveBg, c.windowBorder, openBottom = true),
+            UiControlState.DISABLED to bakeTopTab(16, c.tabDisabledBg, c.controlDisabledBorder, openBottom = false),
+        )
+        chatTabPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(12, 0, t, c.chatTabInactiveBg, c.chatBorder),
+            UiControlState.HOVER to bakeFlatBox(12, 0, t, c.chatTabHoverBg, c.chatBorder),
+            UiControlState.PRESSED to bakeFlatBox(12, 0, t, c.chatInputBg, c.chatBorder),
+            UiControlState.SELECTED to bakeFlatBox(12, 0, t, c.chatTabActiveBg, c.chatBorder),
+            UiControlState.DISABLED to bakeFlatBox(12, 0, t, c.chatTabInactiveBg, c.controlDisabledBorder),
+        )
+        sidebarTabPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+            UiControlState.HOVER to bakeFlatBox(12, rSlot, 0, c.windowSubPanelBg, c.windowSubPanelBg),
+            UiControlState.PRESSED to bakeFlatBox(12, rSlot, 0, c.listRowPressedBg, c.listRowPressedBg),
+            UiControlState.SELECTED to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+            UiControlState.DISABLED to bakeFlatBox(12, 0, 0, Color(0f, 0f, 0f, 0f), Color(0f, 0f, 0f, 0f)),
+        )
+
+        // List
+        listContainerPatch = bakeFlatBox(16, rSlot, t, c.listBg, c.windowInnerBorder)
+        listRowAltPatch = bakeFlatBox(14, rSlot, t, c.listRowAltBg, c.windowInnerBorder)
+        listRowPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rSlot, t, c.listRowBg, c.windowInnerBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rSlot, t, c.listRowHoverBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rSlot, t, c.listRowPressedBg, c.controlPressedBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rSlot, t, c.listRowSelectedBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rSlot, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+
+        // ItemSlot (5 states + owned green)
+        slotPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rSlot, t, c.slotBg, c.slotBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rSlot, t, c.slotHoverBg, c.slotHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rSlot, t, c.slotPressedBg, c.slotBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rSlot, t, c.slotSelectedBg, c.slotSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rSlot, t, c.slotDisabledBg, c.controlDisabledBorder),
+        )
+        slotOwnedPatch = bakeFlatBox(16, rSlot, 2, c.slotBg, c.slotOwnedBorder)
+
+        // HP & EXP bars
+        hpTrackPatch = bakeFlatBox(12, 0, t, c.hpTrackBg, c.hpTrackBorder)
+        hpFillPatches = mapOf(
+            HpTone.HIGH to bakeTwoToneBar(c.hpHighTop, c.hpHighBottom),
+            HpTone.MID to bakeTwoToneBar(c.hpMidTop, c.hpMidBottom),
+            HpTone.LOW to bakeTwoToneBar(c.hpLowTop, c.hpLowBottom),
+            HpTone.DISABLED to bakeTwoToneBar(c.hpDisabledFill, c.hpDisabledFill),
+        )
+        expTrackPatch = bakeFlatBox(10, 0, t, c.expTrackBg, c.expTrackBorder)
+        expFillPatch = bakeTwoToneBar(c.expFillTop, c.expFillBottom)
+
+        // Tooltips (white inspection + dark HUD)
+        tooltipLightPatch = bakeFlatBox(16, rCtrl, t, c.tooltipLightBg, c.tooltipLightBorder)
+        tooltipDarkPatch = bakeFlatBox(16, rCtrl, t, c.tooltipDarkBg, c.tooltipDarkBorder)
+        tooltipKeyBadgePatch = bakeFlatBox(12, rSlot, 0, c.tooltipDarkKeyBg, c.tooltipDarkKeyBg)
+        tooltipLightPointer = bakeDownPointer(c.tooltipLightBg, c.tooltipLightBorder)
+        tooltipDarkPointer = bakeDownPointer(c.tooltipDarkBg, c.tooltipDarkBorder)
+        tooltipLightUpPointer = bakeUpPointer(c.tooltipLightBg, c.tooltipLightBorder)
+        tooltipDarkUpPointer = bakeUpPointer(c.tooltipDarkBg, c.tooltipDarkBorder)
+
+        hotbarEmptyPatch = bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.popupDivider)
+        hotbarSlotPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.hotbarSlotBg, c.popupDivider),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.hotbarSlotHoverBg, c.hotbarSlotActiveBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.chatInputBg, c.controlSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotHoverBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.controlDisabledBorder),
+        )
+        partySlotPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rCtrl, t, c.partySlotBg, c.popupBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rCtrl, t, c.partySlotHoverBg, c.hotbarSlotActiveBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rCtrl, t, c.chatInputBg, c.controlSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rCtrl, t, c.partySlotHoverBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rCtrl, t, c.hotbarSlotEmptyBg, c.controlDisabledBorder),
+        )
+        nameplatePatch = bakeFlatBox(14, rCtrl, t, c.nameplateBg, c.popupBorder)
+
+        // Chat
+        chatPanelPatch = bakeFlatBox(16, rWin, t, c.chatBg, c.chatBorder)
+        chatInputPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(14, rSlot, t, c.chatInputBg, c.chatInputBorder),
+            UiControlState.HOVER to bakeFlatBox(14, rSlot, t, c.chatInputBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(14, rSlot, t, c.chatInputBg, c.chatInputFocusBorder),
+            UiControlState.SELECTED to bakeFlatBox(14, rSlot, t, c.chatInputBg, c.chatInputFocusBorder),
+            UiControlState.DISABLED to bakeFlatBox(14, rSlot, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+        chatCollapsedPatches = mapOf(
+            UiControlState.NORMAL to bakeFlatBox(16, rWin, t, c.hudRestBg, c.chatBorder),
+            UiControlState.HOVER to bakeFlatBox(16, rWin, t, c.hudActiveBg, c.controlHoverBorder),
+            UiControlState.PRESSED to bakeFlatBox(16, rWin, t, c.chatInputBg, c.controlSelectedBorder),
+            UiControlState.SELECTED to bakeFlatBox(16, rWin, t, c.hudActiveBg, c.controlSelectedBorder),
+            UiControlState.DISABLED to bakeFlatBox(16, rWin, t, c.controlDisabledBg, c.controlDisabledBorder),
+        )
+
+        focusRingPatch = bakeHollowBox(16, t, c.controlSelectedBorder)
+        toggleTrackOnPatch = bakeFlatBox(14, rCtrl, t, c.controlBg, c.controlBorder)
+        toggleTrackOffPatch = bakeFlatBox(14, rCtrl, t, c.controlDisabledBg, c.controlBorder)
+        sliderTrackPatch = bakeFlatBox(12, rSlot, t, c.windowSubPanelBg, c.controlBorder)
+        sliderFillPatch = solidDrawable(c.controlSelectedBorder)
+    }
+
+    private fun bakeFlatBox(
+        size: Int,
+        cutCorner: Int,
+        borderWidth: Int,
+        bgColor: Color,
+        borderColor: Color,
+    ): NinePatchDrawable {
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+
+        for (y in 0 until size) {
+            for (x in 0 until size) {
+                if (isOutsideCutCorner(x, y, size, size, cutCorner)) continue
+                val isBorder = borderWidth > 0 && (
+                    x < borderWidth || x >= size - borderWidth ||
+                        y < borderWidth || y >= size - borderWidth ||
+                        isBorderCutCorner(x, y, size, size, cutCorner, borderWidth)
+                    )
+                pm.setColor(if (isBorder) borderColor else bgColor)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        val split = (cutCorner + borderWidth + 1).coerceAtMost(size / 2 - 1)
+        return NinePatchDrawable(NinePatch(tex, split, split, split, split))
+    }
+
+    private fun bakeHeaderBar(
+        size: Int,
+        bgColor: Color,
+        topHighlight: Color,
+        borderColor: Color,
+    ): NinePatchDrawable {
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(bgColor)
+        pm.fill()
+        // Crisp 1px top structural bevel and 1px bottom separator line (matches Settings/Bag headers)
+        pm.setColor(borderColor)
+        pm.drawRectangle(0, 0, size, size)
+        pm.setColor(topHighlight)
+        pm.drawLine(1, 1, size - 2, 1)
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, 3, 3, 3, 3))
+    }
+
+    private fun bakeTopTab(
+        size: Int,
+        bgColor: Color,
+        borderColor: Color,
+        openBottom: Boolean,
+    ): NinePatchDrawable {
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+
+        for (y in 0 until size) {
+            for (x in 0 until size) {
+                val topCut = (y == 0 && (x == 0 || x == size - 1))
+                if (topCut) continue
+                val isBorder = y == 0 ||
+                    x == 0 ||
+                    x == size - 1 ||
+                    (!openBottom && y == size - 1) ||
+                    (y == 1 && (x == 1 || x == size - 2))
+                pm.setColor(if (isBorder) borderColor else bgColor)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return NinePatchDrawable(NinePatch(tex, 3, 3, 3, 3))
+    }
+
+    private fun bakeCornerBrackets(
+        size: Int,
+        arm: Int,
+        thickness: Int,
+        color: Color,
+    ): NinePatchDrawable {
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        pm.setColor(color)
+        // Top-left
+        pm.fillRectangle(0, 0, arm, thickness)
+        pm.fillRectangle(0, 0, thickness, arm)
+        // Top-right
+        pm.fillRectangle(size - arm, 0, arm, thickness)
+        pm.fillRectangle(size - thickness, 0, thickness, arm)
+        // Bottom-left
+        pm.fillRectangle(0, size - thickness, arm, thickness)
+        pm.fillRectangle(0, size - arm, thickness, arm)
+        // Bottom-right
+        pm.fillRectangle(size - arm, size - thickness, arm, thickness)
+        pm.fillRectangle(size - thickness, size - arm, thickness, arm)
+
+        val tex = toNearestTexture(pm)
+        val split = (arm + 1).coerceAtMost(size / 2 - 1)
+        return NinePatchDrawable(NinePatch(tex, split, split, split, split))
+    }
+
+    private fun bakeHollowBox(size: Int, thickness: Int, color: Color): NinePatchDrawable {
+        val pm = Pixmap(size, size, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        pm.setColor(color)
+        pm.fillRectangle(0, 0, size, thickness)
+        pm.fillRectangle(0, size - thickness, size, thickness)
+        pm.fillRectangle(0, 0, thickness, size)
+        pm.fillRectangle(size - thickness, 0, thickness, size)
+        val tex = toNearestTexture(pm)
+        val split = (thickness + 1).coerceAtMost(size / 2 - 1)
+        return NinePatchDrawable(NinePatch(tex, split, split, split, split))
+    }
+
+    private fun bakeTwoToneBar(topHalf: Color, bottomHalf: Color): TextureRegionDrawable {
+        val pm = Pixmap(2, 6, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(topHalf)
+        pm.fillRectangle(0, 0, 2, 3)
+        pm.setColor(bottomHalf)
+        pm.fillRectangle(0, 3, 2, 3)
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun bakeDownPointer(fill: Color, border: Color): TextureRegionDrawable {
+        val w = 11
+        val h = 6
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        for (y in 0 until h) {
+            val left = y
+            val right = w - 1 - y
+            if (left > right) break
+            for (x in left..right) {
+                val isEdge = (x == left || x == right)
+                pm.setColor(if (isEdge) border else fill)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun bakeUpPointer(fill: Color, border: Color): TextureRegionDrawable {
+        val w = 11
+        val h = 6
+        val pm = Pixmap(w, h, Pixmap.Format.RGBA8888)
+        pm.blending = Pixmap.Blending.None
+        pm.setColor(0f, 0f, 0f, 0f)
+        pm.fill()
+        for (y in 0 until h) {
+            val invY = h - 1 - y
+            val left = invY
+            val right = w - 1 - invY
+            if (left > right) break
+            for (x in left..right) {
+                val isEdge = (x == left || x == right)
+                pm.setColor(if (isEdge) border else fill)
+                pm.drawPixel(x, y)
+            }
+        }
+        val tex = toNearestTexture(pm)
+        return TextureRegionDrawable(TextureRegion(tex))
+    }
+
+    private fun toNearestTexture(pm: Pixmap): Texture {
+        val tex = Texture(pm).apply {
+            setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+        }
+        pm.dispose()
+        activeBakedTextures += tex
+        return tex
+    }
+
+    override fun dispose() {
+        disposeRetiredAssets()
+        activeBakedTextures.forEach { it.dispose() }
+        activeBakedTextures.clear()
+        icons.dispose()
+        fontProvider.dispose()
+        whiteTexture.dispose()
+    }
+
+    companion object {
+        private fun isOutsideCutCorner(x: Int, y: Int, w: Int, h: Int, cut: Int): Boolean {
+            if (cut <= 0) return false
+            val dx = minOf(x, w - 1 - x)
+            val dy = minOf(y, h - 1 - y)
+            return dx + dy < cut
+        }
+
+        private fun isBorderCutCorner(x: Int, y: Int, w: Int, h: Int, cut: Int, bw: Int): Boolean {
+            if (cut <= 0) return false
+            val dx = minOf(x, w - 1 - x)
+            val dy = minOf(y, h - 1 - y)
+            return dx + dy < cut + bw
+        }
+
+        private fun createSolidTexture(color: Color): Texture {
+            val pm = Pixmap(1, 1, Pixmap.Format.RGBA8888)
+            pm.setColor(color)
+            pm.fill()
+            return Texture(pm).apply {
+                setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
+            }.also { pm.dispose() }
+        }
+    }
+}

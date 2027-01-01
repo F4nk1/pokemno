@@ -2,6 +2,7 @@
 kotlin = "2.3.20"
 agp = "9.0.1"
 gdx = "1.13.1"
+gdxControllers = "2.2.4"
 coroutines = "1.10.2"
 kotlinxSerialization = "1.8.1"
 androidxCore = "1.15.0"
@@ -24,6 +25,9 @@ gdx-backend-android = { module = "com.badlogicgames.gdx:gdx-backend-android", ve
 
 gdx-platform = { module = "com.badlogicgames.gdx:gdx-platform", version.ref = "gdx" }
 gdx-freetype-platform = { module = "com.badlogicgames.gdx:gdx-freetype-platform", version.ref = "gdx" }
+gdx-controllers-core = { module = "com.badlogicgames.gdx-controllers:gdx-controllers-core", version.ref = "gdxControllers" }
+gdx-controllers-desktop = { module = "com.badlogicgames.gdx-controllers:gdx-controllers-desktop", version.ref = "gdxControllers" }
+gdx-controllers-android = { module = "com.badlogicgames.gdx-controllers:gdx-controllers-android", version.ref = "gdxControllers" }
 
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
 junit = { module = "junit:junit", version.ref = "junit" }

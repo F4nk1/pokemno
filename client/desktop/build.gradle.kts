@@ -23,6 +23,7 @@ application {
 dependencies {
     implementation(project(":core-gdx"))
     implementation(libs.gdx.backend.lwjgl3)
+    implementation(libs.gdx.controllers.desktop)
     runtimeOnly(libs.gdx.platform) {
         artifact { classifier = "natives-desktop" }
     }

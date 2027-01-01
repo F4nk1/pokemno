@@ -27,6 +27,7 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.directories.add(generatedJniLibsDir.get().asFile.path)
+            assets.directories.add("../core-gdx/src/main/resources")
         }
     }
 
@@ -43,6 +44,7 @@ android {
 dependencies {
     implementation(project(":core-gdx"))
     implementation(libs.gdx.backend.android)
+    implementation(libs.gdx.controllers.android)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.ktx)
 

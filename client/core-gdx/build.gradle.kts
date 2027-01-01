@@ -19,5 +19,6 @@ dependencies {
     api(project(":core-logic"))
     api(libs.gdx.core)
     api(libs.gdx.freetype)
+    api(libs.gdx.controllers.core)
     testImplementation(libs.junit)
 }

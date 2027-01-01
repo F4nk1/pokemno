@@ -2,34 +2,265 @@ package com.pokemno.client.gdx
 
 import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
+import com.badlogic.gdx.InputMultiplexer
 import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.graphics.Pixmap
+import com.badlogic.gdx.graphics.PixmapIO
+import com.badlogic.gdx.graphics.glutils.FrameBuffer
+import com.pokemno.client.gdx.input.GdxInputAdapter
+import com.pokemno.client.gdx.screens.DockPopupKind
+import com.pokemno.client.gdx.screens.OverworldHudScreen
+import com.pokemno.client.gdx.showcase.DesignSystemGalleryScreen
+import com.pokemno.client.gdx.theme.ThemeEngine
+import com.pokemno.client.gdx.viewport.DualViewportRig
+import com.pokemno.client.gdx.viewport.RenderSafetyLoop
+import com.pokemno.client.overlay.InputRouter
+import com.pokemno.client.overlay.UiFeedbackEvent
+import com.pokemno.client.platform.HapticKind
 import com.pokemno.client.platform.PlatformBridge
+import com.pokemno.client.settings.FileSettingsStorage
+import com.pokemno.client.settings.SettingsStore
+import java.nio.file.Path
+import java.nio.file.Paths
 
 /**
- * Minimal LibGDX entrypoint established in Foundation 1.
- * Receives its PlatformBridge explicitly via constructor (no mutable globals).
+ * Main LibGDX entrypoint wiring PlatformBridge, SettingsStore, ThemeEngine,
+ * DualViewportRig, InputRouter, GdxInputAdapter, and the active screen.
  */
 class PokemnoGame(
     val platformBridge: PlatformBridge,
+    private val initialScreen: String = "hud",
+    private val captureDir: Path? = null,
+    private val captureTag: String = "default",
+    private val captureWidth: Int = 0,
+    private val captureHeight: Int = 0,
+    private val captureEmptyList: Boolean = false,
+    private val captureCollapsedChat: Boolean = false,
+    private val captureChatOpen: Boolean = false,
+    private val capturePopup: String = "",
+    private val captureLongText: Boolean = false,
+    private val captureTooltip: String = "",
 ) : ApplicationAdapter() {
 
+    private lateinit var settingsStore: SettingsStore
+    private lateinit var themeEngine: ThemeEngine
+    private lateinit var viewports: DualViewportRig
+    private lateinit var inputRouter: InputRouter
+    private lateinit var gdxInputAdapter: GdxInputAdapter
+
+    private var hudScreen: OverworldHudScreen? = null
+    private var galleryScreen: DesignSystemGalleryScreen? = null
+
+    private val safetyLoop = RenderSafetyLoop()
+    private var lastWindowFocused: Boolean = true
+    private var lastUiScale: Float = 1.0f
+    private var lastWorldZoom: Int = 0
+    private var screenWidthPx: Int = 1280
+    private var screenHeightPx: Int = 720
+    private var framesRendered: Int = 0
+
     override fun create() {
+        val storage = FileSettingsStorage(Paths.get(platformBridge.localStorageDir()))
+        settingsStore = SettingsStore(storage)
+        themeEngine = ThemeEngine()
+        themeEngine.syncWith(settingsStore.current)
+
+        viewports = DualViewportRig(platformBridge.deviceProfile)
+        screenWidthPx = Gdx.graphics.width.coerceAtLeast(1)
+        screenHeightPx = Gdx.graphics.height.coerceAtLeast(1)
+        lastUiScale = settingsStore.current.device.uiScale
+        lastWorldZoom = settingsStore.current.device.worldIntegerZoom
+        viewports.resize(screenWidthPx, screenHeightPx, lastUiScale, lastWorldZoom)
+
+        inputRouter = InputRouter(
+            actionMap = settingsStore.current.account.actionMap,
+            feedbackListener = { event -> dispatchUiFeedback(event) },
+        )
+        syncInputWithSettings()
+
+        val activeStage = if (initialScreen == "gallery") {
+            val g = DesignSystemGalleryScreen(
+                platformBridge = platformBridge,
+                settingsStore = settingsStore,
+                theme = themeEngine,
+                router = inputRouter,
+                viewports = viewports,
+            )
+            if (captureEmptyList) g.toggleEmptyListForTest(true)
+            if (captureCollapsedChat) g.setChatExpandedForTest(false)
+            galleryScreen = g
+            g.uiStage
+        } else {
+            val h = OverworldHudScreen(
+                platformBridge = platformBridge,
+                settingsStore = settingsStore,
+                theme = themeEngine,
+                router = inputRouter,
+                viewports = viewports,
+                initialChatExpanded = captureChatOpen,
+            )
+            if (captureLongText) h.setLongTextAndChannelForQa()
+            if (captureEmptyList) h.setEmptyStatesForQa()
+            hudScreen = h
+            h.uiStage
+        }
+
+        gdxInputAdapter = GdxInputAdapter(inputRouter)
+        gdxInputAdapter.attachControllers()
+
+        Gdx.input.inputProcessor = InputMultiplexer(gdxInputAdapter, activeStage)
+
         Gdx.app.log(
             TAG,
-            "Initialized PokemnoGame on ${platformBridge.deviceProfile.platform} " +
-                "(${platformBridge.deviceProfile.formFactor}, density=${platformBridge.deviceProfile.densityScale})",
+            "PokemnoGame ($initialScreen) ready on ${platformBridge.deviceProfile.platform} " +
+                "(${platformBridge.deviceProfile.formFactor})",
+        )
+    }
+
+    override fun resize(width: Int, height: Int) {
+        screenWidthPx = width.coerceAtLeast(1)
+        screenHeightPx = height.coerceAtLeast(1)
+        viewports.resize(
+            screenWidthPx,
+            screenHeightPx,
+            settingsStore.current.device.uiScale,
+            settingsStore.current.device.worldIntegerZoom,
         )
     }
 
     override fun render() {
-        @Suppress("UNUSED_VARIABLE")
-        val clampedDelta = Gdx.graphics.deltaTime.coerceIn(0f, MAX_DELTA_SECONDS)
-        Gdx.gl.glClearColor(0.08f, 0.10f, 0.14f, 1f)
+        safetyLoop.step(
+            rawDeltaSeconds = Gdx.graphics.deltaTime,
+            updateBlock = { dt -> updateFrame(dt) },
+            renderBlock = { renderFrame() },
+        )
+    }
+
+    private fun updateFrame(dt: Float) {
+        val focusedNow = platformBridge.windowFocused.value
+        if (lastWindowFocused && !focusedNow) {
+            inputRouter.onWindowFocusLost()
+        }
+        lastWindowFocused = focusedNow
+
+        settingsStore.tick(dt)
+        val currentSettings = settingsStore.current
+
+        syncInputWithSettings()
+
+        if (currentSettings.device.uiScale != lastUiScale ||
+            currentSettings.device.worldIntegerZoom != lastWorldZoom
+        ) {
+            lastUiScale = currentSettings.device.uiScale
+            lastWorldZoom = currentSettings.device.worldIntegerZoom
+            viewports.resize(screenWidthPx, screenHeightPx, lastUiScale, lastWorldZoom)
+        }
+
+        if (themeEngine.syncWith(currentSettings)) {
+            hudScreen?.onThemeReloaded()
+            galleryScreen?.onThemeReloaded()
+        }
+
+        inputRouter.update(dt)
+        hudScreen?.update(dt)
+        galleryScreen?.update(dt)
+    }
+
+    private fun renderFrame() {
+        val bg = themeEngine.tokens.colors.worldBackdrop
+        Gdx.gl.glClearColor(bg.r, bg.g, bg.b, 1f)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+        hudScreen?.renderWorldAndUi()
+        galleryScreen?.renderWorldAndUi()
+
+        if (captureDir != null) {
+            framesRendered++
+            if (framesRendered == 4) {
+                val targetW = if (captureWidth > 0) captureWidth else Gdx.graphics.backBufferWidth
+                val targetH = if (captureHeight > 0) captureHeight else Gdx.graphics.backBufferHeight
+                val outFile = captureDir.resolve("${captureTag}_${targetW}x${targetH}.png")
+
+                val fbo = FrameBuffer(Pixmap.Format.RGBA8888, targetW, targetH, false)
+                fbo.begin()
+                viewports.resize(targetW, targetH, settingsStore.current.device.uiScale, settingsStore.current.device.worldIntegerZoom)
+                hudScreen?.update(0.016f)
+                galleryScreen?.update(0.016f)
+
+                // Apply post-layout QA overlays if requested
+                hudScreen?.let { h ->
+                    when (capturePopup.lowercase()) {
+                        "menu" -> h.openDockPopupForQa(DockPopupKind.MENU)
+                        "community" -> h.openDockPopupForQa(DockPopupKind.COMMUNITY)
+                        "pvp" -> h.openDockPopupForQa(DockPopupKind.PVP)
+                    }
+                    if (captureTooltip.isNotEmpty()) {
+                        h.showSampleTooltipsForQa(captureTooltip.lowercase())
+                    }
+                    h.update(0.016f)
+                }
+
+                val clearBg = themeEngine.tokens.colors.worldBackdrop
+                Gdx.gl.glClearColor(clearBg.r, clearBg.g, clearBg.b, 1f)
+                Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+                hudScreen?.renderWorldAndUi()
+                galleryScreen?.renderWorldAndUi()
+
+                val pm = Pixmap.createFromFrameBuffer(0, 0, targetW, targetH)
+                fbo.end()
+                fbo.dispose()
+
+                val flipped = Pixmap(pm.width, pm.height, pm.format)
+                val pixels = pm.pixels
+                val outPixels = flipped.pixels
+                val rowBytes = pm.width * 4
+                val row = ByteArray(rowBytes)
+                for (y in 0 until pm.height) {
+                    pixels.position((pm.height - 1 - y) * rowBytes)
+                    pixels.get(row)
+                    outPixels.position(y * rowBytes)
+                    outPixels.put(row)
+                }
+                outPixels.rewind()
+                PixmapIO.writePNG(Gdx.files.absolute(outFile.toAbsolutePath().toString()), flipped)
+                flipped.dispose()
+                pm.dispose()
+                Gdx.app.exit()
+            }
+        }
+    }
+
+    override fun pause() {
+        inputRouter.onWindowFocusLost()
+        settingsStore.flush()
+    }
+
+    override fun dispose() {
+        settingsStore.flush()
+        gdxInputAdapter.detachControllers()
+        hudScreen?.dispose()
+        galleryScreen?.dispose()
+        themeEngine.dispose()
+    }
+
+    private fun syncInputWithSettings() {
+        val acc = settingsStore.current.account
+        inputRouter.actionMap = acc.actionMap
+        inputRouter.stuckKeyGuard.runMode = acc.runInputMode
+        inputRouter.keyRepeat.speed = acc.menuRepeatSpeed
+    }
+
+    private fun dispatchUiFeedback(event: UiFeedbackEvent) {
+        if (!settingsStore.current.device.hapticsEnabled) return
+        val haptic = when (event) {
+            UiFeedbackEvent.FOCUS_MOVED -> HapticKind.FOCUS_MOVE
+            UiFeedbackEvent.CONFIRMED -> HapticKind.CONFIRM
+            UiFeedbackEvent.CANCELED -> HapticKind.CANCEL
+            UiFeedbackEvent.BLOCKED_OR_ERROR -> HapticKind.ERROR
+        }
+        platformBridge.triggerHaptic(haptic)
     }
 
     companion object {
         private const val TAG = "PokemnoGame"
-        private const val MAX_DELTA_SECONDS = 0.1f
     }
 }
